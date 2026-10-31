@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. Backups go to the user's own Google account; the app itself has no
+     network access. Only the user's settings are kept: app limits and the earned-time rule. -->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="earned_time.xml" />
+</full-backup-content>

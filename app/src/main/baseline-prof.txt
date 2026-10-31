@@ -1,0 +1,5 @@
+# Pre-compile all of the app's own code (screens, view models, service) at install time so
+# navigation transitions do not run interpreted/JIT code on the first frames.
+# Compose, Material and Navigation ship their own baseline profiles in their AARs.
+HSPLcom/oryvii/unscroll/**->**(**)**
+Lcom/oryvii/unscroll/**;
