@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.ui.limitconfig
 
+import com.oryvii.unscroll.util.launchGuarded
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
@@ -15,6 +16,7 @@ import com.oryvii.unscroll.data.InstalledApp
 import com.oryvii.unscroll.data.InstalledAppsRepository
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.util.BulkUsageCache
+import com.oryvii.unscroll.util.QuotaPolicy
 import com.oryvii.unscroll.util.TimePeriodUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -29,6 +31,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import android.util.Log
+
+private const val LOAD_RETRY_MS = 3_000L
 
 data class LimitConfigUiState(
     val appName: String = "",
@@ -60,7 +64,14 @@ data class UsageState(
     val currentPeriod: TimePeriod = TimePeriod.MORNING,
     val nextPeriodLimit: TimePeriodLimit? = null,
     val nextPeriodStartTime: Int = 0,
-    val accumulatedCarryOver: Int = 0
+    val accumulatedCarryOver: Int = 0,
+    /** The monitor's decision for the settings as they are on screen (Int.MAX_VALUE = nothing enforced). */
+    val minRemainingSeconds: Int = Int.MAX_VALUE,
+    val blockReason: String? = null,
+    /** false on a day the limit is not enabled for. */
+    val appliesNow: Boolean = true,
+    /** 0..1: how much of the binding quota is used. */
+    val progress: Float = 0f
 )
 
 class LimitConfigViewModel(
@@ -99,14 +110,14 @@ class LimitConfigViewModel(
     }
 
     private fun loadRedirectApps() {
-        viewModelScope.launch {
+        launchGuarded {
             val apps = redirectCandidates(installedAppsRepository.getInstalledApps())
             _uiState.value = _uiState.value.copy(availableRedirectApps = apps)
         }
     }
 
     private fun startUsageMonitoring() {
-        viewModelScope.launch {
+        launchGuarded {
             _usageState.subscriptionCount
                 .map { it > 0 }
                 .distinctUntilChanged()
@@ -115,7 +126,13 @@ class LimitConfigViewModel(
                         // Usage may have grown while the screen was not shown.
                         usageCache.invalidate()
                         while (currentCoroutineContext().isActive) {
-                            updateUsageStats()
+                            try {
+                                updateUsageStats()
+                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                Log.e("LimitConfigViewModel", "Could not read usage; trying again", error)
+                            }
                             delay(LimitConfigConstants.REALTIME_UPDATE_INTERVAL_MS)
                         }
                     }
@@ -157,7 +174,34 @@ class LimitConfigViewModel(
                 isHourlyMode
             )
 
+            // The monitor's own decision function applied to the settings on screen (a preview of what a save enforces).
+            val now = java.util.Calendar.getInstance()
+            val dayOfWeek = now.get(java.util.Calendar.DAY_OF_WEEK)
+            val secondOfDay = now.get(java.util.Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
+                now.get(java.util.Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
+                now.get(java.util.Calendar.SECOND)
+            val totalSeconds = (totalUsageToday / LimitConfigConstants.MS_PER_SECOND).toInt()
+            val periodSeconds = usageByPeriod[currentPeriod] ?: 0
+            val preview = com.oryvii.unscroll.data.AppLimit(
+                packageName = packageName,
+                appName = state.appName.ifBlank { packageName },
+                dailyLimitDuration = state.dailyLimitSeconds * 1000L,
+                restrictedSessions = state.sessions,
+                enabledDays = state.enabledDays.toList(),
+                timePeriodLimits = state.timePeriodLimits,
+                distributionMode = state.distributionMode,
+                enabled = true
+            )
+            val decision = QuotaPolicy.decide(
+                preview, currentPeriod, dayOfWeek, secondOfDay, totalSeconds, periodSeconds, accumulatedCarryOver
+            )
+            val progress = decision.progress
+
             _usageState.value = UsageState(
+                minRemainingSeconds = decision.minRemainingSeconds,
+                blockReason = decision.blockReason,
+                appliesNow = QuotaPolicy.dayRules(preview, currentPeriod, dayOfWeek, secondOfDay).appliesNow,
+                progress = progress,
                 usageSoFar = usageSoFar,
                 totalUsageToday = totalUsageToday,
                 timeUntilEnd = timeUntilEnd,
@@ -191,15 +235,31 @@ class LimitConfigViewModel(
             enabledDays = limit.enabledDays.toSet(),
             distributionMode = limit.distributionMode,
             redirectPackageName = limit.redirectPackageName,
-            timePeriodLimits = if (storedPeriodLimits.isNotEmpty()) storedPeriodLimits else _uiState.value.timePeriodLimits,
+            // A row without period quotas (an app just ticked in the picker) enforces none: showing the
+            // defaults as enabled with 0 s would turn the next save into "blocked in every period".
+            timePeriodLimits = if (storedPeriodLimits.isNotEmpty()) storedPeriodLimits
+            else _uiState.value.timePeriodLimits.map { it.copy(enabled = false) },
             isLoading = false
         )
         savedSettings = _uiState.value.settings()
     }
 
     private fun loadLimit() {
-        viewModelScope.launch {
-            val limit = appLimitRepository.getLimit(packageName)
+        launchGuarded {
+            // Retry rather than show the defaults as if they were this app's settings: saving them would overwrite
+            // the real configuration. Until the read works the screen stays on its loading state (Save disabled).
+            var limit: AppLimit? = null
+            while (true) {
+                try {
+                    limit = appLimitRepository.getLimit(packageName)
+                    break
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Log.e("LimitConfigViewModel", "Could not read the limit; trying again", error)
+                    delay(LOAD_RETRY_MS)
+                }
+            }
             if (limit != null) {
                 // Confirms the cached copy; never overwrite edits made since it was shown.
                 if (!hasUnsavedChanges()) applyLimit(limit)
@@ -208,7 +268,7 @@ class LimitConfigViewModel(
                 val pm = getApplication<Application>().packageManager
                 val appName = try {
                     val appInfo = pm.getApplicationInfo(packageName, 0)
-                    pm.getApplicationLabel(appInfo).toString()
+                    pm.getApplicationLabel(appInfo).toString().ifBlank { packageName }
                 } catch (e: Exception) {
                     packageName
                 }
@@ -246,24 +306,43 @@ class LimitConfigViewModel(
         _uiState.value = _uiState.value.copy(autoResumeEnabled = enabled, autoResumeMinutes = minutes.coerceIn(1, 120))
     }
 
+    /** Daily limit before the current drag started; null when no drag is in progress. */
+    private var dailyLimitBeforeDrag: Int? = null
+
+    /** A slider drag step: only the number moves. The period quotas follow once, in [finishDailyLimitChange]. */
     fun updateDailyLimit(seconds: Int) {
         val state = _uiState.value
-        val updatedDailyLimit = seconds.coerceIn(
-            LimitConfigConstants.MIN_DAILY_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE,
-            LimitConfigConstants.MAX_DAILY_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE
-        )
-        // Chỉ tự động redistribute khi GIẢM daily limit, khi TĂNG thì giữ nguyên
-        val updatedPeriodLimits = LimitDistributionPolicy.afterDailyLimitChange(
-            limits = state.timePeriodLimits,
-            previousDailyLimitSeconds = state.dailyLimitSeconds,
-            newDailyLimitSeconds = updatedDailyLimit,
-            mode = state.distributionMode
-        )
-
+        if (dailyLimitBeforeDrag == null) dailyLimitBeforeDrag = state.dailyLimitSeconds
         _uiState.value = state.copy(
-            dailyLimitSeconds = updatedDailyLimit,
-            timePeriodLimits = updatedPeriodLimits
+            dailyLimitSeconds = seconds.coerceIn(
+                LimitConfigConstants.MIN_DAILY_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE,
+                LimitConfigConstants.MAX_DAILY_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE
+            )
         )
+    }
+
+    /**
+     * The drag ended (or a preset was tapped): compare with the value before it started. Redistributing at every
+     * step would shrink the quotas on the way down, so dragging to 0 ("no daily limit") would leave tiny ones.
+     */
+    fun finishDailyLimitChange() {
+        val before = dailyLimitBeforeDrag ?: return
+        dailyLimitBeforeDrag = null
+        val state = _uiState.value
+        // Chỉ tự động redistribute khi GIẢM daily limit, khi TĂNG thì giữ nguyên
+        _uiState.value = state.copy(
+            timePeriodLimits = LimitDistributionPolicy.afterDailyLimitChange(
+                limits = state.timePeriodLimits,
+                previousDailyLimitSeconds = before,
+                newDailyLimitSeconds = state.dailyLimitSeconds,
+                mode = state.distributionMode
+            )
+        )
+    }
+
+    fun setDailyLimit(seconds: Int) {
+        updateDailyLimit(seconds)
+        finishDailyLimitChange()
     }
 
     fun addSession(startMinute: Int, endMinute: Int) {
@@ -285,6 +364,12 @@ class LimitConfigViewModel(
     fun updateTimePeriodLimit(updatedLimit: TimePeriodLimit) {
         val state = _uiState.value
         val previousLimit = state.timePeriodLimits.find { it.period == updatedLimit.period }
+        // Setting an enabled period's quota to 0 in the dialog would block the app for the whole period:
+        // it means "no quota", i.e. off.
+        if (updatedLimit.enabled && updatedLimit.limitSeconds == 0 && previousLimit?.enabled == true) {
+            updateTimePeriodLimit(updatedLimit.copy(enabled = false))
+            return
+        }
         
         // Khi bật period (false → true) và limitSeconds = 0, tự động gán phần thời gian còn lại
         val limitWithAutoFill = if (
@@ -296,7 +381,8 @@ class LimitConfigViewModel(
             val otherEnabledSum = state.timePeriodLimits
                 .filter { it.period != updatedLimit.period && it.enabled && it.matchesMode(mode) }
                 .sumOf { it.limitSeconds }
-            val remaining = (state.dailyLimitSeconds - otherEnabledSum).coerceAtLeast(0)
+            val remaining = if (state.dailyLimitSeconds <= 0) LimitDistributionPolicy.QUOTA_WITHOUT_DAILY_LIMIT_SECONDS
+                else (state.dailyLimitSeconds - otherEnabledSum).coerceAtLeast(0)
             val autoSeconds = if (updatedLimit.period.isHourly()) {
                 remaining.coerceAtMost(LimitConfigConstants.SECONDS_PER_HOUR)
             } else {
@@ -317,7 +403,38 @@ class LimitConfigViewModel(
         val updatedLimits = state.timePeriodLimits.map { 
             if (it.period == normalizedLimit.period) normalizedLimit else it
         }
-        _uiState.value = state.copy(timePeriodLimits = updatedLimits)
+        // Switching a period on when the others already use the whole daily limit would store it as enabled
+        // with 0 seconds, which the monitor enforces as "blocked for the whole period": share the limit out again.
+        val switchedOnWithoutRoom = normalizedLimit.enabled && previousLimit?.enabled == false &&
+            normalizedLimit.limitSeconds == 0 && state.dailyLimitSeconds > 0
+        _uiState.value = state.copy(
+            timePeriodLimits = if (switchedOnWithoutRoom) makeRoomFor(normalizedLimit.period, updatedLimits, state)
+            else updatedLimits
+        )
+    }
+
+    /**
+     * The daily limit is fully used and [period] was just switched on: take half of the largest other quota for it,
+     * leaving the user's other splits alone. With nothing big enough to halve, share the limit out evenly.
+     */
+    private fun makeRoomFor(
+        period: TimePeriod,
+        limits: List<TimePeriodLimit>,
+        state: LimitConfigUiState
+    ): List<TimePeriodLimit> {
+        val donor = limits.filter { it.period != period && it.enabled && it.matchesMode(state.distributionMode) }
+            .maxByOrNull { it.limitSeconds }
+        if (donor == null || donor.limitSeconds < 2 * LimitConfigConstants.SECONDS_PER_MINUTE) {
+            return LimitDistributionPolicy.distribute(limits, state.dailyLimitSeconds, state.distributionMode)
+        }
+        val share = donor.limitSeconds / 2
+        return limits.map {
+            when (it.period) {
+                period -> it.copy(limitSeconds = share)
+                donor.period -> it.copy(limitSeconds = donor.limitSeconds - share)
+                else -> it
+            }
+        }
     }
 
     private fun TimePeriodLimit.matchesMode(mode: LimitDistributionMode): Boolean {
@@ -352,6 +469,8 @@ class LimitConfigViewModel(
 
     fun setDistributionMode(mode: LimitDistributionMode) {
         val state = _uiState.value
+        // Tapping the chip of the mode already selected must not switch every period on and wipe the custom quotas.
+        if (mode == state.distributionMode) return
         val updatedLimits = if (mode != LimitDistributionMode.FULL_DAY) {
             // Tự động enable tất cả period và chia đều ngay khi chọn mode
             distributeAllPeriods(state.timePeriodLimits, state.dailyLimitSeconds, mode)
@@ -433,8 +552,9 @@ class LimitConfigViewModel(
 
     fun saveConfig(onSaved: () -> Unit, onError: () -> Unit) {
         if (_uiState.value.isSaving) return
+        finishDailyLimitChange() // a drag still in progress (or cancelled) must not leave the quotas behind
         _uiState.value = _uiState.value.copy(isSaving = true)
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val state = _uiState.value
                 val currentLimit = appLimitRepository.getLimit(packageName)
@@ -476,7 +596,7 @@ class LimitConfigViewModel(
                         "${LimitConfigConstants.MSG_INVALID_APP_LIMIT}: $updatedLimit"
                     )
                     onError()
-                    return@launch
+                    return@launchGuarded
                 }
 
                 appLimitRepository.upsertLimit(updatedLimit)

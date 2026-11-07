@@ -5,7 +5,7 @@ import org.junit.Test
 
 class ForegroundScanWindowTest {
     private val day = 86_400_000L
-    private fun window() = ForegroundScanWindow(deepLookbackMs = day, incrementalLookbackMs = 15_000L, overlapMs = 2_000L)
+    private fun window() = ForegroundScanWindow(deepLookbackMs = day, overlapMs = 2_000L)
 
     @Test
     fun `first scan reads a whole day, later scans only new events plus overlap`() {
@@ -16,10 +16,17 @@ class ForegroundScanWindowTest {
     }
 
     @Test
-    fun `incremental scans never reach further back than the incremental lookback`() {
+    fun `a stalled loop still reads every event since its previous scan`() {
         val w = window()
         w.onScanned(1_000_000L, foundApp = true)
-        assertEquals(1_100_000L - 15_000L, w.startFor(1_100_000L))
+        assertEquals(1_000_000L - 2_000L, w.startFor(1_100_000L))
+    }
+
+    @Test
+    fun `an incremental scan never reaches further back than the deep window`() {
+        val w = window()
+        w.onScanned(1_000_000L, foundApp = true)
+        assertEquals(1_000_000L + 3 * day - day, w.startFor(1_000_000L + 3 * day))
     }
 
     @Test

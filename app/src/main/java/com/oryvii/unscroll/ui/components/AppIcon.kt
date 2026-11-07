@@ -35,6 +35,8 @@ private object AppIconCache {
 
     operator fun get(packageName: String): ImageBitmap? = cache.get(packageName)
 
+    fun clear() = cache.evictAll()
+
     /** Called off the main thread: decoding and the GPU upload both happen here, not while drawing. */
     fun load(context: Context, packageName: String): ImageBitmap? = runCatching {
         val bitmap = context.packageManager.getApplicationIcon(packageName).toBitmap(ICON_SIZE_PX, ICON_SIZE_PX)
@@ -43,6 +45,12 @@ private object AppIconCache {
         (bitmap.copy(Bitmap.Config.HARDWARE, false) ?: bitmap).asImageBitmap()
     }.getOrNull()?.also { cache.put(packageName, it) }
 }
+
+/**
+ * Drops the decoded icons. The process lives as long as the monitor service, so without this the GPU
+ * buffers of up to 128 icons would stay pinned long after the last picker was closed.
+ */
+fun clearAppIconCache() = AppIconCache.clear()
 
 /**
  * Installed-app icon. A cached icon is drawn in the same frame the screen is built, which keeps

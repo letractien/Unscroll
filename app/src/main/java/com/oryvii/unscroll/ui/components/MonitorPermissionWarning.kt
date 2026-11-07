@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -18,7 +19,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** Usage access and overlay permission; null until the first check completes. */
-data class MonitorPermissions(val usage: Boolean, val overlay: Boolean) {
+data class MonitorPermissions(
+    val usage: Boolean,
+    val overlay: Boolean,
+    /** False only on Android 13+ while notifications are blocked and the user has not hidden the row. */
+    val notificationsOk: Boolean = true
+) {
     val allGranted: Boolean get() = usage && overlay
 }
 
@@ -37,7 +43,10 @@ fun rememberMonitorPermissions(): State<MonitorPermissions?> {
             permissions.value = withContext(Dispatchers.IO) {
                 MonitorPermissions(
                     usage = PermissionManager.hasUsageStatsPermission(context),
-                    overlay = PermissionManager.hasOverlayPermission(context)
+                    overlay = PermissionManager.hasOverlayPermission(context),
+                    notificationsOk = !PermissionManager.notificationsBlocked(context).also { blocked ->
+                        if (!blocked) PermissionManager.forgetNotificationRowHidden(context)
+                    } || PermissionManager.isNotificationRowHidden(context)
                 )
             }
         }
@@ -49,8 +58,12 @@ fun rememberMonitorPermissions(): State<MonitorPermissions?> {
 fun MonitorPermissionWarning() {
     val permissions by rememberMonitorPermissions()
     val requestPermission = rememberPermissionRequester()
+    val context = LocalContext.current
+    // Hides the row at once; the stored flag keeps it hidden on later checks.
+    var notificationRowHidden by rememberSaveable { mutableStateOf(false) }
     val current = permissions ?: return
-    if (current.allGranted) return
+    val showNotificationRow = !current.notificationsOk && !notificationRowHidden
+    if (current.allGranted && !showNotificationRow) return
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -66,12 +79,25 @@ fun MonitorPermissionWarning() {
             PermissionRow(stringResource(R.string.permission_overlay_title), current.overlay) {
                 requestPermission(MonitorPermission.OVERLAY)
             }
+            if (showNotificationRow) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f))
+                PermissionRow(
+                    stringResource(R.string.permission_notifications_title),
+                    granted = false,
+                    onHide = {
+                        notificationRowHidden = true
+                        PermissionManager.hideNotificationRow(context)
+                    }
+                ) {
+                    PermissionManager.openNotificationSettings(context)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun PermissionRow(title: String, granted: Boolean, onGrant: () -> Unit) {
+private fun PermissionRow(title: String, granted: Boolean, onHide: (() -> Unit)? = null, onGrant: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -86,6 +112,11 @@ private fun PermissionRow(title: String, granted: Boolean, onGrant: () -> Unit) 
         if (granted) {
             Text(stringResource(R.string.permission_granted), style = MaterialTheme.typography.labelLarge)
         } else {
+            if (onHide != null) {
+                TextButton(onClick = onHide) {
+                    Text(stringResource(R.string.permission_hide))
+                }
+            }
             TextButton(onClick = onGrant) {
                 Text(stringResource(R.string.grant_permission_button))
             }

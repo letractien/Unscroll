@@ -44,6 +44,11 @@ android {
     buildFeatures {
         compose = true
     }
+
+    sourceSets {
+        // Exported Room schemas feed MigrationTestHelper in the instrumented migration test.
+        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+    }
 }
 
 ksp {
@@ -83,8 +88,20 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+// Several unit tests read project files directly (learning content, JSON schemas, exported Room schemas,
+// resources, sources). Declare them as inputs so editing only a sentence re-runs the tests instead of reusing
+// an up-to-date or cached result.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets/learning").withPropertyName("learningContent").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("learning-schema").withPropertyName("learningSchemas").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("schemas").withPropertyName("roomSchemas").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(fileTree("src") { include("**/*.kt", "main/res/values*/*.xml") })
+        .withPropertyName("scannedSources").withPathSensitivity(PathSensitivity.RELATIVE)
 }

@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.ui.dashboard
 
+import com.oryvii.unscroll.util.launchGuarded
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -12,12 +13,14 @@ import com.oryvii.unscroll.util.RecentApp
 import com.oryvii.unscroll.data.TimePeriod
 import com.oryvii.unscroll.data.TimePeriodLimit
 import com.oryvii.unscroll.data.LimitDistributionMode
+import com.oryvii.unscroll.data.previousDayOfWeek
 import com.oryvii.unscroll.util.QuotaPolicy
 import com.oryvii.unscroll.util.TimePeriodUtils
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import java.time.LocalDate
+import android.os.SystemClock
 import android.util.Log
 import java.util.Calendar
 import java.util.Locale
@@ -27,12 +30,15 @@ data class UsageState(
     val usageSoFar: Int = 0,
     val totalUsageToday: Long = 0,
     val timeRemaining: Int = 0,
-    val timeUntilEnd: Int = 0,
     val currentPeriod: TimePeriod = TimePeriod.MORNING,
     val nextPeriodLimit: TimePeriodLimit? = null,
     val nextPeriodStartTime: Int = 0,
     val accumulatedCarryOver: Int = 0,
     val quotaExceeded: Boolean = false,
+    /** Nothing is enforced right now (no quota applies today / in this period). */
+    val notLimited: Boolean = false,
+    /** 0..1 of the constraint the remaining time comes from. */
+    val progress: Float = 0f,
     val distributionMode: LimitDistributionMode = LimitDistributionMode.FULL_DAY,
     val appName: String = "",
     val currentPeriodLimitSeconds: Int = 0,
@@ -60,16 +66,34 @@ class DashboardViewModel(
      * app must not move rows under the user's finger. Newly added apps go to the end.
      */
     private val rankedLimits = flow {
-        var order = emptyList<String>()
+        // Ranking reads the usage log once per app, so coming back to the dashboard soon after leaving it
+        // keeps the order instead of scanning every app again; only a longer absence ranks afresh.
+        val now = SystemClock.elapsedRealtime()
+        if (now - rankedAtElapsed > RERANK_AFTER_MS) order = emptyList()
         appLimitRepository.allLimits.collect { limits ->
             val packages = limits.mapTo(HashSet()) { it.packageName }
             val kept = order.filter { it in packages }
-            val added = rank(limits.filter { it.packageName !in kept })
+            val fresh = limits.filter { it.packageName !in kept }
+            if (kept.isEmpty() && fresh.isNotEmpty()) {
+                // Ranking reads the usage log once per app and can take a while: show the list at once in a
+                // plain order (enabled first, then by name) and settle into the ranked order afterwards.
+                emit(fresh.sortedWith(compareBy<AppLimit> { !it.enabled }.thenBy { it.appName.lowercase(Locale.ROOT) }))
+            }
+            val added = rank(fresh)
             order = kept + added.map { it.packageName }
+            rankedAtElapsed = SystemClock.elapsedRealtime()
             val position = order.withIndex().associate { (index, packageName) -> packageName to index }
             emit(limits.sortedBy { position[it.packageName] })
         }
     }.flowOn(Dispatchers.IO)
+        .catch { error ->
+            // A failing database or usage-stats read must not take the process (and the monitor) down.
+            Log.e(LimitConfigConstants.TAG_DASHBOARD, "Could not load the limits", error)
+            emit(appLimitRepository.cachedLimits().orEmpty())
+        }
+
+    private var order = emptyList<String>()
+    private var rankedAtElapsed = 0L
 
     private fun rank(limits: List<AppLimit>): List<AppLimit> {
         val remaining = limits.associate { it.packageName to remainingForOrder(it) }
@@ -152,7 +176,7 @@ class DashboardViewModel(
     }
 
     private fun startUsageMonitoring() {
-        viewModelScope.launch {
+        launchGuarded {
             _usageState.subscriptionCount
                 .map { it > 0 }
                 .distinctUntilChanged()
@@ -161,7 +185,13 @@ class DashboardViewModel(
                         // Usage may have grown while the dashboard was not shown.
                         usageCache.invalidate()
                         while (currentCoroutineContext().isActive) {
-                            updateUsageStats()
+                            try {
+                                updateUsageStats()
+                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                Log.e(LimitConfigConstants.TAG_DASHBOARD, "Could not read usage; trying again", error)
+                            }
                             delay(LimitConfigConstants.REALTIME_UPDATE_INTERVAL_MS)
                         }
                     }
@@ -171,7 +201,7 @@ class DashboardViewModel(
 
     /** Trigger cập nhật stats ngay khi app được auto-select (không chờ polling 5s) */
     private fun observeSelectedPackage() {
-        viewModelScope.launch {
+        launchGuarded {
             _selectedPackage
                 .collect {
                     updateUsageStats()
@@ -209,7 +239,6 @@ class DashboardViewModel(
             }
             
             val totalUsageTodaySeconds = (totalUsageTodayMs / LimitConfigConstants.MS_PER_SECOND).toInt()
-            val timeUntilEnd = TimePeriodUtils.getTimeRemainingInCurrentPeriod(isHourlyMode)
             
             val nextPeriodInfo = TimePeriodUtils.getNextEnabledPeriod(
                 appLimit.timePeriodLimits,
@@ -226,33 +255,34 @@ class DashboardViewModel(
             )
 
             val dailyLimitSeconds = (appLimit.dailyLimitDuration / LimitConfigConstants.MS_PER_SECOND).toInt()
-            val effectiveLimit = (currentPeriodLimit?.limitSeconds ?: 0) + accumulatedCarryOver
-            
-            val remainingQuota = QuotaPolicy.periodRemaining(currentPeriodLimit?.limitSeconds ?: 0, accumulatedCarryOver, usageSoFar).coerceAtLeast(0)
-            val remainingDailyQuota = (dailyLimitSeconds - totalUsageTodaySeconds).coerceAtLeast(0)
-            
-            val effectiveRemaining = when {
-                currentPeriodLimit != null && dailyLimitSeconds > 0 ->
-                    min(remainingQuota, remainingDailyQuota)
-                currentPeriodLimit != null -> remainingQuota
-                dailyLimitSeconds > 0 -> remainingDailyQuota
-                else -> 0
-            }
-            
-            val quotaExceeded = (currentPeriodLimit != null && usageSoFar >= effectiveLimit) || 
-                               (dailyLimitSeconds > 0 && totalUsageTodaySeconds >= dailyLimitSeconds)
+            // The monitor's own decision function, so the numbers shown are the numbers that block.
+            val now = Calendar.getInstance()
+            val dayOfWeek = now.get(Calendar.DAY_OF_WEEK)
+            val secondOfDay = now.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
+                now.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + now.get(Calendar.SECOND)
+            val decision = QuotaPolicy.decide(
+                appLimit, currentPeriod, dayOfWeek, secondOfDay,
+                totalTodaySeconds = totalUsageTodaySeconds,
+                usageInPeriodSeconds = usageByPeriod[currentPeriod] ?: 0,
+                carryOverSeconds = accumulatedCarryOver
+            )
+            val quotaExceeded = decision.blockReason != null
+            val notLimited = decision.minRemainingSeconds == Int.MAX_VALUE
+            val effectiveRemaining = if (notLimited) 0 else decision.minRemainingSeconds.coerceAtLeast(0)
+            val progress = decision.progress
 
             if (_selectedPackage.value != packageName) return@withContext
             _usageState.value = UsageState(
                 usageSoFar = usageSoFar,
                 totalUsageToday = totalUsageTodayMs,
                 timeRemaining = effectiveRemaining,
-                timeUntilEnd = timeUntilEnd,
                 currentPeriod = currentPeriod,
                 nextPeriodLimit = nextPeriodInfo.first,
                 nextPeriodStartTime = nextPeriodInfo.second,
                 accumulatedCarryOver = accumulatedCarryOver,
                 quotaExceeded = quotaExceeded,
+                notLimited = notLimited,
+                progress = progress,
                 distributionMode = distributionMode,
                 appName = appLimit.appName,
                 currentPeriodLimitSeconds = currentPeriodLimit?.limitSeconds ?: 0,
@@ -263,24 +293,10 @@ class DashboardViewModel(
         }
     }
 
-    fun removeLimit(limit: AppLimit) {
-        viewModelScope.launch {
-            val updatedLimit = limit.copy(enabled = false)
-            if (updatedLimit.isValid()) {
-                appLimitRepository.setEnabled(limit.packageName, false)
-                if (_selectedPackage.value == limit.packageName) {
-                    _selectedPackage.value = null
-                }
-            } else {
-                Log.e(LimitConfigConstants.TAG_DASHBOARD, "Invalid AppLimit during removal: $updatedLimit")
-            }
-        }
-    }
-
     /** Xóa hẳn app limit khỏi database */
     fun deleteLimit(packageName: String) {
-        viewModelScope.launch {
-            val limit = appLimitRepository.getLimit(packageName) ?: return@launch
+        launchGuarded {
+            val limit = appLimitRepository.getLimit(packageName) ?: return@launchGuarded
             appLimitRepository.deleteLimit(limit)
             if (_selectedPackage.value == packageName) {
                 _selectedPackage.value = null
@@ -290,7 +306,7 @@ class DashboardViewModel(
     
     fun selectApp(packageName: String) {
         _selectedPackage.value = packageName
-        viewModelScope.launch {
+        launchGuarded {
             updateUsageStats()
         }
     }
@@ -299,7 +315,7 @@ class DashboardViewModel(
     val pauseRejected = MutableSharedFlow<String>(extraBufferCapacity = 1)
 
     fun toggleAppLimit(packageName: String, enabled: Boolean) {
-        viewModelScope.launch {
+        launchGuarded {
             if (!appLimitRepository.setEnabled(packageName, enabled)) {
                 val appName = uiState.value.recentApps.find { it.packageName == packageName }?.appName ?: packageName
                 pauseRejected.tryEmit(appName)
@@ -307,6 +323,8 @@ class DashboardViewModel(
         }
     }
 }
+
+private const val RERANK_AFTER_MS = 10 * 60 * 1000L
 
 class DashboardViewModelFactory(
     private val appLimitRepository: AppLimitRepository,

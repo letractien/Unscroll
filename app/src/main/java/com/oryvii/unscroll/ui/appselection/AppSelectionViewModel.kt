@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.ui.appselection
 
+import com.oryvii.unscroll.util.launchGuarded
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
@@ -47,6 +49,10 @@ class AppSelectionViewModel(
         )
     }
     .flowOn(Dispatchers.Default)
+    .catch { error ->
+        android.util.Log.e("AppSelectionViewModel", "Could not combine the app list", error)
+        emit(AppSelectionUiState(apps = _installedApps.value, selectedPackageNames = emptySet(), isLoading = false, totalAppsCount = _installedApps.value.size))
+    }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -65,7 +71,7 @@ class AppSelectionViewModel(
     }
 
     private fun loadInstalledApps() {
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 _installedApps.value = runCatching {
                     // Returns the cache refreshed by MainActivity.onStart, or loads it the first time.
@@ -84,19 +90,19 @@ class AppSelectionViewModel(
     val pauseRejected = MutableSharedFlow<String>(extraBufferCapacity = 1)
 
     fun toggleAppSelection(app: InstalledApp, isSelected: Boolean) {
-        viewModelScope.launch {
+        launchGuarded {
             val existingLimit = appLimitRepository.getLimit(app.packageName)
             if (existingLimit != null) {
                 if (!appLimitRepository.setEnabled(app.packageName, isSelected)) {
                     pauseRejected.tryEmit(app.label)
                 }
-                return@launch
+                return@launchGuarded
             }
             val updatedLimit = if (isSelected) {
                 // Add default limit if it doesn't exist
                 AppLimit(
                     packageName = app.packageName,
-                    appName = app.label,
+                    appName = app.label.ifBlank { app.packageName },
                     dailyLimitDuration = LimitConfigConstants.DEFAULT_DAILY_LIMIT_MS,
                     enabled = true,
                     lastModified = System.currentTimeMillis()
@@ -109,7 +115,7 @@ class AppSelectionViewModel(
                 if (updatedLimit.isValid()) {
                     appLimitRepository.upsertLimit(updatedLimit)
                 } else {
-                    Log.e("AppSelectionViewModel", "Invalid AppLimit during toggle: $updatedLimit")
+                    Log.e("AppSelectionViewModel", "Invalid AppLimit during toggle")
                 }
             }
         }

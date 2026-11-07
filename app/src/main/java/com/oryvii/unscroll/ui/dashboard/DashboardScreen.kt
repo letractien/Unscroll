@@ -2,6 +2,12 @@ package com.oryvii.unscroll.ui.dashboard
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.*
@@ -17,6 +23,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
@@ -52,7 +59,8 @@ fun DashboardScreen(
     viewModel: DashboardViewModel,
     onAddAppClick: () -> Unit,
     onAppClick: (String) -> Unit,
-    onRewardClick: () -> Unit
+    onRewardClick: () -> Unit,
+    onLearningClick: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val usageState by viewModel.usageState.collectAsStateWithLifecycle()
@@ -140,24 +148,67 @@ fun DashboardScreen(
                         }
                     }
                 }
-                // Current Period Status - Always show
                 item {
-                    DashboardCurrentPeriodCard(
-                        usageState = usageState,
-                        allEnabledApps = uiState.limitedApps,
-                        onAppSelect = { viewModel.selectApp(it) }
-                    )
+                    Card(
+                        onClick = onLearningClick,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+                        ),
+                        shape = RoundedCornerShape(LimitConfigConstants.RADIUS_CARD.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+                        border = null
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    horizontal = LimitConfigConstants.PADDING_MEDIUM.dp,
+                                    vertical = LimitConfigConstants.PADDING_NORMAL.dp
+                                ),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Translate,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(LimitConfigConstants.ICON_SIZE_MEDIUM.dp)
+                            )
+                            Spacer(modifier = Modifier.width(LimitConfigConstants.PADDING_SMALL.dp))
+                            Text(
+                                text = stringResource(R.string.learning_title),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(
+                                imageVector = Icons.Default.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f)
+                            )
+                        }
+                    }
                 }
-
-                // Recent Apps Section - Always show
-                item {
-                    RecentAppsSection(
-                        recentApps = uiState.recentApps,
-                        onAppClick = onAppClick,
-                        onAddAppClick = onAddAppClick,
-                        onToggleLimit = { pkg, enabled -> viewModel.toggleAppLimit(pkg, enabled) },
-                        onDeleteApp = { pkg -> viewModel.deleteLimit(pkg) }
-                    )
+                if (!uiState.isLoading && uiState.recentApps.isEmpty()) {
+                    // No app has a limit yet: one clear next step instead of two empty cards.
+                    item { EmptyDashboard(onAddAppClick = onAddAppClick) }
+                } else {
+                    item {
+                        DashboardCurrentPeriodCard(
+                            usageState = usageState,
+                            allEnabledApps = uiState.limitedApps,
+                            onAppSelect = { viewModel.selectApp(it) }
+                        )
+                    }
+                    item {
+                        RecentAppsSection(
+                            recentApps = uiState.recentApps,
+                            onAppClick = onAppClick,
+                            onAddAppClick = onAddAppClick,
+                            onToggleLimit = { pkg, enabled -> viewModel.toggleAppLimit(pkg, enabled) },
+                            onDeleteApp = { pkg -> viewModel.deleteLimit(pkg) }
+                        )
+                    }
                 }
 
                 item {
@@ -253,7 +304,7 @@ fun RecentAppItem(
     onToggleLimit: (Boolean) -> Unit,
     onDelete: () -> Unit
 ) {
-    var showDeleteDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
 
     Surface(
         modifier = Modifier
@@ -304,11 +355,14 @@ fun RecentAppItem(
                 }
             }
 
-            // Toggle Switch
+            // Toggle Switch: the row itself opens the settings, so the switch needs its own label.
+            val switchLabel = stringResource(R.string.limit_switch_description, recentApp.appName)
             Switch(
                 checked = recentApp.isEnabled,
                 onCheckedChange = onToggleLimit,
-                modifier = Modifier.scale(LimitConfigConstants.SCALE_SWITCH)
+                modifier = Modifier
+                    .scale(LimitConfigConstants.SCALE_SWITCH)
+                    .semantics { contentDescription = switchLabel }
             )
 
             // Delete Button
@@ -373,7 +427,7 @@ fun RecentAppItem(
 fun EmptyDashboard(onAddAppClick: () -> Unit) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxWidth()
             .padding(LimitConfigConstants.PADDING_EMPTY_CHART.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -489,7 +543,7 @@ fun DashboardCurrentPeriodCard(
                     val centerSmallGroup = allEnabledApps.size < 4
                     val sideWeight = (4 - pageApps.size) / 2f
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().selectableGroup(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (centerSmallGroup) {
@@ -501,7 +555,11 @@ fun DashboardCurrentPeriodCard(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clickable { onAppSelect(app.packageName) }
+                                    .selectable(
+                                        selected = isSelected,
+                                        role = Role.Tab,
+                                        onClick = { onAppSelect(app.packageName) }
+                                    )
                                     .padding(vertical = LimitConfigConstants.PADDING_TINY.dp),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -590,23 +648,7 @@ fun DashboardCurrentPeriodCard(
             }
 
             if (allEnabledApps.isNotEmpty()) {
-                val hasPeriodLimit = usageState.distributionMode != LimitDistributionMode.FULL_DAY &&
-                    usageState.currentPeriodLimitSeconds > 0
-                val usedSeconds = if (hasPeriodLimit) {
-                    usageState.usageSoFar
-                } else {
-                    (usageState.totalUsageToday / LimitConfigConstants.MS_PER_SECOND).toInt()
-                }
-                val limitSeconds = if (hasPeriodLimit) {
-                    usageState.currentPeriodLimitSeconds + usageState.accumulatedCarryOver
-                } else {
-                    usageState.dailyLimitSeconds
-                }
-                val progress = if (limitSeconds > 0) {
-                    (usedSeconds.toFloat() / limitSeconds).coerceIn(0f, 1f)
-                } else {
-                    0f
-                }
+                val progress = usageState.progress
 
                 Text(
                     text = stringResource(R.string.time_remaining_label),
@@ -618,6 +660,8 @@ fun DashboardCurrentPeriodCard(
                 Text(
                     text = if (usageState.quotaExceeded) {
                         stringResource(R.string.quota_exceeded)
+                    } else if (usageState.notLimited) {
+                        stringResource(R.string.no_limit_now)
                     } else {
                         formatDurationDashboard(usageState.timeRemaining)
                     },

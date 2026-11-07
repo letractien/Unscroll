@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "meaningLanguage": "vi",
+  "languages": [
+    {
+      "tag": "en-US",
+      "name": "English",
+      "speech": "en-US"
+    },
+    {
+      "tag": "zh-Hant-TW",
+      "name": "繁體中文",
+      "speech": "zh-TW",
+      "readingSystem": "pinyin"
+    }
+  ],
+  "pools": [
+    {
+      "id": "common",
+      "weight": 60
+    },
+    {
+      "id": "responses",
+      "weight": 20
+    },
+    {
+      "id": "connecting",
+      "weight": 15
+    },
+    {
+      "id": "advanced",
+      "weight": 5
+    }
+  ],
+  "levelPools": {
+    "C1": "advanced"
+  },
+  "categories": [
+    {
+      "id": "daily_conversation",
+      "idPrefix": "daily",
+      "pool": "common",
+      "title": {
+        "en": "Daily Conversation",
+        "vi": "Giao tiếp hằng ngày"
+      }
+    },
+    {
+      "id": "responses",
+      "idPrefix": "resp",
+      "pool": "responses",
+      "title": {
+        "en": "Responses & Reactions",
+        "vi": "Phản hồi nhanh"
+      }
+    },
+    {
+      "id": "agreement",
+      "idPrefix": "agree",
+      "pool": "common",
+      "title": {
+        "en": "Agreement & Disagreement",
+        "vi": "Đồng ý & phản đối"
+      }
+    },
+    {
+      "id": "thinking",
+      "idPrefix": "think",
+      "pool": "common",
+      "title": {
+        "en": "Thinking & Clarifying",
+        "vi": "Suy nghĩ & làm rõ"
+      }
+    },
+    {
+      "id": "connecting_ideas",
+      "idPrefix": "conn",
+      "pool": "connecting",
+      "title": {
+        "en": "Connecting Ideas",
+        "vi": "Kết nối ý"
+      }
+    },
+    {
+      "id": "opinions",
+      "idPrefix": "op",
+      "pool": "common",
+      "title": {
+        "en": "Expressing Opinions",
+        "vi": "Nêu quan điểm"
+      }
+    },
+    {
+      "id": "academic_workplace",
+      "idPrefix": "work",
+      "pool": "common",
+      "title": {
+        "en": "Academic & Workplace",
+        "vi": "Học tập & công việc"
+      }
+    },
+    {
+      "id": "technical",
+      "idPrefix": "tech",
+      "pool": "advanced",
+      "title": {
+        "en": "Technical",
+        "vi": "Kỹ thuật & công nghệ"
+      }
+    }
+  ]
+}

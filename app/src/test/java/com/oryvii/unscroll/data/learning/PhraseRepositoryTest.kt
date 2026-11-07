@@ -1,0 +1,170 @@
+package com.oryvii.unscroll.data.learning
+
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import kotlin.random.Random
+
+class PhraseRepositoryTest {
+    private val catalog = TestCatalog.catalog
+    private val first = catalog.languages[0]
+    private val second = catalog.languages[1]
+
+    private class FakeDao : PhraseProgressDao {
+        val rows = mutableMapOf<Pair<String, String>, PhraseProgress>()
+        override suspend fun getAll(language: String) = rows.values.filter { it.language == language }
+        override suspend fun get(phraseId: String, language: String) = rows[phraseId to language]
+        override fun observeFavorites(): Flow<List<PhraseProgress>> = flowOf(rows.values.filter { it.favorite })
+        override suspend fun upsert(progress: PhraseProgress) {
+            rows[progress.phraseId to progress.language] = progress
+        }
+    }
+
+    private val dao = FakeDao()
+    private var settings = LearningSettings.default(catalog.languages)
+    private var now = 1_700_000_000_000L
+
+    private fun repository() = PhraseRepository(
+        dao = dao,
+        catalog = { catalog },
+        settings = { settings },
+        random = Random(7),
+        clock = { now }
+    )
+
+    @Before
+    fun resetProcessState() = PhraseRepository.forgetRecent()
+
+    @Test
+    fun doesNothingWhileDisabled() = runBlocking {
+        settings = settings.copy(enabled = false)
+        assertNull(repository().next())
+        assertTrue(dao.rows.isEmpty())
+    }
+
+    @Test
+    fun recordsTheFirstViewInTheChosenLanguage() = runBlocking {
+        settings = LearningSettings(true, setOf(second.tag))
+        val shown = repository().next()!!
+        assertEquals(second, shown.language)
+        assertTrue(shown.references.isEmpty())
+        val stored = dao.rows.getValue(shown.phrase.id to second.tag)
+        assertEquals(1, stored.seenCount)
+        assertEquals(now, stored.firstSeenAt)
+        assertEquals(1, dao.rows.size)
+    }
+
+    @Test
+    fun reopeningWithinAMinuteKeepsThePhraseWithoutNewWrites() = runBlocking {
+        val repo = repository()
+        val firstShown = repo.next()!!
+        now += 30_000
+        val again = repo.next()!!
+        assertEquals(firstShown.phrase, again.phrase)
+        assertEquals(1, dao.rows.getValue(firstShown.phrase.id to first.tag).seenCount)
+        assertEquals(1, dao.rows.size)
+    }
+
+    @Test
+    fun picksANewPhraseOnceTheWindowHasPassed() = runBlocking {
+        val repo = repository()
+        val firstShown = repo.next()!!
+        now += PhraseRepository.REUSE_WINDOW_MS + 1
+        assertNotEquals(firstShown.phrase, repo.next()!!.phrase)
+        assertEquals(2, dao.rows.size)
+    }
+
+    @Test
+    fun changingTheLanguageInvalidatesTheKeptPhrase() = runBlocking {
+        val repo = repository()
+        assertEquals(first, repo.next()!!.language)
+        settings = LearningSettings(true, setOf(second.tag))
+        now += 5_000
+        val shown = repo.next()!!
+        assertEquals(second, shown.language)
+        assertNotNull(dao.rows[shown.phrase.id to second.tag])
+    }
+
+    @Test
+    fun turningTheFeatureOffAndOnAgainWorks() = runBlocking {
+        val repo = repository()
+        repo.next()
+        settings = settings.copy(enabled = false)
+        assertNull(repo.next())
+        settings = settings.copy(enabled = true)
+        now += 5_000
+        assertNotNull(repo.next())
+    }
+
+    @Test
+    fun aLanguageThatLeftTheRegistryShowsNothingInsteadOfCrashing() = runBlocking {
+        settings = LearningSettings(true, setOf("zz-ZZ"))
+        assertNull(repository().next())
+    }
+
+    @Test
+    fun bothLanguagesAlternateAndEachShowsTheOtherAsAReference() = runBlocking {
+        settings = LearningSettings(true, catalog.languages.map { it.tag }.toSet())
+        val repo = repository()
+        val shown = (1..6).map {
+            now += PhraseRepository.REUSE_WINDOW_MS + 1
+            repo.next()!!
+        }
+        shown.forEach { assertEquals(catalog.languages - it.language, it.references) }
+        assertEquals(3, shown.count { it.language == first })
+        assertEquals(3, shown.count { it.language == second })
+    }
+
+    @Test
+    fun progressIsTrackedPerLanguage() = runBlocking {
+        settings = LearningSettings(true, catalog.languages.map { it.tag }.toSet())
+        val repo = repository()
+        val shown = repo.next()!!
+        repo.rate(shown.phrase.id, shown.language.tag, remembered = true)
+        val other = if (shown.language == first) second else first
+        assertNull(dao.rows[shown.phrase.id to other.tag])
+        assertEquals(1, dao.rows.getValue(shown.phrase.id to shown.language.tag).reviewStage)
+    }
+
+    @Test
+    fun rowsOfRemovedPhrasesDoNotSkewTheLanguageBalance() = runBlocking {
+        settings = LearningSettings(true, catalog.languages.map { it.tag }.toSet())
+        // Five rows of deleted sentences "seen today" in the first language. If they were counted, the
+        // second language would look less used and win every time; ignored, the choice is a fair coin.
+        val chosen = (1..40).map { seed ->
+            PhraseRepository.forgetRecent()
+            val staleDao = FakeDao()
+            repeat(5) { staleDao.upsert(ReviewSchedule.firstSeen("deleted_$it", first.tag, now)) }
+            PhraseRepository(staleDao, { catalog }, { settings }, Random(seed), { now }).next()!!.language
+        }.toSet()
+        assertEquals(setOf(first, second), chosen)
+    }
+
+    @Test
+    fun ratingMovesTheScheduleAndPicksADifferentPhraseNext() = runBlocking {
+        val repo = repository()
+        val shown = repo.next()!!
+        val rated = repo.rate(shown.phrase.id, first.tag, remembered = true)!!
+        assertEquals(1, rated.reviewStage)
+        assertEquals(now + 3 * 24 * 60 * 60 * 1000L, rated.nextReviewAt)
+        now += 5_000
+        assertNotEquals(shown.phrase, repo.next()!!.phrase)
+    }
+
+    @Test
+    fun favoritesPersistAndCanBeCleared() = runBlocking {
+        val repo = repository()
+        val shown = repo.next()!!
+        assertEquals(true, repo.setFavorite(shown.phrase.id, first.tag, true)!!.favorite)
+        assertEquals(true, dao.rows.getValue(shown.phrase.id to first.tag).favorite)
+        assertEquals(false, repo.setFavorite(shown.phrase.id, first.tag, false)!!.favorite)
+        assertNull(repo.setFavorite("unknown_001", first.tag, true))
+    }
+}

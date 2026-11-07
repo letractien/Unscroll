@@ -7,6 +7,7 @@ import android.content.Context
 import androidx.core.content.edit
 import com.oryvii.unscroll.util.UsageEventSource
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlin.math.abs
 
 data class RewardSnapshot(val config: RewardConfig, val balanceUnits: Long, val milestoneProgressMs: Long = 0) {
     val remainingMs: Long get() = balanceUnits / 100
@@ -42,7 +43,8 @@ class RewardRepository(context: Context) {
 
     fun save(config: RewardConfig) = synchronized(lock) {
         require(!config.enabled || config.isValid())
-        val previous = settle()
+        // Forced: the new config must never be applied to events that happened under the old one.
+        val previous = settle(forcePersist = true)
         prefs.edit(commit = true) {
             putStringSet("sources", config.sources.toSet())
             putString("source", config.sources.firstOrNull().orEmpty())
@@ -58,7 +60,14 @@ class RewardRepository(context: Context) {
         changes.value += 1
     }
 
-    fun settle(): RewardSnapshot = synchronized(lock) {
+    /**
+     * Brings the ledger up to date. The state is written to disk at most every [PERSIST_INTERVAL_MS]
+     * (a write rewrites the whole XML file and syncs it, which used to happen every second), but at once
+     * when [forcePersist] is set or the balance has just run out. Skipping a write is safe: the
+     * persisted cursor, balance and foreground app are one consistent older state, and the events since
+     * then are replayed from it, giving exactly the same result (see RewardLedgerTest).
+     */
+    fun settle(forcePersist: Boolean = false): RewardSnapshot = synchronized(lock) {
         val now = System.currentTimeMillis()
         val config = readConfig()
         val ledger = RewardLedger(
@@ -72,28 +81,65 @@ class RewardRepository(context: Context) {
             UsageEventSource.query(usage, queryStart, now, LEDGER_EVENT_TYPES) { event ->
                 val kind = when (event.eventType) {
                     UsageEvents.Event.ACTIVITY_RESUMED -> RewardEventKind.RESUME
-                    UsageEvents.Event.ACTIVITY_PAUSED,
-                    UsageEvents.Event.ACTIVITY_STOPPED -> RewardEventKind.PAUSE
+                    UsageEvents.Event.ACTIVITY_PAUSED -> RewardEventKind.PAUSE
+                    UsageEvents.Event.ACTIVITY_STOPPED -> RewardEventKind.STOP
                     else -> RewardEventKind.INACTIVE
                 }
                 observed += RewardEvent(event.timeStamp, kind, event.packageName, event.className)
             }
         }
         val updated = ledger.advance(now, observed, config)
-        // Cursor and wallet are still written together, so a lost write replays from a
-        // consistent earlier state. apply() keeps the 1 Hz settle off the disk's critical path.
-        prefs.edit {
-            putLong("cursor", updated.cursor)
-            putLong("balance", updated.balance)
-            putLong("milestoneProgress", updated.milestoneProgressMs)
-            putString("foreground", updated.foreground)
-            putString("activity", updated.activity)
+        if (shouldPersist(now, lastPersistMs, ledger, updated, forcePersist, config.sources + config.targets)) {
+            lastPersistMs = now
+            // Cursor and wallet are written together, so a lost write replays from a
+            // consistent earlier state. apply() keeps the write off the calling thread.
+            prefs.edit {
+                putLong("cursor", updated.cursor)
+                putLong("balance", updated.balance)
+                putLong("milestoneProgress", updated.milestoneProgressMs)
+                putString("foreground", updated.foreground)
+                putString("activity", updated.activity)
+            }
         }
         RewardSnapshot(config, updated.balance, updated.milestoneProgressMs)
     }
 
     companion object {
         private val lock = Any()
+        const val PERSIST_INTERVAL_MS = 15_000L
+
+        /** A state that did not change is refreshed this rarely: only its cursor moves, and replay is cheap. */
+        const val IDLE_PERSIST_INTERVAL_MS = 2 * 60_000L
+
+        /** When the state was last written; shared by every repository instance, like the preferences file. */
+        private var lastPersistMs = 0L
+
+        /**
+         * Whether a settled ledger must be written now. abs(): after the clock is set back the plain
+         * difference would stay negative and nothing would be written until the old time came round.
+         */
+        internal fun shouldPersist(
+            nowMs: Long,
+            lastPersistMs: Long,
+            before: RewardLedger,
+            after: RewardLedger,
+            force: Boolean,
+            relevantApps: Set<String>? = null
+        ): Boolean {
+            if (force || (before.balance > 0L && after.balance <= 0L)) return true
+            // The wall clock went back: the reset dropped the foreground app; persist it so the reset sticks.
+            if (after.cursor < before.cursor) return true
+            if (abs(nowMs - lastPersistMs) < PERSIST_INTERVAL_MS) return false
+            // Balance, progress and foreground app are what matter. When only the cursor moved there is
+            // nothing to lose: the events since the older cursor replay to the same state. Rewriting the
+            // file every 30 s for that would be disk wear for nothing.
+            // A foreground app that is neither a focus nor a reward app changes nothing a replay could lose.
+            fun RewardLedger.normalised() = if (relevantApps == null || foreground in relevantApps) this
+                else copy(foreground = null, activity = null)
+            val changed = before.normalised().copy(cursor = after.cursor) != after.normalised()
+            return changed || abs(nowMs - before.cursor) >= IDLE_PERSIST_INTERVAL_MS
+        }
+
         // Compile-time int constants; on Android 8-9 the system simply never emits the newer ones.
         @SuppressLint("InlinedApi")
         private val LEDGER_EVENT_TYPES = intArrayOf(

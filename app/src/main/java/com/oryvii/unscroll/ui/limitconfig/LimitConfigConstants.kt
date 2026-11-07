@@ -83,10 +83,12 @@ object LimitConfigConstants {
     const val USAGE_CHECK_DELAY_NORMAL_APP_MS = 2000L
     const val USAGE_CHECK_DELAY_SCREEN_OFF_MS = 60000L // 60 sec (Screen OFF - Sleep)
     const val USAGE_CHECK_DELAY_SAFE_APP_MS = 2000L
-    const val USAGE_SYNC_INTERVAL_MS = 60000L
+    // A safety net only: every entry into a limited app and every day, period or limit change re-reads
+    // usage at once, and the stopwatch in between is exact while the app stays in front. Each re-read
+    // parcels 24-48 hours of events, so doing it every minute cost far more than it protected.
+    const val USAGE_SYNC_INTERVAL_MS = 300000L
     const val NO_LIMITS_IDLE_TIMEOUT_MS = 60000L
     const val THRESHOLD_HIGH_ALERT_SECONDS = 10
-    const val USAGE_EVENT_LOOKBACK_MS = 15000L // 15 seconds lookback for events
     
     // Block Reasons
     const val REASON_DAILY_LIMIT_REACHED = "Daily limit reached"
@@ -173,6 +175,7 @@ object LimitConfigConstants {
     const val EXTRA_PACKAGE_NAME = "PACKAGE_NAME"
     const val EXTRA_REDIRECT_PACKAGE_NAME = "REDIRECT_PACKAGE_NAME"
     const val EXTRA_REWARD_BLOCKED = "REWARD_BLOCKED"
+    const val EXTRA_BLOCK_REASON = "BLOCK_REASON"
     
     // Monitoring Messages (English)
     const val MSG_ERROR_MONITORING = "Error in monitoring loop"
@@ -182,6 +185,7 @@ object LimitConfigConstants {
     const val MSG_SYNCING_STATS = "Syncing stats for: %1\$s (Changed: %2\$b, Period: %3\$b, Sync: %4\$b)"
     const val MSG_LOST_TRACK = "Lost track of app: %s"
     const val MSG_SWITCHED_NON_LIMITED = "Switched to non-limited app: %s"
-    const val MSG_BLOCKING_APP = "BLOCKING %1\$s: %2\$s (Usage: %3\$d s, Limit: %4\$d + %5\$d s)"
+    // The app name (%1$s) is deliberately not printed: release logs end up in bug reports.
+    const val MSG_BLOCKING_APP = "BLOCKING: %2\$s (Usage: %3\$d s, Limit: %4\$d + %5\$d s)"
     const val MSG_FAILED_AUTO_START = "Failed to auto-start service"
 }

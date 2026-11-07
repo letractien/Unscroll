@@ -10,6 +10,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.foundation.text.KeyboardOptions
@@ -208,7 +213,6 @@ fun LimitConfigScreen(
                 AppLimitSummaryCard(
                     appName = uiState.appName,
                     packageName = uiState.packageName,
-                    dailyLimitSeconds = uiState.dailyLimitSeconds,
                     usageState = usageState
                 )
             }
@@ -235,7 +239,9 @@ fun LimitConfigScreen(
 
                 DailyLimitCard(
                     dailyLimitSeconds = uiState.dailyLimitSeconds,
-                    onLimitChange = { viewModel.updateDailyLimit(it) },
+                    onLimitChange = { viewModel.setDailyLimit(it) },
+                    onLimitDrag = { viewModel.updateDailyLimit(it) },
+                    onLimitDragFinished = { viewModel.finishDailyLimitChange() },
                     onDistributeTime = {
                         if (enabledPeriods.isNotEmpty()) {
                             viewModel.distributeTimeEvenly()
@@ -418,6 +424,13 @@ fun LimitConfigScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .toggleable(
+                                        value = carriesOver,
+                                        enabled = enabledPeriods.isNotEmpty(),
+                                        role = Role.Switch,
+                                        onValueChange = { carry -> viewModel.toggleAllAutoSkip(!carry) }
+                                    )
                                     .padding(bottom = dimensionResource(R.dimen.spacing_small)),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -430,7 +443,7 @@ fun LimitConfigScreen(
                                 Switch(
                                     checked = carriesOver,
                                     enabled = enabledPeriods.isNotEmpty(),
-                                    onCheckedChange = { carry -> viewModel.toggleAllAutoSkip(!carry) }
+                                    onCheckedChange = null // the whole row toggles, and TalkBack reads it as one switch
                                 )
                             }
                         }
@@ -444,7 +457,7 @@ fun LimitConfigScreen(
                                     filteredLimits.forEach { periodLimit ->
                                         key(periodLimit.period) {
                                             val otherPeriodsSum = if (periodLimit.enabled) totalUsedSeconds - periodLimit.limitSeconds else totalUsedSeconds
-                                            val safeMaxSeconds = (uiState.dailyLimitSeconds - otherPeriodsSum).coerceAtLeast(0)
+                                            val safeMaxSeconds = LimitDistributionPolicy.periodCeilingSeconds(uiState.dailyLimitSeconds, otherPeriodsSum.toLong(), false)
                                             
                                             TimePeriodCard(
                                                 periodLimit = periodLimit,
@@ -456,13 +469,12 @@ fun LimitConfigScreen(
                                 } else if (distributionMode == LimitDistributionMode.HOURLY) {
                                     // Use chunked loop for manual grid
                                     chunks.forEach { rowLimits ->
-                                        key(rowLimits.map { it.period }) {
+                                        key(rowLimits.first().period.ordinal) {
                                             Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))) {
                                                 rowLimits.forEach { periodLimit ->
                                                     val otherHourlySum = if (periodLimit.enabled) totalUsedSeconds - periodLimit.limitSeconds else totalUsedSeconds
-                                                    val safeMaxHourlySeconds = minOf(
-                                                        (uiState.dailyLimitSeconds - otherHourlySum).coerceAtLeast(0),
-                                                        LimitConfigConstants.SECONDS_PER_HOUR
+                                                    val safeMaxHourlySeconds = LimitDistributionPolicy.periodCeilingSeconds(
+                                                        uiState.dailyLimitSeconds, otherHourlySum.toLong(), true
                                                     )
                                                     
                                                     Box(modifier = Modifier.weight(1f)) {
@@ -576,7 +588,14 @@ fun LimitConfigScreen(
                             .padding(dimensionResource(R.dimen.spacing_large))
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .toggleable(
+                                    value = uiState.autoResumeEnabled,
+                                    role = Role.Switch,
+                                    onValueChange = { viewModel.updateAutoResume(it) }
+                                ),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
@@ -604,7 +623,7 @@ fun LimitConfigScreen(
                             }
                             Switch(
                                 checked = uiState.autoResumeEnabled,
-                                onCheckedChange = { viewModel.updateAutoResume(it) }
+                                onCheckedChange = null // the whole row toggles
                             )
                         }
 
@@ -682,17 +701,14 @@ fun LimitConfigScreen(
 private fun AppLimitSummaryCard(
     appName: String,
     packageName: String,
-    dailyLimitSeconds: Int,
     usageState: UsageState
 ) {
-    val usedSeconds = (usageState.totalUsageToday / LimitConfigConstants.MS_PER_SECOND).toInt()
-    val hasDailyLimit = dailyLimitSeconds > 0
-    val remainingSeconds = (dailyLimitSeconds - usedSeconds).coerceAtLeast(0)
-    val progress = if (hasDailyLimit) {
-        (usedSeconds.toFloat() / dailyLimitSeconds).coerceIn(0f, 1f)
-    } else {
-        0f
-    }
+    // Everything shown comes from the monitor's own decision (see LimitConfigViewModel.updateUsageStats).
+    val appliesToday = usageState.appliesNow
+    val exceeded = usageState.blockReason != null
+    val hasLimit = usageState.minRemainingSeconds != Int.MAX_VALUE || exceeded
+    val remainingSeconds = usageState.minRemainingSeconds.coerceAtLeast(0)
+    val progress = if (exceeded) 1f else usageState.progress
 
     Card(
         colors = CardDefaults.cardColors(
@@ -724,15 +740,17 @@ private fun AppLimitSummaryCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = if (!hasDailyLimit) {
+                        text = if (!appliesToday) {
+                            stringResource(R.string.not_limited_today)
+                        } else if (!hasLimit) {
                             stringResource(R.string.no_daily_limit)
-                        } else if (remainingSeconds == 0) {
+                        } else if (exceeded || remainingSeconds == 0) {
                             stringResource(R.string.quota_exceeded)
                         } else {
                             stringResource(R.string.remaining_summary, formatDuration(remainingSeconds))
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = if (hasDailyLimit && remainingSeconds == 0) {
+                        color = if (appliesToday && hasLimit && (exceeded || remainingSeconds == 0)) {
                             MaterialTheme.colorScheme.error
                         } else {
                             MaterialTheme.colorScheme.onPrimaryContainer
@@ -750,10 +768,13 @@ private fun AppLimitSummaryCard(
                 color = if (progress >= 1f) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)
             )
-            if (!hasDailyLimit) {
+            if (!hasLimit) {
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
                 Text(
-                    text = stringResource(R.string.used_today_summary, formatDuration(usedSeconds)),
+                    text = stringResource(
+                        R.string.used_today_summary,
+                        formatDuration((usageState.totalUsageToday / LimitConfigConstants.MS_PER_SECOND).toInt())
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
                 )
@@ -938,12 +959,14 @@ private fun RedirectAppPickerDialog(
 fun DailyLimitCard(
     dailyLimitSeconds: Int,
     onLimitChange: (Int) -> Unit,
+    onLimitDrag: (Int) -> Unit,
+    onLimitDragFinished: () -> Unit,
     onDistributeTime: () -> Unit,
     hasEnabledPeriods: Boolean,
     showDistributeAction: Boolean,
     needsDistribute: Boolean = false
 ) {
-    var showNoPeriodWarning by remember { mutableStateOf(false) }
+    var showNoPeriodWarning by rememberSaveable { mutableStateOf(false) }
     
     Card(
         colors = CardDefaults.cardColors(
@@ -986,8 +1009,8 @@ fun DailyLimitCard(
                         verticalAlignment = Alignment.Bottom
                     ) {
                         Text(
-                            text = formatDuration(dailyLimitSeconds),
-                            style = MaterialTheme.typography.displayMedium,
+                            text = if (dailyLimitSeconds <= 0) stringResource(R.string.no_daily_limit) else formatDuration(dailyLimitSeconds),
+                            style = if (dailyLimitSeconds <= 0) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -1047,8 +1070,9 @@ fun DailyLimitCard(
                     val minutes = (
                         rawMinutes / LimitConfigConstants.DAILY_LIMIT_STEP_MINUTES
                     ).roundToInt() * LimitConfigConstants.DAILY_LIMIT_STEP_MINUTES
-                    onLimitChange(minutes * LimitConfigConstants.SECONDS_PER_MINUTE)
+                    onLimitDrag(minutes * LimitConfigConstants.SECONDS_PER_MINUTE)
                 },
+                onValueChangeFinished = onLimitDragFinished,
                 valueRange = LimitConfigConstants.MIN_DAILY_LIMIT_MINUTES.toFloat()..
                     LimitConfigConstants.MAX_DAILY_LIMIT_MINUTES.toFloat(),
                 colors = SliderDefaults.colors(
@@ -1150,237 +1174,6 @@ fun DailyLimitCard(
             },
             containerColor = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
-        )
-    }
-
-}
-
-@Composable
-fun CurrentPeriodInfoCard(
-    packageName: String,
-    timePeriodLimits: List<TimePeriodLimit>,
-    distributionMode: LimitDistributionMode,
-    dailyLimitSeconds: Int,
-    usageState: UsageState
-) {
-    val context = LocalContext.current
-    val isHourlyMode = distributionMode == LimitDistributionMode.HOURLY
-    
-    // Use values from UsageState which are calculated on background thread
-    val currentPeriod = usageState.currentPeriod
-    
-    val currentPeriodLimit = remember(currentPeriod, timePeriodLimits, distributionMode) {
-        if (distributionMode == LimitDistributionMode.FULL_DAY) null
-        else timePeriodLimits.find { it.period == currentPeriod && it.enabled }
-    }
-    
-    val usageSoFar = usageState.usageSoFar
-    val totalUsageTodayMs = usageState.totalUsageToday
-    val totalUsageTodaySeconds = (totalUsageTodayMs / 1000).toInt()
-    
-    // Period end time is static for a period, can be calculated here safely
-    val periodEndTime = remember(currentPeriod, isHourlyMode) {
-        TimePeriodUtils.getCurrentPeriodEndTime(isHourlyMode)
-    }
-    
-    val timeUntilEnd = usageState.timeUntilEnd
-    
-    val nextPeriodLimit = usageState.nextPeriodLimit
-    val nextPeriodStartTime = usageState.nextPeriodStartTime
-    
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_MEDIUM)
-        ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(R.dimen.card_elevation_medium)
-        ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.spacing_large))
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    Icons.Default.Schedule,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(dimensionResource(R.dimen.icon_size_medium))
-                )
-                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_small)))
-                Text(
-                    text = stringResource(R.string.current_period_info_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_medium)))
-            
-            // Current Period Info
-            if (currentPeriodLimit != null) {
-                InfoRow(
-                    label = stringResource(R.string.current_period_label),
-                    value = if (isHourlyMode) {
-                        TimePeriodUtils.getPeriodDisplayName(currentPeriod)
-                    } else {
-                        when (currentPeriod) {
-                            TimePeriod.MORNING -> stringResource(R.string.morning_period)
-                            TimePeriod.AFTERNOON -> stringResource(R.string.afternoon_period)
-                            TimePeriod.EVENING -> stringResource(R.string.evening_period)
-                            TimePeriod.NIGHT -> stringResource(R.string.night_period)
-                            else -> ""
-                        }
-                    }
-                )
-                
-                // Calculate accumulated carry over from previous periods
-                val accumulatedCarryOver = usageState.accumulatedCarryOver
-
-                val effectiveLimit = currentPeriodLimit.limitSeconds + accumulatedCarryOver
-                
-                InfoRow(
-                    label = stringResource(R.string.period_limit_label),
-                    value = if (accumulatedCarryOver > 0) {
-                        stringResource(R.string.limit_with_carryover, formatDuration(currentPeriodLimit.limitSeconds), formatDuration(accumulatedCarryOver))
-                    } else {
-                        formatDuration(currentPeriodLimit.limitSeconds)
-                    }
-                )
-                
-                InfoRow(
-                    label = stringResource(R.string.usage_so_far_label),
-                    value = formatDuration(usageSoFar)
-                )
-                
-                val remainingQuota = (effectiveLimit - usageSoFar).coerceAtLeast(0)
-                val remainingDailyQuota = QuotaPolicy
-                    .dailyRemaining(dailyLimitSeconds, totalUsageTodaySeconds).coerceAtLeast(0)
-                
-                // Effective remaining time is the minimum of two quotas
-                val effectiveRemaining = min(remainingQuota, remainingDailyQuota)
-                val quotaExceeded = usageSoFar >= effectiveLimit ||
-                    QuotaPolicy.dailyRemaining(dailyLimitSeconds, totalUsageTodaySeconds) <= 0
-                
-                InfoRow(
-                    label = stringResource(R.string.time_remaining_label),
-                    value = if (quotaExceeded) {
-                        stringResource(R.string.quota_exceeded)
-                    } else {
-                        formatDuration(effectiveRemaining)
-                    },
-                    valueColor = if (quotaExceeded) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.primary
-                    }
-                )
-                
-            } else {
-                // Default to Full Day if no period enabled
-                InfoRow(
-                    label = stringResource(R.string.current_period_label),
-                    value = stringResource(R.string.full_day_period)
-                )
-
-                InfoRow(
-                    label = stringResource(R.string.daily_usage_limit),
-                    value = formatDuration(dailyLimitSeconds)
-                )
-
-                InfoRow(
-                    label = stringResource(R.string.usage_so_far_label),
-                    value = formatDuration(usageSoFar)
-                )
-
-                val remainingQuota = (dailyLimitSeconds - usageSoFar).coerceAtLeast(0)
-                val quotaExceeded = usageSoFar >= dailyLimitSeconds && dailyLimitSeconds > 0
-
-                InfoRow(
-                    label = stringResource(R.string.time_remaining_label),
-                    value = if (quotaExceeded) {
-                        stringResource(R.string.quota_exceeded)
-                    } else {
-                        formatDuration(remainingQuota)
-                    },
-                    valueColor = if (quotaExceeded) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.primary
-                    }
-                )
-            }
-            
-            // Next Period Info
-            if (nextPeriodLimit != null) {
-                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_medium)))
-                
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.spacing_small)),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
-                )
-                
-                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                
-                InfoRow(
-                    label = stringResource(R.string.next_period_label),
-                    value = if (isHourlyMode) {
-                        TimePeriodUtils.getPeriodDisplayName(nextPeriodLimit.period)
-                    } else {
-                        when (nextPeriodLimit.period) {
-                            TimePeriod.MORNING -> stringResource(R.string.morning_period)
-                            TimePeriod.AFTERNOON -> stringResource(R.string.afternoon_period)
-                            TimePeriod.EVENING -> stringResource(R.string.evening_period)
-                            TimePeriod.NIGHT -> stringResource(R.string.night_period)
-                            else -> nextPeriodLimit.period.name
-                        }
-                    }
-                )
-                
-                InfoRow(
-                    label = stringResource(R.string.next_period_starts_at_label),
-                    value = TimePeriodUtils.formatTimeFromSeconds(nextPeriodStartTime)
-                )
-                
-                InfoRow(
-                    label = stringResource(R.string.next_period_limit_label),
-                    value = formatDuration(nextPeriodLimit.limitSeconds)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun InfoRow(
-    label: String,
-    value: String,
-    valueColor: Color = MaterialTheme.colorScheme.onSurface
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = dimensionResource(R.dimen.spacing_tiny)),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = valueColor
         )
     }
 
@@ -1526,11 +1319,14 @@ private fun DayToggle(
             .size(LimitConfigConstants.DAY_TOGGLE_SIZE.dp)
             .clip(CircleShape)
             .background(backgroundColor)
-            .clickable(onClick = onClick),
+            .toggleable(value = isSelected, role = Role.Checkbox, onValueChange = { onClick() })
+            .semantics { contentDescription = label },
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = if (label.length > 2) label.take(2) else label,
+            // TalkBack reads the full day label set on the box, not the two-letter abbreviation.
+            modifier = Modifier.clearAndSetSemantics { },
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = contentColor,
@@ -1593,7 +1389,7 @@ fun TimePeriodCard(
     maxSecondsPerPeriod: Int,
     onUpdate: (TimePeriodLimit) -> Unit
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
     
     val (periodName, timeRange, bgColor, textColor) = when (periodLimit.period) {
         TimePeriod.MORNING -> listOf(
@@ -1635,7 +1431,11 @@ fun TimePeriodCard(
             if (periodLimit.enabled) (textColor as Color) else MaterialTheme.colorScheme.outline.copy(alpha = LimitConfigConstants.ALPHA_MEDIUM)
         ),
         shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
-        modifier = Modifier.clickable { onUpdate(periodLimit.copy(enabled = !periodLimit.enabled)) }
+        modifier = Modifier.toggleable(
+            value = periodLimit.enabled,
+            role = Role.Switch,
+            onValueChange = { onUpdate(periodLimit.copy(enabled = it)) }
+        )
     )
  {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_normal))) {
@@ -1727,7 +1527,7 @@ fun TimePeriodLimitDialog(
     onConfirm: (Int) -> Unit
 ) {
     val maxSeconds = maxOf(maxSecondsPerPeriod, LimitConfigConstants.MIN_PERIOD_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE)
-    var totalSeconds by remember(currentLimitSeconds, maxSeconds) { 
+    var totalSeconds by rememberSaveable(currentLimitSeconds, maxSeconds) { 
         mutableIntStateOf(currentLimitSeconds.coerceIn(LimitConfigConstants.MIN_PERIOD_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE, maxSeconds))
     }
     
@@ -1859,9 +1659,9 @@ fun AddBlockScheduleCard(
     existingSessions: List<Session> = emptyList(),
     onAdd: (Int, Int) -> Unit
 ) {
-    var startMinutes by remember { mutableStateOf(LimitConfigConstants.DEFAULT_BLOCK_START_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_START_MINUTE.toInt()) }
-    var endMinutes by remember { mutableStateOf(LimitConfigConstants.DEFAULT_BLOCK_END_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_END_MINUTE.toInt()) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var startMinutes by rememberSaveable { mutableStateOf(LimitConfigConstants.DEFAULT_BLOCK_START_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_START_MINUTE.toInt()) }
+    var endMinutes by rememberSaveable { mutableStateOf(LimitConfigConstants.DEFAULT_BLOCK_END_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_END_MINUTE.toInt()) }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
     val invalidTimeError = stringResource(R.string.invalid_time_error)
     val duplicateError = stringResource(R.string.duplicate_schedule_error)
     val overlapError = stringResource(R.string.overlapping_schedule_error)
@@ -2076,7 +1876,7 @@ fun HourlyPeriodCard(
     maxSecondsPerPeriod: Int,
     onUpdate: (TimePeriodLimit) -> Unit
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
     
     val hour = try { 
         periodLimit.period.name.removePrefix("HOUR_").toInt() 
@@ -2098,7 +1898,11 @@ fun HourlyPeriodCard(
             if (periodLimit.enabled) textColor else MaterialTheme.colorScheme.outline.copy(alpha = LimitConfigConstants.ALPHA_MEDIUM)
         ),
         shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
-        modifier = Modifier.clickable { onUpdate(periodLimit.copy(enabled = !periodLimit.enabled)) }
+        modifier = Modifier.toggleable(
+            value = periodLimit.enabled,
+            role = Role.Switch,
+            onValueChange = { onUpdate(periodLimit.copy(enabled = it)) }
+        )
     ) {
         Column(
             modifier = Modifier
@@ -2142,7 +1946,7 @@ fun HourlyPeriodCard(
                     ) {
                         Icon(
                             Icons.Default.Edit,
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.edit_period_limit_for, periodName),
                             tint = textColor,
                             modifier = Modifier.size(LimitConfigConstants.HOURLY_CARD_ICON_SIZE_SMALL.dp)
                         )

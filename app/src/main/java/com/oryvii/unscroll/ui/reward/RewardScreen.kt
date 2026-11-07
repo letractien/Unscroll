@@ -1,7 +1,10 @@
 package com.oryvii.unscroll.ui.reward
 
+import com.oryvii.unscroll.util.launchGuarded
 import android.app.Application
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -57,7 +60,7 @@ class RewardViewModel(application: Application) : AndroidViewModel(application) 
     val saving = MutableStateFlow(false)
 
     init {
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 apps.value = InstalledAppsRepository(application).getInstalledApps()
             } catch (cancelled: CancellationException) {
@@ -66,17 +69,20 @@ class RewardViewModel(application: Application) : AndroidViewModel(application) 
                 error.value = R.string.reward_error_load_apps
             } finally { appsLoading.value = false }
         }
-        viewModelScope.launch {
+        launchGuarded {
             snapshot.subscriptionCount.collectLatest { count ->
                 if (count > 0) while (true) {
                     try {
                         snapshot.value = withContext(Dispatchers.IO) { repository.settle() }
+                        if (error.value == R.string.reward_error_read_usage) error.value = null // it worked this time
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: Exception) {
                         error.value = R.string.reward_error_read_usage
                     }
-                    delay(1000)
+                    // Our own screen is in front, so nothing earns or spends meanwhile: a slow refresh is enough
+                    // (each settle reads the events since the last persisted state).
+                    delay(5000)
                 }
             }
         }
@@ -85,7 +91,7 @@ class RewardViewModel(application: Application) : AndroidViewModel(application) 
     fun save(config: RewardConfig, done: () -> Unit) {
         if (saving.value) return
         saving.value = true
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 withContext(Dispatchers.IO) { repository.save(config) }
                 done()
@@ -116,7 +122,8 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
     var countTowardsDailyLimit by rememberSaveable { mutableStateOf(snapshot.config.countTowardsDailyLimit) }
     var targets by rememberSaveable { mutableStateOf<List<String>>(snapshot.config.targets.toList()) }
     val formListState = rememberLazyListState()
-    var showHelp by remember { mutableStateOf(false) }
+    var showHelp by rememberSaveable { mutableStateOf(false) }
+    var showUnsavedDialog by rememberSaveable { mutableStateOf(false) }
     var picker by rememberSaveable { mutableStateOf<String?>(null) }
     var draftTargets by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     val config = RewardConfig(
@@ -129,6 +136,16 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
         rewardMinutes = reward,
         countTowardsDailyLimit = countTowardsDailyLimit
     )
+    // The stored rule, normalised the way the form initialises itself, so an untouched form is not "changed".
+    val savedConfig = remember {
+        val c = snapshot.config
+        c.copy(
+            percent = if (c.percent in 1..100) c.percent else 20,
+            milestoneMinutes = if (c.milestoneMinutes in 1..1440) c.milestoneMinutes else 25,
+            rewardMinutes = if (c.rewardMinutes in 1..1440) c.rewardMinutes else 5
+        )
+    }
+    val requestBack = { if (config != savedConfig) showUnsavedDialog = true else onBack() }
 
     if (picker != null) {
         BackHandler {
@@ -179,6 +196,24 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
         return
     }
 
+    BackHandler(enabled = !saving) { requestBack() }
+    if (showUnsavedDialog) {
+        AlertDialog(
+            onDismissRequest = { showUnsavedDialog = false },
+            title = { Text(stringResource(R.string.unsaved_changes_title)) },
+            text = { Text(stringResource(R.string.reward_unsaved_changes_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = { showUnsavedDialog = false; model.save(config, onBack) },
+                    enabled = !enabled || config.isValid()
+                ) { Text(stringResource(R.string.save_button)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showUnsavedDialog = false; onBack() }) { Text(stringResource(R.string.discard_button)) }
+            }
+        )
+    }
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -190,7 +225,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack, enabled = !saving) {
+                    IconButton(onClick = requestBack, enabled = !saving) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back_content_description)
@@ -347,6 +382,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .toggleable(value = enabled, role = Role.Switch, onValueChange = { enabled = it })
                             .padding(dimensionResource(R.dimen.spacing_large)),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -360,7 +396,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                         )
                         Switch(
                             checked = enabled,
-                            onCheckedChange = { enabled = it }
+                            onCheckedChange = null // the row toggles
                         )
                     }
                 }
@@ -647,6 +683,11 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .toggleable(
+                                value = countTowardsDailyLimit,
+                                role = Role.Switch,
+                                onValueChange = { countTowardsDailyLimit = it }
+                            )
                             .padding(dimensionResource(R.dimen.spacing_large)),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -671,7 +712,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                         Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_small)))
                         Switch(
                             checked = countTowardsDailyLimit,
-                            onCheckedChange = { countTowardsDailyLimit = it }
+                            onCheckedChange = null // the row toggles
                         )
                     }
                 }

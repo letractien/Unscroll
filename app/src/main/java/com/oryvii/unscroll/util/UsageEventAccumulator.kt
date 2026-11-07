@@ -4,7 +4,9 @@ package com.oryvii.unscroll.util
 internal data class AppActivityEvent(
     val activityId: String?,
     val timestampMs: Long,
-    val isResumed: Boolean
+    val isResumed: Boolean,
+    /** ACTIVITY_STOPPED. See [UsageEventAccumulator] for why a stop alone never ends a session. */
+    val isStop: Boolean = false
 )
 
 internal data class ForegroundInterval(
@@ -18,6 +20,11 @@ internal data class ForegroundInterval(
  * Android can resume the next activity before sending STOPPED for the previous one.
  * Tracking the package with a single boolean therefore truncates sessions in apps
  * that contain multiple activities. This accumulator tracks each activity instead.
+ *
+ * Events carry no instance id, so two instances of the same activity class look identical. A live
+ * instance logs PAUSED before its own STOPPED; a STOPPED that arrives while the class is resumed again
+ * (PAUSED, RESUMED, STOPPED) belongs to the earlier instance and is ignored, otherwise the time spent in
+ * the newer instance would be lost.
  */
 internal object UsageEventAccumulator {
     private const val UNKNOWN_ACTIVITY = "<unknown>"
@@ -41,6 +48,8 @@ internal object UsageEventAccumulator {
                     foregroundStartedAt = event.timestampMs
                 }
                 activeActivities += activityId
+            } else if (event.isStop && activityId != UNKNOWN_ACTIVITY) {
+                // Ignored on purpose: the same instance's PAUSED already ended this activity.
             } else {
                 if (activityId == UNKNOWN_ACTIVITY) {
                     activeActivities.clear()

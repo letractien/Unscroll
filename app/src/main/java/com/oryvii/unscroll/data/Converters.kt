@@ -22,10 +22,13 @@ class Converters {
         return gson.toJson(value)
     }
 
+    // A row that cannot be decoded must not make the whole table unreadable: one bad row would otherwise stop
+    // every limit from being enforced. Garbage reads as an empty list and null elements are dropped.
     @TypeConverter
     fun toSessionList(value: String): List<Session> {
-        val listType = object : TypeToken<List<Session>>() {}.type
-        return gson.fromJson(value, listType) ?: emptyList()
+        val listType = object : TypeToken<List<Session?>>() {}.type
+        // A session with equal ends (or out of range) would read as "all day" and block the app round the clock.
+        return decode<Session?>(value, listType).filterNotNull().filter { it.isValid() }
     }
 
     @TypeConverter
@@ -35,8 +38,8 @@ class Converters {
 
     @TypeConverter
     fun toIntList(value: String): List<Int> {
-        val listType = object : TypeToken<List<Int>>() {}.type
-        return gson.fromJson(value, listType) ?: emptyList()
+        val listType = object : TypeToken<List<Int?>>() {}.type
+        return decode<Int?>(value, listType).filterNotNull()
     }
 
     @TypeConverter
@@ -46,7 +49,39 @@ class Converters {
 
     @TypeConverter
     fun toTimePeriodLimitList(value: String): List<TimePeriodLimit> {
-        val listType = object : TypeToken<List<TimePeriodLimit>>() {}.type
-        return gson.fromJson(value, listType) ?: emptyList()
+        val listType = object : TypeToken<List<TimePeriodLimit?>>() {}.type
+        // An unknown period name (written by another version) decodes to a null period.
+        @Suppress("USELESS_CAST")
+        return decode<TimePeriodLimit?>(value, listType).filterNotNull()
+            .filter { (it.period as TimePeriod?) != null }
+            .distinctBy { it.period } // a duplicated period would make the whole row fail validation on every save
+    }
+
+    private fun <T> decode(value: String, listType: java.lang.reflect.Type): List<T> =
+        try {
+            gson.fromJson<List<T>?>(value, listType) ?: emptyList()
+        } catch (error: com.google.gson.JsonParseException) {
+            warn(error)
+            emptyList()
+        } catch (error: IllegalStateException) {
+            warn(error)
+            emptyList()
+        }
+
+    // An unknown mode name (a row from another version) must not make every query on the table throw.
+    @TypeConverter
+    fun fromDistributionMode(value: LimitDistributionMode): String = value.name
+
+    @TypeConverter
+    fun toDistributionMode(value: String): LimitDistributionMode =
+        LimitDistributionMode.entries.firstOrNull { it.name == value } ?: LimitDistributionMode.SESSIONS
+
+    // Plain JVM unit tests have no Android logger; the diagnostics must not be able to fail the decoding.
+    private fun warn(error: Exception) {
+        runCatching { android.util.Log.w(TAG, "Unreadable stored list, using an empty one", error) }
+    }
+
+    private companion object {
+        const val TAG = "Converters"
     }
 }

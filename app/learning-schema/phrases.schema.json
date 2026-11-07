@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unscroll.invalid/schema/learning-phrases.schema.json",
+  "title": "Unscroll phrase file",
+  "description": "One file per category, app/src/main/assets/learning/phrases/<category id>.json. Every text is keyed by a BCP 47 language tag from manifest.json. Which tags are required (every study language plus the meaning language; readings only for languages with a readingSystem) depends on the manifest, so PhraseCatalog and the content tests enforce that part.",
+  "type": "array",
+  "minItems": 1,
+  "items": { "$ref": "#/$defs/phrase" },
+  "$defs": {
+    "languageTag": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$"
+    },
+    "textByLanguage": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/languageTag" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "phrase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "level", "frequency", "text", "note"],
+      "properties": {
+        "id": {
+          "description": "<category idPrefix>_<number>. Progress is saved by id: never rename or reuse one.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*_[0-9]{3,}$"
+        },
+        "level": {
+          "description": "Approximate CEFR difficulty of the sentence.",
+          "enum": ["A1", "A2", "B1", "B2", "C1"]
+        },
+        "frequency": {
+          "description": "1 = rare ... 5 = said every day. Common sentences are shown more often.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "text": {
+          "description": "The complete sentence in every study language, and its meaning in the meaning language.",
+          "$ref": "#/$defs/textByLanguage",
+          "minProperties": 2
+        },
+        "reading": {
+          "description": "Transcription for the languages that have a readingSystem.",
+          "$ref": "#/$defs/textByLanguage"
+        },
+        "note": {
+          "description": "When to use the sentence, in the meaning language only.",
+          "$ref": "#/$defs/textByLanguage",
+          "maxProperties": 1
+        }
+      }
+    }
+  }
+}

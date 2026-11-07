@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Time Period Colors - Dark Mode Friendly -->
-    <color name="morning_color">#FFFBBF24</color>
+    <!-- Time period colours for a light surface (text contrast of at least 4.5:1); values-night has the bright ones -->
+    <color name="morning_color">#FFB45309</color>
     <color name="morning_background">#33FFA726</color>
-    <color name="afternoon_color">#FF60A5FA</color>
+    <color name="afternoon_color">#FF1D4ED8</color>
     <color name="afternoon_background">#333B82F6</color>
-    <color name="evening_color">#FFA78BFA</color>
+    <color name="evening_color">#FF6D28D9</color>
     <color name="evening_background">#338B5CF6</color>
-    <color name="night_color">#FF818CF8</color>
+    <color name="night_color">#FF4338CA</color>
     <color name="night_background">#336366F1</color>
 </resources>

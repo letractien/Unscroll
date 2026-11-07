@@ -10,13 +10,7 @@ import java.util.Calendar
  * Unit tests for TimePeriodUtils to ensure time period logic works correctly
  */
 class TimePeriodUtilsTest {
-    @Test fun earlyMorningDoesNotBorrowFutureQuota() {
-        val limits = listOf(TimePeriod.MORNING, TimePeriod.AFTERNOON, TimePeriod.EVENING).map {
-            com.oryvii.unscroll.data.TimePeriodLimit(it, limitSeconds = 600, enabled = true, autoSkipIfNotUsed = false)
-        }
-        assertEquals(0, TimePeriodUtils.calculateCarryOverFromUsageMap(TimePeriod.NIGHT, limits, emptyMap(), false, 2))
-        assertEquals(1800, TimePeriodUtils.calculateCarryOverFromUsageMap(TimePeriod.NIGHT, limits, emptyMap(), false, 23))
-    }
+    // Early-morning carry-over (the night period began yesterday) is covered by EarlyMorningCycleTest.
 
     @Test
     fun testGetTimePeriodRange_Morning() {

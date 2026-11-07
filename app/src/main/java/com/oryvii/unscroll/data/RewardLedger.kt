@@ -1,6 +1,7 @@
 package com.oryvii.unscroll.data
 
-enum class RewardEventKind { RESUME, PAUSE, INACTIVE }
+/** STOP (ACTIVITY_STOPPED) never ends the foreground: the instance already logged PAUSE, and a stop can belong to an older instance of the same class. */
+enum class RewardEventKind { RESUME, PAUSE, STOP, INACTIVE }
 data class RewardEvent(val time: Long, val kind: RewardEventKind, val app: String? = null, val activity: String? = null)
 data class RewardLedger(
     val cursor: Long,
@@ -10,6 +11,8 @@ data class RewardLedger(
     val milestoneProgressMs: Long = 0
 ) {
     fun advance(now: Long, events: List<RewardEvent>, config: RewardConfig): RewardLedger {
+        // Clock set back (or a gap of more than a day): events logged under the old clock cannot be trusted, so
+        // start afresh rather than invent credit. The foreground app is known again at its next RESUME.
         if (now < cursor || now - cursor > 86_400_000L) return copy(cursor = now, foreground = null, activity = null)
         var result = this
         for (event in events.sortedBy { it.time }) {
@@ -20,6 +23,7 @@ data class RewardLedger(
                 RewardEventKind.PAUSE -> if (event.app == result.foreground &&
                     (event.activity == null || event.activity == result.activity))
                     result.copy(foreground = null, activity = null) else result
+                RewardEventKind.STOP -> result
                 RewardEventKind.INACTIVE -> result.copy(foreground = null, activity = null)
             }
         }

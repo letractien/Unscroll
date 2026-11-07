@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+. Same scope as backup_rules.xml: the user's limits and earned-time rule. -->
+<!-- Android 12+. Same scope as backup_rules.xml: the user's limits, earned-time rule and language
+     learning progress and settings. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="database" path="." />
         <include domain="sharedpref" path="earned_time.xml" />
+        <include domain="sharedpref" path="learning.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
         <include domain="sharedpref" path="earned_time.xml" />
+        <include domain="sharedpref" path="learning.xml" />
     </device-transfer>
 </data-extraction-rules>

@@ -14,3 +14,10 @@
 .cxx
 local.properties
 .kotlin/
+# Release artefacts, signing keys, crash dumps
+/app/release/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.stackdump

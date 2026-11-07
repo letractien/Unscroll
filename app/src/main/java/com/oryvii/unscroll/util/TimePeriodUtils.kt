@@ -238,6 +238,25 @@ object TimePeriodUtils {
         ).joinToString(" ").ifEmpty { "0s" }
     }
 
+    /**
+     * The time range of every period in the cycle that is running. Before 06:00 the NIGHT period began
+     * at 22:00 yesterday, so the other session periods are taken from yesterday too; today's morning,
+     * afternoon and evening have not happened yet and would otherwise count as unused quota.
+     */
+    internal fun getPeriodRanges(
+        periods: List<TimePeriod>,
+        startOfDay: Long,
+        currentHour: Int,
+        isHourlyMode: Boolean
+    ): Map<TimePeriod, Pair<Long, Long>> {
+        val dayMs = LimitConfigConstants.SECONDS_PER_DAY * 1000L
+        val previousCycle = !isHourlyMode && currentHour < LimitConfigConstants.MORNING_START / LimitConfigConstants.MINUTES_PER_HOUR
+        return periods.associateWith { period ->
+            val anchor = if (previousCycle && period != TimePeriod.NIGHT) startOfDay - dayMs else startOfDay
+            getPeriodTimestampRange(period, anchor, currentHour)
+        }
+    }
+
     internal fun getPeriodTimestampRange(
         period: TimePeriod,
         startOfDay: Long,
@@ -307,15 +326,17 @@ object TimePeriodUtils {
 
     /**
      * Version of calculateAccumulatedCarryOver that uses a pre-computed usage map for efficiency.
+     *
+     * [usageMap] must hold the usage of the cycle that is running (see [getPeriodRanges]); before 06:00
+     * that cycle began yesterday, so the periods ahead of NIGHT are yesterday's and the carry-over does
+     * not change at midnight.
      */
     fun calculateCarryOverFromUsageMap(
         currentPeriod: TimePeriod,
         periodLimits: List<TimePeriodLimit>,
         usageMap: Map<TimePeriod, Int>,
-        isHourlyMode: Boolean,
-        currentHour: Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        isHourlyMode: Boolean
     ): Int {
-        if (!isHourlyMode && currentHour < 6) return 0
         var accumulatedCarryOver = 0
         
         val allPeriods = TimePeriod.values().filter { 
@@ -374,9 +395,7 @@ object TimePeriodUtils {
         
         // Define periods we care about
         val periods = TimePeriod.values().filter { if (isHourlyMode) it.isHourly() else it.isSession() }
-        val periodRanges = periods.associateWith { period ->
-            getPeriodTimestampRange(period, startOfDay, currentHour)
-        }
+        val periodRanges = getPeriodRanges(periods, startOfDay, currentHour, isHourlyMode)
 
         val analysisStart = minOf(
             startOfDay,
@@ -435,16 +454,37 @@ object TimePeriodUtils {
             ACTIVITY_EVENT_TYPES,
             arrayOf(packageName, UsageEventSource.SYSTEM_PACKAGE)
         ) { event ->
-            result += when (event.eventType) {
-                UsageEvents.Event.ACTIVITY_RESUMED ->
-                    AppActivityEvent(activityId = event.className, timestampMs = event.timeStamp, isResumed = true)
-                UsageEvents.Event.ACTIVITY_PAUSED,
-                UsageEvents.Event.ACTIVITY_STOPPED ->
-                    AppActivityEvent(activityId = event.className, timestampMs = event.timeStamp, isResumed = false)
-                // A power cycle ends every session, even when the app never logged a pause.
-                else -> AppActivityEvent(activityId = null, timestampMs = event.timeStamp, isResumed = false)
-            }
+            toAppActivityEvent(packageName, event.packageName, event.eventType, event.className, event.timeStamp)
+                ?.let { result += it }
         }
         return result
+    }
+
+    /**
+     * Maps a raw usage event to an accumulator event, or null when it is not about [packageName].
+     * The query also names the system package so power-cycle events arrive, but system activities
+     * (the share sheet, "open with") are not time spent in the app and must not count as its usage.
+     */
+    // Compile-time int constants; on Android 8-9 the system simply never emits the newer ones.
+    @SuppressLint("InlinedApi")
+    internal fun toAppActivityEvent(
+        packageName: String,
+        eventPackage: String?,
+        eventType: Int,
+        className: String?,
+        timestampMs: Long
+    ): AppActivityEvent? {
+        val powerCycle = eventType == UsageEvents.Event.DEVICE_SHUTDOWN || eventType == UsageEvents.Event.DEVICE_STARTUP
+        if (!powerCycle && eventPackage != packageName) return null
+        return when (eventType) {
+            UsageEvents.Event.ACTIVITY_RESUMED ->
+                AppActivityEvent(activityId = className, timestampMs = timestampMs, isResumed = true)
+            UsageEvents.Event.ACTIVITY_PAUSED ->
+                AppActivityEvent(activityId = className, timestampMs = timestampMs, isResumed = false)
+            UsageEvents.Event.ACTIVITY_STOPPED ->
+                AppActivityEvent(activityId = className, timestampMs = timestampMs, isResumed = false, isStop = true)
+            // A power cycle ends every session, even when the app never logged a pause.
+            else -> AppActivityEvent(activityId = null, timestampMs = timestampMs, isResumed = false)
+        }
     }
 }

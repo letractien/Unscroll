@@ -18,6 +18,8 @@
     <string name="permission_granted">Allowed</string>
     <string name="grant_permission_button">Allow</string>
     <string name="permission_overlay_title">Display over apps</string>
+    <string name="permission_notifications_title">Status notification</string>
+    <string name="permission_hide">Hide</string>
     <string name="disclosure_usage_title">Allow Usage Access</string>
     <string name="disclosure_usage_body">Unscroll uses Usage Access to see which app is open and how long you have used the apps you chose to limit. This is how it measures your time, enforces your limits and calculates earned time.
 
@@ -64,6 +66,7 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="night_time_range">10:00 PM - 6:00 AM</string>
     <string name="limit_per_period">Limit: %1$s</string>
     <string name="edit_period_limit">Edit limit</string>
+    <string name="edit_period_limit_for">Edit limit for %1$s</string>
     <string name="hours_label">Hours</string>
     <string name="minutes_label">Minutes</string>
     <string name="period_limit_dialog_title">%1$s Limit</string>
@@ -75,6 +78,7 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="save_button">Save</string>
     <string name="discard_button">Discard</string>
     <string name="unsaved_changes_title">Save changes?</string>
+    <string name="reward_unsaved_changes_message">Your changes to Earn Time have not been saved yet.</string>
     <string name="unsaved_changes_message">Your changes to this limit have not been saved yet.</string>
     <string name="save_error">Unable to save. Try again.</string>
     <string name="redirect_app_title">Open after limit</string>
@@ -103,6 +107,9 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="relax_content_description">Relax</string>
     <string name="block_screen_title">Time’s up</string>
     <string name="block_screen_description">Take a break.</string>
+    <string name="block_detail_restricted">%1$s is blocked at this time of day.</string>
+    <string name="block_detail_daily">%1$s: today’s limit is used up.</string>
+    <string name="block_detail_period">%1$s: the limit for this part of the day is used up.</string>
     <string name="reward_blocked_description">No earned time left. Use %1$s to earn more.</string>
     <string name="reward_blocked_default_app">your focus app</string>
     <plurals name="blocked_duration_hours">
@@ -116,11 +123,44 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="blocked_duration_mixed">%1$d hr %2$d min blocked</string>
     <string name="close_app_button">Close App</string>
     <string name="open_redirect_app_button">Open %1$s</string>
+
+    <!-- Language learning: sentence card on the block screen -->
+    <string name="phrase_card_label">%1$s · %2$s</string>
+    <string name="phrase_card_tap_to_learn">Tap to learn</string>
+    <string name="phrase_card_also_in">In %1$s</string>
+    <string name="phrase_card_usage">When to use it</string>
+    <string name="phrase_card_listen">Listen</string>
+    <string name="phrase_card_slow">Slow</string>
+    <string name="phrase_card_save">Save</string>
+    <string name="phrase_card_saved">Saved</string>
+    <string name="phrase_card_again">Review again</string>
+    <string name="phrase_card_got_it">Got it</string>
+    <string name="phrase_card_again_result">It’ll come back in a few hours.</string>
+    <plurals name="phrase_card_next_review">
+        <item quantity="one">Next review in %1$d day.</item>
+        <item quantity="other">Next review in %1$d days.</item>
+    </plurals>
+    <string name="phrase_voice_missing">No %1$s voice is installed. Add one in Settings, Text-to-speech.</string>
+    <string name="phrase_voice_not_ready">Speech is not ready yet. Try again in a moment.</string>
+    <string name="phrase_voice_unavailable">Text-to-speech is not available on this device.</string>
+
+    <!-- Language learning: settings screen -->
+    <string name="learning_title">Language learning</string>
+    <string name="learning_enable_title">Show a sentence when time is up</string>
+    <string name="learning_enable_description">One complete, ready-to-use sentence appears each time a limit is reached.</string>
+    <string name="learning_languages_title">Languages</string>
+    <string name="learning_languages_description">Choose one or more. With several, sentences take turns and each card also shows the others.</string>
+    <string name="learning_load_failed">The sentences could not be loaded. Reinstalling the app restores them.</string>
+    <string name="learning_saved_title">Saved sentences</string>
+    <string name="learning_saved_empty">Tap Save on a sentence to keep it here.</string>
+    <string name="learning_remove_saved">Remove from saved</string>
+    <string name="learning_listen">Listen</string>
     
     <!-- Dashboard Extras -->
     <string name="dashboard_title">Unscroll</string>
     <string name="recently_used_title">Apps</string>
     <string name="no_recent_apps">No recent apps</string>
+    <string name="limit_switch_description">Limit for %1$s</string>
     
     <!-- Duration Formats -->
     <string name="duration_s">s</string>
@@ -146,12 +186,17 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="next_period_limit_label">Limit</string>
     <string name="quota_exceeded">Limit reached</string>
     <string name="no_daily_limit">No daily limit</string>
-    <string name="remaining_summary">%1$s left today</string>
+    <string name="not_limited_today">Not limited today</string>
+    <string name="remaining_summary">%1$s left</string>
+    <string name="no_limit_now">No limit right now</string>
     <string name="used_today_summary">%1$s used today</string>
     
     <!-- Usage Monitor Service -->
     <string name="notification_channel_name">App Usage Monitor</string>
     <string name="notification_title">Unscroll</string>
+    <string name="notification_block_refused">Unscroll cannot show the break screen. Allow pop-ups while in the background in the app settings.</string>
+    <string name="notification_alert_channel_name">Limit warnings</string>
+    <string name="notification_stopped">Limits are paused — tap to resume</string>
     <string name="notification_content">Monitoring app usage…</string>
     <string name="notification_permissions_missing">Monitoring paused — open Unscroll to restore permissions</string>
     
@@ -186,10 +231,10 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="reward_count_towards_daily_on">Reward time is counted into the daily limit</string>
     <string name="reward_count_towards_daily_off">Extra reward time is calculated separately</string>
     <string name="reward_help_title">How it works</string>
-    <string name="reward_help_earn">Use your focus apps to earn time shared by your reward apps. They are blocked when the balance runs out.</string>
+    <string name="reward_help_earn">Use your focus apps to earn time shared by your reward apps. When the balance runs out they are blocked, unless an app has its own limit switched on: that limit applies then.</string>
     <string name="reward_help_modes">Percentage earns continuously. Milestone awards minutes only after each full goal; unfinished progress carries over.</string>
     <string name="reward_help_persistence">Balance and progress are saved across days and restarts. Changing the focus apps, reward type or milestone settings resets progress, but keeps earned time.</string>
-    <string name="reward_help_schedules">While enabled, this rule replaces scheduled limits for these apps. Your focus apps stay available. Turning it off restores their schedules.</string>
+    <string name="reward_help_schedules">While you have earned time, these apps ignore their scheduled limits. Your focus apps stay available. Turning the rule off restores the schedules.</string>
     <string name="got_it">Got it</string>
     <string name="resumes_at">Resumes at %1$s</string>
     <string name="resume_after">After</string>

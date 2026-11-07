@@ -25,3 +25,9 @@
 -keepattributes Signature
 -keepattributes *Annotation*
 -dontwarn androidx.room.paging.**
+
+# Verbose and debug logging carries package names of limited apps; it is dropped from release builds.
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+}

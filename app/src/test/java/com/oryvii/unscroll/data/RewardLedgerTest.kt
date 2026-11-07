@@ -173,4 +173,12 @@ class RewardLedgerTest {
         assertFalse(milestone.copy(rewardMinutes = 10).keepsProgressFrom(milestone))
         assertFalse(config.keepsProgressFrom(milestone))
     }
+
+    @Test fun anotherAppsPauseDoesNotEndTheFocusApp() {
+        val plain = RewardLedger(0).advance(1_000, listOf(resume(0, "study")), config)
+        val withStrayPause = RewardLedger(0).advance(
+            1_000, listOf(resume(0, "study"), RewardEvent(100, RewardEventKind.PAUSE, "other", "main")), config
+        )
+        assertEquals(plain.balance, withStrayPause.balance)
+    }
 }

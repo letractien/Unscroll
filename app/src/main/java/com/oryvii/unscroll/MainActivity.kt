@@ -9,7 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -51,6 +52,7 @@ import com.oryvii.unscroll.ui.appselection.AppSelectionViewModelFactory
 import com.oryvii.unscroll.ui.dashboard.DashboardScreen
 import com.oryvii.unscroll.ui.dashboard.DashboardViewModel
 import com.oryvii.unscroll.ui.dashboard.DashboardViewModelFactory
+import com.oryvii.unscroll.ui.learning.LearningScreen
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigScreen
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigViewModel
@@ -63,7 +65,10 @@ import com.oryvii.unscroll.util.PermissionManager
 import kotlinx.coroutines.launch
 
 /** Unhurried, eased slides: smoothness matters more here than speed. */
-private const val NAV_ANIMATION_DURATION_MS = 350
+private const val NAV_ANIMATION_DURATION_MS = 300
+
+/** How far the screen underneath moves while another one slides over it (parallax), as a fraction of the width. */
+private const val UNDERLAY_SHIFT_FRACTION = 4
 
 /**
  * Follows the host lifecycle but never goes above CREATED while [active] is false, so
@@ -123,9 +128,20 @@ class MainActivity : ComponentActivity() {
         val dashboardViewModelFactory = DashboardViewModelFactory(appLimitRepository, applicationContext)
         val selectionViewModelFactory = AppSelectionViewModelFactory(installedAppsRepository, appLimitRepository)
 
-        val slideSpec = tween<IntOffset>(NAV_ANIMATION_DURATION_MS, easing = FastOutSlowInEasing)
+        val slideSpec = tween<IntOffset>(NAV_ANIMATION_DURATION_MS, easing = EaseInOutCubic)
         val left = AnimatedContentTransitionScope.SlideDirection.Left
         val right = AnimatedContentTransitionScope.SlideDirection.Right
+
+        // One set of transitions for every screen that opens over the dashboard, so they all move the same way.
+        // (A destination without its own transitions falls back to NavHost's default cross-fade.)
+        val enter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
+            { slideIntoContainer(left, animationSpec = slideSpec) }
+        val exit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
+            { slideOutOfContainer(left, animationSpec = slideSpec, targetOffset = { it / UNDERLAY_SHIFT_FRACTION }) }
+        val popEnter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
+            { slideIntoContainer(right, animationSpec = slideSpec, initialOffset = { it / UNDERLAY_SHIFT_FRACTION }) }
+        val popExit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
+            { slideOutOfContainer(right, animationSpec = slideSpec) }
 
         setContent {
             UnscrollTheme {
@@ -142,8 +158,24 @@ class MainActivity : ComponentActivity() {
                         startDestination = NavigationConstants.ROUTE_DASHBOARD,
                         modifier = Modifier.fillMaxSize()
                     ) {
-                        composable(NavigationConstants.ROUTE_REWARD) {
+                        composable(
+                            route = NavigationConstants.ROUTE_REWARD,
+                            enterTransition = enter,
+                            exitTransition = exit,
+                            popEnterTransition = popEnter,
+                            popExitTransition = popExit
+                        ) {
                             RewardScreen(onBack = { navController.popBackStack() })
+                        }
+
+                        composable(
+                            route = NavigationConstants.ROUTE_LEARNING,
+                            enterTransition = enter,
+                            exitTransition = exit,
+                            popEnterTransition = popEnter,
+                            popExitTransition = popExit
+                        ) {
+                            LearningScreen(onBack = { navController.popBackStack() })
                         }
 
                         // The dashboard itself is drawn beneath the NavHost (see above). This placeholder
@@ -162,10 +194,10 @@ class MainActivity : ComponentActivity() {
 
                         composable(
                             route = NavigationConstants.ROUTE_SELECTION,
-                            enterTransition = { slideIntoContainer(left, animationSpec = slideSpec) },
-                            exitTransition = { slideOutOfContainer(left, animationSpec = slideSpec) },
-                            popEnterTransition = { slideIntoContainer(right, animationSpec = slideSpec) },
-                            popExitTransition = { slideOutOfContainer(right, animationSpec = slideSpec) }
+                            enterTransition = enter,
+                            exitTransition = exit,
+                            popEnterTransition = popEnter,
+                            popExitTransition = popExit
                         ) {
                             val viewModel: AppSelectionViewModel = viewModel(factory = selectionViewModelFactory)
                             AppSelectionScreen(
@@ -182,10 +214,10 @@ class MainActivity : ComponentActivity() {
                             arguments = listOf(
                                 navArgument(NavigationConstants.ARG_PACKAGE_NAME) { type = NavType.StringType }
                             ),
-                            enterTransition = { slideIntoContainer(left, animationSpec = slideSpec) },
-                            exitTransition = { slideOutOfContainer(left, animationSpec = slideSpec) },
-                            popEnterTransition = { slideIntoContainer(right, animationSpec = slideSpec) },
-                            popExitTransition = { slideOutOfContainer(right, animationSpec = slideSpec) }
+                            enterTransition = enter,
+                            exitTransition = exit,
+                            popEnterTransition = popEnter,
+                            popExitTransition = popExit
                         ) { backStackEntry ->
                             val packageName = backStackEntry.arguments
                                 ?.getString(NavigationConstants.ARG_PACKAGE_NAME)
@@ -221,8 +253,8 @@ private fun DashboardLayer(navController: NavHostController, viewModelFactory: D
     // Kept as State and read only in the draw phase and in derivedStateOf: reading it
     // directly here would recompose this layer on every animation frame.
     val dashboardOffset = animateFloatAsState(
-        targetValue = if (onDashboard) 0f else -1f,
-        animationSpec = tween(NAV_ANIMATION_DURATION_MS, easing = FastOutSlowInEasing),
+        targetValue = if (onDashboard) 0f else -1f / UNDERLAY_SHIFT_FRACTION,
+        animationSpec = tween(NAV_ANIMATION_DURATION_MS, easing = EaseInOutCubic),
         label = "dashboardOffset"
     )
     // Resume only once it has fully slid back, so it does not recompose mid-animation.
@@ -244,6 +276,7 @@ private fun DashboardLayer(navController: NavHostController, viewModelFactory: D
                 viewModel = viewModel,
                 onAddAppClick = { navController.navigate(NavigationConstants.ROUTE_SELECTION) },
                 onRewardClick = { navController.navigate(NavigationConstants.ROUTE_REWARD) },
+                onLearningClick = { navController.navigate(NavigationConstants.ROUTE_LEARNING) },
                 onAppClick = { packageName ->
                     navController.navigate(NavigationConstants.getConfigRoute(packageName))
                 }

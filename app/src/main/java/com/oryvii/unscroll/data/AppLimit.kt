@@ -31,6 +31,20 @@ data class AppLimit(
 ) {
     fun pausesUsedOn(day: Long): Int = if (pauseDay == day) pauseCount else 0
 
+    /** Whether the limit applies on [dayOfWeek] (a Calendar.DAY_OF_WEEK value). */
+    fun isEnabledOn(dayOfWeek: Int): Boolean = enabledDays.isEmpty() || dayOfWeek in enabledDays
+
+    /**
+     * Whether a restricted session blocks the app at [secondOfDay] on [dayOfWeek]. A session that wraps
+     * midnight belongs to the day it started on: with "school nights" 22:00-06:00 enabled Sunday to
+     * Thursday, 03:00 on Friday is still Thursday night and is blocked, while 03:00 on Sunday is the end
+     * of Saturday night and is not.
+     */
+    fun isRestrictedAt(dayOfWeek: Int, secondOfDay: Int): Boolean = restrictedSessions.any { session ->
+        session.containsSecond(secondOfDay) &&
+            isEnabledOn(if (session.startedYesterday(secondOfDay)) previousDayOfWeek(dayOfWeek) else dayOfWeek)
+    }
+
     /**
      * Validates the AppLimit data for security and data integrity
      * @return true if data is valid, false otherwise
@@ -81,11 +95,8 @@ data class AppLimit(
             return false
         }
         
-        // Validate lastModified is not in the future
-        if (lastModified > System.currentTimeMillis()) {
-            return false
-        }
-        
+        // lastModified is not checked: it only orders the list, and a row saved while the clock was ahead
+        // (before network time sync, or after a manual change) would otherwise become impossible to switch off.
         return true
     }
 }
@@ -107,7 +118,16 @@ data class Session(
     fun containsSecond(second: Int): Boolean = ranges().any { (start, end) ->
         second >= start * 60 && second < end * 60
     }
+
+    val wrapsMidnight: Boolean get() = endTime < startTime
+
+    /** True when [second] lies in the after-midnight part of a session that began the previous evening. */
+    fun startedYesterday(second: Int): Boolean = wrapsMidnight && second < endTime * 60
 }
+
+/** The Calendar.DAY_OF_WEEK value of the day before [dayOfWeek]. */
+fun previousDayOfWeek(dayOfWeek: Int): Int =
+    if (dayOfWeek == LimitConfigConstants.MIN_DAY_OF_WEEK) LimitConfigConstants.MAX_DAY_OF_WEEK else dayOfWeek - 1
 
 enum class LimitDistributionMode {
     SESSIONS,
