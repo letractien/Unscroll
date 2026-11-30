@@ -14,8 +14,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "What is that in your hand?",
+      "vi": "Thứ bạn cầm trên tay là gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "This has a Chinese book.",
+        "This is a book Chinese.",
+        "These is a Chinese book."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ]
     }
   },
   {
@@ -33,8 +48,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "What is that on the table?",
+      "vi": "Thứ trên bàn kia là gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "That has a Chinese dictionary.",
+        "That is a dictionary Chinese.",
+        "Those is a Chinese dictionary."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ]
     }
   },
   {
@@ -52,8 +82,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "Is this a newspaper?",
+      "vi": "Đây có phải là báo không?"
+    },
+    "distractors": {
+      "en-US": [
+        "This not is a newspaper.",
+        "This does not a newspaper.",
+        "This is no a newspaper."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "not",
+        "no",
+        "none",
+        "don't"
+      ]
     }
   },
   {
@@ -71,8 +116,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "Whose pen is that?",
+      "vi": "Kia là bút của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "That pen belong to Teacher Wang.",
+        "That pen belongs of Teacher Wang.",
+        "That pen is belongs to Teacher Wang."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "belongs",
+        "belong",
+        "belonging",
+        "is"
+      ]
     }
   },
   {
@@ -90,8 +150,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "I see a book here.",
+      "vi": "Tôi thấy có một quyển sách."
+    },
+    "distractors": {
+      "en-US": [
+        "Who book is this?",
+        "Whose is book this?",
+        "Whose books is this?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Whose",
+        "Who",
+        "Whom",
+        "Where"
+      ]
     }
   },
   {
@@ -109,8 +184,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "Look over there!",
+      "vi": "Bạn nhìn đằng kia kìa!"
+    },
+    "distractors": {
+      "en-US": [
+        "What that thing is?",
+        "What are that thing?",
+        "What is those thing?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "What",
+        "Whom",
+        "Whats",
+        "Who's"
+      ]
     }
   },
   {
@@ -128,8 +218,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "The teacher wants you to take a book.",
+      "vi": "Giáo viên bảo bạn lấy một quyển sách."
+    },
+    "distractors": {
+      "en-US": [
+        "Which this book is?",
+        "Which book are this?",
+        "Which books is this?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Which",
+        "Who",
+        "Why",
+        "How"
+      ]
     }
   },
   {
@@ -147,8 +252,23 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is this thing?",
-      "vi": "Đây là cái gì?"
+      "en-US": "Take a look at this thing.",
+      "vi": "Bạn xem cái này đi."
+    },
+    "distractors": {
+      "en-US": [
+        "Is a book this?",
+        "Are this a book?",
+        "Does this a book?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Is",
+        "Are",
+        "Does",
+        "Am"
+      ]
     }
   }
 ]

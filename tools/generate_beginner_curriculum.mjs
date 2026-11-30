@@ -1,5 +1,7 @@
 import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pinyin } from "./pinyin.mjs";
+import { questions } from "./curriculum_questions.mjs";
 
 const root = process.cwd();
 const phraseRoot = join(root, "app", "src", "main", "assets", "learning", "phrases");
@@ -10,7 +12,6 @@ const categories = [
     prefix: "react",
     pool: "reflex",
     title: { en: "Quick responses", vi: "Phản xạ tức thì" },
-    lead: { zh: "你好！", pinyin: "Nǐ hǎo!", en: "Hello to you!", vi: "Xin chào!" },
     items: [
       ["老師，你好！", "Lǎo shī, nǐ hǎo!", "Chào thầy/cô!", "Teacher, hello to you!", "Hãy nhìn một người rồi đổi cách xưng hô và nói lại."],
       ["同學，你好！", "Tóng xué, nǐ hǎo!", "Chào bạn học!", "Classmate, hello to you!", "Hãy chào một bạn học thật nhanh, không nhìn lại câu."],
@@ -27,7 +28,6 @@ const categories = [
     prefix: "person",
     pool: "reflex",
     title: { en: "People and identity", vi: "Người và thân phận" },
-    lead: { zh: "他是誰？", pinyin: "Tā shì shéi?", en: "Who is that person?", vi: "Người đó là ai?" },
     items: [
       ["我是學生。", "Wǒ shì xué shēng.", "Tôi là học sinh.", "I am a student.", "Hãy thay học sinh bằng nghề hoặc vai trò thật của bạn."],
       ["你是老師嗎？", "Nǐ shì lǎo shī ma?", "Bạn là giáo viên phải không?", "Are you a teacher?", "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại."],
@@ -44,7 +44,6 @@ const categories = [
     prefix: "country",
     pool: "reflex",
     title: { en: "Countries and people", vi: "Quốc gia và con người" },
-    lead: { zh: "你是哪國人？", pinyin: "Nǐ shì nǎ guó rén?", en: "Which country are you from?", vi: "Bạn là người nước nào?" },
     items: [
       ["我是越南人。", "Wǒ shì yuè nán rén.", "Tôi là người Việt Nam.", "I am from Vietnam.", "Hãy trả lời bằng quốc tịch thật của bạn."],
       ["他是中國人。", "Tā shì zhōng guó rén.", "Anh ấy là người Trung Quốc.", "He is from China.", "Hãy đổi người và quốc gia để tạo một câu mới."],
@@ -61,7 +60,6 @@ const categories = [
     prefix: "thing",
     pool: "reflex",
     title: { en: "Things and questions", vi: "Đồ vật và câu hỏi" },
-    lead: { zh: "這是什麼？", pinyin: "Zhè shì shén me?", en: "What is this thing?", vi: "Đây là cái gì?" },
     items: [
       ["這是中文書。", "Zhè shì zhōng wén shū.", "Đây là sách tiếng Trung.", "This is a Chinese book.", "Hãy chỉ vào một đồ vật thật và thay danh từ cuối câu."],
       ["那是中文詞典。", "Nà shì zhōng wén cí diǎn.", "Kia là từ điển tiếng Trung.", "That is a Chinese dictionary.", "Hãy đổi 那 thành 這 rồi nói lại."],
@@ -78,7 +76,6 @@ const categories = [
     prefix: "count",
     pool: "application",
     title: { en: "Counting objects", vi: "Đếm đồ vật" },
-    lead: { zh: "你有多少？", pinyin: "Nǐ yǒu duō shao?", en: "How many do you have?", vi: "Bạn có bao nhiêu?" },
     items: [
       ["我有一本書。", "Wǒ yǒu yì běn shū.", "Tôi có một quyển sách.", "I have one book.", "Hãy nhìn quanh và nói số sách thật bạn có."],
       ["他有兩本詞典。", "Tā yǒu liǎng běn cí diǎn.", "Anh ấy có hai quyển từ điển.", "He has two dictionaries.", "Hãy đổi 兩 thành một số khác và nói lại."],
@@ -97,7 +94,6 @@ const categories = [
     prefix: "date",
     pool: "application",
     title: { en: "Dates and phone numbers", vi: "Ngày và điện thoại" },
-    lead: { zh: "今天幾月幾日？", pinyin: "Jīn tiān jǐ yuè jǐ rì?", en: "What is today's date?", vi: "Hôm nay là ngày mấy tháng mấy?" },
     items: [
       ["今天是五月二日。", "Jīn tiān shì wǔ yuè èr rì.", "Hôm nay là ngày 2 tháng 5.", "Today is the second of May.", "Hãy thay bằng ngày hôm nay và nói lại."],
       ["我的生日是六月八日。", "Wǒ de shēng rì shì liù yuè bā rì.", "Sinh nhật tôi là ngày 8 tháng 6.", "My birthday is on June eighth.", "Hãy nói ngày sinh thật của bạn."],
@@ -116,7 +112,6 @@ const categories = [
     prefix: "measure",
     pool: "application",
     title: { en: "Measure words", vi: "Lượng từ trong đời sống" },
-    lead: { zh: "這是誰的？", pinyin: "Zhè shì shéi de?", en: "Who owns this thing?", vi: "Cái này là của ai?" },
     items: [
       ["這位先生是醫生。", "Zhè wèi xiān shēng shì yī shēng.", "Vị tiên sinh này là bác sĩ.", "This gentleman is a doctor.", "Hãy thay bác sĩ bằng một nghề khác."],
       ["那位太太是老師。", "Nà wèi tài tai shì lǎo shī.", "Vị phu nhân kia là giáo viên.", "That lady is a teacher.", "Hãy đổi 那 thành 這 và nói lại."],
@@ -135,7 +130,6 @@ const categories = [
     prefix: "have",
     pool: "thinking",
     title: { en: "Have and do not have", vi: "Có và không có" },
-    lead: { zh: "你有什麼？", pinyin: "Nǐ yǒu shén me?", en: "What do you have?", vi: "Bạn có gì?" },
     items: [
       ["我有一隻貓。", "Wǒ yǒu yì zhī māo.", "Tôi có một con mèo.", "I have one cat.", "Hãy trả lời bằng con vật bạn có hoặc muốn có."],
       ["我沒有狗。", "Wǒ méi yǒu gǒu.", "Tôi không có chó.", "I do not have a dog.", "Hãy nói một thứ bạn thật sự không có."],
@@ -193,27 +187,51 @@ function writeLanguage(tag, makePhrase) {
   }
 }
 
-writeLanguage("zh-Hant-TW", (category, [zh, pinyin, vi, , note], index) => ({
-  id: `${category.prefix}_${String(index + 1).padStart(3, "0")}`,
-  level: "A1",
-  frequency: index < 4 ? 5 : 4,
-  text: { "zh-Hant-TW": zh, vi },
-  reading: { "zh-Hant-TW": pinyin },
-  note: { vi: note },
-  grammar: { "zh-Hant-TW": chineseGrammar(zh) },
-  leadIn: { "zh-Hant-TW": category.lead.zh, vi: category.lead.vi },
-  leadInReading: { "zh-Hant-TW": category.lead.pinyin },
-}));
+const idOf = (category, index) => `${category.prefix}_${String(index + 1).padStart(3, "0")}`;
 
-writeLanguage("en-US", (category, [, , vi, en, note], index) => ({
-  id: `${category.prefix}_${String(index + 1).padStart(3, "0")}`,
-  level: "A1",
-  frequency: index < 4 ? 5 : 4,
-  text: { "en-US": en, vi },
-  note: { vi: note },
-  grammar: { "en-US": englishGrammar(category.id) },
-  leadIn: { "en-US": category.lead.en, vi: category.lead.vi },
-}));
+function questionOf(id) {
+  const question = questions[id];
+  if (!question) throw new Error(`${id} has no question in curriculum_questions.mjs`);
+  return question;
+}
+
+writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note], index) => {
+  const id = idOf(category, index);
+  const { lead, d, c } = questionOf(id);
+  // The hand-written readings of the sentences double as a check of the pinyin table.
+  const derived = pinyin(zh);
+  if (derived.toLowerCase() !== reading.toLowerCase()) console.warn(`${id}: written '${reading}', derived '${derived}'`);
+  return {
+    id,
+    level: "A1",
+    frequency: index < 4 ? 5 : 4,
+    text: { "zh-Hant-TW": zh, vi },
+    reading: { "zh-Hant-TW": reading },
+    note: { vi: note },
+    grammar: { "zh-Hant-TW": chineseGrammar(zh) },
+    leadIn: { "zh-Hant-TW": lead[0], vi: lead[1] },
+    leadInReading: { "zh-Hant-TW": pinyin(lead[0]) },
+    distractors: { "zh-Hant-TW": d },
+    distractorReadings: { "zh-Hant-TW": d.map(pinyin) },
+    cloze: { "zh-Hant-TW": c },
+  };
+});
+
+writeLanguage("en-US", (category, [, , vi, en, note], index) => {
+  const id = idOf(category, index);
+  const { lead, e, ec } = questionOf(id);
+  return {
+    id,
+    level: "A1",
+    frequency: index < 4 ? 5 : 4,
+    text: { "en-US": en, vi },
+    note: { vi: note },
+    grammar: { "en-US": englishGrammar(category.id) },
+    leadIn: { "en-US": lead[2], vi: lead[1] },
+    distractors: { "en-US": e },
+    cloze: { "en-US": ec },
+  };
+});
 
 const manifest = {
   formatVersion: 1,

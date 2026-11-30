@@ -14,8 +14,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "Good morning, class!",
+      "vi": "Chào các em!"
+    },
+    "distractors": {
+      "en-US": [
+        "Teacher, goodbye to you!",
+        "Teacher, thank you too!",
+        "Teacher, sorry to you!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "hello",
+        "goodbye",
+        "sorry",
+        "thanks"
+      ]
     }
   },
   {
@@ -33,8 +48,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "Hi! I am the new student.",
+      "vi": "Xin chào! Mình là học sinh mới."
+    },
+    "distractors": {
+      "en-US": [
+        "Classmate, goodbye to you!",
+        "Classmate, sorry to you!",
+        "Classmate, hello to your!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "hello",
+        "goodbye",
+        "sorry",
+        "thanks"
+      ]
     }
   },
   {
@@ -52,8 +82,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "Please welcome our new teacher!",
+      "vi": "Hãy chào đón giáo viên mới!"
+    },
+    "distractors": {
+      "en-US": [
+        "Goodbye to all of you!",
+        "Sorry to all of you!",
+        "Hello to all of your!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "all",
+        "every",
+        "much",
+        "alls"
+      ]
     }
   },
   {
@@ -71,8 +116,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "This book is for you.",
+      "vi": "Quyển sách này tặng em."
+    },
+    "distractors": {
+      "en-US": [
+        "Teacher, I am very sorry!",
+        "Teacher, you are very welcome!",
+        "Teacher, thank you very many!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "thank",
+        "thanks",
+        "thanking",
+        "thankful"
+      ]
     }
   },
   {
@@ -90,8 +150,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "Thank you for helping me!",
+      "vi": "Cảm ơn bạn đã giúp mình!"
+    },
+    "distractors": {
+      "en-US": [
+        "Classmate, I am very sorry!",
+        "Classmate, you is very welcome!",
+        "Classmate, you are very welcoming!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "welcome",
+        "sorry",
+        "hello",
+        "goodbye"
+      ]
     }
   },
   {
@@ -109,8 +184,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "You are late today.",
+      "vi": "Hôm nay em đến muộn."
+    },
+    "distractors": {
+      "en-US": [
+        "Teacher, thank you very much!",
+        "Teacher, you are very welcome!",
+        "Teacher, I is very sorry!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "sorry",
+        "welcome",
+        "sorrow",
+        "apology"
+      ]
     }
   },
   {
@@ -128,8 +218,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "Sorry, I am late.",
+      "vi": "Xin lỗi, mình đến muộn."
+    },
+    "distractors": {
+      "en-US": [
+        "Classmate, that is quite welcome!",
+        "Classmate, that are quite alright!",
+        "Classmate, that is quite sorry!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "alright",
+        "welcome",
+        "sorry",
+        "thanks"
+      ]
     }
   },
   {
@@ -147,8 +252,23 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Hello to you!",
-      "vi": "Xin chào!"
+      "en-US": "Class is over for today.",
+      "vi": "Bài học hôm nay xong rồi."
+    },
+    "distractors": {
+      "en-US": [
+        "Teacher, hello to you!",
+        "Teacher, goodbye and saw you!",
+        "Teacher, hello and see you!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "goodbye",
+        "hello",
+        "welcome",
+        "goodly"
+      ]
     }
   }
 ]

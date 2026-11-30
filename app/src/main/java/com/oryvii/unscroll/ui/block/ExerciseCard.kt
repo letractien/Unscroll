@@ -7,6 +7,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -56,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -69,7 +78,19 @@ sealed interface ExerciseStep {
     /** The learner sees the situation and must produce the answer before recognition choices appear. */
     data class Recall(val options: List<String>) : ExerciseStep
 
-    data class Choosing(val options: List<String>, val selected: Int?) : ExerciseStep
+    /** [picked] are the tiles placed so far, in order; [typed] is the reading typed so far. */
+    data class Choosing(
+        val options: List<String>,
+        val selected: Int?,
+        val picked: List<Int> = emptyList(),
+        val typed: String = ""
+    ) : ExerciseStep {
+        fun canCheck(mode: ExerciseMode): Boolean = when (mode) {
+            ExerciseMode.ARRANGE -> picked.isNotEmpty()
+            ExerciseMode.PINYIN -> typed.isNotBlank()
+            else -> selected != null
+        }
+    }
 
     /** [bonusMs] is the bonus time this answer earned; [capReached] when it earned nothing because the day's cap is full. */
     data class Result(
@@ -81,13 +102,15 @@ sealed interface ExerciseStep {
         /** Choices kept in place after checking or giving up so the correct answer is highlighted directly on the card. */
         val options: List<String> = emptyList(),
         /** Index the learner picked, or null when they tapped "I don't know". */
-        val selected: Int? = null
+        val selected: Int? = null,
+        val picked: List<Int> = emptyList(),
+        val typed: String = ""
     ) : ExerciseStep
 }
 
 /**
- * One question on the block screen. Supports three progressive modes by review stage:
- * [ExerciseMode.CHOOSE] (0-1), [ExerciseMode.CLOZE] (2, 4+), and [ExerciseMode.LISTEN] (3).
+ * One question on the block screen, in one of the forms of [ExerciseMode]; the harder ones open as sentences
+ * are remembered ([ExerciseEngine.modesFor]).
  */
 data class ExerciseUi(
     val mode: ExerciseMode = ExerciseMode.CHOOSE,
@@ -103,6 +126,9 @@ data class ExerciseUi(
     val fullSentence: String = target,
     val fullSentenceReading: String? = null,
     val clozeSentence: String? = null,
+    /** The given first tile and the tiles that must follow it, for [ExerciseMode.ARRANGE]. */
+    val arrangeStart: String? = null,
+    val arrangeAnswer: List<String> = emptyList(),
     val listenTextRevealed: Boolean = false,
     val step: ExerciseStep,
     /** The reading (for example pinyin) of each option, by the option's text; empty for a language without one. */
@@ -147,6 +173,8 @@ fun ExerciseCard(
     onRevealListenText: () -> Unit = {},
     speakingKey: String? = null,
     onListenOption: (String) -> Unit = {},
+    onToggleTile: (Int) -> Unit = {},
+    onType: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val step = exercise.step
@@ -177,8 +205,14 @@ fun ExerciseCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = exercise.sceneLabel.ifBlank { stringResource(R.string.exercise_prompt) },
-                        style = MaterialTheme.typography.labelSmall,
+                        text = when (exercise.mode) {
+                            ExerciseMode.CLOZE -> stringResource(R.string.exercise_prompt_cloze)
+                            ExerciseMode.MEANING -> stringResource(R.string.exercise_prompt_meaning)
+                            ExerciseMode.ARRANGE -> stringResource(R.string.exercise_prompt_arrange)
+                            ExerciseMode.PINYIN -> stringResource(R.string.exercise_prompt_pinyin)
+                            else -> exercise.sceneLabel.ifBlank { stringResource(R.string.exercise_prompt) }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.weight(1f)
@@ -203,7 +237,7 @@ fun ExerciseCard(
                             ) {
                                 Text(
                                     text = name,
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1
@@ -236,11 +270,34 @@ fun ExerciseCard(
                         verticalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
                         when (exercise.mode) {
-                            ExerciseMode.CHOOSE -> {
+                            ExerciseMode.MEANING, ExerciseMode.PINYIN -> {
+                                Text(
+                                    text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+                                    style = MaterialTheme.typography.headlineSmall.copy(
+                                        localeList = LocaleList(exercise.studyLanguageTag)
+                                    ),
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                if (step is ExerciseStep.Result) {
+                                    exercise.fullSentenceReading?.let {
+                                        Text(
+                                            text = it,
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                    Text(
+                                        text = localizedText(exercise.cue, exercise.cueTag),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            ExerciseMode.CHOOSE, ExerciseMode.ARRANGE -> {
                                 Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
-                                    style = MaterialTheme.typography.titleSmall.copy(
-                                        localeList = LocaleList(exercise.cueTag)
+                                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.cueTag)
                                     ),
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -249,7 +306,7 @@ fun ExerciseCard(
                             ExerciseMode.CLOZE -> {
                                 Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
-                                    style = MaterialTheme.typography.labelSmall.copy(
+                                    style = MaterialTheme.typography.bodyMedium.copy(
                                         localeList = LocaleList(exercise.cueTag)
                                     ),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -264,8 +321,7 @@ fun ExerciseCard(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = localizedText(displaySentence, exercise.studyLanguageTag),
-                                            style = MaterialTheme.typography.titleSmall.copy(
-                                                localeList = LocaleList(exercise.studyLanguageTag)
+                                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)
                                             ),
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
@@ -273,7 +329,7 @@ fun ExerciseCard(
                                         if (isResult && !exercise.fullSentenceReading.isNullOrBlank()) {
                                             Text(
                                                 text = exercise.fullSentenceReading,
-                                                style = MaterialTheme.typography.labelSmall,
+                                                style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.Medium,
                                                 color = MaterialTheme.colorScheme.primary
                                             )
@@ -324,8 +380,7 @@ fun ExerciseCard(
                                         if (isResult || exercise.listenTextRevealed) {
                                             Text(
                                                 text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-                                                style = MaterialTheme.typography.bodySmall.copy(
-                                                    localeList = LocaleList(exercise.studyLanguageTag)
+                                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)
                                                 ),
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSurface
@@ -333,7 +388,7 @@ fun ExerciseCard(
                                             if (!exercise.fullSentenceReading.isNullOrBlank()) {
                                                 Text(
                                                     text = exercise.fullSentenceReading,
-                                                    style = MaterialTheme.typography.labelSmall,
+                                                    style = MaterialTheme.typography.bodyMedium,
                                                     fontWeight = FontWeight.Medium,
                                                     color = MaterialTheme.colorScheme.primary
                                                 )
@@ -341,7 +396,7 @@ fun ExerciseCard(
                                         } else {
                                             Text(
                                                 text = stringResource(R.string.exercise_listen_prompt),
-                                                style = MaterialTheme.typography.bodySmall,
+                                                style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.primary
                                             )
@@ -355,7 +410,7 @@ fun ExerciseCard(
                                         ) {
                                             Text(
                                                 text = stringResource(R.string.exercise_show_text),
-                                                style = MaterialTheme.typography.labelSmall,
+                                                style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -365,10 +420,11 @@ fun ExerciseCard(
                                 }
                             }
                         }
-                        if (exercise.grammarHint.isNotBlank()) {
+                        // The formula spells out fixed words, which would answer the harder forms.
+                        if (exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE) {
                             Text(
                                 text = localizedText(exercise.grammarHint, exercise.studyLanguageTag),
-                                style = MaterialTheme.typography.labelSmall.copy(
+                                style = MaterialTheme.typography.bodyMedium.copy(
                                     localeList = LocaleList(exercise.studyLanguageTag)
                                 ),
                                 fontWeight = FontWeight.SemiBold,
@@ -377,10 +433,12 @@ fun ExerciseCard(
                         }
                     }
                 }
+                if (exercise.mode == ExerciseMode.ARRANGE) ArrangeArea(exercise, onToggleTile)
+                if (exercise.mode == ExerciseMode.PINYIN) ReadingInput(exercise, onType, onCheck)
                 val visibleOptions = when (step) {
                     is ExerciseStep.Recall -> emptyList()
-                    is ExerciseStep.Choosing -> step.options
-                    is ExerciseStep.Result -> step.options
+                    is ExerciseStep.Choosing -> if (exercise.mode == ExerciseMode.ARRANGE) emptyList() else step.options
+                    is ExerciseStep.Result -> if (exercise.mode == ExerciseMode.ARRANGE) emptyList() else step.options
                 }
                 val showAudioPerOption = exercise.mode == ExerciseMode.CHOOSE
                 visibleOptions.forEachIndexed { index, option ->
@@ -441,7 +499,7 @@ fun ExerciseCard(
                 ) {
                     Text(
                         text = stringResource(R.string.exercise_reveal_choices),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -464,7 +522,7 @@ fun ExerciseCard(
                     ) {
                         Text(
                             text = stringResource(R.string.exercise_dont_know),
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             color = MaterialTheme.colorScheme.onSurface
@@ -472,7 +530,7 @@ fun ExerciseCard(
                     }
                     Button(
                         onClick = onCheck,
-                        enabled = step.selected != null,
+                        enabled = step.canCheck(exercise.mode),
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
@@ -488,7 +546,7 @@ fun ExerciseCard(
                     ) {
                         Text(
                             text = stringResource(R.string.exercise_check),
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
                         )
@@ -506,6 +564,106 @@ fun ExerciseCard(
             }
         }
     }
+}
+
+/** The sentence being built (its first tile already in place) and the tiles still to place; a tap moves a tile. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ArrangeArea(exercise: ExerciseUi, onToggleTile: (Int) -> Unit) {
+    val step = exercise.step
+    val tiles: List<String>
+    val picked: List<Int>
+    when (step) {
+        is ExerciseStep.Choosing -> {
+            tiles = step.options
+            picked = step.picked
+        }
+        is ExerciseStep.Result -> {
+            tiles = step.options
+            picked = step.picked
+        }
+        is ExerciseStep.Recall -> return
+    }
+    val choosing = step is ExerciseStep.Choosing
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        exercise.arrangeStart?.let { Tile(it, exercise.studyLanguageTag, filled = true, onClick = null) }
+        picked.forEach { index ->
+            val remove: (() -> Unit)? = if (choosing) ({ onToggleTile(index) }) else null
+            Tile(tiles[index], exercise.studyLanguageTag, filled = true, onClick = remove)
+        }
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    if (step is ExerciseStep.Result) {
+        Text(
+            text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)),
+            fontWeight = FontWeight.Bold,
+            color = if (step.correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+        )
+        exercise.fullSentenceReading?.let {
+            Text(text = it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+        }
+    } else {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            tiles.forEachIndexed { index, tile ->
+                if (index !in picked) Tile(tile, exercise.studyLanguageTag, filled = false, onClick = { onToggleTile(index) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun Tile(text: String, tag: String, filled: Boolean, onClick: (() -> Unit)?) {
+    Surface(
+        onClick = { onClick?.invoke() },
+        enabled = onClick != null,
+        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+        color = if (filled) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Text(
+            text = localizedText(text, tag),
+            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(tag)),
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        )
+    }
+}
+
+/** Where the reading is typed; after the answer the typed text stays, marked when it was wrong. */
+@Composable
+private fun ReadingInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck: () -> Unit) {
+    val step = exercise.step
+    val typed = when (step) {
+        is ExerciseStep.Choosing -> step.typed
+        is ExerciseStep.Result -> step.typed
+        is ExerciseStep.Recall -> return
+    }
+    OutlinedTextField(
+        value = typed,
+        onValueChange = onType,
+        enabled = step is ExerciseStep.Choosing,
+        isError = step is ExerciseStep.Result && !step.correct,
+        singleLine = true,
+        textStyle = MaterialTheme.typography.titleMedium,
+        label = { Text(stringResource(R.string.exercise_reading_input_hint)) },
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.None,
+            autoCorrectEnabled = false,
+            keyboardType = KeyboardType.Ascii,
+            imeAction = ImeAction.Done
+        ),
+        keyboardActions = KeyboardActions(onDone = { onCheck() }),
+        modifier = Modifier.fillMaxWidth()
+    )
 }
 
 @Composable
@@ -534,7 +692,7 @@ private fun DialogueContextBox(
             ) {
                 Text(
                     text = localizedText(turnText, exercise.studyLanguageTag),
-                    style = MaterialTheme.typography.bodySmall.copy(
+                    style = MaterialTheme.typography.titleMedium.copy(
                         localeList = LocaleList(exercise.studyLanguageTag)
                     ),
                     fontWeight = FontWeight.SemiBold,
@@ -543,7 +701,7 @@ private fun DialogueContextBox(
                 if (exercise.readingShown && !exercise.previousTurnReading.isNullOrBlank()) {
                     Text(
                         text = exercise.previousTurnReading,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -551,7 +709,7 @@ private fun DialogueContextBox(
                 if (!exercise.previousTurnMeaning.isNullOrBlank()) {
                     Text(
                         text = localizedText(exercise.previousTurnMeaning, exercise.cueTag),
-                        style = MaterialTheme.typography.labelSmall.copy(
+                        style = MaterialTheme.typography.bodyMedium.copy(
                             localeList = LocaleList(exercise.cueTag)
                         ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -620,7 +778,7 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
             )
             Text(
                 text = "+${tenthsLeft / 10}.${tenthsLeft % 10}s",
-                style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.Bold,
                 color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1
@@ -691,8 +849,7 @@ private fun OptionButton(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        localeList = LocaleList(optionTag)
+                    style = MaterialTheme.typography.titleMedium.copy(localeList = LocaleList(optionTag)
                     ),
                     fontWeight = if (selected || revealState == OptionRevealState.CORRECT) FontWeight.Bold else FontWeight.SemiBold,
                     textAlign = TextAlign.Start,
@@ -702,7 +859,7 @@ private fun OptionButton(
                 if (reading != null) {
                     Text(
                         text = reading,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Start,
                         modifier = Modifier.fillMaxWidth(),
@@ -752,7 +909,7 @@ fun ExerciseUseBonusButton(appName: String, balanceMs: Long, onClick: () -> Unit
     ) {
         Text(
             text = stringResource(R.string.exercise_use_bonus, appName, left),
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             maxLines = 2
         )
@@ -773,7 +930,7 @@ fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(R.string.exercise_next),
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             maxLines = 1
         )

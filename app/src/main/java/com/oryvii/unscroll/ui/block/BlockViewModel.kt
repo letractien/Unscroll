@@ -8,6 +8,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.oryvii.unscroll.data.AppDatabase
+import com.oryvii.unscroll.data.learning.ArrangeQuestion
+import com.oryvii.unscroll.data.learning.ClozeQuestion
 import com.oryvii.unscroll.data.learning.BonusBankStore
 import com.oryvii.unscroll.data.learning.BonusSettingsStore
 import com.oryvii.unscroll.data.learning.ExerciseEngine
@@ -170,6 +172,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     /** The multiple-choice question of the shown sentence: the meaning is the cue, the sentences are the options. */
     private suspend fun startExercise(card: PhraseCardState) {
         val catalog = PhraseCatalog.load(getApplication())
+        val unlocked = repository.rememberedCount(card.language.tag) >= ExerciseEngine.ADVANCED_UNLOCK_COUNT
         // The distractors come from the same track, so an English question has English-track sentences only.
         // Built-in and custom sentences of the language alike, so even a few custom sentences get four options.
         val track = catalog.phrases.filter { it.inTrackOf(card.language) }.ifEmpty { catalog.phrases.filter { it.supports(card.language) } }
@@ -178,27 +181,34 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         val sentenceText = card.phrase.text(card.language)
         val sentenceReading = card.phrase.reading(card.language)
 
-        // Progressive difficulty by reviewStage: 0-1 Choose, 2/4+ Cloze, 3 Listen.
-        val desiredMode = ExerciseEngine.modeFor(card.reviewStage)
-        val clozeQuestion = if (desiredMode == ExerciseMode.CLOZE) {
-            ExerciseEngine.cloze(card.phrase, track, card.language, Random.Default)
-        } else null
-        val mode = when {
-            desiredMode == ExerciseMode.CLOZE && clozeQuestion != null -> ExerciseMode.CLOZE
-            desiredMode == ExerciseMode.LISTEN && track.size >= ExerciseEngine.OPTION_COUNT -> ExerciseMode.LISTEN
-            else -> ExerciseMode.CHOOSE
+        // New and missed sentences are chosen; remembered ones take turns through the harder forms.
+        var cloze: ClozeQuestion? = null
+        var arrange: ArrangeQuestion? = null
+        val mode = ExerciseEngine.modesFor(card.reviewStage, card.seenCount, unlocked).first { candidate ->
+            when (candidate) {
+                ExerciseMode.CLOZE -> ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it } != null
+                ExerciseMode.ARRANGE -> ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
+                ExerciseMode.PINYIN -> hasReading && ExerciseEngine.canTypeReading(card.phrase, card.language)
+                ExerciseMode.MEANING, ExerciseMode.LISTEN -> track.size >= ExerciseEngine.OPTION_COUNT
+                ExerciseMode.CHOOSE -> true
+            }
         }
         val options = when (mode) {
-            ExerciseMode.CLOZE -> clozeQuestion!!.options
-            ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, track, Random.Default)
+            ExerciseMode.CLOZE -> cloze!!.options
+            ExerciseMode.ARRANGE -> arrange!!.tiles
+            ExerciseMode.PINYIN -> emptyList()
+            ExerciseMode.MEANING, ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, track, Random.Default)
             ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, track, card.language, hard = false, Random.Default)
         }
         val targetAnswer = when (mode) {
-            ExerciseMode.CLOZE -> clozeQuestion!!.answer
-            ExerciseMode.LISTEN -> card.phrase.meaning
-            ExerciseMode.CHOOSE -> sentenceText
+            ExerciseMode.CLOZE -> cloze!!.answer
+            ExerciseMode.MEANING, ExerciseMode.LISTEN -> card.phrase.meaning
+            ExerciseMode.PINYIN -> sentenceReading.orEmpty()
+            ExerciseMode.ARRANGE, ExerciseMode.CHOOSE -> sentenceText
         }
-        val optionTag = if (mode == ExerciseMode.LISTEN) card.phrase.meaningTag else card.language.tag
+        val optionTag = if (mode == ExerciseMode.LISTEN || mode == ExerciseMode.MEANING) card.phrase.meaningTag else card.language.tag
+        // Reading the sentence is the question itself here: a lead-in with its meaning would only give it away.
+        val showsLeadIn = mode != ExerciseMode.MEANING && mode != ExerciseMode.PINYIN && mode != ExerciseMode.LISTEN
 
         choicesShownAtMs = 0L
         answered = false
@@ -217,24 +227,10 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         } else {
             ""
         }
-        // Prefer the phrase's own conversational lead-in; otherwise use the preceding turn in the scene.
-        val explicitLeadIn = card.phrase.leadIn(card.language)
-        val contextPhrase = when {
-            explicitLeadIn != null -> null
-            turnIndex > 0 -> scenePhrases[turnIndex - 1]
-            else -> null
-        }
-        val leadInText = explicitLeadIn ?: contextPhrase?.text(card.language)
-        val leadInReading = if (explicitLeadIn != null) {
-            card.phrase.leadInReading(card.language)
-        } else {
-            contextPhrase?.reading(card.language)
-        }
-        val leadInMeaning = if (explicitLeadIn != null) {
-            card.phrase.leadInMeaning
-        } else {
-            contextPhrase?.meaning
-        }
+        // Only the sentence's own lead-in: the previous sentence of a lesson is not something it answers.
+        val leadInText = card.phrase.leadIn(card.language).takeIf { showsLeadIn }
+        val leadInReading = card.phrase.leadInReading(card.language)
+        val leadInMeaning = card.phrase.leadInMeaning
         _exercise.value = ExerciseUi(
             mode = mode,
             cue = card.phrase.meaning,
@@ -247,7 +243,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             target = targetAnswer,
             fullSentence = sentenceText,
             fullSentenceReading = sentenceReading,
-            clozeSentence = clozeQuestion?.maskedSentence,
+            clozeSentence = cloze?.maskedSentence,
+            arrangeStart = arrange?.start,
+            arrangeAnswer = arrange?.answer.orEmpty(),
             step = ExerciseStep.Recall(options),
             optionReadings = if (hasReading && mode == ExerciseMode.CHOOSE) {
                 // Only resolve readings for the 4 shown options instead of hashing the entire catalog.
@@ -280,6 +278,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             previousTurnReading = leadInReading,
             previousTurnMeaning = leadInMeaning
         )
+        // Reading, tiles and typing start at once; the others first ask to say the sentence unaided.
+        if (mode == ExerciseMode.MEANING || mode == ExerciseMode.ARRANGE || mode == ExerciseMode.PINYIN) revealChoices()
     }
 
     /** Ends the production-first phase and only now exposes recognition choices and starts bonus timing. */
@@ -324,38 +324,58 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         _exercise.value = current.copy(step = step.copy(selected = index))
     }
 
+    /** Puts the tile at [index] at the end of the built sentence, or takes it out again. */
+    fun toggleTile(index: Int) {
+        val current = _exercise.value ?: return
+        val step = current.step as? ExerciseStep.Choosing ?: return
+        val picked = if (index in step.picked) step.picked - index else step.picked + index
+        _exercise.value = current.copy(step = step.copy(picked = picked))
+    }
+
+    fun typeReading(text: String) {
+        val current = _exercise.value ?: return
+        val step = current.step as? ExerciseStep.Choosing ?: return
+        _exercise.value = current.copy(step = step.copy(typed = text.take(MAX_TYPED_LENGTH)))
+    }
+
     fun checkExercise() {
         val current = _exercise.value ?: return
         val step = current.step as? ExerciseStep.Choosing ?: return
-        val pickedIndex = step.selected ?: return
-        val picked = step.options.getOrNull(pickedIndex) ?: return
-        finish(current, step.options, selected = pickedIndex, correct = picked == current.target)
+        if (!step.canCheck(current.mode)) return
+        val correct = when (current.mode) {
+            ExerciseMode.ARRANGE -> ExerciseEngine.matches(step.picked.map { step.options[it] }, current.arrangeAnswer)
+            ExerciseMode.PINYIN -> ExerciseEngine.typedReading(step.typed) == ExerciseEngine.typedReading(current.target)
+            else -> step.options.getOrNull(step.selected ?: return) == current.target
+        }
+        finish(current, step, selected = step.selected, correct = correct)
     }
 
     fun giveUpExercise() {
         val current = _exercise.value ?: return
         val step = current.step as? ExerciseStep.Choosing ?: return
-        finish(current, step.options, selected = null, correct = false)
+        finish(current, step, selected = null, correct = false)
     }
 
     /**
      * The answer is final: credit the bonus, record the rating (right = remembered) and reveal the correct
      * answer right inside the choices so the learner sees immediately which option is right.
      */
-    private fun finish(current: ExerciseUi, options: List<String>, selected: Int?, correct: Boolean) {
+    private fun finish(current: ExerciseUi, step: ExerciseStep.Choosing, selected: Int?, correct: Boolean) {
         if (answered) return
         answered = true
         val thinkingMs = SystemClock.elapsedRealtime() - choicesShownAtMs
         viewModelScope.launch {
-            var result = ExerciseStep.Result(correct = correct, options = options, selected = selected)
+            var result = ExerciseStep.Result(correct = correct)
             if (!isRetry) {
                 retryMissed = !correct
                 guarded {
-                    result = creditBonus(correct, thinkingMs).copy(options = options, selected = selected)
+                    result = creditBonus(correct, thinkingMs)
                     applyRating(remembered = correct)
                 }
             }
-            _exercise.value = current.copy(step = result)
+            _exercise.value = current.copy(
+                step = result.copy(options = step.options, selected = selected, picked = step.picked, typed = step.typed)
+            )
         }
     }
 
@@ -387,6 +407,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     companion object {
         private const val TAG = "BlockViewModel"
         private const val MINI_DIALOGUE_SIZE = 5
+        private const val MAX_TYPED_LENGTH = 80
 
         private fun createRepository(
             context: Context,
@@ -404,7 +425,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             phrase = phrase,
             language = language,
             favorite = progress.favorite,
-            reviewStage = progress.reviewStage
+            reviewStage = progress.reviewStage,
+            seenCount = progress.seenCount
         )
 
         /**

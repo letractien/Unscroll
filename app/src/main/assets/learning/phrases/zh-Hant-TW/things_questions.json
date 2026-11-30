@@ -17,11 +17,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "你手上的是什麼？",
+      "vi": "Thứ bạn cầm trên tay là gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Nǐ shǒu shàng de shì shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這嗎是中文書。",
+        "這是書中文。",
+        "這中文是書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè ma shì zhōng wén shū.",
+        "Zhè shì shū zhōng wén.",
+        "Zhè zhōng wén shì shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "嗎",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -42,11 +64,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "桌子上的是什麼？",
+      "vi": "Thứ trên bàn kia là gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Zhuō zi shàng de shì shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那嗎是中文詞典。",
+        "那是詞典中文。",
+        "那中文是詞典。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà ma shì zhōng wén cí diǎn.",
+        "Nà shì cí diǎn zhōng wén.",
+        "Nà zhōng wén shì cí diǎn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "嗎",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -67,11 +111,33 @@
       "zh-Hant-TW": "S + 不是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "這是報紙嗎？",
+      "vi": "Đây có phải là báo không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Zhè shì bào zhǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是不報紙。",
+        "這沒是報紙。",
+        "這不有報紙。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì bú bào zhǐ.",
+        "Zhè méi shì bào zhǐ.",
+        "Zhè bù yǒu bào zhǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不",
+        "沒",
+        "無",
+        "很"
+      ]
     }
   },
   {
@@ -92,11 +158,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "那是誰的筆？",
+      "vi": "Kia là bút của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Nà shì shéi de bǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是王老師筆的。",
+        "那是的王老師筆。",
+        "那有王老師的筆。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì wáng lǎo shī bǐ de.",
+        "Nà shì de wáng lǎo shī bǐ.",
+        "Nà yǒu wáng lǎo shī de bǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "的",
+        "個",
+        "嗎",
+        "了"
+      ]
     }
   },
   {
@@ -117,11 +205,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "我看到一本書。",
+      "vi": "Tôi thấy có một quyển sách."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Wǒ kàn dào yì běn shū."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是誰書的？",
+        "這是的誰書？",
+        "這是誰的書嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì shéi shū de?",
+        "Zhè shì de shéi shū?",
+        "Zhè shì shéi de shū ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "誰",
+        "很",
+        "嗎",
+        "了"
+      ]
     }
   },
   {
@@ -142,11 +252,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "你看那邊！",
+      "vi": "Bạn nhìn đằng kia kìa!"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Nǐ kàn nà biān!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是什麼嗎？",
+        "那什麼是的？",
+        "那有是什麼？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì shén me ma?",
+        "Nà shén me shì de?",
+        "Nà yǒu shì shén me?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "什麼",
+        "怎麼",
+        "為了",
+        "很"
+      ]
     }
   },
   {
@@ -167,11 +299,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "老師要你拿一本書。",
+      "vi": "Giáo viên bảo bạn lấy một quyển sách."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Lǎo shī yào nǐ ná yì běn shū."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是哪書本？",
+        "這是本哪書？",
+        "這是哪本書嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì nǎ shū běn?",
+        "Zhè shì běn nǎ shū?",
+        "Zhè shì nǎ běn shū ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "本",
+        "張",
+        "位",
+        "件"
+      ]
     }
   },
   {
@@ -192,11 +346,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是什麼？",
-      "vi": "Đây là cái gì?"
+      "zh-Hant-TW": "你看這個東西。",
+      "vi": "Bạn xem cái này đi."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shén me?"
+      "zh-Hant-TW": "Nǐ kàn zhè ge dōng xi."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這嗎是書？",
+        "這是嗎書？",
+        "這是書什麼？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè ma shì shū?",
+        "Zhè shì ma shū?",
+        "Zhè shì shū shén me?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "嗎",
+        "很",
+        "個",
+        "什麼"
+      ]
     }
   }
 ]

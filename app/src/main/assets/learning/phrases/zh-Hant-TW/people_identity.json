@@ -17,11 +17,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "你是做什麼的？",
+      "vi": "Bạn làm nghề gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Nǐ shì zuò shén me de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你是學生。",
+        "我是很學生。",
+        "我學生是。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ shì xué shēng.",
+        "Wǒ shì hěn xué shēng.",
+        "Wǒ xué shēng shì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "很",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -42,11 +64,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "我在學校教中文。",
+      "vi": "Tôi dạy tiếng Trung ở trường."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Wǒ zài xué xiào jiāo zhōng wén."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我是老師嗎？",
+        "你嗎是老師？",
+        "你是老師什麼？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ shì lǎo shī ma?",
+        "Nǐ ma shì lǎo shī?",
+        "Nǐ shì lǎo shī shén me?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "嗎",
+        "很",
+        "個",
+        "什麼"
+      ]
     }
   },
   {
@@ -67,11 +111,33 @@
       "zh-Hant-TW": "S + 不是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "他是醫生嗎？",
+      "vi": "Anh ấy là bác sĩ phải không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Tā shì yī shēng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他是不醫生。",
+        "他沒是醫生。",
+        "你不是醫生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā shì bù yī shēng.",
+        "Tā méi shì yī shēng.",
+        "Nǐ bú shì yī shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不",
+        "沒",
+        "無",
+        "很"
+      ]
     }
   },
   {
@@ -92,11 +158,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "你媽媽在醫院做什麼？",
+      "vi": "Mẹ bạn làm gì ở bệnh viện?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Nǐ mā ma zài yī yuàn zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她有護士。",
+        "她護士是。",
+        "我是護士。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā yǒu hù shì.",
+        "Tā hù shì shì.",
+        "Wǒ shì hù shì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "有",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -117,11 +205,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "小安做什麼工作？",
+      "vi": "Tiểu An làm công việc gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Xiǎo ān zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小安有工程師。",
+        "小安工程師是。",
+        "小安的是工程師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo ān yǒu gōng chéng shī.",
+        "Xiǎo ān gōng chéng shī shì.",
+        "Xiǎo ān de shì gōng chéng shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "有",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -142,11 +252,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "王小明是誰？",
+      "vi": "Vương Tiểu Minh là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Wáng xiǎo míng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王小明有我同學。",
+        "王小明是同學我。",
+        "王小明同學是我。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiǎo míng yǒu wǒ tóng xué.",
+        "Wáng xiǎo míng shì tóng xué wǒ.",
+        "Wáng xiǎo míng tóng xué shì wǒ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "有",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -167,11 +299,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "那個男生是誰？",
+      "vi": "Chàng trai kia là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Nà ge nán shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她是我哥哥。",
+        "他是我姐姐。",
+        "他有我哥哥。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā shì wǒ gē ge.",
+        "Tā shì wǒ jiě jie.",
+        "Tā yǒu wǒ gē ge."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "哥哥",
+        "姐姐",
+        "妹妹",
+        "媽媽"
+      ]
     }
   },
   {
@@ -192,11 +346,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "他是誰？",
-      "vi": "Người đó là ai?"
+      "zh-Hant-TW": "那個女生是誰？",
+      "vi": "Cô gái kia là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì shéi?"
+      "zh-Hant-TW": "Nà ge nǚ shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她是我弟弟。",
+        "他是我妹妹。",
+        "她有我妹妹。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā shì wǒ dì di.",
+        "Tā shì wǒ mèi mei.",
+        "Tā yǒu wǒ mèi mei."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "妹妹",
+        "哥哥",
+        "弟弟",
+        "爸爸"
+      ]
     }
   }
 ]

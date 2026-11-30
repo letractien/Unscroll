@@ -18,7 +18,7 @@ Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và
 1. **Phản xạ:** chỉ thấy tình huống/câu dẫn và nghĩa tiếng Việt. Người học phải nghĩ rồi nói trọn câu tiếng Trung trước.
 2. **Kiểm tra:** sau khi bấm “đã nói”, bốn lựa chọn mới xuất hiện. Pinyin có thể được ẩn dần khi câu đã nhớ.
 3. **Vận dụng:** sau khi trả lời, ứng dụng đưa một yêu cầu đổi người, số, đồ vật hoặc trạng thái để người học tự tạo câu mới.
-4. **Suy nghĩ lại:** các lần ôn sau chuyển sang nghe và điền khuyết; đáp sai được hỏi lại ngay, rồi quay lại theo lịch ôn cách quãng.
+4. **Khó dần:** khi đã nhớ được 10 câu, các lần ôn sau luân phiên điền từ, nhìn chữ chọn nghĩa, ghép câu, gõ pinyin và nghe; đáp sai được hỏi lại ngay, rồi quay lại theo lịch ôn cách quãng (xem LEARNING_CONTENT.md mục 11).
 
 ## Quy tắc biên soạn
 
@@ -30,4 +30,4 @@ Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và
 
 ## Cập nhật nội dung
 
-Nguồn khai báo nằm trong `tools/generate_beginner_curriculum.mjs`. Chạy script từ thư mục gốc dự án để sinh lại manifest và các file JSON cho `en-US` và `zh-Hant-TW`. Sau đó chạy `./gradlew :app:testDebugUnitTest` để kiểm tra schema, chữ phồn thể, pinyin, độ dài và luồng bài học.
+Câu và nghĩa khai báo trong `tools/generate_beginner_curriculum.mjs`; câu dẫn, đáp án sai và từ cần điền trong `tools/curriculum_questions.mjs` (pinyin của chúng sinh tự động từ `tools/pinyin.mjs`). Đáp án sai không được là một câu đáp hợp lệ cho câu dẫn. Chạy script từ thư mục gốc dự án để sinh lại manifest và các file JSON cho `en-US` và `zh-Hant-TW`. Sau đó chạy `./gradlew :app:testDebugUnitTest` để kiểm tra schema, chữ phồn thể, pinyin, độ dài và luồng bài học.

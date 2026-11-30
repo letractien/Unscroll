@@ -43,6 +43,8 @@ data class PhraseCardState(
     val rating: Boolean? = null,
     /** How far the sentence is in the review schedule; decides whether the reading under the options is still shown. */
     val reviewStage: Int = 0,
+    /** How often the sentence has been shown: the harder question forms take turns by it. */
+    val seenCount: Int = 0,
     val daysUntilReview: Int = 0,
     /** The learner's pinyin switch: off = the reading is not shown under the sentence. */
     val showReading: Boolean = true
@@ -99,7 +101,7 @@ fun PhraseCard(
                                 phrase.level(state.language).name,
                                 phrase.category.title(LocalConfiguration.current.locales[0].language)
                             ),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             maxLines = 1,
@@ -138,7 +140,7 @@ fun PhraseCard(
                     ) {
                         Text(
                             text = localizedText(phrase.meaning, phrase.meaningTag),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -201,7 +203,7 @@ private fun LanguageSection(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = localizedText(language.name, language.tag),
-                    style = MaterialTheme.typography.labelSmall.copy(
+                    style = MaterialTheme.typography.bodyMedium.copy(
                         localeList = LocaleList(language.tag)
                     ),
                     fontWeight = FontWeight.SemiBold,
@@ -257,7 +259,7 @@ private fun SaveChip(favorite: Boolean, onClick: () -> Unit) {
             Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = stringResource(if (favorite) R.string.phrase_card_saved else R.string.phrase_card_save),
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 color = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -274,7 +276,7 @@ private fun SaveChip(favorite: Boolean, onClick: () -> Unit) {
 private fun SentenceText(phrase: Phrase, language: StudyLanguage, showReading: Boolean) {
     Text(
         text = localizedText(phrase.text(language), language.tag),
-        style = MaterialTheme.typography.titleSmall.copy(
+        style = MaterialTheme.typography.titleLarge.copy(
             localeList = LocaleList(language.tag)
         ),
         fontWeight = FontWeight.SemiBold,
@@ -284,7 +286,7 @@ private fun SentenceText(phrase: Phrase, language: StudyLanguage, showReading: B
         Spacer(modifier = Modifier.height(3.dp))
         Text(
             text = reading,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.primary
         )
@@ -314,7 +316,7 @@ private fun RatingResult(text: String, remembered: Boolean) {
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = text,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,

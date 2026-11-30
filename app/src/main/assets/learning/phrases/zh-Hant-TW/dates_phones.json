@@ -22,6 +22,28 @@
     },
     "leadInReading": {
       "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今天是月五日二。",
+        "今天有五月二日。",
+        "今天是五月兩日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Jīn tiān shì yuè wǔ rì èr.",
+        "Jīn tiān yǒu wǔ yuè èr rì.",
+        "Jīn tiān shì wǔ yuè liǎng rì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "月",
+        "年",
+        "天",
+        "個"
+      ]
     }
   },
   {
@@ -42,11 +64,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "你的生日是幾月幾日？",
+      "vi": "Sinh nhật bạn là ngày mấy tháng mấy?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Nǐ de shēng rì shì jǐ yuè jǐ rì?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我的生日是八日六月。",
+        "你的生日是六月八日。",
+        "我的生日有六月八日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ de shēng rì shì bā rì liù yuè.",
+        "Nǐ de shēng rì shì liù yuè bā rì.",
+        "Wǒ de shēng rì yǒu liù yuè bā rì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "月",
+        "年",
+        "天",
+        "個"
+      ]
     }
   },
   {
@@ -67,11 +111,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "媽媽的生日是幾月幾日？",
+      "vi": "Sinh nhật mẹ là ngày mấy tháng mấy?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Mā ma de shēng rì shì jǐ yuè jǐ rì?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "媽媽的生日是九日七月。",
+        "媽媽生日的是七月九日。",
+        "媽媽的生日有七月九日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mā ma de shēng rì shì jiǔ rì qī yuè.",
+        "Mā ma shēng rì de shì qī yuè jiǔ rì.",
+        "Mā ma de shēng rì yǒu qī yuè jiǔ rì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "月",
+        "年",
+        "天",
+        "個"
+      ]
     }
   },
   {
@@ -92,11 +158,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "妹妹的生日是幾月幾日？",
+      "vi": "Sinh nhật em gái là ngày mấy tháng mấy?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Mèi mei de shēng rì shì jǐ yuè jǐ rì?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "妹妹的生日是十日十月。",
+        "妹妹生日的是十月十日。",
+        "妹妹的生日有十月十日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mèi mei de shēng rì shì shí rì shí yuè.",
+        "Mèi mei shēng rì de shì shí yuè shí rì.",
+        "Mèi mei de shēng rì yǒu shí yuè shí rì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "月",
+        "年",
+        "天",
+        "個"
+      ]
     }
   },
   {
@@ -117,11 +205,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "下個月我過生日。",
+      "vi": "Tháng sau mình đón sinh nhật."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Xià ge yuè wǒ guò shēng rì."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你的生日是幾日幾月？",
+        "你生日的是幾月幾日？",
+        "你的生日是幾月幾日嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ de shēng rì shì jǐ rì jǐ yuè?",
+        "Nǐ shēng rì de shì jǐ yuè jǐ rì?",
+        "Nǐ de shēng rì shì jǐ yuè jǐ rì ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "生日",
+        "名字",
+        "學校",
+        "電話"
+      ]
     }
   },
   {
@@ -142,11 +252,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "我想打電話給他。",
+      "vi": "Tôi muốn gọi điện cho anh ấy."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Wǒ xiǎng dǎ diàn huà gěi tā."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他的號碼電話是多少？",
+        "他電話的號碼多少是？",
+        "他的電話號碼是多少嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā de hào mǎ diàn huà shì duō shǎo?",
+        "Tā diàn huà de hào mǎ duō shǎo shì?",
+        "Tā de diàn huà hào mǎ shì duō shǎo ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "多少",
+        "很多",
+        "一些",
+        "多久"
+      ]
     }
   },
   {
@@ -167,11 +299,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "你的電話號碼是多少？",
+      "vi": "Số điện thoại của bạn là bao nhiêu?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Nǐ de diàn huà hào mǎ shì duō shǎo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你的電話號碼是零九一二三四五六七八。",
+        "我的號碼電話是零九一二三四五六七八。",
+        "我的電話號碼有零九一二三四五六七八。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ de diàn huà hào mǎ shì líng jiǔ yī èr sān sì wǔ liù qī bā.",
+        "Wǒ de hào mǎ diàn huà shì líng jiǔ yī èr sān sì wǔ liù qī bā.",
+        "Wǒ de diàn huà hào mǎ yǒu líng jiǔ yī èr sān sì wǔ liù qī bā."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是",
+        "有",
+        "在",
+        "的"
+      ]
     }
   },
   {
@@ -192,11 +346,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "這個號碼是多少？",
+      "vi": "Số này là số mấy?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Zhè ge hào mǎ shì duō shǎo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這號碼個是三一五。",
+        "這個號碼有三一五。",
+        "這本號碼是三一五。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè hào mǎ ge shì sān yī wǔ.",
+        "Zhè ge hào mǎ yǒu sān yī wǔ.",
+        "Zhè běn hào mǎ shì sān yī wǔ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "個",
+        "本",
+        "張",
+        "位"
+      ]
     }
   },
   {
@@ -217,11 +393,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "一年有幾天？",
+      "vi": "Một năm có mấy ngày?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Yì nián yǒu jǐ tiān?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "一年有三百六五十天。",
+        "一年有三百六十五日天。",
+        "一個年有三百六十五天。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yì nián yǒu sān bǎi liù wǔ shí tiān.",
+        "Yì nián yǒu sān bǎi liù shí wǔ rì tiān.",
+        "Yí ge nián yǒu sān bǎi liù shí wǔ tiān."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "天",
+        "月",
+        "年",
+        "本"
+      ]
     }
   },
   {
@@ -242,11 +440,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天幾月幾日？",
-      "vi": "Hôm nay là ngày mấy tháng mấy?"
+      "zh-Hant-TW": "二零二六年有幾天？",
+      "vi": "Năm 2026 có mấy ngày?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+      "zh-Hant-TW": "Èr líng èr liù nián yǒu jǐ tiān?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "年二零二六有三百六十五天。",
+        "二零二六有年三百六十五天。",
+        "二零二六年有三百六五十天。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nián èr líng èr liù yǒu sān bǎi liù shí wǔ tiān.",
+        "Èr líng èr liù yǒu nián sān bǎi liù shí wǔ tiān.",
+        "Èr líng èr liù nián yǒu sān bǎi liù wǔ shí tiān."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "年",
+        "月",
+        "天",
+        "日"
+      ]
     }
   }
 ]

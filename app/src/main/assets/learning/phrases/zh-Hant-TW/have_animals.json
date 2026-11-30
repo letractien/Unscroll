@@ -17,11 +17,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "你家有什麼動物？",
+      "vi": "Nhà bạn có con vật gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Nǐ jiā yǒu shén me dòng wù?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我有一本貓。",
+        "我是一隻貓。",
+        "我一隻有貓。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yì běn māo.",
+        "Wǒ shì yì zhī māo.",
+        "Wǒ yì zhī yǒu māo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "隻",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -42,11 +64,33 @@
       "zh-Hant-TW": "S + 沒有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "你有狗嗎？",
+      "vi": "Bạn có chó không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Nǐ yǒu gǒu ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我不有狗。",
+        "我沒是狗。",
+        "你沒有狗。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bù yǒu gǒu.",
+        "Wǒ méi shì gǒu.",
+        "Nǐ méi yǒu gǒu."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒",
+        "不",
+        "別",
+        "很"
+      ]
     }
   },
   {
@@ -67,11 +111,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "小明有幾隻雞？",
+      "vi": "Tiểu Minh có mấy con gà?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Xiǎo míng yǒu jǐ zhī jī?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小明有二隻雞。",
+        "小明有兩本雞。",
+        "小明是兩隻雞。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo míng yǒu èr zhī jī.",
+        "Xiǎo míng yǒu liǎng běn jī.",
+        "Xiǎo míng shì liǎng zhī jī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "隻",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -92,11 +158,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "小麗有幾隻鴨？",
+      "vi": "Tiểu Lệ có mấy con vịt?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Xiǎo lì yǒu jǐ zhī yā?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小麗有三本鴨。",
+        "小麗有三張鴨。",
+        "小麗是三隻鴨。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo lì yǒu sān běn yā.",
+        "Xiǎo lì yǒu sān zhāng yā.",
+        "Xiǎo lì shì sān zhī yā."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "隻",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -117,11 +205,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "妹妹有幾條魚？",
+      "vi": "Em gái có mấy con cá?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Mèi mei yǒu jǐ tiáo yú?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "妹妹有四本魚。",
+        "妹妹有四張魚。",
+        "妹妹是四條魚。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mèi mei yǒu sì běn yú.",
+        "Mèi mei yǒu sì zhāng yú.",
+        "Mèi mei shì sì tiáo yú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "條",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -142,11 +252,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "王先生有幾頭牛？",
+      "vi": "Ông Vương có mấy con bò?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Wáng xiān shēng yǒu jǐ tóu niú?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王先生有五本牛。",
+        "王先生有五張牛。",
+        "王先生是五頭牛。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiān shēng yǒu wǔ běn niú.",
+        "Wáng xiān shēng yǒu wǔ zhāng niú.",
+        "Wáng xiān shēng shì wǔ tóu niú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "頭",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -167,11 +299,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "阮太太有幾頭豬？",
+      "vi": "Bà Nguyễn có mấy con heo?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Ruǎn tài tai yǒu jǐ tóu zhū?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮太太有六本豬。",
+        "阮太太有六張豬。",
+        "阮太太是六頭豬。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn tài tai yǒu liù běn zhū.",
+        "Ruǎn tài tai yǒu liù zhāng zhū.",
+        "Ruǎn tài tai shì liù tóu zhū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "頭",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -192,11 +346,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "媽媽有幾頭羊？",
+      "vi": "Mẹ có mấy con cừu?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Mā ma yǒu jǐ tóu yáng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "媽媽有七本羊。",
+        "媽媽有七張羊。",
+        "媽媽是七頭羊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mā ma yǒu qī běn yáng.",
+        "Mā ma yǒu qī zhāng yáng.",
+        "Mā ma shì qī tóu yáng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "頭",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -217,11 +393,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "弟弟有什麼動物？",
+      "vi": "Em trai có con vật gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Dì di yǒu shén me dòng wù?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "弟弟有一本蛇。",
+        "弟弟是一條蛇。",
+        "弟弟一條有蛇。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Dì di yǒu yì běn shé.",
+        "Dì di shì yì tiáo shé.",
+        "Dì di yì tiáo yǒu shé."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "條",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -242,11 +440,33 @@
       "zh-Hant-TW": "S + 沒有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你有什麼？",
-      "vi": "Bạn có gì?"
+      "zh-Hant-TW": "小安有貓嗎？",
+      "vi": "Tiểu An có mèo không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yǒu shén me?"
+      "zh-Hant-TW": "Xiǎo ān yǒu māo ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小安不有貓。",
+        "小安沒是貓。",
+        "小安有沒貓。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo ān bù yǒu māo.",
+        "Xiǎo ān méi shì māo.",
+        "Xiǎo ān yǒu méi māo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒",
+        "不",
+        "別",
+        "很"
+      ]
     }
   }
 ]

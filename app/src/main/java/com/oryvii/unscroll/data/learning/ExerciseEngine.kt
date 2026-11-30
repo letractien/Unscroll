@@ -1,10 +1,10 @@
 package com.oryvii.unscroll.data.learning
 
+import java.text.Normalizer
 import kotlin.random.Random
 
 /**
- * The tap-only rungs, chosen by review stage (docs/LEARNING_CONTENT.md section 11; the block screen asks [CHOOSE]
- * questions, the other rungs are not used yet). [capSeconds] is the most study
+ * The tap-only rungs of an earlier design, chosen by review stage (the block screen uses [ExerciseMode]). [capSeconds] is the most study
  * seconds one item can credit: recognition (choosing) credits less than building a sentence from tiles.
  */
 enum class Rung(val capSeconds: Int, val isArrangement: Boolean) {
@@ -17,19 +17,32 @@ enum class Rung(val capSeconds: Int, val isArrangement: Boolean) {
 }
 
 enum class ExerciseMode {
-    /** Pick the right sentence in the study language from four choices (stages 0–1). */
+    /** Pick the right sentence in the study language from four choices. */
     CHOOSE,
-    /** Fill the missing grammar/key word in the sentence (stages 2, 4+). */
+    /** Pick the missing word of the sentence. */
     CLOZE,
-    /** Listen to the spoken sentence and pick its meaning (stage 3). */
+    /** Read the sentence without its reading and pick what it means. */
+    MEANING,
+    /** Build the sentence from word tiles; the first tile is already in place. */
+    ARRANGE,
+    /** See the characters and type their reading, tone marks not needed. */
+    PINYIN,
+    /** Listen to the spoken sentence and pick its meaning. */
     LISTEN
 }
 
-/** A fill-in-the-blank question built automatically from a sentence and its near-miss distractors. */
+/** A fill-in-the-blank question written with the sentence. */
 data class ClozeQuestion(
     val maskedSentence: String,
     val answer: String,
     val options: List<String>
+)
+
+/** The tiles of an [ExerciseMode.ARRANGE] question: [start] is given, [tiles] are the rest plus a few that do not belong. */
+data class ArrangeQuestion(
+    val start: String,
+    val tiles: List<String>,
+    val answer: List<String>
 )
 
 /**
@@ -65,10 +78,28 @@ object ExerciseEngine {
     /** Seconds the learner has to try to say the sentence before the choices can be shown (retrieval before recognition). */
     const val RECALL_SECONDS = 1
 
-    fun modeFor(reviewStage: Int): ExerciseMode = when {
-        reviewStage <= 1 -> ExerciseMode.CHOOSE
-        reviewStage == 3 -> ExerciseMode.LISTEN
-        else -> ExerciseMode.CLOZE
+    /** The harder question forms open once this many sentences of the language have been remembered. */
+    const val ADVANCED_UNLOCK_COUNT = 10
+
+    /** The longest Han sentence whose reading is typed in full. */
+    const val MAX_TYPED_HAN = 8
+    private const val MAX_ARRANGE_WORDS = 10
+    private const val MAX_EXTRA_TILES = 2
+
+    /**
+     * The question forms to try, best first; the last one is always [ExerciseMode.CHOOSE]. A new or just missed
+     * sentence is always chosen. A remembered one takes turns through the harder forms by how often it was seen,
+     * once [unlocked]; from stage 3 on the forms that need production (tiles, typing) come in.
+     */
+    fun modesFor(reviewStage: Int, seenCount: Int, unlocked: Boolean): List<ExerciseMode> {
+        if (!unlocked || reviewStage <= 0) return listOf(ExerciseMode.CHOOSE)
+        val ladder = if (reviewStage <= 2) {
+            listOf(ExerciseMode.CLOZE, ExerciseMode.MEANING, ExerciseMode.ARRANGE)
+        } else {
+            listOf(ExerciseMode.ARRANGE, ExerciseMode.PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.CLOZE)
+        }
+        val first = Math.floorMod(seenCount, ladder.size)
+        return ladder.drop(first) + ladder.take(first) + ExerciseMode.CHOOSE
     }
 
     fun rungFor(stage: Int, firstSession: Boolean): Rung = when {
@@ -189,143 +220,66 @@ object ExerciseEngine {
         return chosen.values.toList().shuffled(random)
     }
 
-    /**
-     * Builds a fill-in-the-blank ([ClozeQuestion]) by diffing [target] against its own near-miss distractors to
-     * isolate a single key grammar/vocabulary span, then topping up to 4 options from same-scene pool diffs.
-     */
-    fun cloze(target: Phrase, pool: List<Phrase>, language: StudyLanguage, random: Random): ClozeQuestion? {
-        val sentence = target.text(language)
-        val isHan = hasHan(sentence)
-        val diffs = target.distractors(language).mapNotNull { diffSpan(sentence, it, isHan) }
-        if (diffs.isEmpty()) return fallbackCloze(target, pool, language, random)
-        val bestGroup = diffs.groupBy { Triple(it.start, it.end, it.answer) }
-            .maxByOrNull { (_, list) -> list.map { it.distractor }.distinct().size }
-            ?: return null
-        val (start, end, answer) = bestGroup.key
-        val options = LinkedHashMap<String, String>()
-        options[answer.lowercase()] = answer
-        bestGroup.value.forEach { d ->
-            if (options.size < OPTION_COUNT) options.putIfAbsent(d.distractor.lowercase(), d.distractor)
-        }
-        if (options.size < OPTION_COUNT) {
-            val answerLen = if (isHan) answer.length else answer.split(' ').size
-            val others = pool.filter { it.id != target.id && it.supports(language) }
-            val ordered = others.filter { it.category.id == target.category.id }.shuffled(random) +
-                others.filter { it.category.id != target.category.id }.shuffled(random)
-            for (phrase in ordered) {
-                if (options.size >= OPTION_COUNT) break
-                val text = phrase.text(language)
-                for (d in phrase.distractors(language)) {
-                    if (options.size >= OPTION_COUNT) break
-                    val span = diffSpan(text, d, isHan) ?: continue
-                    val cand = span.answer
-                    val candLen = if (isHan) cand.length else cand.split(' ').size
-                    if (candLen == answerLen && cand.isNotBlank()) {
-                        options.putIfAbsent(cand.lowercase(), cand)
-                    }
-                }
-            }
-        }
-        if (options.size < OPTION_COUNT) return fallbackCloze(target, pool, language, random)
-        val masked = sentence.substring(0, start) + "____" + sentence.substring(end)
-        return ClozeQuestion(masked, answer, options.values.toList().shuffled(random))
-    }
-
-    /**
-     * A compact curriculum does not need three hand-written wrong sentences for every item. When none are supplied,
-     * hide one real character/word and draw the other choices from the same lesson first. This keeps later reviews
-     * productive while every option remains vocabulary the learner has already met.
-     */
-    private fun fallbackCloze(
-        target: Phrase,
-        pool: List<Phrase>,
-        language: StudyLanguage,
-        random: Random
-    ): ClozeQuestion? {
-        val sentence = target.text(language)
-        val sameLesson = pool.filter { it.id != target.id && it.category.id == target.category.id && it.supports(language) }
-        val otherLessons = pool.filter { it.id != target.id && it.category.id != target.category.id && it.supports(language) }
-        val sources = (sameLesson.shuffled(random) + otherLessons.shuffled(random)).map { it.text(language) }
-
+    /** Where [word] stands in [sentence] (a whole word in a Latin sentence), or null when it is not there. */
+    fun blankRange(sentence: String, word: String): IntRange? {
         if (hasHan(sentence)) {
-            val positions = sentence.indices.filter { Character.UnicodeScript.of(sentence[it].code) == Character.UnicodeScript.HAN }
-            if (positions.isEmpty()) return null
-            val at = positions[positions.size / 2]
-            val answer = sentence[at].toString()
-            val options = LinkedHashMap<String, String>()
-            options[answer] = answer
-            sources.asSequence().flatMap { units(it).asSequence() }.forEach { candidate ->
-                if (options.size < OPTION_COUNT && candidate != answer) options.putIfAbsent(candidate, candidate)
-            }
-            if (options.size < OPTION_COUNT) return null
-            return ClozeQuestion(
-                sentence.substring(0, at) + "____" + sentence.substring(at + 1),
-                answer,
-                options.values.toList().shuffled(random)
-            )
+            val at = sentence.indexOf(word)
+            return if (at < 0) null else at until at + word.length
         }
-
-        val words = Regex("[A-Za-z']+").findAll(sentence).toList()
-        if (words.isEmpty()) return null
-        val chosen = words.asReversed().firstOrNull { it.value.length > 2 } ?: words[words.size / 2]
-        val answer = chosen.value
-        val options = LinkedHashMap<String, String>()
-        options[answer.lowercase()] = answer
-        sources.asSequence().flatMap { text -> Regex("[A-Za-z']+").findAll(text).map { it.value } }.forEach { candidate ->
-            if (options.size < OPTION_COUNT && !candidate.equals(answer, ignoreCase = true)) {
-                options.putIfAbsent(candidate.lowercase(), candidate)
-            }
-        }
-        if (options.size < OPTION_COUNT) return null
-        return ClozeQuestion(
-            sentence.substring(0, chosen.range.first) + "____" + sentence.substring(chosen.range.last + 1),
-            answer,
-            options.values.toList().shuffled(random)
-        )
+        return Regex("(?<![A-Za-z'])" + Regex.escape(word) + "(?![A-Za-z'])").find(sentence)?.range
     }
 
-    private data class DiffSpan(val start: Int, val end: Int, val answer: String, val distractor: String)
+    /**
+     * The fill-in-the-blank question written with the sentence, or null when it has none. The wrong words are
+     * authored with it, never taken from other sentences, so exactly one choice is right.
+     */
+    fun cloze(target: Phrase, language: StudyLanguage, random: Random): ClozeQuestion? {
+        val words = target.cloze(language)
+        if (words.size != OPTION_COUNT) return null
+        val sentence = target.text(language)
+        val range = blankRange(sentence, words.first()) ?: return null
+        val masked = sentence.substring(0, range.first) + "____" + sentence.substring(range.last + 1)
+        return ClozeQuestion(masked, words.first(), words.shuffled(random))
+    }
 
-    private fun diffSpan(target: String, distractor: String, isHan: Boolean): DiffSpan? {
-        if (target == distractor) return null
-        return if (isHan) {
-            var p = 0
-            while (p < target.length && p < distractor.length && target[p] == distractor[p]) p++
-            var s = 0
-            while (s < target.length - p && s < distractor.length - p &&
-                target[target.length - 1 - s] == distractor[distractor.length - 1 - s]
-            ) s++
-            val tEnd = target.length - s
-            val dEnd = distractor.length - s
-            val tMid = target.substring(p, tEnd)
-            val dMid = distractor.substring(p, dEnd)
-            if (tMid.length in 1..4 && dMid.length in 1..4 && tMid != dMid &&
-                tMid.all { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN } &&
-                dMid.all { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
-            ) {
-                DiffSpan(p, tEnd, tMid, dMid)
-            } else null
+    /** The words of [text] as tiles show them: Han characters, or words with their capitals and without punctuation. */
+    fun tileUnits(text: String): List<String> =
+        if (hasHan(text)) {
+            units(text)
         } else {
-            val tw = target.split(' ')
-            val dw = distractor.split(' ')
-            var p = 0
-            while (p < tw.size && p < dw.size && tw[p] == dw[p]) p++
-            var s = 0
-            while (s < tw.size - p && s < dw.size - p && tw[tw.size - 1 - s] == dw[dw.size - 1 - s]) s++
-            val tCount = tw.size - s - p
-            val dCount = dw.size - s - p
-            if (tCount !in 1..2 || dCount !in 1..2) return null
-            val rawT = tw.subList(p, tw.size - s).joinToString(" ")
-            val rawD = dw.subList(p, dw.size - s).joinToString(" ")
-            val cleanT = rawT.trimEnd { !it.isLetterOrDigit() && it != '\'' }
-            val cleanD = rawD.trimEnd { !it.isLetterOrDigit() && it != '\'' }
-            if (cleanT.isBlank() || cleanD.isBlank() || cleanT.equals(cleanD, ignoreCase = true)) return null
-            val charStart = if (p == 0) 0 else tw.take(p).sumOf { it.length + 1 }
-            val charEnd = charStart + cleanT.length
-            if (charEnd > target.length) return null
-            DiffSpan(charStart, charEnd, cleanT, cleanD)
+            text.split(' ').map { word -> word.trim { !it.isLetterOrDigit() && it != '\'' } }.filter { it.isNotEmpty() }
         }
+
+    /**
+     * Tiles to build the sentence from, or null when it is too short or too long for it. The first unit is given,
+     * so a sentence that could be turned around still has one answer. Extra tiles come from the wrong words of
+     * its blank question.
+     */
+    fun arrange(target: Phrase, language: StudyLanguage, random: Random): ArrangeQuestion? {
+        val sentence = target.text(language)
+        val all = tileUnits(sentence)
+        val max = if (hasHan(sentence)) MAX_ARRANGE_HAN else MAX_ARRANGE_WORDS
+        if (all.size !in 3..max) return null
+        val extras = target.cloze(language).drop(1)
+            .flatMap { tileUnits(it) }
+            .distinct()
+            .filter { it !in all }
+            .shuffled(random)
+            .take(MAX_EXTRA_TILES)
+        val rest = all.drop(1)
+        return ArrangeQuestion(all.first(), (rest + extras).shuffled(random), rest)
     }
+
+    /** A reading as it may be typed: letters only, without tone marks, spaces or punctuation (v stands for u-umlaut). */
+    fun typedReading(text: String): String =
+        Normalizer.normalize(text, Normalizer.Form.NFD)
+            .lowercase()
+            .filter { it in 'a'..'z' }
+            .replace('v', 'u')
+
+    /** Whether the learner can be asked to type the reading of [target]. */
+    fun canTypeReading(target: Phrase, language: StudyLanguage): Boolean =
+        !target.reading(language).isNullOrBlank() && units(target.text(language)).size <= MAX_TYPED_HAN
 
     private fun key(units: List<String>) = units.joinToString("\u0001")
 

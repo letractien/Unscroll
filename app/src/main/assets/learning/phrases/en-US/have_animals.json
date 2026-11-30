@@ -14,8 +14,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "What animal do you have at home?",
+      "vi": "Nhà bạn có con vật gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "I has one cat.",
+        "I have one cats.",
+        "I am one cat."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "have",
+        "has",
+        "am",
+        "having"
+      ]
     }
   },
   {
@@ -33,8 +48,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "Do you have a dog?",
+      "vi": "Bạn có chó không?"
+    },
+    "distractors": {
+      "en-US": [
+        "I not have a dog.",
+        "I does not have a dog.",
+        "You do not have a dog."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "do",
+        "does",
+        "am",
+        "is"
+      ]
     }
   },
   {
@@ -52,8 +82,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "How many chickens does Xiaoming have?",
+      "vi": "Tiểu Minh có mấy con gà?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiaoming have two chickens.",
+        "Xiaoming has two chicken.",
+        "Xiaoming is two chickens."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -71,8 +116,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "How many ducks does Xiao Li have?",
+      "vi": "Tiểu Lệ có mấy con vịt?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiao Li have three ducks.",
+        "Xiao Li has three duck.",
+        "Xiao Li is three ducks."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -90,8 +150,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "How many fish does your younger sister have?",
+      "vi": "Em gái có mấy con cá?"
+    },
+    "distractors": {
+      "en-US": [
+        "My younger sister have four fish.",
+        "My younger sister has four fishes of.",
+        "My younger sister is four fish."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -109,8 +184,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "How many cows does Mr Wang have?",
+      "vi": "Ông Vương có mấy con bò?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mr Wang have five cows.",
+        "Mr Wang has five cow.",
+        "Mr Wang is five cows."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -128,8 +218,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "How many pigs does Mrs Ruan have?",
+      "vi": "Bà Nguyễn có mấy con heo?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mrs Ruan have six pigs.",
+        "Mrs Ruan has six pig.",
+        "Mrs Ruan is six pigs."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -147,8 +252,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "How many sheep does Mother have?",
+      "vi": "Mẹ có mấy con cừu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mother have seven sheep.",
+        "Mother has seven sheeps.",
+        "Mother is seven sheep."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -166,8 +286,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "What animal does your younger brother have?",
+      "vi": "Em trai có con vật gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "My younger brother have one snake.",
+        "My younger brother has one snakes.",
+        "My younger brother is one snake."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   },
   {
@@ -185,8 +320,23 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What do you have?",
-      "vi": "Bạn có gì?"
+      "en-US": "Does Xiao An have a cat?",
+      "vi": "Tiểu An có mèo không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiao An do not have a cat.",
+        "Xiao An does not has a cat.",
+        "Xiao An not have a cat."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "does",
+        "do",
+        "is",
+        "has"
+      ]
     }
   }
 ]

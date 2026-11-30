@@ -1,6 +1,6 @@
 # Language Learning
 
-When a limit is reached, the block screen shows **one complete, ready-to-use sentence**. The learner can read it, listen to it, save it and say whether they remembered it. The aim is a bank of *standard sentences to reuse*, not grammar lessons: the only structure shown is a one-line formula of the sentence being studied (the `grammar` field); there are no fill-in-the-blank drills.
+When a limit is reached, the block screen shows **one complete, ready-to-use sentence**. The learner can read it, listen to it, save it and say whether they remembered it. The aim is a bank of *standard sentences to reuse*, not grammar lessons: the only structure shown is a one-line formula of the sentence being studied (the `grammar` field); the later question forms (section 11) include a fill-in-the-blank written with each sentence.
 
 The feature is **data-driven**. Languages, categories, selection weights and every sentence live in standard files; the Kotlin code names no language, no category and holds no vocabulary (section 4). The one frozen exception is the historical database migration 12 to 13, which has to name the two tags the old enum values became.
 
@@ -149,7 +149,22 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 
 **How the question follows the learning principles** (rebuilt 2026-11-30): (1) *Reverse learning*: the card shows a Vietnamese cue and a short conversational lead-in. (2) *Production before recognition*: no choices are visible at first; the learner must think and say the whole answer, then explicitly tap to reveal choices. (3) *Retrieval practice*: the checked answer drives the spaced review schedule. Later reviews use listening and an automatically generated cloze rather than only repeating multiple choice. (4) *Application*: after checking, every item shows a Vietnamese transfer prompt asking the learner to change the person, number, object or polarity and say a new sentence. (5) *Few but used a lot*: the current foundation is 72 A1 items in eight lessons derived from the two supplied PDFs. A miss is asked again immediately and then returns through spaced review.
 
-**The question.** `BlockViewModel` builds it from the shown sentence: the cue is the meaning, the options are `ExerciseEngine.options` (the right sentence and three others of the same language, close in length, two from the same scene when possible, never two equal). Opening the block screen again within the 60-second reuse window gives the same sentence and keeps its question as it is: a chosen option stays chosen and an answered question is never asked, rated or credited twice. The answer is recorded as a rating: right means *remembered*, wrong or *I don't know* means *review again* (so the review schedule in section 5 advances). After a miss, *Next question* asks the same sentence once more at once (try, fail, see the answer, try again): that second try changes no rating and earns no bonus. After a right answer, or after the retry, it picks another sentence.
+**The question.** `BlockViewModel` builds it from the shown sentence. Opening the block screen again within the 60-second reuse window gives the same sentence and keeps its question. The answer is recorded as a rating: right means *remembered*, wrong or *I don't know* means *review again* (section 5). After a miss, *Next question* asks the same sentence once more (that second try changes no rating and earns no bonus).
+
+**Question forms** (`ExerciseEngine.modesFor`, no speaking or microphone):
+
+| Form | Shown | The learner |
+|---|---|---|
+| `CHOOSE` | lead-in, meaning | picks the sentence among its own wrong options |
+| `CLOZE` | lead-in, meaning, sentence with a blank | picks the missing word |
+| `MEANING` | the sentence, no reading | picks what it means (quick recognition) |
+| `ARRANGE` | lead-in, meaning, first tile | builds the sentence from tiles, some of which do not belong |
+| `PINYIN` | the sentence, no reading (at most 8 Han characters) | types the reading; tone marks and spaces are ignored, `v` = `ü` |
+| `LISTEN` | audio | picks the meaning |
+
+A new or just missed sentence is always `CHOOSE`. The other forms open once **10 sentences of the language** are at review stage 1 or higher (`ADVANCED_UNLOCK_COUNT`). Stages 1-2 take turns through `CLOZE`, `MEANING`, `ARRANGE`; from stage 3 on through `ARRANGE`, `PINYIN`, `MEANING`, `LISTEN`, `CLOZE`, by the number of times the sentence was seen. A form that does not fit a sentence is skipped.
+
+**One right answer.** Each built-in sentence has its own `leadIn` (the line it replies to), three `distractors` and a `cloze` list (the blanked word, then three wrong words). A wrong option must **not be a possible reply to the lead-in**: it is ungrammatical, talks about the wrong person or answers a different kind of line. Never write another number, date, owner or country as a wrong option, and never take wrong options from other sentences of a lesson. `ARRANGE` gives the first tile, so a sentence that can be turned around still has one answer. The tests check the form of these fields, not their truth: read every row when editing.
 
 **Bonus time** (off by default; switch and ratio on the Language learning screen, stored in `learning.xml` by `BonusSettingsStore`). With it on, a right answer adds time to the app that was blocked:
 
@@ -162,7 +177,7 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 
 ## 12. Daily amount, the two languages, pinyin and your own sentences
 
-**Little, every day.** The Language learning screen has **Sentences per day** (3, 5, 8 or 10; 5 by default): this many *new* sentences a day in each language, plus as many reviews (`LearningSettings.dailyNew`, passed to `PhraseSelector.pick`). Once the day's amount is reached the break screen only repeats sentences already seen, so a day never brings more new material, and the same sentences come back often (the review schedule of section 5).
+**Little, every day.** The Language learning screen has **Sentences per day** (3, 5, 8, 10, 15, 20, 25 or 30; 5 by default): this many *new* sentences a day in each language, plus as many reviews (`LearningSettings.dailyNew`, passed to `PhraseSelector.pick`). Once the day's amount is reached the break screen only repeats sentences already seen, so a day never brings more new material, and the same sentences come back often (the review schedule of section 5).
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).
 

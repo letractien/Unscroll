@@ -124,6 +124,7 @@ object PhraseCatalog {
             val distractorReadings = LinkedHashMap<String, List<String>>()
             val leadIns = LinkedHashMap<String, String>()
             val leadInReadings = LinkedHashMap<String, String>()
+            val clozes = LinkedHashMap<String, List<String>>()
             manifest.languages.forEach { lang ->
                 val p = byLanguage.getValue(lang)[idx]
                 texts[lang.tag] = p.text(lang)
@@ -137,6 +138,7 @@ object PhraseCatalog {
                 p.leadIn(lang)?.let { leadIns[lang.tag] = it }
                 p.leadInReading(lang)?.let { leadInReadings[lang.tag] = it }
                 p.leadInMeaning?.let { leadIns[manifest.meaningLanguage] = it }
+                p.cloze(lang).takeIf { it.isNotEmpty() }?.let { clozes[lang.tag] = it }
             }
             texts[manifest.meaningLanguage] = base.meaning
             val notes = mapOf(manifest.meaningLanguage to base.note)
@@ -155,7 +157,8 @@ object PhraseCatalog {
                 distractors = distractors,
                 distractorReadings = distractorReadings,
                 leadIns = leadIns,
-                leadInReadings = leadInReadings
+                leadInReadings = leadInReadings,
+                clozes = clozes
             )
         }
     }
@@ -324,6 +327,7 @@ object PhraseCatalog {
         var distractorReadings: Map<String, List<String>>? = null
         var leadIn: Map<String, String>? = null
         var leadInReading: Map<String, String>? = null
+        var cloze: Map<String, List<String>>? = null
         reader.beginObject()
         val seen = HashSet<String>()
         while (reader.hasNext()) {
@@ -332,6 +336,7 @@ object PhraseCatalog {
                 "distractorReadings" -> distractorReadings = readStringListMap(reader, path)
                 "leadIn" -> leadIn = readStringMap(reader, path)
                 "leadInReading" -> leadInReading = readStringMap(reader, path)
+                "cloze" -> cloze = readStringListMap(reader, path)
                 "id" -> id = reader.strictString()
                 "level" -> levelName = reader.strictString()
                 "frequency" -> frequency = reader.strictInt()
@@ -391,8 +396,19 @@ object PhraseCatalog {
             require(list.size == DISTRACTOR_COUNT && list.all { it.isNotBlank() }) { "$path: $id needs $DISTRACTOR_COUNT readings of distractors for '$tag'" }
         }
 
+        val clozes = cloze.orEmpty()
+        clozes.forEach { (tag, list) ->
+            require(tag in manifest.languageTags) { "$path: $id has a cloze for '$tag', which is not a study language" }
+            require(list.size == ExerciseEngine.OPTION_COUNT && list.all { it.isNotBlank() } && list.toSet().size == list.size) {
+                "$path: $id needs ${ExerciseEngine.OPTION_COUNT} different cloze words for '$tag'"
+            }
+            require(ExerciseEngine.blankRange(texts.getValue(tag), list.first()) != null) {
+                "$path: $id cloze answer for '$tag' is not in the sentence"
+            }
+        }
+
         val poolId = manifest.levelPools[level] ?: category.poolId
-        return Phrase(id, category, level, frequency, poolId, texts, readings, notes, grammars, manifest.meaningLanguage, overrides, wrong, wrongReadings, leadIns, leadInReadings)
+        return Phrase(id, category, level, frequency, poolId, texts, readings, notes, grammars, manifest.meaningLanguage, overrides, wrong, wrongReadings, leadIns, leadInReadings, clozes)
     }
 
     // --- helpers ----------------------------------------------------------------------------

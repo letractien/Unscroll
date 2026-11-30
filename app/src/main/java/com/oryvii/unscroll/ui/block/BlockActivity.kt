@@ -99,6 +99,12 @@ class BlockActivity : ComponentActivity() {
                     onSelectOption = viewModel::selectOption,
                     onExerciseCheck = viewModel::checkExercise,
                     onExerciseGiveUp = viewModel::giveUpExercise,
+                    onToggleTile = viewModel::toggleTile,
+                    // Soft keyboard presses do not reach onUserInteraction: typing must restart the auto close too.
+                    onType = { text ->
+                        interactions.value++
+                        viewModel.typeReading(text)
+                    },
                     onNextQuestion = viewModel::nextQuestion,
                     isLoading = isLoading,
                     speakingKey = speakingKey,
@@ -303,6 +309,8 @@ private fun BlockActivityContent(
     onSelectOption: (Int) -> Unit,
     onExerciseCheck: () -> Unit,
     onExerciseGiveUp: () -> Unit,
+    onToggleTile: (Int) -> Unit,
+    onType: (String) -> Unit,
     onNextQuestion: () -> Unit,
     isLoading: Boolean,
     speakingKey: String?,
@@ -335,6 +343,8 @@ private fun BlockActivityContent(
                         onSelect = onSelectOption,
                         onCheck = onExerciseCheck,
                         onGiveUp = onExerciseGiveUp,
+                        onToggleTile = onToggleTile,
+                        onType = onType,
                         onNextQuestion = onNextQuestion,
                         blockedAppName = blockedAppName,
                         onUseBonus = onUseBonus,
@@ -371,7 +381,10 @@ fun BlockScreen(
         modifier = modifier
             .fillMaxSize()
             .background(brush = createBackgroundBrush())
-            .padding(contentPadding),
+            .padding(contentPadding)
+            .consumeWindowInsets(contentPadding)
+            // The typed question keeps its field and buttons above the keyboard.
+            .imePadding(),
         contentAlignment = Alignment.Center
     ) {
         BlockContent(

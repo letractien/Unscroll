@@ -16,6 +16,21 @@
     "leadIn": {
       "en-US": "Which country are you from?",
       "vi": "Bạn là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "I is from Vietnam.",
+        "You are from Vietnam.",
+        "I am from Vietnamese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "from",
+        "to",
+        "at",
+        "since"
+      ]
     }
   },
   {
@@ -33,8 +48,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "Which country is he from?",
+      "vi": "Anh ấy là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "He are from China.",
+        "She is from China.",
+        "He is from Chinese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "from",
+        "to",
+        "at",
+        "since"
+      ]
     }
   },
   {
@@ -52,8 +82,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "Which country is she from?",
+      "vi": "Cô ấy là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "He is from Taiwan.",
+        "She are from Taiwan.",
+        "She is from Taiwanese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "from",
+        "to",
+        "at",
+        "since"
+      ]
     }
   },
   {
@@ -71,8 +116,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "Which country is David from?",
+      "vi": "David là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "David are from America.",
+        "David is from American.",
+        "David from is America."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "from",
+        "to",
+        "at",
+        "since"
+      ]
     }
   },
   {
@@ -90,8 +150,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "Which country is Mary from?",
+      "vi": "Mary là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mary are from Britain.",
+        "Mary is from British.",
+        "Mary from is Britain."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "from",
+        "to",
+        "at",
+        "since"
+      ]
     }
   },
   {
@@ -109,8 +184,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "Ruan Wenri is not from China.",
+      "vi": "Nguyễn Văn Nhật không phải người Trung Quốc."
+    },
+    "distractors": {
+      "en-US": [
+        "Which country Ruan Wenri is from?",
+        "Who country is Ruan Wenri from?",
+        "Which country are Ruan Wenri from?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Which",
+        "Who",
+        "Where",
+        "How"
+      ]
     }
   },
   {
@@ -128,8 +218,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "I am Vietnamese. What about Teacher Wang?",
+      "vi": "Tôi là người Việt Nam, còn thầy/cô Vương?"
+    },
+    "distractors": {
+      "en-US": [
+        "Teacher Wang also are Vietnamese.",
+        "Teacher Wang also be Vietnamese.",
+        "Teacher Wang has also Vietnamese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "also",
+        "of",
+        "to",
+        "at"
+      ]
     }
   },
   {
@@ -147,8 +252,23 @@
       "en-US": "S + be + Place."
     },
     "leadIn": {
-      "en-US": "Which country are you from?",
-      "vi": "Bạn là người nước nào?"
+      "en-US": "Which country are they from?",
+      "vi": "Họ là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "They is all from China.",
+        "He is all from China.",
+        "They are all from Chinese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "all",
+        "every",
+        "much",
+        "whole"
+      ]
     }
   }
 ]

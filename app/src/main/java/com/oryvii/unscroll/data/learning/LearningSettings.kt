@@ -27,8 +27,8 @@ data class LearningSettings(
     }
 
     companion object {
-        /** The amounts offered per language per day; more than the last would swamp a learner who studies a little at each break. */
-        val DAILY_CHOICES = listOf(3, 5, 8, 10)
+        /** The amounts offered per language per day. */
+        val DAILY_CHOICES = listOf(3, 5, 8, 10, 15, 20, 25, 30)
         const val DEFAULT_DAILY_NEW = 5
 
         /** A learner who has not chosen yet: the first language of the registry, feature on. */

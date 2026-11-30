@@ -14,8 +14,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "What does this gentleman do?",
+      "vi": "Vị tiên sinh này làm nghề gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "This gentleman has a doctor.",
+        "These gentleman is a doctor.",
+        "This gentleman are a doctor."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is",
+        "are",
+        "has",
+        "be"
+      ]
     }
   },
   {
@@ -33,8 +48,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "What does that lady do?",
+      "vi": "Vị phu nhân kia làm nghề gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "That lady has a teacher.",
+        "Those lady is a teacher.",
+        "That lady are a teacher."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is",
+        "are",
+        "has",
+        "be"
+      ]
     }
   },
   {
@@ -52,8 +82,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Who is this student?",
+      "vi": "Học sinh này là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "This student has Xiao An.",
+        "These student is Xiao An.",
+        "This student are Xiao An."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "This",
+        "These",
+        "Those",
+        "They"
+      ]
     }
   },
   {
@@ -71,8 +116,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Whose book is this?",
+      "vi": "Quyển sách này là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "This book belong to me.",
+        "This book belongs to I.",
+        "This book belongs of me."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "me",
+        "I",
+        "my",
+        "mine"
+      ]
     }
   },
   {
@@ -90,8 +150,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Whose sheet of paper is that?",
+      "vi": "Tờ giấy kia là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "That sheet of paper belong to the teacher.",
+        "That sheet of paper belongs of the teacher.",
+        "That sheet of papers belongs to the teacher."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "to",
+        "of",
+        "at",
+        "for"
+      ]
     }
   },
   {
@@ -109,8 +184,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Whose knife is this?",
+      "vi": "Con dao này là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "This knife belong to Mother.",
+        "This knife belongs of Mother.",
+        "This knife is belongs to Mother."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "belongs",
+        "belong",
+        "belonging",
+        "is"
+      ]
     }
   },
   {
@@ -128,8 +218,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Whose table is that?",
+      "vi": "Cái bàn kia là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "That table belong to Xiaoming.",
+        "That table belongs of Xiaoming.",
+        "That table is belongs to Xiaoming."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "to",
+        "of",
+        "at",
+        "for"
+      ]
     }
   },
   {
@@ -147,8 +252,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Whose chair is this?",
+      "vi": "Cái ghế này là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "This chair belong to my younger sister.",
+        "This chair belongs of my younger sister.",
+        "This chair belongs to me younger sister."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my",
+        "me",
+        "I",
+        "mine"
+      ]
     }
   },
   {
@@ -166,8 +286,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "Whose clothes are these?",
+      "vi": "Bộ quần áo này là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "These clothes belongs to my older brother.",
+        "This clothes belong to my older brother.",
+        "These clothes belong of my older brother."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "belong",
+        "belongs",
+        "belonging",
+        "are"
+      ]
     }
   },
   {
@@ -185,8 +320,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who owns this thing?",
-      "vi": "Cái này là của ai?"
+      "en-US": "How many rivers does Hanoi have?",
+      "vi": "Hà Nội có mấy con sông?"
+    },
+    "distractors": {
+      "en-US": [
+        "Hanoi have seven rivers.",
+        "Hanoi has seven river.",
+        "Hanoi is seven rivers."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has",
+        "have",
+        "is",
+        "having"
+      ]
     }
   }
 ]

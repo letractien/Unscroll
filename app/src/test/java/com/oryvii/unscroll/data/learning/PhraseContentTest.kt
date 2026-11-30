@@ -203,6 +203,15 @@ class PhraseContentTest {
         pinyinLanguages.flatMap { language -> sandhiProblems(p.text(language), p.reading(language).orEmpty()) }
     }
 
+    @Test
+    fun leadInPinyinMatchesEveryCharacter() = report("lead-in pinyin") { p ->
+        pinyinLanguages.flatMap { language ->
+            val text = p.leadIn(language) ?: return@flatMap emptyList<String>()
+            val reading = p.leadInReading(language).orEmpty()
+            pinyinProblems(text, reading) + sandhiProblems(text, reading)
+        }
+    }
+
     /** Every wrong option of a sentence is a clean sentence of its own, one tiny change away from the right one. */
     @Test
     fun distractorsAreNearMissesThatFollowTheRulesOfSentences() = report("distractors") { p ->

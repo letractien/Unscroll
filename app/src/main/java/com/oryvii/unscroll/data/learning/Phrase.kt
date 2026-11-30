@@ -51,10 +51,15 @@ data class Phrase(
     private val leadIns: Map<String, String> = emptyMap(),
     /** Optional reading (e.g. pinyin) of [leadIns] for languages with a reading system. */
     private val leadInReadings: Map<String, String> = emptyMap(),
+    /** The fill-in-the-blank question by language tag: the word to blank out first, then the wrong words. */
+    private val clozes: Map<String, List<String>> = emptyMap(),
     /** True for a sentence the learner added: it has the one study language it was written in, and its notes and hints are optional. */
     val isCustom: Boolean = false
 ) {
     fun text(language: StudyLanguage): String = texts.getValue(language.tag)
+
+    /** The word to blank out and then its wrong choices; empty when the sentence has no such question. */
+    fun cloze(language: StudyLanguage): List<String> = clozes[language.tag].orEmpty()
 
     /** The partner sentence spoken right before this sentence in [language], or null when none. */
     fun leadIn(language: StudyLanguage): String? = leadIns[language.tag]

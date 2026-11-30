@@ -14,8 +14,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "What do you do?",
+      "vi": "Bạn làm nghề gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "I is a student.",
+        "I have a student.",
+        "You are a student."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ]
     }
   },
   {
@@ -33,8 +48,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "I teach Chinese at a school.",
+      "vi": "Tôi dạy tiếng Trung ở trường."
+    },
+    "distractors": {
+      "en-US": [
+        "Am I a teacher?",
+        "Is you a teacher?",
+        "Do you a teacher?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Are",
+        "Is",
+        "Am",
+        "Do"
+      ]
     }
   },
   {
@@ -52,8 +82,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "Is he a doctor?",
+      "vi": "Anh ấy là bác sĩ phải không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He not is a doctor.",
+        "He does not a doctor.",
+        "You are not a doctor."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "not",
+        "no",
+        "none",
+        "don't"
+      ]
     }
   },
   {
@@ -71,8 +116,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "What does your mother do at the hospital?",
+      "vi": "Mẹ bạn làm gì ở bệnh viện?"
+    },
+    "distractors": {
+      "en-US": [
+        "She has a nurse.",
+        "She are a nurse.",
+        "I am a nurse."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ]
     }
   },
   {
@@ -90,8 +150,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "What is Xiao An's job?",
+      "vi": "Tiểu An làm công việc gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiao An has an engineer.",
+        "Xiao An is a engineer.",
+        "Xiao An are an engineer."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "an",
+        "a",
+        "are",
+        "at"
+      ]
     }
   },
   {
@@ -109,8 +184,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "Who is Wang Xiaoming?",
+      "vi": "Vương Tiểu Minh là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "Wang Xiaoming has my classmate.",
+        "Wang Xiaoming is me classmate.",
+        "Wang Xiaoming are my classmate."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my",
+        "me",
+        "I",
+        "mine"
+      ]
     }
   },
   {
@@ -128,8 +218,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "Who is that boy?",
+      "vi": "Chàng trai kia là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "She is my older brother.",
+        "He is my older sister.",
+        "He has my older brother."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "brother",
+        "sister",
+        "mother",
+        "aunt"
+      ]
     }
   },
   {
@@ -147,8 +252,23 @@
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Who is that person?",
-      "vi": "Người đó là ai?"
+      "en-US": "Who is that girl?",
+      "vi": "Cô gái kia là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "She is my younger brother.",
+        "He is my younger sister.",
+        "She has my younger sister."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "sister",
+        "brother",
+        "father",
+        "uncle"
+      ]
     }
   }
 ]

@@ -17,11 +17,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "這位先生做什麼工作？",
+      "vi": "Vị tiên sinh này làm nghề gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Zhè wèi xiān shēng zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本先生是醫生。",
+        "這位先生有醫生。",
+        "位這先生是醫生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn xiān shēng shì yī shēng.",
+        "Zhè wèi xiān shēng yǒu yī shēng.",
+        "Wèi zhè xiān shēng shì yī shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "位",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -42,11 +64,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "那位太太做什麼工作？",
+      "vi": "Vị phu nhân kia làm nghề gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Nà wèi tài tai zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那本太太是老師。",
+        "那位太太有老師。",
+        "位那太太是老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà běn tài tai shì lǎo shī.",
+        "Nà wèi tài tai yǒu lǎo shī.",
+        "Wèi nà tài tai shì lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "位",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -67,11 +111,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "這個學生是誰？",
+      "vi": "Học sinh này là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Zhè ge xué shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本學生是小安。",
+        "這個學生有小安。",
+        "個這學生是小安。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn xué shēng shì xiǎo ān.",
+        "Zhè ge xué shēng yǒu xiǎo ān.",
+        "Ge zhè xué shēng shì xiǎo ān."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "個",
+        "本",
+        "張",
+        "件"
+      ]
     }
   },
   {
@@ -92,11 +158,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "這本書是誰的？",
+      "vi": "Quyển sách này là của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Zhè běn shū shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這張書是我的。",
+        "這本書是我。",
+        "這本書有我的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè zhāng shū shì wǒ de.",
+        "Zhè běn shū shì wǒ.",
+        "Zhè běn shū yǒu wǒ de."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "本",
+        "張",
+        "位",
+        "件"
+      ]
     }
   },
   {
@@ -117,11 +205,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "那張紙是誰的？",
+      "vi": "Tờ giấy kia là của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Nà zhāng zhǐ shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那本紙是老師的。",
+        "那張紙是的老師。",
+        "那張紙有老師的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà běn zhǐ shì lǎo shī de.",
+        "Nà zhāng zhǐ shì de lǎo shī.",
+        "Nà zhāng zhǐ yǒu lǎo shī de."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "張",
+        "本",
+        "位",
+        "件"
+      ]
     }
   },
   {
@@ -142,11 +252,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "這把刀是誰的？",
+      "vi": "Con dao này là của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Zhè bǎ dāo shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本刀是媽媽的。",
+        "這把刀是的媽媽。",
+        "這把刀有媽媽的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn dāo shì mā ma de.",
+        "Zhè bǎ dāo shì de mā ma.",
+        "Zhè bǎ dāo yǒu mā ma de."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "把",
+        "本",
+        "位",
+        "件"
+      ]
     }
   },
   {
@@ -167,11 +299,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "那張桌子是誰的？",
+      "vi": "Cái bàn kia là của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Nà zhāng zhuō zi shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那本桌子是小明的。",
+        "那張桌子是的小明。",
+        "那張桌子有小明的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà běn zhuō zi shì xiǎo míng de.",
+        "Nà zhāng zhuō zi shì de xiǎo míng.",
+        "Nà zhāng zhuō zi yǒu xiǎo míng de."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "張",
+        "本",
+        "位",
+        "件"
+      ]
     }
   },
   {
@@ -192,11 +346,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "這把椅子是誰的？",
+      "vi": "Cái ghế này là của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Zhè bǎ yǐ zi shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本椅子是妹妹的。",
+        "這把椅子是的妹妹。",
+        "這把椅子有妹妹的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn yǐ zi shì mèi mei de.",
+        "Zhè bǎ yǐ zi shì de mèi mei.",
+        "Zhè bǎ yǐ zi yǒu mèi mei de."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "把",
+        "本",
+        "位",
+        "件"
+      ]
     }
   },
   {
@@ -217,11 +393,33 @@
       "zh-Hant-TW": "S + 是 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "這件衣服是誰的？",
+      "vi": "Bộ quần áo này là của ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Zhè jiàn yī fú shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本衣服是哥哥的。",
+        "這件衣服是的哥哥。",
+        "這件衣服有哥哥的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn yī fú shì gē ge de.",
+        "Zhè jiàn yī fú shì de gē ge.",
+        "Zhè jiàn yī fú yǒu gē ge de."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "件",
+        "本",
+        "位",
+        "隻"
+      ]
     }
   },
   {
@@ -242,11 +440,33 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這是誰的？",
-      "vi": "Cái này là của ai?"
+      "zh-Hant-TW": "河內有幾條河？",
+      "vi": "Hà Nội có mấy con sông?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shì shéi de?"
+      "zh-Hant-TW": "Hé nèi yǒu jǐ tiáo hé?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "河內有七本河。",
+        "河內是七條河。",
+        "河內七條有河。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Hé nèi yǒu qī běn hé.",
+        "Hé nèi shì qī tiáo hé.",
+        "Hé nèi qī tiáo yǒu hé."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "條",
+        "本",
+        "張",
+        "位"
+      ]
     }
   }
 ]

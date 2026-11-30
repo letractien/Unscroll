@@ -98,6 +98,13 @@ class PhraseRepository(
         shown
     }
 
+    /** Sentences of [language] remembered at least once; the harder question forms open from a few of them on. */
+    suspend fun rememberedCount(language: String): Int {
+        val data = catalog()
+        // Rows of sentences that were removed from the content do not count.
+        return dao.getAll(language).count { it.reviewStage >= 1 && data.phrase(it.phraseId) != null }
+    }
+
     suspend fun progress(phraseId: String, language: String): PhraseProgress? = dao.get(phraseId, language)
 
     suspend fun rate(phraseId: String, language: String, remembered: Boolean): PhraseProgress? {

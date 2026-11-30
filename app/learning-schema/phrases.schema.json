@@ -80,6 +80,12 @@
         "leadInReading": {
           "description": "Optional: transcription of leadIn for languages with a readingSystem (for example pinyin).",
           "$ref": "#/$defs/textByLanguage"
+        },
+        "cloze": {
+          "description": "Optional: for a study language, the word of the sentence to blank out followed by three wrong words, none of which gives a possible answer.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/languageTag" },
+          "additionalProperties": { "type": "array", "minItems": 4, "items": { "type": "string", "minLength": 1 } }
         }
       }
     }

@@ -49,6 +49,8 @@ import com.oryvii.unscroll.data.learning.StudyLanguage
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 
+private const val DAILY_CHIPS_PER_ROW = 4
+
 /** How many new sentences a day, in each language. */
 @Composable
 internal fun DailyAmountContent(settings: LearningSettings, onSelect: (Int) -> Unit) {
@@ -71,14 +73,19 @@ internal fun DailyAmountContent(settings: LearningSettings, onSelect: (Int) -> U
             )
         }
         Spacer(Modifier.height(8.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            LearningSettings.DAILY_CHOICES.forEach { amount ->
-                SettingChip(
-                    label = amount.toString(),
-                    isSelected = settings.dailyNew == amount,
-                    onClick = { onSelect(amount) },
-                    modifier = Modifier.weight(1f)
-                )
+        // Two rows of four: eight chips in one row would be too narrow to tap.
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            LearningSettings.DAILY_CHOICES.chunked(DAILY_CHIPS_PER_ROW).forEach { amounts ->
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    amounts.forEach { amount ->
+                        SettingChip(
+                            label = amount.toString(),
+                            isSelected = settings.dailyNew == amount,
+                            onClick = { onSelect(amount) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
             }
         }
     }

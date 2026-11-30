@@ -149,30 +149,73 @@ class ExerciseEngineTest {
     }
 
     @Test
-    fun modeProgressesFromChooseToClozeAndListenByStage() {
-        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modeFor(0))
-        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modeFor(1))
-        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modeFor(2))
-        assertEquals(ExerciseMode.LISTEN, ExerciseEngine.modeFor(3))
-        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modeFor(4))
-        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modeFor(5))
+    fun theHarderFormsOpenOnlyForRememberedSentencesAfterTheUnlock() {
+        val chooseOnly = listOf(ExerciseMode.CHOOSE)
+        assertEquals(chooseOnly, ExerciseEngine.modesFor(3, 5, unlocked = false))
+        assertEquals(chooseOnly, ExerciseEngine.modesFor(0, 5, unlocked = true))
+        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modesFor(1, 0, unlocked = true).first())
+        assertEquals(ExerciseMode.MEANING, ExerciseEngine.modesFor(1, 1, unlocked = true).first())
+        val advanced = (0..4).map { ExerciseEngine.modesFor(3, it, unlocked = true).first() }
+        assertEquals(5, advanced.toSet().size)
+        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modesFor(3, 2, unlocked = true).last())
     }
 
     @Test
-    fun clozeAndMeaningOptionsBuildFourUniqueChoicesForBothLanguages() {
+    fun everyBuiltInSentenceHasABlankTilesAndMeaningChoices() {
         catalog.languages.forEach { language ->
             val track = catalog.phrases.filter { it.inTrackOf(language) }
-            val sample = track.first()
-            val cloze = ExerciseEngine.cloze(sample, track, language, Random(7))!!
-            assertTrue("blank missing in ${cloze.maskedSentence}", "____" in cloze.maskedSentence)
-            assertEquals(ExerciseEngine.OPTION_COUNT, cloze.options.size)
-            assertEquals(ExerciseEngine.OPTION_COUNT, cloze.options.map { it.lowercase() }.toSet().size)
-            assertTrue(cloze.answer in cloze.options)
+            track.forEach { p ->
+                val cloze = ExerciseEngine.cloze(p, language, Random(7))
+                assertTrue("${p.id} ${language.tag} has no blank question", cloze != null && "____" in cloze.maskedSentence)
+                assertEquals(p.id, ExerciseEngine.OPTION_COUNT, cloze!!.options.toSet().size)
+                assertTrue(p.id, cloze.answer in cloze.options)
 
-            val meanings = ExerciseEngine.meaningOptions(sample, track, Random(7))
-            assertEquals(ExerciseEngine.OPTION_COUNT, meanings.size)
-            assertEquals(ExerciseEngine.OPTION_COUNT, meanings.map { it.lowercase() }.toSet().size)
-            assertTrue(sample.meaning in meanings)
+                ExerciseEngine.arrange(p, language, Random(7))?.let { arrange ->
+                    assertEquals(p.id, ExerciseEngine.tileUnits(p.text(language)), listOf(arrange.start) + arrange.answer)
+                    val left = arrange.tiles.toMutableList()
+                    assertTrue(p.id, arrange.answer.all { left.remove(it) })
+                }
+
+                val meanings = ExerciseEngine.meaningOptions(p, track, Random(7))
+                assertEquals(p.id, ExerciseEngine.OPTION_COUNT, meanings.map { it.lowercase() }.toSet().size)
+                assertEquals(p.id, 1, meanings.count { it == p.meaning })
+            }
+        }
+    }
+
+    @Test
+    fun everyBuiltInSentenceHasItsOwnLeadInAndWrongOptions() {
+        catalog.languages.forEach { language ->
+            catalog.phrases.forEach { p ->
+                assertTrue("${p.id} ${language.tag} lead-in", !p.leadIn(language).isNullOrBlank())
+                assertEquals("${p.id} ${language.tag}", PhraseCatalog.DISTRACTOR_COUNT, p.distractors(language).size)
+            }
+        }
+    }
+
+    /** A shared lead-in is answered by every sentence that has it, which gives a question several right answers. */
+    @Test
+    fun noLeadInIsSharedAndNoWrongOptionIsAnotherSentenceOfTheCatalog() {
+        catalog.languages.forEach { language ->
+            val shared = catalog.phrases.groupBy { it.leadIn(language) }.values.filter { it.size > 1 }
+            // Two sentences may follow the same line only when neither offers the other as a wrong option.
+            shared.forEach { group ->
+                val texts = group.map { it.text(language) }.toSet()
+                group.forEach { p -> assertTrue("${p.id} ${language.tag}", p.distractors(language).none { it in texts }) }
+            }
+            catalog.categories.forEach { category ->
+                val lesson = catalog.phrases.filter { it.category == category }
+                assertTrue("${category.id} ${language.tag} has one lead-in for the lesson", lesson.map { it.leadIn(language) }.toSet().size > 1)
+            }
+        }
+    }
+
+    @Test
+    fun aTypedReadingNeedsNoToneMarksSpacesOrPunctuation() {
+        catalog.phrases.forEach { p ->
+            val bare = ExerciseEngine.typedReading(p.reading(han)!!)
+            assertTrue(p.id, bare.isNotEmpty() && bare.all { it in 'a'..'z' })
+            assertEquals(p.id, bare, ExerciseEngine.typedReading(bare.uppercase()))
         }
     }
 }

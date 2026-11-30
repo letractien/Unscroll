@@ -17,11 +17,33 @@
       "zh-Hant-TW": "N + 你好！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "同學們好！",
+      "vi": "Chào các em!"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Tóng xué men hǎo!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師，再見！",
+        "老師，謝謝你！",
+        "老師，對不起！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī, zài jiàn!",
+        "Lǎo shī, xiè xie nǐ!",
+        "Lǎo shī, duì bù qǐ!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "好",
+        "是",
+        "有",
+        "的"
+      ]
     }
   },
   {
@@ -42,11 +64,33 @@
       "zh-Hant-TW": "N + 你好！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "你好！我是新同學。",
+      "vi": "Xin chào! Mình là học sinh mới."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Nǐ hǎo! Wǒ shì xīn tóng xué."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "同學，再見！",
+        "同學，對不起！",
+        "同學，沒關係！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tóng xué, zài jiàn!",
+        "Tóng xué, duì bù qǐ!",
+        "Tóng xué, méi guān xì!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "好",
+        "是",
+        "個",
+        "嗎"
+      ]
     }
   },
   {
@@ -67,11 +111,33 @@
       "zh-Hant-TW": "N + 好！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "請歡迎新老師！",
+      "vi": "Hãy chào đón giáo viên mới!"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Qǐng huān yíng xīn lǎo shī!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大家，再見！",
+        "大家，對不起！",
+        "大家，你好們！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Dà jiā, zài jiàn!",
+        "Dà jiā, duì bù qǐ!",
+        "Dà jiā, nǐ hǎo men!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "們",
+        "的",
+        "是",
+        "嗎"
+      ]
     }
   },
   {
@@ -92,11 +158,33 @@
       "zh-Hant-TW": "N + 謝謝 + N！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "這本書給你。",
+      "vi": "Quyển sách này tặng em."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Zhè běn shū gěi nǐ."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師，對不起！",
+        "老師，沒關係！",
+        "老師，不客氣！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī, duì bù qǐ!",
+        "Lǎo shī, méi guān xì!",
+        "Lǎo shī, bú kè qì!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "謝謝",
+        "再見",
+        "很好",
+        "什麼"
+      ]
     }
   },
   {
@@ -117,11 +205,33 @@
       "zh-Hant-TW": "N + 不客氣！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "謝謝你幫我！",
+      "vi": "Cảm ơn bạn đã giúp mình!"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Xiè xie nǐ bāng wǒ!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "同學，對不起！",
+        "同學，再見！",
+        "同學，你好！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tóng xué, duì bù qǐ!",
+        "Tóng xué, zài jiàn!",
+        "Tóng xué, nǐ hǎo!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "客氣",
+        "高興",
+        "喜歡",
+        "可以"
+      ]
     }
   },
   {
@@ -142,11 +252,33 @@
       "zh-Hant-TW": "N + 對不起！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "你今天遲到了。",
+      "vi": "Hôm nay em đến muộn."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Nǐ jīn tiān chí dào le."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師，謝謝你！",
+        "老師，不客氣！",
+        "老師，沒關係！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī, xiè xie nǐ!",
+        "Lǎo shī, bú kè qì!",
+        "Lǎo shī, méi guān xì!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "對不起",
+        "不客氣",
+        "沒關係",
+        "謝謝你"
+      ]
     }
   },
   {
@@ -167,11 +299,33 @@
       "zh-Hant-TW": "N + 沒關係！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "對不起，我來晚了。",
+      "vi": "Xin lỗi, mình đến muộn."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Duì bù qǐ, wǒ lái wǎn le."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "同學，不客氣！",
+        "同學，謝謝你！",
+        "同學，對不起！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tóng xué, bú kè qì!",
+        "Tóng xué, xiè xie nǐ!",
+        "Tóng xué, duì bù qǐ!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "關係",
+        "客氣",
+        "高興",
+        "名字"
+      ]
     }
   },
   {
@@ -192,11 +346,33 @@
       "zh-Hant-TW": "N + 再見！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好！",
-      "vi": "Xin chào!"
+      "zh-Hant-TW": "今天的課上完了。",
+      "vi": "Bài học hôm nay xong rồi."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo!"
+      "zh-Hant-TW": "Jīn tiān de kè shàng wán le."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師，你好！",
+        "老師，對不起！",
+        "老師，不客氣！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī, nǐ hǎo!",
+        "Lǎo shī, duì bù qǐ!",
+        "Lǎo shī, bú kè qì!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "再見",
+        "你好",
+        "客氣",
+        "沒有"
+      ]
     }
   }
 ]
