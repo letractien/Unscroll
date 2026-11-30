@@ -65,7 +65,7 @@ import com.oryvii.unscroll.util.PermissionManager
 import kotlinx.coroutines.launch
 
 /** Unhurried, eased slides: smoothness matters more here than speed. */
-private const val NAV_ANIMATION_DURATION_MS = 300
+private const val NAV_ANIMATION_DURATION_MS = 350
 
 /** How far the screen underneath moves while another one slides over it (parallax), as a fraction of the width. */
 private const val UNDERLAY_SHIFT_FRACTION = 4

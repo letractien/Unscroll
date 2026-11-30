@@ -149,7 +149,7 @@ object LimitConfigConstants {
     const val SCALE_SWITCH = 0.9f
     const val SCALE_PRESSED = 0.95f
     
-    const val ANIM_DURATION_TWEEN = 300
+    const val ANIM_DURATION_TWEEN = 350
     const val MS_PER_SECOND = 1000L
     
     // Logic Configuration

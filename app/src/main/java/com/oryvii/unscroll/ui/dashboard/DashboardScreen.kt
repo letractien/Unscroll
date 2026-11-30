@@ -106,8 +106,8 @@ fun DashboardScreen(
                 contentPadding = PaddingValues(LimitConfigConstants.PADDING_NORMAL.dp),
                 verticalArrangement = Arrangement.spacedBy(LimitConfigConstants.PADDING_MEDIUM.dp)
             ) {
-                item { MonitorPermissionWarning() }
-                item {
+                item(key = "permission_warning", contentType = "permission_warning") { MonitorPermissionWarning() }
+                item(key = "reward_card", contentType = "nav_card") {
                     Card(
                         onClick = onRewardClick,
                         modifier = Modifier.fillMaxWidth(),
@@ -148,7 +148,7 @@ fun DashboardScreen(
                         }
                     }
                 }
-                item {
+                item(key = "learning_card", contentType = "nav_card") {
                     Card(
                         onClick = onLearningClick,
                         modifier = Modifier.fillMaxWidth(),
@@ -191,16 +191,16 @@ fun DashboardScreen(
                 }
                 if (!uiState.isLoading && uiState.recentApps.isEmpty()) {
                     // No app has a limit yet: one clear next step instead of two empty cards.
-                    item { EmptyDashboard(onAddAppClick = onAddAppClick) }
+                    item(key = "empty_dashboard", contentType = "empty_state") { EmptyDashboard(onAddAppClick = onAddAppClick) }
                 } else {
-                    item {
+                    item(key = "current_period", contentType = "current_period") {
                         DashboardCurrentPeriodCard(
                             usageState = usageState,
                             allEnabledApps = uiState.limitedApps,
                             onAppSelect = { viewModel.selectApp(it) }
                         )
                     }
-                    item {
+                    item(key = "recent_apps", contentType = "recent_apps") {
                         RecentAppsSection(
                             recentApps = uiState.recentApps,
                             onAppClick = onAppClick,
@@ -211,7 +211,7 @@ fun DashboardScreen(
                     }
                 }
 
-                item {
+                item(key = "bottom_spacer", contentType = "spacer") {
                     Spacer(modifier = Modifier.height(LimitConfigConstants.PADDING_BOTTOM_SPACER.dp))
                 }
             }

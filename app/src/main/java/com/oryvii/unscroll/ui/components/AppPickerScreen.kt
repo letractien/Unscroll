@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.oryvii.unscroll.data.InstalledApp
 
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.oryvii.unscroll.R
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -78,12 +79,38 @@ fun AppPickerScreen(
             )
         },
         bottomBar = {
-            if (onDone != null) Surface(shadowElevation = 4.dp) {
-                Button(onClick = onDone, modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-                    Text(stringResource(R.string.done_with_count, selectedPackages.size))
+            if (onDone != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = dimensionResource(R.dimen.spacing_normal))
+                        .padding(
+                            top = dimensionResource(R.dimen.spacing_small),
+                            bottom = dimensionResource(R.dimen.spacing_normal)
+                        )
+                ) {
+                    Button(
+                        onClick = onDone,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(dimensionResource(R.dimen.button_height_large)),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+                    ) {
+                        Text(
+                            text = stringResource(R.string.done_with_count, selectedPackages.size),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
-        }
+        },
+        containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             OutlinedTextField(
@@ -109,14 +136,14 @@ fun AppPickerScreen(
             if (isLoading) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(strokeWidth = 3.dp)
             } else LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 32.dp)) {
-                item("header") { header() }
-                if (grouped.isEmpty()) item("empty") {
+                item(key = "header", contentType = "header") { header() }
+                if (grouped.isEmpty()) item(key = "empty", contentType = "empty") {
                     Text(stringResource(R.string.no_matching_apps), modifier = Modifier.fillMaxWidth().padding(32.dp),
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 grouped.forEach { (letter, group) ->
-                    stickyHeader(key = "letter:$letter") {
+                    stickyHeader(key = "letter:$letter", contentType = "sticky_letter") {
                         Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
                             .padding(horizontal = 24.dp, vertical = 12.dp)) {
                             Text(letter, style = MaterialTheme.typography.titleSmall,
@@ -160,6 +187,8 @@ private fun AppPickerRow(
     
     val selectedColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
     val unselectedColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+    val cardCornerRadius = dimensionResource(R.dimen.corner_radius_large)
+    val iconCornerRadius = dimensionResource(R.dimen.corner_radius_small)
 
     Box(
         modifier = Modifier
@@ -170,14 +199,14 @@ private fun AppPickerRow(
                 val scale = scaleState.value
                 scaleX = scale
                 scaleY = scale
-                shape = RoundedCornerShape(22.dp)
+                shape = RoundedCornerShape(cardCornerRadius)
                 clip = true
             }
             .drawBehind {
                 // Optimization: Draw background directly to canvas, faster than .background() 
                 drawRoundRect(
                     color = if (isSelected) selectedColor else unselectedColor,
-                    cornerRadius = CornerRadius(22.dp.toPx())
+                    cornerRadius = CornerRadius(cardCornerRadius.toPx())
                 )
             }
             .clickable(
@@ -197,7 +226,7 @@ private fun AppPickerRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(iconCornerRadius))
             )
 
             Spacer(modifier = Modifier.width(16.dp))
