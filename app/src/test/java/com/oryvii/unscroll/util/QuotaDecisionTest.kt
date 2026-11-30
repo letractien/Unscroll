@@ -145,4 +145,47 @@ class QuotaDecisionTest {
         val l = limit(periods = listOf(morning(600)))
         assertEquals(160, QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 0, 500, 60).minRemainingSeconds)
     }
+
+    @Test
+    fun `bonus time earned by answering extends the daily limit by exactly that much`() {
+        val l = limit(daily = 300_000)
+        assertEquals(
+            LimitConfigConstants.REASON_DAILY_LIMIT_REACHED,
+            QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 300, 0, 0).blockReason
+        )
+        val withBonus = { used: Int -> QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, used, 0, 0, bonusSeconds = 30) }
+        assertNull(withBonus(329).blockReason)
+        assertEquals(1, withBonus(329).minRemainingSeconds)
+        assertEquals(LimitConfigConstants.REASON_DAILY_LIMIT_REACHED, withBonus(330).blockReason)
+    }
+
+    @Test
+    fun `bonus time extends the period quota like carry-over`() {
+        val l = limit(periods = listOf(morning(600)))
+        assertEquals(
+            LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED,
+            QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 0, 600, 0).blockReason
+        )
+        assertNull(QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 0, 639, 0, bonusSeconds = 40).blockReason)
+        assertEquals(
+            LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED,
+            QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 0, 640, 0, bonusSeconds = 40).blockReason
+        )
+        // Carry-over and bonus add up.
+        assertNull(QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 0, 699, 60, bonusSeconds = 40).blockReason)
+    }
+
+    @Test
+    fun `bonus time never creates a daily limit and never lifts a restricted session`() {
+        // A limit with no daily ceiling stays without one.
+        assertEquals(
+            Int.MAX_VALUE,
+            QuotaPolicy.decide(limit(), TimePeriod.MORNING, Calendar.MONDAY, nineAm, 5, 5, 0, bonusSeconds = 600).minRemainingSeconds
+        )
+        val l = limit(daily = 60_000, sessions = listOf(Session(8 * 60, 10 * 60)))
+        assertEquals(
+            LimitConfigConstants.REASON_RESTRICTED_SESSION,
+            QuotaPolicy.decide(l, TimePeriod.MORNING, Calendar.MONDAY, nineAm, 0, 0, 0, bonusSeconds = 3_600).blockReason
+        )
+    }
 }

@@ -44,7 +44,11 @@ object QuotaPolicy {
         )
     }
 
-    /** Whether the app must be blocked now, and how close it is to that. Pure: all time inputs are arguments. */
+    /**
+     * Whether the app must be blocked now, and how close it is to that. Pure: all time inputs are arguments.
+     * [bonusSeconds] is time the learner earned today by answering questions: it adds to the daily limit (when
+     * there is one) and to the period quota, and never lifts a restricted session.
+     */
     fun decide(
         limit: AppLimit,
         currentPeriod: TimePeriod,
@@ -52,10 +56,13 @@ object QuotaPolicy {
         secondOfDay: Int,
         totalTodaySeconds: Int,
         usageInPeriodSeconds: Int,
-        carryOverSeconds: Int
+        carryOverSeconds: Int,
+        bonusSeconds: Int = 0
     ): QuotaDecision {
         val rules = dayRules(limit, currentPeriod, dayOfWeek, secondOfDay)
-        val dailyLimitSeconds = (limit.dailyLimitDuration / 1000).toInt()
+        val baseDailySeconds = (limit.dailyLimitDuration / 1000).toInt()
+        val dailyLimitSeconds = if (baseDailySeconds > 0) baseDailySeconds + bonusSeconds else baseDailySeconds
+        val periodExtraSeconds = carryOverSeconds + bonusSeconds
         val periodLimit = limit.timePeriodLimits.find { it.period == currentPeriod }
 
         var blockReason: String? = null
@@ -72,11 +79,11 @@ object QuotaPolicy {
         if (rules.periodDayEnabled && limit.distributionMode != LimitDistributionMode.FULL_DAY &&
             periodLimit != null && periodLimit.enabled
         ) {
-            val remainingPeriod = periodRemaining(periodLimit.limitSeconds, carryOverSeconds, usageInPeriodSeconds)
-            val quota = periodLimit.limitSeconds + carryOverSeconds
+            val remainingPeriod = periodRemaining(periodLimit.limitSeconds, periodExtraSeconds, usageInPeriodSeconds)
+            val quota = periodLimit.limitSeconds + periodExtraSeconds
             if (remainingPeriod < minRemaining) progress = if (quota > 0) usageInPeriodSeconds.toFloat() / quota else 1f
             minRemaining = minOf(minRemaining, remainingPeriod)
-            if (usageInPeriodSeconds >= periodLimit.limitSeconds + carryOverSeconds) {
+            if (usageInPeriodSeconds >= quota) {
                 blockReason = LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED
             }
         }
