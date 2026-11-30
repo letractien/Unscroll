@@ -8,13 +8,13 @@
     <dimen name="spacing_large">24dp</dimen>
     
     <!-- Corner Radius -->
-    <dimen name="corner_radius_small">8dp</dimen>
-    <dimen name="corner_radius_medium">12dp</dimen>
-    <dimen name="corner_radius_large">16dp</dimen>
+    <dimen name="corner_radius_small">10dp</dimen>
+    <dimen name="corner_radius_medium">14dp</dimen>
+    <dimen name="corner_radius_large">20dp</dimen>
     
     <!-- Card Elevation -->
-    <dimen name="card_elevation_low">1dp</dimen>
-    <dimen name="card_elevation_medium">2dp</dimen>
+    <dimen name="card_elevation_low">0dp</dimen>
+    <dimen name="card_elevation_medium">0dp</dimen>
     
     <!-- Icon Size -->
     <dimen name="icon_size_small">20dp</dimen>

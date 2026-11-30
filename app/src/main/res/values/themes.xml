@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Unscroll" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Unscroll" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Same as the Compose background, so the window shows no other colour before the first frame. -->
+        <item name="android:windowBackground">#F7FAF8</item>
+    </style>
 </resources>
