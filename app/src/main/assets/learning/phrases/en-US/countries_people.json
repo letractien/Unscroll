@@ -1,0 +1,154 @@
+[
+  {
+    "id": "country_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am from Vietnam.",
+      "vi": "Tôi là người Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy trả lời bằng quốc tịch thật của bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He is from China.",
+      "vi": "Anh ấy là người Trung Quốc."
+    },
+    "note": {
+      "vi": "Hãy đổi người và quốc gia để tạo một câu mới."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "She is from Taiwan.",
+      "vi": "Cô ấy là người Đài Loan."
+    },
+    "note": {
+      "vi": "Hãy hỏi lại câu này dưới dạng câu hỏi có 嗎."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "David is from America.",
+      "vi": "David là người Mỹ."
+    },
+    "note": {
+      "vi": "Hãy đổi David thành một tên khác trong bài."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Mary is from Britain.",
+      "vi": "Mary là người Anh."
+    },
+    "note": {
+      "vi": "Hãy phủ định trước, rồi nói lại câu đúng."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Which country is Ruan Wenri from?",
+      "vi": "Nguyễn Văn Nhật là người nước nào?"
+    },
+    "note": {
+      "vi": "Hãy thay tên bằng một người bạn và hỏi lại."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Teacher Wang is also Vietnamese.",
+      "vi": "Thầy/cô Vương cũng là người Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy dùng 也 để thêm một người cùng quốc tịch."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  },
+  {
+    "id": "country_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "They are all from China.",
+      "vi": "Họ đều là người Trung Quốc."
+    },
+    "note": {
+      "vi": "Hãy dùng 都 để nói về một nhóm khác."
+    },
+    "grammar": {
+      "en-US": "S + be + Place."
+    },
+    "leadIn": {
+      "en-US": "Which country are you from?",
+      "vi": "Bạn là người nước nào?"
+    }
+  }
+]

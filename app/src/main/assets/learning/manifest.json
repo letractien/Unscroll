@@ -5,107 +5,118 @@
     {
       "tag": "en-US",
       "name": "English",
-      "speech": "en-US"
+      "speech": "en-US",
+      "levels": [
+        "A1"
+      ]
     },
     {
       "tag": "zh-Hant-TW",
       "name": "繁體中文",
       "speech": "zh-TW",
-      "readingSystem": "pinyin"
+      "readingSystem": "pinyin",
+      "levels": [
+        "A1"
+      ],
+      "simplestFirst": true,
+      "startWith": [
+        "rapid_responses",
+        "people_identity",
+        "countries_people",
+        "things_questions",
+        "counting_objects",
+        "dates_phones",
+        "measure_words",
+        "have_animals"
+      ]
     }
   ],
   "pools": [
     {
-      "id": "common",
-      "weight": 60
+      "id": "reflex",
+      "weight": 40
     },
     {
-      "id": "responses",
-      "weight": 20
-    },
-    {
-      "id": "connecting",
-      "weight": 15
-    },
-    {
-      "id": "advanced",
-      "weight": 5
-    }
-  ],
-  "levelPools": {
-    "C1": "advanced"
-  },
-  "categories": [
-    {
-      "id": "daily_conversation",
-      "idPrefix": "daily",
-      "pool": "common",
-      "title": {
-        "en": "Daily Conversation",
-        "vi": "Giao tiếp hằng ngày"
-      }
-    },
-    {
-      "id": "responses",
-      "idPrefix": "resp",
-      "pool": "responses",
-      "title": {
-        "en": "Responses & Reactions",
-        "vi": "Phản hồi nhanh"
-      }
-    },
-    {
-      "id": "agreement",
-      "idPrefix": "agree",
-      "pool": "common",
-      "title": {
-        "en": "Agreement & Disagreement",
-        "vi": "Đồng ý & phản đối"
-      }
+      "id": "application",
+      "weight": 40
     },
     {
       "id": "thinking",
-      "idPrefix": "think",
-      "pool": "common",
+      "weight": 20
+    }
+  ],
+  "levelPools": {},
+  "categories": [
+    {
+      "id": "rapid_responses",
+      "idPrefix": "react",
+      "pool": "reflex",
       "title": {
-        "en": "Thinking & Clarifying",
-        "vi": "Suy nghĩ & làm rõ"
+        "en": "Quick responses",
+        "vi": "Phản xạ tức thì"
       }
     },
     {
-      "id": "connecting_ideas",
-      "idPrefix": "conn",
-      "pool": "connecting",
+      "id": "people_identity",
+      "idPrefix": "person",
+      "pool": "reflex",
       "title": {
-        "en": "Connecting Ideas",
-        "vi": "Kết nối ý"
+        "en": "People and identity",
+        "vi": "Người và thân phận"
       }
     },
     {
-      "id": "opinions",
-      "idPrefix": "op",
-      "pool": "common",
+      "id": "countries_people",
+      "idPrefix": "country",
+      "pool": "reflex",
       "title": {
-        "en": "Expressing Opinions",
-        "vi": "Nêu quan điểm"
+        "en": "Countries and people",
+        "vi": "Quốc gia và con người"
       }
     },
     {
-      "id": "academic_workplace",
-      "idPrefix": "work",
-      "pool": "common",
+      "id": "things_questions",
+      "idPrefix": "thing",
+      "pool": "reflex",
       "title": {
-        "en": "Academic & Workplace",
-        "vi": "Học tập & công việc"
+        "en": "Things and questions",
+        "vi": "Đồ vật và câu hỏi"
       }
     },
     {
-      "id": "technical",
-      "idPrefix": "tech",
-      "pool": "advanced",
+      "id": "counting_objects",
+      "idPrefix": "count",
+      "pool": "application",
       "title": {
-        "en": "Technical",
-        "vi": "Kỹ thuật & công nghệ"
+        "en": "Counting objects",
+        "vi": "Đếm đồ vật"
+      }
+    },
+    {
+      "id": "dates_phones",
+      "idPrefix": "date",
+      "pool": "application",
+      "title": {
+        "en": "Dates and phone numbers",
+        "vi": "Ngày và điện thoại"
+      }
+    },
+    {
+      "id": "measure_words",
+      "idPrefix": "measure",
+      "pool": "application",
+      "title": {
+        "en": "Measure words",
+        "vi": "Lượng từ trong đời sống"
+      }
+    },
+    {
+      "id": "have_animals",
+      "idPrefix": "have",
+      "pool": "thinking",
+      "title": {
+        "en": "Have and do not have",
+        "vi": "Có và không có"
       }
     }
   ]

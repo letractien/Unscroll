@@ -1,0 +1,252 @@
+[
+  {
+    "id": "measure_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這位先生是醫生。",
+      "vi": "Vị tiên sinh này là bác sĩ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè wèi xiān shēng shì yī shēng."
+    },
+    "note": {
+      "vi": "Hãy thay bác sĩ bằng một nghề khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那位太太是老師。",
+      "vi": "Vị phu nhân kia là giáo viên."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà wèi tài tai shì lǎo shī."
+    },
+    "note": {
+      "vi": "Hãy đổi 那 thành 這 và nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這個學生是小安。",
+      "vi": "Học sinh này là Tiểu An."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè ge xué shēng shì xiǎo ān."
+    },
+    "note": {
+      "vi": "Hãy dùng tên một người thật thay cho Tiểu An."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這本書是我的。",
+      "vi": "Quyển sách này là của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè běn shū shì wǒ de."
+    },
+    "note": {
+      "vi": "Hãy chỉ vào một đồ vật của bạn và nói câu tương ứng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那張紙是老師的。",
+      "vi": "Tờ giấy kia là của giáo viên."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà zhāng zhǐ shì lǎo shī de."
+    },
+    "note": {
+      "vi": "Hãy đổi giấy thành một đồ vật phẳng khác trong bài."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這把刀是媽媽的。",
+      "vi": "Con dao này là của mẹ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè bǎ dāo shì mā ma de."
+    },
+    "note": {
+      "vi": "Hãy thay chủ sở hữu và giữ đúng lượng từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那張桌子是小明的。",
+      "vi": "Cái bàn kia là của Tiểu Minh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà zhāng zhuō zi shì xiǎo míng de."
+    },
+    "note": {
+      "vi": "Hãy đổi bàn thành giấy và nói lại với 張."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這把椅子是妹妹的。",
+      "vi": "Cái ghế này là của em gái."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè bǎ yǐ zi shì mèi mei de."
+    },
+    "note": {
+      "vi": "Hãy đổi em gái thành một người thân khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這件衣服是哥哥的。",
+      "vi": "Bộ quần áo này là của anh trai."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú shì gē ge de."
+    },
+    "note": {
+      "vi": "Hãy nói về một bộ quần áo thật của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  },
+  {
+    "id": "measure_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "河內有七條河。",
+      "vi": "Hà Nội có bảy con sông."
+    },
+    "reading": {
+      "zh-Hant-TW": "Hé nèi yǒu qī tiáo hé."
+    },
+    "note": {
+      "vi": "Hãy thay địa điểm và số lượng để tạo một câu mới."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是誰的？",
+      "vi": "Cái này là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shéi de?"
+    }
+  }
+]

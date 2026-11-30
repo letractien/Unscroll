@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 12+. Same scope as backup_rules.xml: the user's limits, earned-time rule and language
-     learning progress and settings. -->
+     learning progress, settings and own sentences. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="database" path="." />
         <include domain="sharedpref" path="earned_time.xml" />
         <include domain="sharedpref" path="learning.xml" />
+        <include domain="file" path="learning_custom_phrases.json" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
         <include domain="sharedpref" path="earned_time.xml" />
         <include domain="sharedpref" path="learning.xml" />
+        <include domain="file" path="learning_custom_phrases.json" />
     </device-transfer>
 </data-extraction-rules>

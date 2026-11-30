@@ -31,8 +31,9 @@ class PhraseCatalogTest {
         text: String = """{"aa-AA": "first", "bb-BB": "second", "cc": "third"}""",
         reading: String = """{"bb-BB": "reading"}""",
         note: String = """{"cc": "note"}""",
+        grammar: String = """{"aa-AA": "hint one", "bb-BB": "hint two"}""",
         extra: String = ""
-    ) = """{"id": "$id", "level": "$level", "frequency": $frequency, "text": $text, "reading": $reading, "note": $note$extra}"""
+    ) = """{"id": "$id", "level": "$level", "frequency": $frequency, "text": $text, "reading": $reading, "note": $note, "grammar": $grammar$extra}"""
 
     private fun parse(
         manifest: String = manifest(),
@@ -75,6 +76,8 @@ class PhraseCatalogTest {
         assertEquals("second", phrase.text(second))
         assertEquals("third", phrase.meaning)
         assertEquals("note", phrase.note)
+        assertEquals("hint one", phrase.grammar(first))
+        assertEquals("hint two", phrase.grammar(second))
         assertNull(phrase.reading(first))
         assertEquals("reading", phrase.reading(second))
         assertEquals(false, first.hasReading)
@@ -121,6 +124,9 @@ class PhraseCatalogTest {
     fun theNoteIsInTheMeaningLanguageOnly() {
         assertRejected("note") { parse(alpha = "[${phrase(note = """{"aa-AA": "wrong language"}""")}]") }
         assertRejected("note") { parse(alpha = "[${phrase(note = "{}")}]") }
+        assertRejected("grammar") { parse(alpha = "[${phrase(grammar = "{}")}]") }
+        assertRejected("grammar") { parse(alpha = "[${phrase(grammar = """{"aa-AA": "only one"}""")}]") }
+        assertRejected("grammar") { parse(alpha = "[${phrase(grammar = """{"aa-AA": "a", "bb-BB": "b", "cc": "meaning language"}""")}]") }
     }
 
     @Test
@@ -209,6 +215,18 @@ class PhraseCatalogTest {
         assertEquals(2, parse(alpha = "[${phrase()}]\n  \n").phrases.size) // trailing whitespace is fine
     }
 
+    @Test
+    fun aSentenceCanHaveItsOwnLevelInOneLanguage() {
+        val catalog = parse(alpha = "[${phrase(extra = """, "levels": {"bb-BB": "B2"}""")}]")
+        val (first, second) = catalog.languages
+        val phrase = catalog.phrases.first()
+        assertEquals(Level.A2, phrase.level)
+        assertEquals(Level.A2, phrase.level(first))
+        assertEquals(Level.B2, phrase.level(second))
+        assertRejected("not a study language") { parse(alpha = "[${phrase(extra = """, "levels": {"cc": "B2"}""")}]") }
+        assertRejected("unknown level") { parse(alpha = "[${phrase(extra = """, "levels": {"bb-BB": "Z9"}""")}]") }
+    }
+
     private companion object {
         const val LANGUAGES =
             """[{"tag": "aa-AA", "name": "First", "speech": "aa-AA"}, """ +
@@ -217,5 +235,54 @@ class PhraseCatalogTest {
         const val CATEGORIES =
             """[{"id": "alpha", "idPrefix": "alpha", "pool": "common", "title": {"en": "Alpha", "xx": "Alpha xx"}}, """ +
                 """{"id": "beta", "idPrefix": "beta", "pool": "common", "title": {"en": "Beta"}}]"""
+    }
+
+    @Test
+    fun aLanguageTrackIsReadFromItsLevels() {
+        val tracked = LANGUAGES.replace(
+            """"speech": "aa-AA"}""", """"speech": "aa-AA", "levels": ["B1", "B2"]}"""
+        )
+        val catalog = parse(manifest = manifest(languages = tracked))
+        val (first, second) = catalog.languages
+        assertEquals(listOf(Level.B1, Level.B2), first.levels)
+        assertTrue(first.allows(Level.B1))
+        assertTrue(!first.allows(Level.A1))
+        assertTrue(second.levels.isEmpty() && second.allows(Level.A1))
+        assertTrue(!first.simplestFirst && !second.simplestFirst)
+        val ordered = parse(manifest = manifest(languages = tracked.replace(""""levels": ["B1", "B2"]""", """"levels": ["A1"], "simplestFirst": true""")))
+        assertTrue(ordered.languages[0].simplestFirst)
+        assertRejected("level") { parse(manifest = manifest(languages = tracked.replace("B2", "Z9"))) }
+        assertRejected("twice") { parse(manifest = manifest(languages = tracked.replace("B2", "B1"))) }
+        assertRejected("empty") { parse(manifest = manifest(languages = tracked.replace(""""B1", "B2"""", ""))) }
+    }
+
+    @Test
+    fun theFirstLessonsOfALanguageAreReadFromTheManifestAndMustNameRealCategories() {
+        val withLessons = LANGUAGES.replace(""""speech": "aa-AA"}""", """"speech": "aa-AA", "startWith": ["beta", "alpha"]}""")
+        val catalog = parse(manifest = manifest(languages = withLessons))
+        assertEquals(listOf("beta", "alpha"), catalog.languages[0].startWith)
+        assertTrue(catalog.languages[1].startWith.isEmpty())
+        assertRejected("unknown category") { parse(manifest = manifest(languages = withLessons.replace("\"alpha\"]", "\"nope\"]"))) }
+        assertRejected("repeated") { parse(manifest = manifest(languages = withLessons.replace("\"alpha\"]", "\"beta\"]"))) }
+    }
+
+    @Test
+    fun distractorsAreReadAndCheckedPerLanguage() {
+        val good = """, "distractors": {"aa-AA": ["a one", "a two", "a three"], "bb-BB": ["b one", "b two", "b three"]}, """ +
+            """"distractorReadings": {"bb-BB": ["r one", "r two", "r three"]}"""
+        val phrase = parse(alpha = "[${phrase(extra = good)}]").phrase("alpha_001")!!
+        val (first, second) = parse().languages
+        assertEquals(listOf("a one", "a two", "a three"), phrase.distractors(first))
+        assertEquals(listOf("r one", "r two", "r three"), phrase.distractorReadings(second))
+        // A sentence without them (every custom sentence) has none.
+        assertTrue(parse().phrase("alpha_001")!!.distractors(first).isEmpty())
+        fun rejected(fragment: String, extra: String) = assertRejected(fragment) { parse(alpha = "[${phrase(extra = extra)}]") }
+        rejected("exactly 3", """, "distractors": {"aa-AA": ["a", "b"]}""")
+        rejected("repeated or correct", """, "distractors": {"aa-AA": ["a", "a", "b"]}""")
+        rejected("repeated or correct", """, "distractors": {"aa-AA": ["first", "b", "c"]}""")
+        rejected("not a study language", """, "distractors": {"zz-ZZ": ["a", "b", "c"]}""")
+        // A language with a reading system needs the readings of its distractors, and only that language.
+        rejected("distractorReadings", """, "distractors": {"bb-BB": ["a", "b", "c"]}""")
+        rejected("distractorReadings", """, "distractors": {"aa-AA": ["a", "b", "c"]}, "distractorReadings": {"bb-BB": ["x", "y", "z"]}""")
     }
 }

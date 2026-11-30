@@ -55,7 +55,7 @@ class NoVocabularyInCodeTest {
             catalog.languages.flatMap { listOfNotNull(phrase.text(it), phrase.reading(it)) } + phrase.meaning + phrase.note
         } + catalog.categories.flatMap { category -> titleLanguages.map { category.title(it) } }
         val significant = needles.filter { it.length >= MIN_NEEDLE_LENGTH }.toSet()
-        assertTrue("suspiciously few texts to look for: ${significant.size}", significant.size > 500)
+        assertTrue("suspiciously few texts to look for: ${significant.size}", significant.size > 250)
 
         val hits = (kotlinFiles + resourceFiles).flatMap { file ->
             val text = decodeUnicodeEscapes(file.readText(Charsets.UTF_8))

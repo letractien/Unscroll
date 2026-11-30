@@ -1,0 +1,252 @@
+[
+  {
+    "id": "date_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "今天是五月二日。",
+      "vi": "Hôm nay là ngày 2 tháng 5."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān shì wǔ yuè èr rì."
+    },
+    "note": {
+      "vi": "Hãy thay bằng ngày hôm nay và nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我的生日是六月八日。",
+      "vi": "Sinh nhật tôi là ngày 8 tháng 6."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ de shēng rì shì liù yuè bā rì."
+    },
+    "note": {
+      "vi": "Hãy nói ngày sinh thật của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "媽媽的生日是七月九日。",
+      "vi": "Sinh nhật mẹ là ngày 9 tháng 7."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mā ma de shēng rì shì qī yuè jiǔ rì."
+    },
+    "note": {
+      "vi": "Hãy thay bằng ngày sinh của một người thân."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "妹妹的生日是十月十日。",
+      "vi": "Sinh nhật em gái là ngày 10 tháng 10."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mèi mei de shēng rì shì shí yuè shí rì."
+    },
+    "note": {
+      "vi": "Hãy đổi người và ngày tháng để tạo câu thật."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你的生日是幾月幾日？",
+      "vi": "Sinh nhật bạn là ngày mấy tháng mấy?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ de shēng rì shì jǐ yuè jǐ rì?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người thật rồi nghe câu trả lời."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他的電話號碼是多少？",
+      "vi": "Số điện thoại của anh ấy là bao nhiêu?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā de diàn huà hào mǎ shì duō shǎo?"
+    },
+    "note": {
+      "vi": "Hãy đổi anh ấy thành bạn và hỏi lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我的電話號碼是零九一二三四五六七八。",
+      "vi": "Số điện thoại của tôi là 0912345678."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ de diàn huà hào mǎ shì líng jiǔ yī èr sān sì wǔ liù qī bā."
+    },
+    "note": {
+      "vi": "Hãy đọc chậm số của bạn, mỗi chữ số một âm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這個號碼是三一五。",
+      "vi": "Số này là 315."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè ge hào mǎ shì sān yī wǔ."
+    },
+    "note": {
+      "vi": "Hãy tự nghĩ một số có ba chữ số rồi đọc từng số."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一年有三百六十五天。",
+      "vi": "Một năm có 365 ngày."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yì nián yǒu sān bǎi liù shí wǔ tiān."
+    },
+    "note": {
+      "vi": "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  },
+  {
+    "id": "date_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "二零二六年有三百六十五天。",
+      "vi": "Năm 2026 có 365 ngày."
+    },
+    "reading": {
+      "zh-Hant-TW": "Èr líng èr liù nián yǒu sān bǎi liù shí wǔ tiān."
+    },
+    "note": {
+      "vi": "Hãy đổi năm bằng năm hiện tại và đọc từng chữ số."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾日？",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ rì?"
+    }
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "person_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我是學生。",
+      "vi": "Tôi là học sinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ shì xué shēng."
+    },
+    "note": {
+      "vi": "Hãy thay học sinh bằng nghề hoặc vai trò thật của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你是老師嗎？",
+      "vi": "Bạn là giáo viên phải không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ shì lǎo shī ma?"
+    },
+    "note": {
+      "vi": "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他不是醫生。",
+      "vi": "Anh ấy không phải bác sĩ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā bú shì yī shēng."
+    },
+    "note": {
+      "vi": "Hãy đổi anh ấy thành cô ấy và nói lại câu phủ định."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "她是護士。",
+      "vi": "Cô ấy là y tá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì hù shì."
+    },
+    "note": {
+      "vi": "Hãy tự chọn một nghề khác trong bài và thay vào câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小安是工程師。",
+      "vi": "Tiểu An là kỹ sư."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo ān shì gōng chéng shī."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người và giữ nguyên nghề nghiệp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王小明是我同學。",
+      "vi": "Vương Tiểu Minh là bạn học của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng xiǎo míng shì wǒ tóng xué."
+    },
+    "note": {
+      "vi": "Hãy dùng tên một người thật và nói quan hệ của họ với bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他是我哥哥。",
+      "vi": "Anh ấy là anh trai tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì wǒ gē ge."
+    },
+    "note": {
+      "vi": "Hãy đổi anh trai thành em trai rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  },
+  {
+    "id": "person_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她是我妹妹。",
+      "vi": "Cô ấy là em gái tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì wǒ mèi mei."
+    },
+    "note": {
+      "vi": "Hãy đổi em gái thành một người thân khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是誰？",
+      "vi": "Người đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    }
+  }
+]

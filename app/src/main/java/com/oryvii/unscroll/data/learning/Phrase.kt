@@ -39,9 +39,46 @@ data class Phrase(
     private val texts: Map<String, String>,
     private val readings: Map<String, String>,
     private val notes: Map<String, String>,
-    val meaningTag: String
+    private val grammars: Map<String, String>,
+    val meaningTag: String,
+    /** Levels that differ from [level] for one study language, by tag: a sentence can be easy in one language and hard in another. */
+    private val levelOverrides: Map<String, Level> = emptyMap(),
+    /** Wrong options for the question of this sentence, by language tag: each differs from the sentence by one tiny thing. */
+    private val distractors: Map<String, List<String>> = emptyMap(),
+    /** The reading of each distractor, in the same order, for a language with a reading system. */
+    private val distractorReadings: Map<String, List<String>> = emptyMap(),
+    /** Optional partner sentence spoken before this sentence to lead naturally into the question and answer. */
+    private val leadIns: Map<String, String> = emptyMap(),
+    /** Optional reading (e.g. pinyin) of [leadIns] for languages with a reading system. */
+    private val leadInReadings: Map<String, String> = emptyMap(),
+    /** True for a sentence the learner added: it has the one study language it was written in, and its notes and hints are optional. */
+    val isCustom: Boolean = false
 ) {
     fun text(language: StudyLanguage): String = texts.getValue(language.tag)
+
+    /** The partner sentence spoken right before this sentence in [language], or null when none. */
+    fun leadIn(language: StudyLanguage): String? = leadIns[language.tag]
+
+    /** The transcription of [leadIn] in [language], or null for languages without a reading system. */
+    fun leadInReading(language: StudyLanguage): String? = leadInReadings[language.tag]
+
+    /** The partner's lead-in sentence translated into the learner's own language. */
+    val leadInMeaning: String? get() = leadIns[meaningTag]
+
+    /** Whether the sentence has a text in [language]; the built-in ones have one in every study language, a custom one in a single language. */
+    fun supports(language: StudyLanguage): Boolean = texts.containsKey(language.tag)
+
+    /** Whether the sentence is studied in [language]: it has a text there and, for a built-in one, its level is in the language's track. */
+    fun inTrackOf(language: StudyLanguage): Boolean = supports(language) && (isCustom || language.allows(level(language)))
+
+    /** The difficulty of the sentence in [language]: its own level when it has one, else [level]. */
+    fun level(language: StudyLanguage): Level = levelOverrides[language.tag] ?: level
+
+    /** The wrong options written for this sentence in [language] (empty for a custom sentence: the options then come from other sentences). */
+    fun distractors(language: StudyLanguage): List<String> = distractors[language.tag].orEmpty()
+
+    /** The readings of [distractors], one per distractor; empty when the language has no reading system. */
+    fun distractorReadings(language: StudyLanguage): List<String> = distractorReadings[language.tag].orEmpty()
 
     /** The transcription under the sentence, or null for languages without a reading system. */
     fun reading(language: StudyLanguage): String? = readings[language.tag]
@@ -49,6 +86,13 @@ data class Phrase(
     /** The sentence translated into the learner's own language. */
     val meaning: String get() = texts.getValue(meaningTag)
 
-    /** When to use the sentence, in the learner's own language. */
-    val note: String get() = notes.getValue(meaningTag)
+    /**
+     * The formula of the sentence of [language] (for example `Could you + V + O + because + S + have to + V?`): its fixed
+     * words and the slots between them. Each study language has its own, because each has its own word order. Empty
+     * for a custom sentence that has none.
+     */
+    fun grammar(language: StudyLanguage): String = grammars[language.tag].orEmpty()
+
+    /** When to use the sentence, in the learner's own language; empty when a custom sentence has none. */
+    val note: String get() = notes[meaningTag].orEmpty()
 }

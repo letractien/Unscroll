@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 11 and older. Backups go to the user's own Google account; the app itself has no
      network access. Only the user's own data is kept: app limits, the earned-time rule, language
-     learning progress (in the database) and the language learning settings. -->
+     learning progress (in the database), the language learning settings and the learner's own sentences. -->
 <full-backup-content>
     <include domain="database" path="." />
     <include domain="sharedpref" path="earned_time.xml" />
     <include domain="sharedpref" path="learning.xml" />
+    <include domain="file" path="learning_custom_phrases.json" />
 </full-backup-content>

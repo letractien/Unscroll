@@ -75,6 +75,22 @@
           "description": "Transcription written under the sentence (for example a romanisation). When present, every phrase must carry a reading for this language.",
           "type": "string",
           "minLength": 1
+        },
+        "levels": {
+          "description": "The track of this language: the CEFR levels whose sentences it studies, simplest first. Each language has its own track (for example one starts with the simplest sentences, another studies complex ones). Omit for every level.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/level" }
+        },
+        "startWith": {
+          "description": "Category ids this language starts with, in this order. Each is learned in full, in the order its sentences are written in the phrase file, before the next one opens and before any other category gives a new sentence: the first lessons of a beginner. Omitted = no lessons.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "simplestFirst": {
+          "description": "Teach this language from the simplest sentence to the most complex: new sentences come from the shortest ones first. For a learner who is just beginning in it.",
+          "type": "boolean"
         }
       }
     },

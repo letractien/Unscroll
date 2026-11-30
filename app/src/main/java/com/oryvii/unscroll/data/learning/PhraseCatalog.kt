@@ -26,11 +26,26 @@ object PhraseCatalog {
     private const val MANIFEST = "manifest.json"
     private const val SUPPORTED_FORMAT = 1
 
+    /** How many wrong options a sentence brings for its question (the question has the right one and these). */
+    const val DISTRACTOR_COUNT = 3
+
     @Volatile
     private var cached = SoftReference<Catalog>(null)
     private val loadLock = Mutex()
 
-    suspend fun load(context: Context): Catalog = cached.get() ?: loadLock.withLock {
+    /** The built-in content plus the learner's own sentences; the sentences are read again at each call, the content is kept. */
+    suspend fun load(context: Context): Catalog {
+        val base = loadBuiltIn(context)
+        return withContext(Dispatchers.IO) {
+            val app = context.applicationContext
+            val custom = CustomPhraseStore(app, base.meaningLanguage).read()
+            if (custom.isEmpty()) base
+            else CustomPhrases.merge(base, custom, app.getString(com.oryvii.unscroll.R.string.learning_custom_category))
+        }
+    }
+
+    /** Only the content shipped in `assets/learning/`. */
+    suspend fun loadBuiltIn(context: Context): Catalog = cached.get() ?: loadLock.withLock {
         cached.get() ?: withContext(Dispatchers.IO) {
             val assets = context.applicationContext.assets
             parse { path -> assets.open("$ROOT/$path") }
@@ -47,17 +62,102 @@ object PhraseCatalog {
         val manifest = JsonReader(open(MANIFEST).bufferedReader()).use { reader ->
             readManifest(reader).also { reader.requireEnd(MANIFEST) }
         }
+        val firstTag = manifest.languages.first().tag
+        val firstCategory = manifest.categories.first().id
+        val perLanguageFiles = try {
+            open("phrases/$firstTag/$firstCategory.json").close()
+            true
+        } catch (_: Exception) {
+            false
+        }
         val phrases = manifest.categories.flatMap { category ->
-            val path = "phrases/${category.id}.json"
-            val inCategory = JsonReader(open(path).bufferedReader()).use { reader ->
-                readArray(reader) { readPhrase(reader, path, category, manifest) }.also { reader.requireEnd(path) }
+            val inCategory = if (perLanguageFiles) {
+                readCategoryAcrossLanguageFiles(open, category, manifest)
+            } else {
+                val path = "phrases/${category.id}.json"
+                JsonReader(open(path).bufferedReader()).use { reader ->
+                    readArray(reader) { readPhrase(reader, path, category, manifest) }.also { reader.requireEnd(path) }
+                }
             }
-            require(inCategory.isNotEmpty()) { "$path: has no phrases" }
+            require(inCategory.isNotEmpty()) { "phrases/${category.id}: has no phrases" }
             inCategory
         }
         val duplicates = phrases.groupBy { it.id }.filterValues { it.size > 1 }.keys
         require(duplicates.isEmpty()) { "Duplicate phrase ids: $duplicates" }
         return Catalog(manifest.meaningLanguage, manifest.languages, manifest.pools, manifest.categories, phrases)
+    }
+
+    private fun readCategoryAcrossLanguageFiles(
+        open: (path: String) -> InputStream,
+        category: Category,
+        manifest: Manifest
+    ): List<Phrase> {
+        val byLanguage = manifest.languages.associateWith { language ->
+            val path = "phrases/${language.tag}/${category.id}.json"
+            val singleManifest = Manifest(
+                meaningLanguage = manifest.meaningLanguage,
+                languages = listOf(language),
+                pools = manifest.pools,
+                levelPools = manifest.levelPools,
+                categories = manifest.categories
+            )
+            val list = JsonReader(open(path).bufferedReader()).use { reader ->
+                readArray(reader) { readPhrase(reader, path, category, singleManifest) }.also { reader.requireEnd(path) }
+            }
+            require(list.isNotEmpty()) { "$path: has no phrases" }
+            list
+        }
+        val primaryList = byLanguage.getValue(manifest.languages.first())
+        val expectedIds = primaryList.map { it.id }
+        byLanguage.forEach { (lang, list) ->
+            require(list.map { it.id } == expectedIds) {
+                "phrases/${lang.tag}/${category.id}.json ids do not match ${manifest.languages.first().tag}"
+            }
+        }
+        return primaryList.indices.map { idx ->
+            val base = primaryList[idx]
+            val texts = LinkedHashMap<String, String>()
+            val readings = LinkedHashMap<String, String>()
+            val grammars = LinkedHashMap<String, String>()
+            val overrides = LinkedHashMap<String, Level>()
+            val distractors = LinkedHashMap<String, List<String>>()
+            val distractorReadings = LinkedHashMap<String, List<String>>()
+            val leadIns = LinkedHashMap<String, String>()
+            val leadInReadings = LinkedHashMap<String, String>()
+            manifest.languages.forEach { lang ->
+                val p = byLanguage.getValue(lang)[idx]
+                texts[lang.tag] = p.text(lang)
+                p.reading(lang)?.let { readings[lang.tag] = it }
+                grammars[lang.tag] = p.grammar(lang)
+                if (p.level(lang) != base.level) overrides[lang.tag] = p.level(lang)
+                val d = p.distractors(lang)
+                if (d.isNotEmpty()) distractors[lang.tag] = d
+                val dr = p.distractorReadings(lang)
+                if (dr.isNotEmpty()) distractorReadings[lang.tag] = dr
+                p.leadIn(lang)?.let { leadIns[lang.tag] = it }
+                p.leadInReading(lang)?.let { leadInReadings[lang.tag] = it }
+                p.leadInMeaning?.let { leadIns[manifest.meaningLanguage] = it }
+            }
+            texts[manifest.meaningLanguage] = base.meaning
+            val notes = mapOf(manifest.meaningLanguage to base.note)
+            Phrase(
+                id = base.id,
+                category = category,
+                level = base.level,
+                frequency = base.frequency,
+                poolId = base.poolId,
+                texts = texts,
+                readings = readings,
+                notes = notes,
+                grammars = grammars,
+                meaningTag = manifest.meaningLanguage,
+                levelOverrides = overrides,
+                distractors = distractors,
+                distractorReadings = distractorReadings,
+                leadIns = leadIns,
+                leadInReadings = leadInReadings
+            )
+        }
     }
 
     // --- manifest ---------------------------------------------------------------------------
@@ -109,6 +209,11 @@ object PhraseCatalog {
         require(allCategories.isNotEmpty()) { "$MANIFEST: needs at least one category" }
         requireUnique(allCategories.map { it.id }, "category id")
         requireUnique(allCategories.map { it.idPrefix }, "category idPrefix")
+        allLanguages.forEach { language ->
+            language.startWith.forEach { id ->
+                require(allCategories.any { it.id == id }) { "$MANIFEST: language '${language.tag}' starts with unknown category '$id'" }
+            }
+        }
         val poolIds = allPools.mapTo(HashSet()) { it.id }
         allCategories.forEach { require(it.poolId in poolIds) { "$MANIFEST: category '${it.id}' uses unknown pool '${it.poolId}'" } }
 
@@ -125,6 +230,9 @@ object PhraseCatalog {
         var name: String? = null
         var speech: String? = null
         var readingSystem: String? = null
+        var levelNames: List<String>? = null
+        var simplestFirst = false
+        var startWith: List<String> = emptyList()
         reader.beginObject()
         val seen = HashSet<String>()
         while (reader.hasNext()) {
@@ -133,6 +241,9 @@ object PhraseCatalog {
                 "name" -> name = reader.strictString()
                 "speech" -> speech = reader.strictString()
                 "readingSystem" -> readingSystem = reader.strictString()
+                "levels" -> levelNames = readArray(reader) { reader.strictString() }
+                "simplestFirst" -> simplestFirst = reader.nextBoolean()
+                "startWith" -> startWith = readArray(reader) { reader.strictString() }
                 else -> throw IllegalArgumentException("$MANIFEST: unknown language field '$field'")
             }
         }
@@ -141,7 +252,16 @@ object PhraseCatalog {
         require(!name.isNullOrBlank()) { "$MANIFEST: language '$languageTag' needs a name" }
         require(readingSystem == null || readingSystem.isNotBlank()) { "$MANIFEST: language '$languageTag' has a blank readingSystem" }
         val speechTag = requireTag(speech ?: missing("language speech"), "language speech")
-        return StudyLanguage(languageTag, name, Locale.forLanguageTag(speechTag), readingSystem)
+        val levels = levelNames.orEmpty().map { levelName ->
+            Level.entries.firstOrNull { it.name == levelName }
+                ?: throw IllegalArgumentException("$MANIFEST: language '$languageTag' has unknown level '$levelName'")
+        }
+        require(levels.size == levels.toSet().size) { "$MANIFEST: language '$languageTag' lists a level twice" }
+        require(levelNames == null || levels.isNotEmpty()) { "$MANIFEST: language '$languageTag' has an empty 'levels'" }
+        require(startWith.size == startWith.toSet().size && startWith.all { it.isNotBlank() }) {
+            "$MANIFEST: language '$languageTag' has a blank or repeated id in 'startWith'"
+        }
+        return StudyLanguage(languageTag, name, Locale.forLanguageTag(speechTag), readingSystem, levels, simplestFirst, startWith)
     }
 
     private fun readPool(reader: JsonReader): ContentPool {
@@ -198,16 +318,28 @@ object PhraseCatalog {
         var text: Map<String, String>? = null
         var reading: Map<String, String>? = null
         var note: Map<String, String>? = null
+        var grammar: Map<String, String>? = null
+        var levelNames: Map<String, String>? = null
+        var distractors: Map<String, List<String>>? = null
+        var distractorReadings: Map<String, List<String>>? = null
+        var leadIn: Map<String, String>? = null
+        var leadInReading: Map<String, String>? = null
         reader.beginObject()
         val seen = HashSet<String>()
         while (reader.hasNext()) {
             when (val field = reader.nextName().also { require(seen.add(it)) { "duplicate field '$it'" } }) {
+                "distractors" -> distractors = readStringListMap(reader, path)
+                "distractorReadings" -> distractorReadings = readStringListMap(reader, path)
+                "leadIn" -> leadIn = readStringMap(reader, path)
+                "leadInReading" -> leadInReading = readStringMap(reader, path)
                 "id" -> id = reader.strictString()
                 "level" -> levelName = reader.strictString()
                 "frequency" -> frequency = reader.strictInt()
                 "text" -> text = readStringMap(reader, path)
                 "reading" -> reading = readStringMap(reader, path)
                 "note" -> note = readStringMap(reader, path)
+                "grammar" -> grammar = readStringMap(reader, path)
+                "levels" -> levelNames = readStringMap(reader, path)
                 else -> throw IllegalArgumentException("$path: unknown field '$field'")
             }
         }
@@ -227,10 +359,40 @@ object PhraseCatalog {
         }
         val notes = note ?: throw IllegalArgumentException("$path: $id has no 'note'")
         require(notes.keys == setOf(manifest.meaningLanguage)) { "$path: $id needs exactly one note, in '${manifest.meaningLanguage}'" }
-        (texts.values + readings.values + notes.values).forEach { require(it.isNotBlank()) { "$path: $id has a blank text" } }
+        val grammars = grammar ?: throw IllegalArgumentException("$path: $id has no 'grammar'")
+        require(grammars.keys == manifest.languageTags) {
+            "$path: $id has grammar hints for ${grammars.keys}, expected exactly ${manifest.languageTags}"
+        }
+        val leadIns = leadIn.orEmpty()
+        val leadInReadings = leadInReading.orEmpty()
+        (texts.values + readings.values + notes.values + grammars.values + leadIns.values + leadInReadings.values).forEach {
+            require(it.isNotBlank()) { "$path: $id has a blank text" }
+        }
+
+        val overrides = levelNames.orEmpty().mapValues { (tag, name) ->
+            require(tag in manifest.languageTags) { "$path: $id has a level for '$tag', which is not a study language" }
+            Level.entries.firstOrNull { it.name == name }
+                ?: throw IllegalArgumentException("$path: $id has unknown level '$name' for '$tag'")
+        }
+
+        val wrong = distractors.orEmpty()
+        val wrongReadings = distractorReadings.orEmpty()
+        require(wrong.keys.all { it in manifest.languageTags }) { "$path: $id has distractors for a language that is not a study language" }
+        wrong.forEach { (tag, list) ->
+            require(list.size == DISTRACTOR_COUNT) { "$path: $id needs exactly $DISTRACTOR_COUNT distractors for '$tag'" }
+            require(list.all { it.isNotBlank() } && list.toSet().size == list.size && texts.getValue(tag) !in list) {
+                "$path: $id has a blank, repeated or correct distractor for '$tag'"
+            }
+        }
+        require(wrongReadings.keys == wrong.keys.filter { it in manifest.readingTags }.toSet()) {
+            "$path: $id needs distractorReadings exactly for the distractors of languages with a reading system"
+        }
+        wrongReadings.forEach { (tag, list) ->
+            require(list.size == DISTRACTOR_COUNT && list.all { it.isNotBlank() }) { "$path: $id needs $DISTRACTOR_COUNT readings of distractors for '$tag'" }
+        }
 
         val poolId = manifest.levelPools[level] ?: category.poolId
-        return Phrase(id, category, level, frequency, poolId, texts, readings, notes, manifest.meaningLanguage)
+        return Phrase(id, category, level, frequency, poolId, texts, readings, notes, grammars, manifest.meaningLanguage, overrides, wrong, wrongReadings, leadIns, leadInReadings)
     }
 
     // --- helpers ----------------------------------------------------------------------------
@@ -253,6 +415,18 @@ object PhraseCatalog {
         while (reader.hasNext()) {
             val key = reader.nextName()
             require(map.put(key, reader.strictString()) == null) { "$path: duplicate key '$key'" }
+        }
+        reader.endObject()
+        return map
+    }
+
+    private fun readStringListMap(reader: JsonReader, path: String): Map<String, List<String>> {
+        val map = LinkedHashMap<String, List<String>>()
+        reader.beginObject()
+        while (reader.hasNext()) {
+            val key = reader.nextName()
+            val list = readArray(reader) { reader.strictString() }
+            require(map.put(key, list) == null) { "$path: duplicate key '$key'" }
         }
         reader.endObject()
         return map

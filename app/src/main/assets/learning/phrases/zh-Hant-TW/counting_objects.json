@@ -1,0 +1,252 @@
+[
+  {
+    "id": "count_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我有一本書。",
+      "vi": "Tôi có một quyển sách."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yǒu yì běn shū."
+    },
+    "note": {
+      "vi": "Hãy nhìn quanh và nói số sách thật bạn có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他有兩本詞典。",
+      "vi": "Anh ấy có hai quyển từ điển."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā yǒu liǎng běn cí diǎn."
+    },
+    "note": {
+      "vi": "Hãy đổi 兩 thành một số khác và nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "她有三支筆。",
+      "vi": "Cô ấy có ba cây bút."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā yǒu sān zhī bǐ."
+    },
+    "note": {
+      "vi": "Hãy đếm bút gần bạn và tạo câu đúng với thực tế."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "王老師有四張紙。",
+      "vi": "Thầy/cô Vương có bốn tờ giấy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng lǎo shī yǒu sì zhāng zhǐ."
+    },
+    "note": {
+      "vi": "Hãy thay người, số và đồ vật để tạo câu mới."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小明有五本中文書。",
+      "vi": "Tiểu Minh có năm quyển sách tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo míng yǒu wǔ běn zhōng wén shū."
+    },
+    "note": {
+      "vi": "Hãy nói số sách tiếng Trung bạn muốn có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小安有六隻貓。",
+      "vi": "Tiểu An có sáu con mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo ān yǒu liù zhī māo."
+    },
+    "note": {
+      "vi": "Hãy đổi mèo thành chó và tự chọn số lượng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "媽媽有七件衣服。",
+      "vi": "Mẹ có bảy bộ quần áo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mā ma yǒu qī jiàn yī fú."
+    },
+    "note": {
+      "vi": "Hãy dùng số thật hoặc số bạn đoán về quần áo của mình."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "妹妹有八隻狗。",
+      "vi": "Em gái có tám con chó."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mèi mei yǒu bā zhī gǒu."
+    },
+    "note": {
+      "vi": "Hãy đổi chủ ngữ và con vật rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "老師有九把椅子。",
+      "vi": "Giáo viên có chín cái ghế."
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī yǒu jiǔ bǎ yǐ zi."
+    },
+    "note": {
+      "vi": "Hãy nhìn một căn phòng và thay bằng số hợp lý hơn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  },
+  {
+    "id": "count_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王老師有十個學生。",
+      "vi": "Thầy/cô Vương có mười học sinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng lǎo shī yǒu shí ge xué shēng."
+    },
+    "note": {
+      "vi": "Hãy đổi mười thành số học sinh trong một nhóm bạn biết."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少？",
+      "vi": "Bạn có bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shao?"
+    }
+  }
+]

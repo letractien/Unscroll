@@ -1,0 +1,192 @@
+[
+  {
+    "id": "have_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I have one cat.",
+      "vi": "Tôi có một con mèo."
+    },
+    "note": {
+      "vi": "Hãy trả lời bằng con vật bạn có hoặc muốn có."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I do not have a dog.",
+      "vi": "Tôi không có chó."
+    },
+    "note": {
+      "vi": "Hãy nói một thứ bạn thật sự không có."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Xiaoming has two chickens.",
+      "vi": "Tiểu Minh có hai con gà."
+    },
+    "note": {
+      "vi": "Hãy đổi con vật và tự chọn số lượng."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Xiao Li has three ducks.",
+      "vi": "Tiểu Lệ có ba con vịt."
+    },
+    "note": {
+      "vi": "Hãy hỏi ngược lại Tiểu Lệ có vịt không."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My younger sister has four fish.",
+      "vi": "Em gái có bốn con cá."
+    },
+    "note": {
+      "vi": "Hãy đổi chủ ngữ thành một người khác trong gia đình."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Mr Wang has five cows.",
+      "vi": "Ông Vương có năm con bò."
+    },
+    "note": {
+      "vi": "Hãy đổi bò thành heo và giữ lượng từ 頭."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Mrs Ruan has six pigs.",
+      "vi": "Bà Nguyễn có sáu con heo."
+    },
+    "note": {
+      "vi": "Hãy đổi số sáu thành một số khác rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Mother has seven sheep.",
+      "vi": "Mẹ có bảy con cừu."
+    },
+    "note": {
+      "vi": "Hãy tạo một câu mới với 頭 và một con vật lớn."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My younger brother has one snake.",
+      "vi": "Em trai có một con rắn."
+    },
+    "note": {
+      "vi": "Hãy đổi câu này sang phủ định bằng 沒有."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  },
+  {
+    "id": "have_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiao An does not have a cat.",
+      "vi": "Tiểu An không có mèo."
+    },
+    "note": {
+      "vi": "Hãy nói tiếp một câu cho biết Tiểu An có con gì."
+    },
+    "grammar": {
+      "en-US": "S + have + O."
+    },
+    "leadIn": {
+      "en-US": "What do you have?",
+      "vi": "Bạn có gì?"
+    }
+  }
+]

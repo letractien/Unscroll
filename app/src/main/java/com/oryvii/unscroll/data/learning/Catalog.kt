@@ -16,4 +16,20 @@ class Catalog(
     fun phrase(id: String): Phrase? = phrasesById[id]
 
     fun language(tag: String): StudyLanguage? = languages.firstOrNull { it.tag == tag }
+
+    /** This catalog with the learner's own sentences (and the category that holds them) added. */
+    fun withCustom(extraCategory: Category, extra: List<Phrase>): Catalog =
+        if (extra.isEmpty()) this else Catalog(meaningLanguage, languages, pools, categories + extraCategory, phrases + extra)
+
+    /**
+     * The sentences a learner studies in [language] on break: the built-in ones of its track, or, when the source is
+     * [LearningSource.MINE] and the learner has added sentences in that language, those. Never empty while the catalog has
+     * a sentence in the language, so the break screen always has something to ask.
+     */
+    fun studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> {
+        val own = phrases.filter { it.isCustom && it.supports(language) }
+        if (source == LearningSource.MINE && own.isNotEmpty()) return own
+        val builtIn = phrases.filter { !it.isCustom && it.inTrackOf(language) }
+        return builtIn.ifEmpty { phrases.filter { it.supports(language) } }
+    }
 }

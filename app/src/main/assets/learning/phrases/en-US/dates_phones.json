@@ -1,0 +1,192 @@
+[
+  {
+    "id": "date_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Today is the second of May.",
+      "vi": "Hôm nay là ngày 2 tháng 5."
+    },
+    "note": {
+      "vi": "Hãy thay bằng ngày hôm nay và nói lại."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My birthday is on June eighth.",
+      "vi": "Sinh nhật tôi là ngày 8 tháng 6."
+    },
+    "note": {
+      "vi": "Hãy nói ngày sinh thật của bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mother's birthday is on July ninth.",
+      "vi": "Sinh nhật mẹ là ngày 9 tháng 7."
+    },
+    "note": {
+      "vi": "Hãy thay bằng ngày sinh của một người thân."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My sister's birthday is October tenth.",
+      "vi": "Sinh nhật em gái là ngày 10 tháng 10."
+    },
+    "note": {
+      "vi": "Hãy đổi người và ngày tháng để tạo câu thật."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "What date is your birthday?",
+      "vi": "Sinh nhật bạn là ngày mấy tháng mấy?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người thật rồi nghe câu trả lời."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "What is his telephone number?",
+      "vi": "Số điện thoại của anh ấy là bao nhiêu?"
+    },
+    "note": {
+      "vi": "Hãy đổi anh ấy thành bạn và hỏi lại."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My telephone number is zero nine one two three four five six seven eight.",
+      "vi": "Số điện thoại của tôi là 0912345678."
+    },
+    "note": {
+      "vi": "Hãy đọc chậm số của bạn, mỗi chữ số một âm."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This number is three one five.",
+      "vi": "Số này là 315."
+    },
+    "note": {
+      "vi": "Hãy tự nghĩ một số có ba chữ số rồi đọc từng số."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "One year has three hundred sixty-five days.",
+      "vi": "Một năm có 365 ngày."
+    },
+    "note": {
+      "vi": "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  },
+  {
+    "id": "date_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The year 2026 has three hundred sixty-five days.",
+      "vi": "Năm 2026 có 365 ngày."
+    },
+    "note": {
+      "vi": "Hãy đổi năm bằng năm hiện tại và đọc từng chữ số."
+    },
+    "grammar": {
+      "en-US": "S + be + Time."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay là ngày mấy tháng mấy?"
+    }
+  }
+]

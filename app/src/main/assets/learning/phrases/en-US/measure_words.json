@@ -1,0 +1,192 @@
+[
+  {
+    "id": "measure_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This gentleman is a doctor.",
+      "vi": "Vị tiên sinh này là bác sĩ."
+    },
+    "note": {
+      "vi": "Hãy thay bác sĩ bằng một nghề khác."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That lady is a teacher.",
+      "vi": "Vị phu nhân kia là giáo viên."
+    },
+    "note": {
+      "vi": "Hãy đổi 那 thành 這 và nói lại."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This student is Xiao An.",
+      "vi": "Học sinh này là Tiểu An."
+    },
+    "note": {
+      "vi": "Hãy dùng tên một người thật thay cho Tiểu An."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This book belongs to me.",
+      "vi": "Quyển sách này là của tôi."
+    },
+    "note": {
+      "vi": "Hãy chỉ vào một đồ vật của bạn và nói câu tương ứng."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That sheet of paper belongs to the teacher.",
+      "vi": "Tờ giấy kia là của giáo viên."
+    },
+    "note": {
+      "vi": "Hãy đổi giấy thành một đồ vật phẳng khác trong bài."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This knife belongs to Mother.",
+      "vi": "Con dao này là của mẹ."
+    },
+    "note": {
+      "vi": "Hãy thay chủ sở hữu và giữ đúng lượng từ."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That table belongs to Xiaoming.",
+      "vi": "Cái bàn kia là của Tiểu Minh."
+    },
+    "note": {
+      "vi": "Hãy đổi bàn thành giấy và nói lại với 張."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This chair belongs to my younger sister.",
+      "vi": "Cái ghế này là của em gái."
+    },
+    "note": {
+      "vi": "Hãy đổi em gái thành một người thân khác."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "These clothes belong to my older brother.",
+      "vi": "Bộ quần áo này là của anh trai."
+    },
+    "note": {
+      "vi": "Hãy nói về một bộ quần áo thật của bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  },
+  {
+    "id": "measure_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Hanoi has seven rivers.",
+      "vi": "Hà Nội có bảy con sông."
+    },
+    "note": {
+      "vi": "Hãy thay địa điểm và số lượng để tạo một câu mới."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who owns this thing?",
+      "vi": "Cái này là của ai?"
+    }
+  }
+]

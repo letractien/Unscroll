@@ -23,8 +23,13 @@ class LearningSchemaTest {
     private fun read(file: File): JsonElement = file.reader(Charsets.UTF_8).use { JsonParser.parseReader(it) }
     private fun schema(name: String) = JsonSchemaLite(read(File("learning-schema/$name")).asJsonObject)
 
+    private val languageDirs: List<File>
+        get() = File(assets, "phrases").listFiles { file -> file.isDirectory }!!.sortedBy { it.name }
+
     private val phraseFiles: List<File>
-        get() = File(assets, "phrases").listFiles { file -> file.extension == "json" }!!.sortedBy { it.name }
+        get() = languageDirs.flatMap { dir ->
+            dir.listFiles { file -> file.extension == "json" }!!.sortedBy { it.name }
+        }
 
     private fun firstPhrase(): JsonObject = read(phraseFiles.first()).asJsonArray[0].asJsonObject
 
@@ -36,12 +41,20 @@ class LearningSchemaTest {
     @Test
     fun everyPhraseFileFollowsItsSchema() {
         assertTrue(phraseFiles.isNotEmpty())
-        phraseFiles.forEach { file -> assertEquals(file.name, emptyList<String>(), phrasesSchema.validate(read(file))) }
+        phraseFiles.forEach { file ->
+            assertEquals("${file.parentFile!!.name}/${file.name}", emptyList<String>(), phrasesSchema.validate(read(file)))
+        }
     }
 
     @Test
-    fun manifestCategoriesAndPhraseFilesMatchOneToOne() {
-        assertEquals(TestCatalog.catalog.categories.map { it.id }.toSet(), phraseFiles.map { it.nameWithoutExtension }.toSet())
+    fun manifestCategoriesAndPhraseFilesMatchOneToOnePerLanguage() {
+        val expectedCategories = TestCatalog.catalog.categories.map { it.id }.toSet()
+        val expectedLanguages = TestCatalog.catalog.languages.map { it.tag }.toSet()
+        assertEquals(expectedLanguages, languageDirs.map { it.name }.toSet())
+        languageDirs.forEach { dir ->
+            val files = dir.listFiles { file -> file.extension == "json" }!!.map { it.nameWithoutExtension }.toSet()
+            assertEquals(dir.name, expectedCategories, files)
+        }
     }
 
     @Test
@@ -55,6 +68,7 @@ class LearningSchemaTest {
         assertEquals(emptyList<String>(), problems { })
         assertTrue(problems { it.addProperty("structure", "x") }.isNotEmpty())
         assertTrue(problems { it.remove("note") }.isNotEmpty())
+        assertTrue(problems { it.remove("grammar") }.isNotEmpty())
         assertTrue(problems { it.remove("text") }.isNotEmpty())
         assertTrue(problems { it.addProperty("level", "Z9") }.isNotEmpty())
         assertTrue(problems { it.addProperty("frequency", 9) }.isNotEmpty())
@@ -72,6 +86,7 @@ class LearningSchemaTest {
         val mutations: Map<String, (JsonObject) -> Unit> = mapOf(
             "unknown field" to { it.addProperty("structure", "x") },
             "no note" to { it.remove("note") },
+            "no grammar" to { it.remove("grammar") },
             "no text" to { it.remove("text") },
             "bad level" to { it.addProperty("level", "Z9") },
             "frequency too high" to { it.addProperty("frequency", 9) },
@@ -79,13 +94,14 @@ class LearningSchemaTest {
             "empty text" to { it.getAsJsonObject("text").addProperty(TestCatalog.catalog.languages.first().tag, "") }
         )
         val file = phraseFiles.first()
+        val relativePath = "phrases/${file.parentFile!!.name}/${file.name}"
         mutations.forEach { (name, change) ->
             val phrases = read(file).asJsonArray
             change(phrases[0].asJsonObject)
             assertTrue("schema should reject: $name", phrasesSchema.validate(phrases).isNotEmpty())
             assertThrows("parser should reject: $name", Exception::class.java) {
                 PhraseCatalog.parse { path ->
-                    if (path == "phrases/${file.name}") phrases.toString().byteInputStream()
+                    if (path == relativePath) phrases.toString().byteInputStream()
                     else File(assets, path).inputStream()
                 }
             }

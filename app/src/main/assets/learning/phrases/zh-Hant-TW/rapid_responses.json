@@ -1,0 +1,202 @@
+[
+  {
+    "id": "react_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "老師，你好！",
+      "vi": "Chào thầy/cô!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī, nǐ hǎo!"
+    },
+    "note": {
+      "vi": "Hãy nhìn một người rồi đổi cách xưng hô và nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 你好！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "同學，你好！",
+      "vi": "Chào bạn học!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tóng xué, nǐ hǎo!"
+    },
+    "note": {
+      "vi": "Hãy chào một bạn học thật nhanh, không nhìn lại câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 你好！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "大家，你們好！",
+      "vi": "Chào mọi người!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Dà jiā, nǐ men hǎo!"
+    },
+    "note": {
+      "vi": "Hãy tưởng tượng bước vào lớp và nói câu này thành tiếng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 好！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "老師，謝謝你！",
+      "vi": "Cảm ơn thầy/cô!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī, xiè xie nǐ!"
+    },
+    "note": {
+      "vi": "Hãy đổi thầy/cô thành một người bạn muốn cảm ơn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 謝謝 + N！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "同學，不客氣！",
+      "vi": "Bạn học, không có gì!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tóng xué, bú kè qì!"
+    },
+    "note": {
+      "vi": "Hãy đáp ngay sau khi tưởng tượng có người vừa cảm ơn mình."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 不客氣！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "老師，對不起！",
+      "vi": "Thưa thầy/cô, em xin lỗi!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī, duì bù qǐ!"
+    },
+    "note": {
+      "vi": "Hãy nghĩ ra một tình huống đi muộn và nói câu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 對不起！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "同學，沒關係！",
+      "vi": "Bạn học, không sao đâu!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tóng xué, méi guān xì!"
+    },
+    "note": {
+      "vi": "Hãy đáp lại ngay khi tưởng tượng một bạn vừa xin lỗi."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 沒關係！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  },
+  {
+    "id": "react_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "老師，再見！",
+      "vi": "Tạm biệt thầy/cô!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī, zài jiàn!"
+    },
+    "note": {
+      "vi": "Hãy đổi người nghe rồi nói lại câu tạm biệt một lần."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 再見！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Xin chào!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    }
+  }
+]

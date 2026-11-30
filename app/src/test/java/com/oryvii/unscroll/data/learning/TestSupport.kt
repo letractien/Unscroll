@@ -23,6 +23,10 @@ internal class ContentRules(
     val neutralCharacters: Set<Char>,
     /** Words whose later syllables are neutral. */
     val neutralWords: List<String>,
+    /** Connectors that must not carry the bank, by language code (Chinese ones; the Latin ones are in the test). */
+    val connectors: Map<String, List<String>>,
+    /** Structure label -> words one of which the sentence must contain, by language tag (cross-checks the labels). */
+    val structureMarkers: Map<String, Map<String, List<String>>>,
     val negation: Sandhi,
     val one: OneSandhi
 ) {
@@ -34,6 +38,8 @@ internal class ContentRules(
         val beforeOtherTones: String,
         val wordFinal: String,
         val keepsOriginalToneAfter: Set<Char>,
+        /** Digits read one by one (years, phone numbers): a one followed by another digit keeps its own tone. */
+        val keepsOriginalToneBefore: Set<Char>,
         /** Written form of the one in V one V (as in the repeated-verb idiom). */
         val betweenRepeatedVerb: String
     )
@@ -51,6 +57,10 @@ internal object TestRules {
             chinesePunctuation = root.string("chinesePunctuation").toSet(),
             neutralCharacters = root.string("neutralToneCharacters").toSet(),
             neutralWords = root.getAsJsonArray("neutralToneWords").map { it.asString },
+            structureMarkers = root.getAsJsonObject("structureMarkers").entrySet().associate { (tag, labels) ->
+                tag to labels.asJsonObject.entrySet().associate { (label, words) -> label to words.asJsonArray.map { it.asString } }
+            },
+            connectors = root.getAsJsonObject("connectorWords").entrySet().associate { (k, v) -> k to v.asJsonArray.map { it.asString } },
             negation = ContentRules.Sandhi(
                 negation.string("character").single(),
                 negation.string("beforeFourthTone"),
@@ -62,6 +72,7 @@ internal object TestRules {
                 one.string("beforeOtherTones"),
                 one.string("wordFinal"),
                 one.string("keepsOriginalToneAfter").toSet(),
+                one.string("keepsOriginalToneBefore").toSet(),
                 one.string("betweenRepeatedVerb")
             )
         )

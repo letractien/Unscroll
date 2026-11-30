@@ -1,0 +1,202 @@
+[
+  {
+    "id": "thing_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這是中文書。",
+      "vi": "Đây là sách tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì zhōng wén shū."
+    },
+    "note": {
+      "vi": "Hãy chỉ vào một đồ vật thật và thay danh từ cuối câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那是中文詞典。",
+      "vi": "Kia là từ điển tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà shì zhōng wén cí diǎn."
+    },
+    "note": {
+      "vi": "Hãy đổi 那 thành 這 rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這不是報紙。",
+      "vi": "Đây không phải là báo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè bú shì bào zhǐ."
+    },
+    "note": {
+      "vi": "Hãy nói tiếp một câu khẳng định cho biết đây là gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那是王老師的筆。",
+      "vi": "Kia là bút của thầy/cô Vương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà shì wáng lǎo shī de bǐ."
+    },
+    "note": {
+      "vi": "Hãy thay chủ sở hữu bằng một người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是誰的書？",
+      "vi": "Đây là sách của ai?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì shéi de shū?"
+    },
+    "note": {
+      "vi": "Hãy nhìn một đồ vật gần bạn và hỏi nó của ai."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那是什麼？",
+      "vi": "Kia là cái gì?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà shì shén me?"
+    },
+    "note": {
+      "vi": "Hãy tự trả lời bằng một đồ vật trong bài."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是哪本書？",
+      "vi": "Đây là quyển sách nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì nǎ běn shū?"
+    },
+    "note": {
+      "vi": "Hãy đổi sách thành từ điển rồi hỏi lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  },
+  {
+    "id": "thing_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是書嗎？",
+      "vi": "Đây có phải là sách không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì shū ma?"
+    },
+    "note": {
+      "vi": "Hãy trả lời một lần bằng 是 và một lần bằng 不是."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是什麼？",
+      "vi": "Đây là cái gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì shén me?"
+    }
+  }
+]

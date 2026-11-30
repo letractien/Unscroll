@@ -20,7 +20,7 @@
     "phrase": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "level", "frequency", "text", "note"],
+      "required": ["id", "level", "frequency", "text", "note", "grammar"],
       "properties": {
         "id": {
           "description": "<category idPrefix>_<number>. Progress is saved by id: never rename or reuse one.",
@@ -50,6 +50,36 @@
           "description": "When to use the sentence, in the meaning language only.",
           "$ref": "#/$defs/textByLanguage",
           "maxProperties": 1
+        },
+        "levels": {
+          "description": "Optional: the level of the sentence in one study language when it differs from level (for example easy in English but hard in Chinese), by language tag.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/languageTag" },
+          "additionalProperties": { "enum": ["A1", "A2", "B1", "B2", "C1"] }
+        },
+        "distractors": {
+          "description": "Optional: for a study language, exactly three wrong options for the multiple-choice question of this sentence. Each differs from the sentence by one tiny thing (a tense, a word, a number, a negation, a measure word, a particle) so that it is clearly wrong or means something else, never a different sentence. The question then uses these instead of other sentences.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/languageTag" },
+          "additionalProperties": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } }
+        },
+        "distractorReadings": {
+          "description": "Required for every language of distractors that has a reading system (for example pinyin): the reading of each distractor, in the same order.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/languageTag" },
+          "additionalProperties": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } }
+        },
+        "grammar": {
+          "description": "For every study language, the formula of that language's sentence, parts joined by ' + ', for example 'Could you + V + O + because + S + have to + V?'. Fixed words stay as they are, the rest are slots (S, V, O, N, Adj, Adv, Time, Place). Each language has its own, as each has its own grammar.",
+          "$ref": "#/$defs/textByLanguage"
+        },
+        "leadIn": {
+          "description": "Optional: the partner's preceding sentence that leads naturally into this sentence, in the study language and the meaning language.",
+          "$ref": "#/$defs/textByLanguage"
+        },
+        "leadInReading": {
+          "description": "Optional: transcription of leadIn for languages with a readingSystem (for example pinyin).",
+          "$ref": "#/$defs/textByLanguage"
         }
       }
     }

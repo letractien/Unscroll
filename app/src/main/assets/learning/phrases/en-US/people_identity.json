@@ -1,0 +1,154 @@
+[
+  {
+    "id": "person_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am a student.",
+      "vi": "Tôi là học sinh."
+    },
+    "note": {
+      "vi": "Hãy thay học sinh bằng nghề hoặc vai trò thật của bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Are you a teacher?",
+      "vi": "Bạn là giáo viên phải không?"
+    },
+    "note": {
+      "vi": "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He is not a doctor.",
+      "vi": "Anh ấy không phải bác sĩ."
+    },
+    "note": {
+      "vi": "Hãy đổi anh ấy thành cô ấy và nói lại câu phủ định."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "She is a nurse.",
+      "vi": "Cô ấy là y tá."
+    },
+    "note": {
+      "vi": "Hãy tự chọn một nghề khác trong bài và thay vào câu."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiao An is an engineer.",
+      "vi": "Tiểu An là kỹ sư."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người và giữ nguyên nghề nghiệp."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Wang Xiaoming is my classmate.",
+      "vi": "Vương Tiểu Minh là bạn học của tôi."
+    },
+    "note": {
+      "vi": "Hãy dùng tên một người thật và nói quan hệ của họ với bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He is my older brother.",
+      "vi": "Anh ấy là anh trai tôi."
+    },
+    "note": {
+      "vi": "Hãy đổi anh trai thành em trai rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  },
+  {
+    "id": "person_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She is my younger sister.",
+      "vi": "Cô ấy là em gái tôi."
+    },
+    "note": {
+      "vi": "Hãy đổi em gái thành một người thân khác."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that person?",
+      "vi": "Người đó là ai?"
+    }
+  }
+]

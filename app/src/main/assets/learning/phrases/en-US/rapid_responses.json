@@ -1,0 +1,154 @@
+[
+  {
+    "id": "react_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Teacher, hello to you!",
+      "vi": "Chào thầy/cô!"
+    },
+    "note": {
+      "vi": "Hãy nhìn một người rồi đổi cách xưng hô và nói lại."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Classmate, hello to you!",
+      "vi": "Chào bạn học!"
+    },
+    "note": {
+      "vi": "Hãy chào một bạn học thật nhanh, không nhìn lại câu."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Hello to all of you!",
+      "vi": "Chào mọi người!"
+    },
+    "note": {
+      "vi": "Hãy tưởng tượng bước vào lớp và nói câu này thành tiếng."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Teacher, thank you very much!",
+      "vi": "Cảm ơn thầy/cô!"
+    },
+    "note": {
+      "vi": "Hãy đổi thầy/cô thành một người bạn muốn cảm ơn."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Classmate, you are very welcome!",
+      "vi": "Bạn học, không có gì!"
+    },
+    "note": {
+      "vi": "Hãy đáp ngay sau khi tưởng tượng có người vừa cảm ơn mình."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Teacher, I am very sorry!",
+      "vi": "Thưa thầy/cô, em xin lỗi!"
+    },
+    "note": {
+      "vi": "Hãy nghĩ ra một tình huống đi muộn và nói câu này."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Classmate, that is quite alright!",
+      "vi": "Bạn học, không sao đâu!"
+    },
+    "note": {
+      "vi": "Hãy đáp lại ngay khi tưởng tượng một bạn vừa xin lỗi."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  },
+  {
+    "id": "react_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Teacher, goodbye and see you!",
+      "vi": "Tạm biệt thầy/cô!"
+    },
+    "note": {
+      "vi": "Hãy đổi người nghe rồi nói lại câu tạm biệt một lần."
+    },
+    "grammar": {
+      "en-US": "N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Hello to you!",
+      "vi": "Xin chào!"
+    }
+  }
+]

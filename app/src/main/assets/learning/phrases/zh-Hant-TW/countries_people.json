@@ -1,0 +1,202 @@
+[
+  {
+    "id": "country_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我是越南人。",
+      "vi": "Tôi là người Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ shì yuè nán rén."
+    },
+    "note": {
+      "vi": "Hãy trả lời bằng quốc tịch thật của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他是中國人。",
+      "vi": "Anh ấy là người Trung Quốc."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì zhōng guó rén."
+    },
+    "note": {
+      "vi": "Hãy đổi người và quốc gia để tạo một câu mới."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "她是臺灣人。",
+      "vi": "Cô ấy là người Đài Loan."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì tái wān rén."
+    },
+    "note": {
+      "vi": "Hãy hỏi lại câu này dưới dạng câu hỏi có 嗎."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "大衛是美國人。",
+      "vi": "David là người Mỹ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Dà wèi shì měi guó rén."
+    },
+    "note": {
+      "vi": "Hãy đổi David thành một tên khác trong bài."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "瑪麗是英國人。",
+      "vi": "Mary là người Anh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mǎ lì shì yīng guó rén."
+    },
+    "note": {
+      "vi": "Hãy phủ định trước, rồi nói lại câu đúng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阮文日是哪國人？",
+      "vi": "Nguyễn Văn Nhật là người nước nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn wén rì shì nǎ guó rén?"
+    },
+    "note": {
+      "vi": "Hãy thay tên bằng một người bạn và hỏi lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王老師也是越南人。",
+      "vi": "Thầy/cô Vương cũng là người Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng lǎo shī yě shì yuè nán rén."
+    },
+    "note": {
+      "vi": "Hãy dùng 也 để thêm một người cùng quốc tịch."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  },
+  {
+    "id": "country_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他們都是中國人。",
+      "vi": "Họ đều là người Trung Quốc."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā men dōu shì zhōng guó rén."
+    },
+    "note": {
+      "vi": "Hãy dùng 都 để nói về một nhóm khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是哪國人？",
+      "vi": "Bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì nǎ guó rén?"
+    }
+  }
+]

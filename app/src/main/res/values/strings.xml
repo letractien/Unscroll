@@ -155,6 +155,7 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="learning_saved_empty">Tap Save on a sentence to keep it here.</string>
     <string name="learning_remove_saved">Remove from saved</string>
     <string name="learning_listen">Listen</string>
+    <string name="learning_custom_category">My sentences</string>
     
     <!-- Dashboard Extras -->
     <string name="dashboard_title">Unscroll</string>

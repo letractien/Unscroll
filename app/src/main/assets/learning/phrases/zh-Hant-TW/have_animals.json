@@ -1,0 +1,252 @@
+[
+  {
+    "id": "have_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我有一隻貓。",
+      "vi": "Tôi có một con mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yǒu yì zhī māo."
+    },
+    "note": {
+      "vi": "Hãy trả lời bằng con vật bạn có hoặc muốn có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我沒有狗。",
+      "vi": "Tôi không có chó."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ méi yǒu gǒu."
+    },
+    "note": {
+      "vi": "Hãy nói một thứ bạn thật sự không có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 沒有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "小明有兩隻雞。",
+      "vi": "Tiểu Minh có hai con gà."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo míng yǒu liǎng zhī jī."
+    },
+    "note": {
+      "vi": "Hãy đổi con vật và tự chọn số lượng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "小麗有三隻鴨。",
+      "vi": "Tiểu Lệ có ba con vịt."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo lì yǒu sān zhī yā."
+    },
+    "note": {
+      "vi": "Hãy hỏi ngược lại Tiểu Lệ có vịt không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "妹妹有四條魚。",
+      "vi": "Em gái có bốn con cá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mèi mei yǒu sì tiáo yú."
+    },
+    "note": {
+      "vi": "Hãy đổi chủ ngữ thành một người khác trong gia đình."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王先生有五頭牛。",
+      "vi": "Ông Vương có năm con bò."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng xiān shēng yǒu wǔ tóu niú."
+    },
+    "note": {
+      "vi": "Hãy đổi bò thành heo và giữ lượng từ 頭."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阮太太有六頭豬。",
+      "vi": "Bà Nguyễn có sáu con heo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn tài tai yǒu liù tóu zhū."
+    },
+    "note": {
+      "vi": "Hãy đổi số sáu thành một số khác rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "媽媽有七頭羊。",
+      "vi": "Mẹ có bảy con cừu."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mā ma yǒu qī tóu yáng."
+    },
+    "note": {
+      "vi": "Hãy tạo một câu mới với 頭 và một con vật lớn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "弟弟有一條蛇。",
+      "vi": "Em trai có một con rắn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Dì di yǒu yì tiáo shé."
+    },
+    "note": {
+      "vi": "Hãy đổi câu này sang phủ định bằng 沒有."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  },
+  {
+    "id": "have_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小安沒有貓。",
+      "vi": "Tiểu An không có mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo ān méi yǒu māo."
+    },
+    "note": {
+      "vi": "Hãy nói tiếp một câu cho biết Tiểu An có con gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 沒有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼？",
+      "vi": "Bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me?"
+    }
+  }
+]

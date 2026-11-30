@@ -1,0 +1,33 @@
+# Bộ nhập môn tiếng Trung phồn thể
+
+Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và `[PT] 1.1 Số từ lượng từ BT.pdf`. Bộ cũ gồm nhiều câu dài và chủ đề ngoài phạm vi hai bài đã được loại khỏi manifest; ứng dụng chỉ nạp 72 mục A1 ngắn trong 8 bài.
+
+## Lộ trình
+
+1. Phản xạ tức thì: chào, cảm ơn, xin lỗi, tạm biệt.
+2. Người và thân phận: học sinh, giáo viên, bác sĩ, y tá, kỹ sư và gia đình.
+3. Quốc gia và con người: Việt Nam, Trung Quốc, Đài Loan, Mỹ, Anh; dùng `也` và `都`.
+4. Đồ vật và câu hỏi: sách, từ điển, báo, bút; dùng `這`, `那`, `誰`, `哪`, `什麼`.
+5. Đếm đồ vật: số 1–10 và các lượng từ đi với người, sách, giấy, động vật, quần áo.
+6. Ngày và điện thoại: ngày sinh, ngày tháng, năm, số điện thoại và số lớn.
+7. Lượng từ trong đời sống: `位`, `個`, `本`, `張`, `把`, `件`, `條`.
+8. Có và không có: `有`, `沒有`, vật nuôi và gia súc.
+
+## Một lượt học
+
+1. **Phản xạ:** chỉ thấy tình huống/câu dẫn và nghĩa tiếng Việt. Người học phải nghĩ rồi nói trọn câu tiếng Trung trước.
+2. **Kiểm tra:** sau khi bấm “đã nói”, bốn lựa chọn mới xuất hiện. Pinyin có thể được ẩn dần khi câu đã nhớ.
+3. **Vận dụng:** sau khi trả lời, ứng dụng đưa một yêu cầu đổi người, số, đồ vật hoặc trạng thái để người học tự tạo câu mới.
+4. **Suy nghĩ lại:** các lần ôn sau chuyển sang nghe và điền khuyết; đáp sai được hỏi lại ngay, rồi quay lại theo lịch ôn cách quãng.
+
+## Quy tắc biên soạn
+
+- Mỗi câu chỉ mang một ý chính, tối đa 18 đơn vị học.
+- Từ vựng và tình huống bám hai PDF; chỉ dùng thêm đại từ/hư từ tối thiểu để tạo câu hoàn chỉnh.
+- Chữ viết là phồn thể Đài Loan, kèm pinyin có dấu thanh và nghĩa tiếng Việt.
+- Gợi ý công thức chỉ giữ khung rất ngắn như `S + 是 + N` hoặc `S + 有 + N`.
+- Mỗi mục có một nhiệm vụ chuyển đổi để người học không chỉ nhận diện đáp án.
+
+## Cập nhật nội dung
+
+Nguồn khai báo nằm trong `tools/generate_beginner_curriculum.mjs`. Chạy script từ thư mục gốc dự án để sinh lại manifest và các file JSON cho `en-US` và `zh-Hant-TW`. Sau đó chạy `./gradlew :app:testDebugUnitTest` để kiểm tra schema, chữ phồn thể, pinyin, độ dài và luồng bài học.
