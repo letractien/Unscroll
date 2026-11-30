@@ -22,6 +22,8 @@ class PhraseRepositoryTest {
         override suspend fun getAll(language: String) = rows.values.filter { it.language == language }
         override suspend fun get(phraseId: String, language: String) = rows[phraseId to language]
         override fun observeFavorites(): Flow<List<PhraseProgress>> = flowOf(rows.values.filter { it.favorite })
+        override fun observeSeenSince(sinceMs: Long): Flow<List<PhraseProgress>> =
+            flowOf(rows.values.filter { it.lastSeenAt >= sinceMs })
         override suspend fun upsert(progress: PhraseProgress) {
             rows[progress.phraseId to progress.language] = progress
         }
@@ -110,14 +112,14 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun bothLanguagesAlternateAndEachShowsTheOtherAsAReference() = runBlocking {
+    fun bothLanguagesAlternateAndEachCardShowsOneLanguageOnly() = runBlocking {
         settings = LearningSettings(true, catalog.languages.map { it.tag }.toSet())
         val repo = repository()
         val shown = (1..6).map {
             now += PhraseRepository.REUSE_WINDOW_MS + 1
             repo.next()!!
         }
-        shown.forEach { assertEquals(catalog.languages - it.language, it.references) }
+        shown.forEach { assertEquals(emptyList<StudyLanguage>(), it.references) }
         assertEquals(3, shown.count { it.language == first })
         assertEquals(3, shown.count { it.language == second })
     }
@@ -166,5 +168,53 @@ class PhraseRepositoryTest {
         assertEquals(true, dao.rows.getValue(shown.phrase.id to first.tag).favorite)
         assertEquals(false, repo.setFavorite(shown.phrase.id, first.tag, false)!!.favorite)
         assertNull(repo.setFavorite("unknown_001", first.tag, true))
+    }
+
+    @Test
+    fun eachLanguageOnlyShowsSentencesOfItsOwnTrack() = runBlocking {
+        val tracked = catalog.languages.map { it.copy(levels = listOf(Level.A1)) }
+        val trackedCatalog = Catalog(catalog.meaningLanguage, tracked, catalog.pools, catalog.categories, catalog.phrases)
+        settings = LearningSettings(true, tracked.map { it.tag }.toSet())
+        val repo = PhraseRepository(
+            dao = dao, catalog = { trackedCatalog }, settings = { settings }, random = Random(5), clock = { now }
+        )
+        repeat(30) {
+            now += PhraseRepository.REUSE_WINDOW_MS + 1
+            val shown = repo.next()!!
+            assertTrue("${shown.phrase.id} is level ${shown.phrase.level} for ${shown.language.tag}", shown.language.allows(shown.phrase.level(shown.language)))
+        }
+    }
+
+    @Test
+    fun aLanguageWithLessonsInterleavesAcrossItsStarterLessons() = runBlocking {
+        val withLessons = catalog.languages.first { it.startWith.isNotEmpty() }
+        settings = LearningSettings(true, setOf(withLessons.tag))
+        val repository = repository()
+        val shownCategories = mutableListOf<String>()
+        repeat(withLessons.startWith.size) {
+            shownCategories += repository.next()!!.phrase.category.id
+            PhraseRepository.forgetRecent()
+            now += 3 * 60 * 60 * 1000L // past the repeat cooldown, still the same day's quota of new sentences
+        }
+        assertTrue(shownCategories.all { it in withLessons.startWith })
+        assertEquals(withLessons.startWith.first(), shownCategories.first())
+        assertTrue(shownCategories.toSet().size >= withLessons.startWith.size - 2)
+    }
+
+    @Test
+    fun twoLanguagesTakeTurnsOneSentenceEachAndKeepComingBackAfterTheirNewSentencesAreUsedUp() = runBlocking {
+        settings = LearningSettings(true, setOf(first.tag, second.tag))
+        val repository = repository()
+        val languages = mutableListOf<String>()
+        repeat(24) {
+            val shown = repository.next()!!
+            languages += shown.language.tag
+            repository.rate(shown.phrase.id, shown.language.tag, true)
+            PhraseRepository.forgetRecent()
+            now += 3 * 60 * 60 * 1000L
+        }
+        // Strictly one after the other, also after the 5 new sentences of each language of the day are used up.
+        assertTrue(languages.zipWithNext().all { (a, b) -> a != b })
+        assertEquals(languages.size / 2, languages.count { it == first.tag })
     }
 }

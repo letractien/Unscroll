@@ -1,0 +1,178 @@
+package com.oryvii.unscroll.data.learning
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+/** Uses the real catalog as fixtures: no sentence or Han character is written in this file. */
+class ExerciseEngineTest {
+    private val catalog = TestCatalog.catalog
+    private val han = catalog.languages.first { language -> catalog.phrases.any { p -> p.text(language).any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN } } }
+    private val latin = catalog.languages.first { it != han }
+
+    @Test
+    fun rungFollowsTheReviewStage() {
+        assertEquals(Rung.ARRANGE_FIRST, ExerciseEngine.rungFor(0, firstSession = true))
+        assertEquals(Rung.CHOOSE, ExerciseEngine.rungFor(0, firstSession = false))
+        assertEquals(Rung.CHOOSE, ExerciseEngine.rungFor(1, firstSession = false))
+        assertEquals(Rung.ARRANGE_MEANING, ExerciseEngine.rungFor(2, firstSession = false))
+        assertEquals(Rung.LISTEN, ExerciseEngine.rungFor(3, firstSession = false))
+        assertEquals(Rung.ARRANGE_EXTRAS, ExerciseEngine.rungFor(4, firstSession = false))
+        assertEquals(Rung.MAINTENANCE, ExerciseEngine.rungFor(5, firstSession = false))
+    }
+
+    @Test
+    fun aLongHanSentenceIsNeverArranged() {
+        val longHan = catalog.phrases.map { it.text(han) }.first { ExerciseEngine.units(it).size > ExerciseEngine.MAX_ARRANGE_HAN }
+        val shortHan = catalog.phrases.map { it.text(han) }.first { ExerciseEngine.units(it).size <= ExerciseEngine.MAX_ARRANGE_HAN }
+        assertEquals(Rung.CHOOSE, ExerciseEngine.effectiveRung(Rung.ARRANGE_FIRST, longHan))
+        assertEquals(Rung.CHOOSE, ExerciseEngine.effectiveRung(Rung.ARRANGE_MEANING, longHan))
+        assertEquals(Rung.MAINTENANCE, ExerciseEngine.effectiveRung(Rung.ARRANGE_EXTRAS, longHan))
+        assertEquals(Rung.ARRANGE_FIRST, ExerciseEngine.effectiveRung(Rung.ARRANGE_FIRST, shortHan))
+        // The 10 character limit is for Han sentences only: a Latin sentence is always arranged.
+        val longLatin = catalog.phrases.map { it.text(latin) }.maxBy { ExerciseEngine.units(it).size }
+        assertEquals(Rung.ARRANGE_FIRST, ExerciseEngine.effectiveRung(Rung.ARRANGE_FIRST, longLatin))
+    }
+
+    @Test
+    fun unitsAreLowerCaseWithoutPunctuationOrHanCharacters() {
+        catalog.phrases.forEach { p ->
+            val words = ExerciseEngine.units(p.text(latin))
+            assertTrue(p.id, words.isNotEmpty() && words.all { w -> w == w.lowercase() && w.none { it in ".,!?" } })
+            val chars = ExerciseEngine.units(p.text(han))
+            assertTrue(p.id, chars.isNotEmpty() && chars.all { it.length == 1 })
+        }
+    }
+
+    @Test
+    fun comparisonUsesStringsSoIdenticalTilesAreInterchangeable() {
+        val repeated = catalog.phrases.map { ExerciseEngine.units(it.text(han)) }.first { u -> u.size != u.toSet().size }
+        val swapped = repeated.toMutableList()
+        val firstRepeat = swapped.indexOfFirst { c -> swapped.count { it == c } > 1 }
+        val other = swapped.indexOfLast { it == swapped[firstRepeat] }
+        // Exchanging two identical tiles gives the same answer, so it must still be correct.
+        swapped[firstRepeat] = repeated[other]; swapped[other] = repeated[firstRepeat]
+        assertTrue(ExerciseEngine.matches(swapped, repeated))
+        assertFalse(ExerciseEngine.matches(repeated.reversed(), repeated).takeIf { repeated != repeated.reversed() } ?: false)
+    }
+
+    @Test
+    fun everyChoiceHasFourDistinctOptionsWithTheTargetOnce() {
+        val random = Random(7)
+        listOf(latin, han).forEach { language ->
+            catalog.phrases.forEach { p ->
+                listOf(false, true).forEach { hard ->
+                    // Both ways of building the options: the sentence's own distractors, and other sentences of its track.
+                    val fromPool = ExerciseEngine.options(p.withoutDistractors(), catalog.phrases, language, hard, random)
+                    assertEquals("${p.id} $hard pool", ExerciseEngine.OPTION_COUNT, fromPool.size)
+                    assertEquals("${p.id} $hard pool", fromPool.size, fromPool.map { ExerciseEngine.units(it) }.toSet().size)
+                    val options = ExerciseEngine.options(p, catalog.phrases, language, hard, random)
+                    assertEquals("${p.id} $hard", ExerciseEngine.OPTION_COUNT, options.size)
+                    assertEquals("${p.id} $hard", 1, options.count { it == p.text(language) })
+                    assertEquals("${p.id} $hard", options.size, options.map { ExerciseEngine.units(it) }.toSet().size)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun theEasyFormTakesTwoSentencesFromTheSameSceneWhenItCan() {
+        val random = Random(3)
+        val p = catalog.phrases.first().withoutDistractors()
+        val options = ExerciseEngine.options(p, catalog.phrases, latin, hard = false, random)
+        val byText = catalog.phrases.associateBy { it.text(latin) }
+        val sameScene = options.mapNotNull { byText[it] }.count { it.category.id == p.category.id && it.id != p.id }
+        assertTrue("same-scene distractors: $sameScene", sameScene >= 1)
+    }
+
+    @Test
+    fun theRatioTurnsStudyIntoBonusTime() {
+        // 25 minutes of study at 5:1 is 5 minutes; 100 minutes is 20; 10:1 halves it.
+        assertEquals(5 * 60_000L, ExerciseEngine.bonusMs(25 * 60.0, 5))
+        assertEquals(20 * 60_000L, ExerciseEngine.bonusMs(100 * 60.0, 5))
+        assertEquals(5 * 60_000L, ExerciseEngine.bonusMs(50 * 60.0, 10))
+        assertEquals(9_000L, ExerciseEngine.bonusMs(45.0, 5))
+    }
+
+    @Test
+    fun thinkFirstTimeHasAtLeastOneSecondBeforeChoices() {
+        // The recall seconds come before the choices, so the learner still gets a brief pause before revealing options.
+        assertTrue(ExerciseEngine.RECALL_SECONDS >= 1)
+    }
+
+    @Test
+    fun theShareOfTheBonusNeverGrowsWithTimeAndNeverReachesZero() {
+        assertEquals(1.0, ExerciseEngine.speedShare(0), 0.0)
+        assertEquals(1.0, ExerciseEngine.speedShare(ExerciseEngine.FULL_BONUS_MS), 0.0)
+        assertEquals(ExerciseEngine.SLOWEST_BONUS_SHARE, ExerciseEngine.speedShare(ExerciseEngine.SLOWEST_BONUS_MS), 0.0)
+        assertEquals(ExerciseEngine.SLOWEST_BONUS_SHARE, ExerciseEngine.speedShare(10 * 60_000L), 0.0)
+        var before = 1.0
+        for (ms in 0L..60_000L step 500L) {
+            val share = ExerciseEngine.speedShare(ms)
+            assertTrue("share grew at $ms ms", share <= before)
+            assertTrue(share >= ExerciseEngine.SLOWEST_BONUS_SHARE)
+            before = share
+        }
+    }
+
+    @Test
+    fun aSentenceWithItsOwnDistractorsAsksTheRightOneAmongThem() {
+        val latin = catalog.languages.first { !it.hasReading }
+        val plain = catalog.phrases.first { it.supports(latin) }
+        // The built-in sentences bring their own distractors once the content has them; before that the pool is used.
+        val options = ExerciseEngine.options(plain, catalog.phrases, latin, hard = false, Random(5))
+        assertEquals(ExerciseEngine.OPTION_COUNT, options.size)
+        assertTrue(plain.text(latin) in options)
+        if (plain.distractors(latin).isNotEmpty()) {
+            assertEquals((plain.distractors(latin) + plain.text(latin)).toSet(), options.toSet())
+        }
+    }
+
+    private fun Phrase.withoutDistractors() = copy(distractors = emptyMap(), distractorReadings = emptyMap())
+
+    @Test
+    fun everyBuiltInSentenceAsksTheRightOneAmongItsOwnNearMisses() {
+        catalog.languages.forEach { language ->
+            catalog.phrases.filter { it.supports(language) }.forEach { p ->
+                val options = ExerciseEngine.options(p, catalog.phrases, language, hard = false, Random(11))
+                val own = p.distractors(language)
+                if (own.isNotEmpty()) {
+                    assertEquals("${p.id} ${language.tag}", (own + p.text(language)).toSet(), options.toSet())
+                } else {
+                    assertEquals("${p.id} ${language.tag}", ExerciseEngine.OPTION_COUNT, options.size)
+                    assertEquals("${p.id} ${language.tag}", 1, options.count { it == p.text(language) })
+                }
+            }
+        }
+    }
+
+    @Test
+    fun modeProgressesFromChooseToClozeAndListenByStage() {
+        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modeFor(0))
+        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modeFor(1))
+        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modeFor(2))
+        assertEquals(ExerciseMode.LISTEN, ExerciseEngine.modeFor(3))
+        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modeFor(4))
+        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modeFor(5))
+    }
+
+    @Test
+    fun clozeAndMeaningOptionsBuildFourUniqueChoicesForBothLanguages() {
+        catalog.languages.forEach { language ->
+            val track = catalog.phrases.filter { it.inTrackOf(language) }
+            val sample = track.first()
+            val cloze = ExerciseEngine.cloze(sample, track, language, Random(7))!!
+            assertTrue("blank missing in ${cloze.maskedSentence}", "____" in cloze.maskedSentence)
+            assertEquals(ExerciseEngine.OPTION_COUNT, cloze.options.size)
+            assertEquals(ExerciseEngine.OPTION_COUNT, cloze.options.map { it.lowercase() }.toSet().size)
+            assertTrue(cloze.answer in cloze.options)
+
+            val meanings = ExerciseEngine.meaningOptions(sample, track, Random(7))
+            assertEquals(ExerciseEngine.OPTION_COUNT, meanings.size)
+            assertEquals(ExerciseEngine.OPTION_COUNT, meanings.map { it.lowercase() }.toSet().size)
+            assertTrue(sample.meaning in meanings)
+        }
+    }
+}

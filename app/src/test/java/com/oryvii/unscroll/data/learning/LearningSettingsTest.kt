@@ -51,11 +51,33 @@ class LearningSettingsTest {
     }
 
     @Test
-    fun trackChooserBalancesLanguagesWithinTheDay() {
-        assertEquals(second, TrackChooser.choose(languages, mapOf(first.tag to 3, second.tag to 1), Random(1)))
-        assertEquals(first, TrackChooser.choose(languages, mapOf(first.tag to 0, second.tag to 2), Random(1)))
-        assertEquals(second, TrackChooser.choose(listOf(second), mapOf(second.tag to 9), Random(1)))
+    fun trackChooserLetsTheLanguageShownLongestAgoTakeTheNextTurn() {
+        // Two languages take turns: the one seen longer ago goes next, whatever the counts of the day are.
+        assertEquals(second, TrackChooser.choose(languages, mapOf(first.tag to 3_000L, second.tag to 1_000L), Random(1)))
+        assertEquals(first, TrackChooser.choose(languages, mapOf(first.tag to 1_000L, second.tag to 2_000L), Random(1)))
+        assertEquals(first, TrackChooser.choose(languages, mapOf(second.tag to 5L), Random(1)))
+        assertEquals(second, TrackChooser.choose(listOf(second), mapOf(second.tag to 9L), Random(1)))
         val tied = (1..200).map { TrackChooser.choose(languages, emptyMap(), Random(it)) }.toSet()
         assertEquals(languages.toSet(), tied)
+    }
+
+    @Test
+    fun dailyAmountAndSourceAreReadDefensively() {
+        val read = LearningSettings.fromStored(true, listOf(first.tag), languages, dailyNew = 8, source = "MINE")
+        assertEquals(8, read.dailyNew)
+        assertEquals(LearningSource.MINE, read.source)
+        // A value that is not on offer, or an unknown source, falls back to the default.
+        val odd = LearningSettings.fromStored(true, listOf(first.tag), languages, dailyNew = 99, source = "nonsense")
+        assertEquals(LearningSettings.DEFAULT_DAILY_NEW, odd.dailyNew)
+        assertEquals(LearningSource.SAMPLES, odd.source)
+        assertTrue(LearningSettings.DEFAULT_DAILY_NEW in LearningSettings.DAILY_CHOICES)
+    }
+
+    @Test
+    fun readingSwitchIsOnByDefaultAndKept() {
+        assertTrue(LearningSettings.fromStored(true, listOf(first.tag), languages).showReading)
+        val off = LearningSettings.fromStored(true, listOf(first.tag), languages, showReading = false)
+        assertEquals(false, off.showReading)
+        assertEquals(false, off.withLanguage(second.tag, true).showReading)
     }
 }

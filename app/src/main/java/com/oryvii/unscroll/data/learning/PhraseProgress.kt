@@ -35,6 +35,9 @@ interface PhraseProgressDao {
     @Query("SELECT * FROM phrase_progress WHERE favorite = 1 ORDER BY lastSeenAt DESC")
     fun observeFavorites(): Flow<List<PhraseProgress>>
 
+    @Query("SELECT * FROM phrase_progress WHERE lastSeenAt >= :sinceMs ORDER BY lastSeenAt DESC")
+    fun observeSeenSince(sinceMs: Long): Flow<List<PhraseProgress>>
+
     @Upsert
     suspend fun upsert(progress: PhraseProgress)
 }

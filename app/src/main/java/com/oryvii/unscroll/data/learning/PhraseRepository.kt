@@ -18,12 +18,15 @@ data class ShownPhrase(
     val references: List<StudyLanguage>
 )
 
-/** Picks the language for the next sentence: the one with the fewest views today. */
+/**
+ * Picks the language for the next sentence: the one that was shown longest ago, so two languages take turns, one
+ * sentence each (English, then Chinese, then English...); a language never shown yet goes first.
+ */
 internal object TrackChooser {
-    fun choose(languages: List<StudyLanguage>, exposuresToday: Map<String, Int>, random: Random): StudyLanguage {
+    fun choose(languages: List<StudyLanguage>, lastSeenAt: Map<String, Long>, random: Random): StudyLanguage {
         require(languages.isNotEmpty())
-        val fewest = languages.minOf { exposuresToday[it.tag] ?: 0 }
-        val tied = languages.filter { (exposuresToday[it.tag] ?: 0) == fewest }
+        val oldest = languages.minOf { lastSeenAt[it.tag] ?: 0L }
+        val tied = languages.filter { (lastSeenAt[it.tag] ?: 0L) == oldest }
         return tied[random.nextInt(tied.size)]
     }
 }
@@ -50,14 +53,16 @@ class PhraseRepository(
         val now = clock()
 
         val recent = lastShown?.takeIf { shown ->
-            enabled.any { it.tag == shown.language } && now - shown.shownAt in 0 until REUSE_WINDOW_MS
+            enabled.any { it.tag == shown.shown.language.tag } && now - shown.shownAt in 0 until REUSE_WINDOW_MS
         }
         if (recent != null) {
-            val phrase = data.phrase(recent.phraseId)
-            val language = enabled.first { it.tag == recent.language }
-            val progress = dao.get(recent.phraseId, recent.language)
+            val phrase = data.phrase(recent.shown.phrase.id)
+            val language = enabled.first { it.tag == recent.shown.language.tag }
+            val progress = dao.get(recent.shown.phrase.id, recent.shown.language.tag)
             if (phrase != null && progress != null) {
-                return@coroutineScope ShownPhrase(phrase, language, progress, enabled - language)
+                return@coroutineScope ShownPhrase(phrase, language, progress, emptyList()).also {
+                    lastShown = Recent(it, recent.shownAt)
+                }
             }
         }
 
@@ -68,18 +73,29 @@ class PhraseRepository(
         val dayStart = startOfDay(now)
         val language = TrackChooser.choose(
             enabled,
-            rowsByLanguage.entries.associate { (language, rows) -> language.tag to rows.count { it.lastSeenAt >= dayStart } },
+            rowsByLanguage.entries.associate { (language, rows) -> language.tag to (rows.maxOfOrNull { it.lastSeenAt } ?: 0L) },
             random
         )
         val rows = rowsByLanguage.getValue(language).associateBy { it.phraseId }
+        // Each language studies its own track (its levels), one group a week; the card shows that language only.
+        val track = data.studyTrack(language, config.source)
+        val group = FocusPlan.groupOfTheWeek(FocusPlan.groupsOf(data.categories, track), now)
         val phrase = withContext(Dispatchers.Default) {
-            PhraseSelector(data.poolWeights, random).pick(data.phrases, rows, now, dayStart)
+            PhraseSelector(data.poolWeights, random).pick(
+                track, rows, now, dayStart, language.levels, group?.id,
+                complexityOf = if (language.simplestFirst) { p -> ExerciseEngine.units(p.text(language)).size } else null,
+                levelOf = { it.level(language) },
+                dailyNew = config.dailyNew,
+                lessonOrder = if (config.source == LearningSource.SAMPLES) language.startWith else emptyList(),
+                grammarOf = { it.grammar(language) }
+            )
         }
         val updated = rows[phrase.id]?.let { ReviewSchedule.seenAgain(it, now) }
             ?: ReviewSchedule.firstSeen(phrase.id, language.tag, now)
         dao.upsert(updated)
-        lastShown = Recent(phrase.id, language.tag, now)
-        ShownPhrase(phrase, language, updated, enabled - language)
+        val shown = ShownPhrase(phrase, language, updated, emptyList())
+        lastShown = Recent(shown, now)
+        shown
     }
 
     suspend fun progress(phraseId: String, language: String): PhraseProgress? = dao.get(phraseId, language)
@@ -93,7 +109,14 @@ class PhraseRepository(
 
     suspend fun setFavorite(phraseId: String, language: String, favorite: Boolean): PhraseProgress? {
         val current = dao.get(phraseId, language) ?: return null
-        return current.copy(favorite = favorite).also { dao.upsert(it) }
+        return current.copy(favorite = favorite).also { updated ->
+            dao.upsert(updated)
+            lastShown?.let { recent ->
+                if (recent.shown.phrase.id == phraseId && recent.shown.language.tag == language) {
+                    lastShown = recent.copy(shown = recent.shown.copy(progress = updated))
+                }
+            }
+        }
     }
 
     fun now(): Long = clock()
@@ -107,7 +130,7 @@ class PhraseRepository(
         timeInMillis
     }
 
-    private data class Recent(val phraseId: String, val language: String, val shownAt: Long)
+    private data class Recent(val shown: ShownPhrase, val shownAt: Long)
 
     companion object {
         const val REUSE_WINDOW_MS = 60_000L
@@ -115,6 +138,9 @@ class PhraseRepository(
         // Each block is a new BlockActivity, so the sentence just shown is remembered per process.
         @Volatile
         private var lastShown: Recent? = null
+
+        fun peekRecent(now: Long = System.currentTimeMillis()): ShownPhrase? =
+            lastShown?.takeIf { now - it.shownAt in 0 until REUSE_WINDOW_MS }?.shown
 
         internal fun forgetRecent() {
             lastShown = null

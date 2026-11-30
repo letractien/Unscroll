@@ -6,7 +6,7 @@ import kotlin.random.Random
  * Chọn câu tiếp theo trong một ngôn ngữ: lọc câu vừa xem → ưu tiên câu tới hạn ôn → câu mới theo
  * tỷ lệ [ContentPool] và độ phổ biến → nếu đã đủ chỉ tiêu trong ngày thì ôn thêm câu đã gặp.
  *
- * Mỗi ngày nhắm tới [DAILY_NEW] câu mới và [DAILY_REVIEW] câu ôn, xen kẽ nhau.
+ * Mỗi ngày nhắm tới [DAILY_NEW] câu mới (đổi được trong cài đặt) và bằng đó câu ôn, xen kẽ nhau.
  */
 class PhraseSelector(
     /** Selection weight of every pool, by pool id (from the manifest). */
@@ -22,7 +22,21 @@ class PhraseSelector(
         phrases: List<Phrase>,
         progress: Map<String, PhraseProgress>,
         now: Long,
-        dayStart: Long
+        dayStart: Long,
+        /** The levels of this language's track, simplest first: new sentences come from the first level not yet seen in full. */
+        levelOrder: List<Level> = emptyList(),
+        /** The group of the week: new sentences are drawn from it while it still has unseen ones. */
+        focusCategoryId: String? = null,
+        /** How long or hard a sentence is for this language; given, new sentences come from the easiest ones first. */
+        complexityOf: ((Phrase) -> Int)? = null,
+        /** The level of a sentence in the language being studied. */
+        levelOf: (Phrase) -> Level = { it.level },
+        /** New sentences wanted today in this language; the reviews wanted are as many. */
+        dailyNew: Int = DAILY_NEW,
+        /** The language's first lessons (category ids), interleaved across lessons so each day mixes multiple grammar types. */
+        lessonOrder: List<String> = emptyList(),
+        /** The grammar formula of a sentence in the language being studied, used to avoid repeating the same pattern in one day. */
+        grammarOf: ((Phrase) -> String)? = null
     ): Phrase {
         require(phrases.isNotEmpty())
         val ids = phrases.mapTo(HashSet()) { it.id }
@@ -34,14 +48,30 @@ class PhraseSelector(
         val candidates = rested.ifEmpty { phrases }
 
         val newToday = rows.values.count { it.firstSeenAt >= dayStart }
-        val reviewsToday = rows.values.count { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart }
+        // Only count a review toward today's quota once the learner actually answered it (which moves nextReviewAt into the future).
+        val reviewsToday = rows.values.count { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart && it.nextReviewAt > now }
 
         val due = candidates.filter { phrase -> rows[phrase.id]?.let { it.nextReviewAt <= now } == true }
         val unseen = candidates.filter { it.id !in rows }
-        val newQuotaLeft = unseen.isNotEmpty() && newToday < DAILY_NEW
+        val newQuotaLeft = unseen.isNotEmpty() && newToday < dailyNew
 
         val reviewTurn = due.isNotEmpty() &&
-            (!newQuotaLeft || (reviewsToday < DAILY_REVIEW && reviewsToday <= newToday))
+            (!newQuotaLeft || (reviewsToday < dailyNew && reviewsToday <= newToday))
+
+        val seenByLesson = if (lessonOrder.isEmpty()) {
+            emptyMap()
+        } else {
+            val lessonSet = lessonOrder.toSet()
+            phrases.filter { it.id in rows && it.category.id in lessonSet }
+                .groupingBy { it.category.id }
+                .eachCount()
+        }
+        val seenTodayGrammars = if (grammarOf == null) {
+            emptySet()
+        } else {
+            phrases.filter { p -> rows[p.id]?.let { it.lastSeenAt >= dayStart } == true }
+                .mapTo(HashSet(), grammarOf)
+        }
 
         return when {
             // Sentences that are shown but never rated stay due, so the due set only grows: draw among the ones
@@ -49,7 +79,15 @@ class PhraseSelector(
             reviewTurn -> weighted(due.sortedBy { rows.getValue(it.id).lastSeenAt }.take(REVIEW_WINDOW)) {
                 reviewWeight(it, rows.getValue(it.id))
             }
-            newQuotaLeft -> pickNew(unseen)
+            newQuotaLeft -> nextLessonSentence(unseen, lessonOrder, seenByLesson)
+                ?: nextDialogueSentence(unseen, focusCategoryId)
+                ?: pickNew(
+                    diverseGrammar(
+                        easiest(focused(simplestFirst(unseen, levelOrder, levelOf), focusCategoryId), complexityOf),
+                        seenTodayGrammars,
+                        grammarOf
+                    )
+                )
             // Hết chỉ tiêu câu mới: ôn thêm câu đã gặp. Câu còn trong thời gian chờ vẫn được lặp lại trước
             // khi thêm câu mới; chỉ dùng câu mới khi chưa gặp câu nào.
             else -> weighted(
@@ -63,6 +101,60 @@ class PhraseSelector(
             }
         }
     }
+
+    /**
+     * The next unseen sentence across [lessonOrder], interleaving the starter grammar lessons by picking the lesson
+     * with the fewest seen sentences so far (tie-breaking by [lessonOrder]), so each day mixes multiple grammar types.
+     */
+    internal fun nextLessonSentence(
+        unseen: List<Phrase>,
+        lessonOrder: List<String>,
+        seenByLesson: Map<String, Int> = emptyMap()
+    ): Phrase? {
+        val available = lessonOrder.filter { id -> unseen.any { it.category.id == id } }
+        if (available.isEmpty()) return null
+        val lesson = available.minBy { seenByLesson[it] ?: 0 }
+        return unseen.first { it.category.id == lesson }
+    }
+
+    /**
+     * When a weekly conversation scene ([focusCategoryId]) is active, advances through its unseen sentences in
+     * dialogue order (turn 1 -> 2 -> 3...) instead of shuffling randomly, so each day's new sentences form
+     * a coherent grammar-based conversation.
+     */
+    internal fun nextDialogueSentence(unseen: List<Phrase>, focusCategoryId: String?): Phrase? {
+        if (focusCategoryId == null) return null
+        return unseen.firstOrNull { it.category.id == focusCategoryId }
+    }
+
+    /** Prefers sentences whose grammar pattern has not been studied yet today; falls back to all [candidates] if none remain. */
+    internal fun diverseGrammar(
+        candidates: List<Phrase>,
+        seenTodayGrammars: Set<String>,
+        grammarOf: ((Phrase) -> String)?
+    ): List<Phrase> {
+        if (grammarOf == null || seenTodayGrammars.isEmpty()) return candidates
+        return candidates.filter { grammarOf(it) !in seenTodayGrammars }.ifEmpty { candidates }
+    }
+
+    /** The unseen sentences of the first level in [levelOrder] that has any; all of them when no order is given. */
+    internal fun simplestFirst(unseen: List<Phrase>, levelOrder: List<Level>, levelOf: (Phrase) -> Level = { it.level }): List<Phrase> {
+        val level = levelOrder.firstOrNull { l -> unseen.any { levelOf(it) == l } } ?: return unseen
+        return unseen.filter { levelOf(it) == level }
+    }
+
+    /**
+     * The easiest third of [candidates] by [complexityOf] (at least one sentence), so a beginner's track climbs from
+     * the simplest sentences to the hardest as the easy ones are used up; all of them when no measure is given.
+     */
+    internal fun easiest(candidates: List<Phrase>, complexityOf: ((Phrase) -> Int)?): List<Phrase> {
+        if (complexityOf == null || candidates.size < 2) return candidates
+        return candidates.sortedBy(complexityOf).take((candidates.size + 2) / 3)
+    }
+
+    /** The sentences of the group of the week when it has any, else all of them. */
+    internal fun focused(unseen: List<Phrase>, focusCategoryId: String?): List<Phrase> =
+        unseen.filter { it.category.id == focusCategoryId }.ifEmpty { unseen }
 
     /** Seen sentences still in their cooldown, without the one shown last (unless it is the only one). */
     private fun coolingDown(phrases: List<Phrase>, rows: Map<String, PhraseProgress>): List<Phrase> {
@@ -96,10 +188,9 @@ class PhraseSelector(
     }
 
     companion object {
-        const val DAILY_NEW = 5
+        const val DAILY_NEW = LearningSettings.DEFAULT_DAILY_NEW
         /** A review turn draws among this many of the longest-waiting due sentences. */
         const val REVIEW_WINDOW = 10
-        const val DAILY_REVIEW = 5
         // Không lặp lại một câu trong khoảng này, trừ khi không còn câu nào khác
         const val REPEAT_COOLDOWN_MS = 2 * 60 * 60 * 1000L
     }
