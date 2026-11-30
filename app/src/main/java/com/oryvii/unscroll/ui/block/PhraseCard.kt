@@ -1,6 +1,8 @@
 package com.oryvii.unscroll.ui.block
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -8,7 +10,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Pause
+import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CheckCircle
@@ -18,52 +22,57 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.StudyLanguage
 import com.oryvii.unscroll.ui.components.localizedText
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 
-/** Trạng thái thẻ học do [BlockViewModel] giữ; [rating] = null khi chưa tự đánh giá. */
+/** Trạng thái thẻ học do [BlockViewModel] giữ; chỉ hiển thị 1 ngôn ngữ duy nhất; [rating] = null khi chưa tự đánh giá. */
 data class PhraseCardState(
     val phrase: Phrase,
     val language: StudyLanguage,
-    /** Các ngôn ngữ khác người học đang bật, hiện làm dòng đối chiếu; rỗng khi chỉ học một ngôn ngữ. */
-    val references: List<StudyLanguage>,
     val favorite: Boolean,
     val rating: Boolean? = null,
-    val daysUntilReview: Int = 0
+    /** How far the sentence is in the review schedule; decides whether the reading under the options is still shown. */
+    val reviewStage: Int = 0,
+    val daysUntilReview: Int = 0,
+    /** The learner's pinyin switch: off = the reading is not shown under the sentence. */
+    val showReading: Boolean = true
 )
 
 /**
- * Thẻ câu trên màn hình hết giờ, luôn mở đầy đủ: chia rõ từng ngôn ngữ học, nghĩa, cách dùng, lưu và tự đánh giá.
- * Nút nghe nằm ngay cạnh từng câu.
+ * Thẻ câu trên màn hình hết giờ: chỉ hiển thị 1 ngôn ngữ đang học, nghĩa, cách dùng, lưu và tự đánh giá.
+ * Nút nghe nằm ngay cạnh câu.
  */
 @Composable
 fun PhraseCard(
     state: PhraseCardState,
     modifier: Modifier = Modifier,
+    speakingKey: String?,
     onListen: (language: StudyLanguage) -> Unit,
-    onToggleFavorite: () -> Unit,
-    onRate: (remembered: Boolean) -> Unit
+    onToggleFavorite: () -> Unit
 ) {
     val phrase = state.phrase
-    val allLanguages = listOf(state.language) + state.references
-
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .animateContentSize(),
+            .animateContentSize(
+                animationSpec = tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)
+            ),
         shape = RoundedCornerShape(BlockConstants.CARD_CORNER_RADIUS.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Column(
@@ -87,7 +96,7 @@ fun PhraseCard(
                         Text(
                             text = stringResource(
                                 R.string.phrase_card_label,
-                                phrase.level.name,
+                                phrase.level(state.language).name,
                                 phrase.category.title(LocalConfiguration.current.locales[0].language)
                             ),
                             style = MaterialTheme.typography.labelSmall,
@@ -107,18 +116,18 @@ fun PhraseCard(
                     )
                 }
 
-                // Tách riêng từng khối ngôn ngữ (ví dụ: Anh, Trung) đồng đều, rõ ràng
-                allLanguages.forEach { lang ->
-                    LanguageSection(
-                        phrase = phrase,
-                        language = lang,
-                        onListen = { onListen(lang) }
-                    )
-                }
+                // Chỉ hiển thị duy nhất 1 ngôn ngữ đang học, tập trung cao độ
+                LanguageSection(
+                    phrase = phrase,
+                    language = state.language,
+                    playing = speakingKey == PhraseSpeaker.keyOf(phrase.text(state.language), state.language),
+                    showReading = state.showReading,
+                    onListen = { onListen(state.language) }
+                )
 
                 // Khối Nghĩa tiếng Việt & Cách dùng
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -129,105 +138,37 @@ fun PhraseCard(
                     ) {
                         Text(
                             text = localizedText(phrase.meaning, phrase.meaningTag),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontSize = 14.sp,
-                                lineHeight = 20.sp
-                            ),
+                            style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        HorizontalDivider(
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.phrase_card_usage),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = localizedText(phrase.note, phrase.meaningTag),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 13.sp,
-                                lineHeight = 18.sp
-                            ),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
             }
 
-            // Bottom action bar: Self-assessment (1 dòng gọn gàng)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                when (state.rating) {
-                    null -> Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedButton(
-                            onClick = { onRate(false) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 38.dp),
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-                            shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
-                                contentColor = MaterialTheme.colorScheme.onSurface
-                            )
-                        ) {
-                            Text(
-                                text = stringResource(R.string.phrase_card_again),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        Button(
-                            onClick = { onRate(true) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 38.dp),
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-                            shape = RoundedCornerShape(12.dp),
-                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            )
-                        ) {
-                            Text(
-                                text = stringResource(R.string.phrase_card_got_it),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+            // Bottom status bar: automatically scheduled review interval from answer accuracy (no manual memory buttons)
+            state.rating?.let { remembered ->
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                ) {
+                    if (remembered) {
+                        RatingResult(
+                            text = pluralStringResource(
+                                R.plurals.phrase_card_next_review,
+                                state.daysUntilReview,
+                                state.daysUntilReview
+                            ),
+                            remembered = true
+                        )
+                    } else {
+                        RatingResult(
+                            text = stringResource(R.string.phrase_card_again_result),
+                            remembered = false
+                        )
                     }
-                    false -> RatingResult(
-                        text = stringResource(R.string.phrase_card_again_result),
-                        remembered = false
-                    )
-                    true -> RatingResult(
-                        text = pluralStringResource(
-                            R.plurals.phrase_card_next_review,
-                            state.daysUntilReview,
-                            state.daysUntilReview
-                        ),
-                        remembered = true
-                    )
                 }
             }
         }
@@ -241,12 +182,13 @@ fun PhraseCard(
 private fun LanguageSection(
     phrase: Phrase,
     language: StudyLanguage,
+    playing: Boolean,
+    showReading: Boolean,
     onListen: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.36f),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -266,7 +208,7 @@ private fun LanguageSection(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.height(3.dp))
-                SentenceText(phrase = phrase, language = language)
+                SentenceText(phrase = phrase, language = language, showReading = showReading)
             }
             FilledTonalIconButton(
                 onClick = onListen,
@@ -277,9 +219,9 @@ private fun LanguageSection(
                 )
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                    contentDescription = stringResource(R.string.phrase_card_listen),
-                    modifier = Modifier.size(18.dp)
+                    imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.phrase_card_listen),
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }
@@ -329,25 +271,20 @@ private fun SaveChip(favorite: Boolean, onClick: () -> Unit) {
  * thay vì theo ngôn ngữ giao diện của máy.
  */
 @Composable
-private fun SentenceText(phrase: Phrase, language: StudyLanguage) {
+private fun SentenceText(phrase: Phrase, language: StudyLanguage, showReading: Boolean) {
     Text(
         text = localizedText(phrase.text(language), language.tag),
-        style = MaterialTheme.typography.titleMedium.copy(
-            fontSize = 16.sp,
-            lineHeight = 22.sp,
+        style = MaterialTheme.typography.titleSmall.copy(
             localeList = LocaleList(language.tag)
         ),
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.onSurface
     )
-    phrase.reading(language)?.let { reading ->
+    phrase.reading(language)?.takeIf { showReading }?.let { reading ->
         Spacer(modifier = Modifier.height(3.dp))
         Text(
             text = reading,
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 13.sp,
-                lineHeight = 18.sp
-            ),
+            style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.primary
         )
@@ -357,7 +294,7 @@ private fun SentenceText(phrase: Phrase, language: StudyLanguage) {
 @Composable
 private fun RatingResult(text: String, remembered: Boolean) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
         modifier = Modifier.fillMaxWidth()
     ) {

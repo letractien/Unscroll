@@ -11,9 +11,11 @@ import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -34,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,11 +53,17 @@ import com.oryvii.unscroll.ui.learning.SpeakResult
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class BlockActivity : ComponentActivity() {
     private var redirectPackageName by mutableStateOf<String?>(null)
+
+    // The app that was blocked (null when the block did not come from a limited app).
+    private var blockedPackage by mutableStateOf<String?>(null)
     private var rewardBlocked by mutableStateOf(false)
     private val viewModel: BlockViewModel by viewModels()
 
@@ -66,27 +75,46 @@ class BlockActivity : ComponentActivity() {
         extractIntentData(intent)
         setupBackPressHandler()
         scheduleAutoClose()
+        startSpeakerWhenCardIsReady()
         enableEdgeToEdge()
         setContent {
             UnscrollTheme {
                 val card by viewModel.card.collectAsStateWithLifecycle()
+                val exercise by viewModel.exercise.collectAsStateWithLifecycle()
+                val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+                val speakingKey by speaker.speaking.collectAsStateWithLifecycle()
                 val redirectAppName = remember(redirectPackageName) { redirectPackageName?.let(::getAppLabel) }
+                val blockedAppName = remember(blockedPackage) { blockedPackage?.let(::getAppLabel) }
                 BlockActivityContent(
                     redirectAppName = redirectAppName,
                     rewardBlocked = rewardBlocked,
                     card = card,
+                    exercise = exercise,
+                    onReadingToggle = viewModel::setReadingShown,
+                    onRevealChoices = viewModel::revealChoices,
+                    onRevealListenText = viewModel::revealListenText,
+                    onListenOption = ::speakText,
+                    blockedAppName = blockedAppName,
+                    onUseBonus = ::useBonus,
+                    onSelectOption = viewModel::selectOption,
+                    onExerciseCheck = viewModel::checkExercise,
+                    onExerciseGiveUp = viewModel::giveUpExercise,
+                    onNextQuestion = viewModel::nextQuestion,
+                    isLoading = isLoading,
+                    speakingKey = speakingKey,
                     onListen = ::speak,
                     onToggleFavorite = viewModel::toggleFavorite,
-                    onRate = viewModel::rate,
                     onContinue = { navigateAfterLimit() }
                 )
             }
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        // Thẻ học luôn mở: khởi tạo giọng đọc ngay khi có câu (kể cả khi quay lại từ Home hoặc xoay màn hình).
+    /**
+     * Thẻ học luôn mở: khởi tạo giọng đọc ngay khi có câu (kể cả khi quay lại từ Home hoặc xoay màn hình).
+     * Đăng ký một lần ở onCreate: repeatOnLifecycle tự chạy lại mỗi lần Activity vào STARTED.
+     */
+    private fun startSpeakerWhenCardIsReady() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.card.first { it != null }
@@ -112,11 +140,24 @@ class BlockActivity : ComponentActivity() {
     private fun extractIntentData(intent: Intent) {
         redirectPackageName = intent.getStringExtra(LimitConfigConstants.EXTRA_REDIRECT_PACKAGE_NAME)
         rewardBlocked = intent.getBooleanExtra(LimitConfigConstants.EXTRA_REWARD_BLOCKED, false)
+        // The blocked app and the reason tell the question whether a right answer can earn bonus time.
+        blockedPackage = intent.getStringExtra(LimitConfigConstants.EXTRA_PACKAGE_NAME)
+        viewModel.setBlockContext(reason = intent.getStringExtra(LimitConfigConstants.EXTRA_BLOCK_REASON))
     }
 
     private fun speak(language: StudyLanguage) {
         val phrase = viewModel.card.value?.phrase ?: return
-        when (speaker.speak(phrase.text(language), language)) {
+        speakText(phrase.text(language), language)
+    }
+
+    /** One of the choices of the question, read in the study language. */
+    private fun speakText(text: String) {
+        val language = viewModel.card.value?.language ?: return
+        speakText(text, language)
+    }
+
+    private fun speakText(text: String, language: StudyLanguage) {
+        when (speaker.toggle(text, language)) {
             SpeakResult.SPOKEN -> Unit
             SpeakResult.ENGINE_STARTING ->
                 Toast.makeText(this, R.string.phrase_voice_not_ready, Toast.LENGTH_SHORT).show()
@@ -134,7 +175,8 @@ class BlockActivity : ComponentActivity() {
     }
 
     /**
-     * Tự đóng màn hình chặn sau [BlockConstants.AUTO_CLOSE_DELAY_MS].
+     * Tự đóng màn hình chặn sau [BlockConstants.AUTO_CLOSE_DELAY_MS] không có thao tác nào.
+     * Mỗi lần người dùng chạm hoặc bấm phím ([onUserInteraction]) bộ đếm bắt đầu lại từ đầu.
      * Bộ đếm chỉ chạy khi Activity ở trạng thái RESUMED: bị hủy khi onPause
      * và đếm lại từ đầu khi quay lại (kể cả khi nhận intent chặn mới).
      */
@@ -143,10 +185,23 @@ class BlockActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 // A screen reader user cannot read the card in time: they leave with the button.
                 val delayMs = autoCloseDelayMs() ?: return@repeatOnLifecycle
-                delay(delayMs)
-                navigateAfterLimit()
+                // The countdown is paused while a sentence is being read and restarts when the reading ends.
+                combine(interactions, speaker.speaking) { _, speaking -> speaking != null }
+                    .collectLatest { speaking ->
+                        if (speaking) return@collectLatest
+                        delay(delayMs)
+                        navigateAfterLimit()
+                    }
             }
         }
+    }
+
+    // Each emission restarts the idle countdown (collectLatest cancels the pending delay).
+    private val interactions = MutableStateFlow(0)
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        interactions.value++
     }
 
     /** The user's own "time to take action" setting applies (Android 10+); null while touch exploration is on. */
@@ -159,6 +214,17 @@ class BlockActivity : ComponentActivity() {
             base.toInt(),
             AccessibilityManager.FLAG_CONTENT_TEXT or AccessibilityManager.FLAG_CONTENT_CONTROLS
         ).toLong()
+    }
+
+    /** Opens the blocked app again: the monitor lets it run on the bonus time in the bank. */
+    private fun useBonus() {
+        val launch = blockedPackage?.let(packageManager::getLaunchIntentForPackage) ?: return
+        try {
+            startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            finish()
+        } catch (_: Exception) {
+            navigateToHome()
+        }
     }
 
     private fun getAppLabel(packageName: String): String {
@@ -227,30 +293,60 @@ private fun BlockActivityContent(
     redirectAppName: String?,
     rewardBlocked: Boolean,
     card: PhraseCardState?,
+    exercise: ExerciseUi?,
+    onReadingToggle: (Boolean) -> Unit,
+    onRevealChoices: () -> Unit,
+    onRevealListenText: () -> Unit,
+    onListenOption: (String) -> Unit,
+    blockedAppName: String?,
+    onUseBonus: () -> Unit,
+    onSelectOption: (Int) -> Unit,
+    onExerciseCheck: () -> Unit,
+    onExerciseGiveUp: () -> Unit,
+    onNextQuestion: () -> Unit,
+    isLoading: Boolean,
+    speakingKey: String?,
     onListen: (StudyLanguage) -> Unit,
     onToggleFavorite: () -> Unit,
-    onRate: (Boolean) -> Unit,
     onContinue: () -> Unit
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = Color.Transparent
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground
     ) { innerPadding ->
         BlockScreen(
             contentPadding = innerPadding,
             redirectAppName = redirectAppName,
             rewardBlocked = rewardBlocked,
-            hasCard = card != null,
+            hasCard = card != null || isLoading,
+            // The question is built a moment after the sentence is known: nothing is drawn until it is there.
+            cardReady = card != null && (exercise != null || !isLoading),
             phraseCard = {
-                // Câu được đọc từ DB sau khung hình đầu: hiện dần thay vì bật ra đột ngột
-                AnimatedVisibility(visible = card != null, enter = fadeIn()) {
-                    if (card == null) return@AnimatedVisibility
-                    PhraseCard(
+                when {
+                    card == null -> Unit
+                    exercise != null -> ExerciseCard(
+                        exercise = exercise,
+                        onReadingToggle = onReadingToggle,
+                        onRevealChoices = onRevealChoices,
+                        onRevealListenText = onRevealListenText,
+                        speakingKey = speakingKey,
+                        onListenOption = onListenOption,
+                        onSelect = onSelectOption,
+                        onCheck = onExerciseCheck,
+                        onGiveUp = onExerciseGiveUp,
+                        onNextQuestion = onNextQuestion,
+                        blockedAppName = blockedAppName,
+                        onUseBonus = onUseBonus,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    // The question could not be prepared: the sentence alone still helps.
+                    else -> PhraseCard(
                         state = card,
                         modifier = Modifier.fillMaxWidth(),
+                        speakingKey = speakingKey,
                         onListen = onListen,
-                        onToggleFavorite = onToggleFavorite,
-                        onRate = onRate
+                        onToggleFavorite = onToggleFavorite
                     )
                 }
             },
@@ -266,6 +362,7 @@ fun BlockScreen(
     redirectAppName: String? = null,
     rewardBlocked: Boolean = false,
     hasCard: Boolean = false,
+    cardReady: Boolean = true,
     phraseCard: @Composable () -> Unit = {},
     onContinue: () -> Unit
 ) {
@@ -279,6 +376,7 @@ fun BlockScreen(
     ) {
         BlockContent(
             hasCard = hasCard,
+            cardReady = cardReady,
             redirectAppName = redirectAppName,
             rewardBlocked = rewardBlocked,
             phraseCard = phraseCard,
@@ -299,12 +397,19 @@ private fun createBackgroundBrush(): Brush {
 @Composable
 private fun BlockContent(
     hasCard: Boolean,
+    cardReady: Boolean,
     redirectAppName: String?,
     rewardBlocked: Boolean,
     phraseCard: @Composable () -> Unit,
     onContinue: () -> Unit
 ) {
     if (hasCard) {
+        // The sentence is read after the first frame. Until it is there nothing else is drawn (no bare header
+        // with an empty middle); the whole screen then fades in at once.
+        AnimatedVisibility(
+            visible = cardReady,
+            enter = fadeIn(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic))
+        ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -331,6 +436,7 @@ private fun BlockContent(
                 subtle = true,
                 onClick = onContinue
             )
+        }
         }
         return
     }
@@ -407,7 +513,7 @@ private fun BlockCompactHeader() {
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(R.string.block_screen_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -456,16 +562,16 @@ private fun CloseButton(
                 .fillMaxWidth()
                 .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = MaterialTheme.colorScheme.surface,
+                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                 contentColor = MaterialTheme.colorScheme.primary
             )
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -478,7 +584,7 @@ private fun CloseButton(
                 .fillMaxWidth()
                 .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -487,7 +593,7 @@ private fun CloseButton(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

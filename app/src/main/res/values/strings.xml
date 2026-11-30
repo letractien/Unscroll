@@ -107,9 +107,6 @@ Your usage data stays on your device and is never shared.</string>
     <string name="relax_content_description">Relax</string>
     <string name="block_screen_title">Time’s up</string>
     <string name="block_screen_description">Take a break.</string>
-    <string name="block_detail_restricted">%1$s is blocked at this time of day.</string>
-    <string name="block_detail_daily">%1$s: today’s limit is used up.</string>
-    <string name="block_detail_period">%1$s: the limit for this part of the day is used up.</string>
     <string name="reward_blocked_description">No earned time left. Use %1$s to earn more.</string>
     <string name="reward_blocked_default_app">your focus app</string>
     <plurals name="blocked_duration_hours">
@@ -126,15 +123,10 @@ Your usage data stays on your device and is never shared.</string>
 
     <!-- Language learning: sentence card on the block screen -->
     <string name="phrase_card_label">%1$s · %2$s</string>
-    <string name="phrase_card_tap_to_learn">Tap to learn</string>
-    <string name="phrase_card_also_in">In %1$s</string>
     <string name="phrase_card_usage">When to use</string>
     <string name="phrase_card_listen">Listen</string>
-    <string name="phrase_card_slow">Slow</string>
     <string name="phrase_card_save">Save</string>
     <string name="phrase_card_saved">Saved</string>
-    <string name="phrase_card_again">Review again</string>
-    <string name="phrase_card_got_it">Got it</string>
     <string name="phrase_card_again_result">Will appear again in a few hours.</string>
     <plurals name="phrase_card_next_review">
         <item quantity="one">Next review in %1$d day.</item>
@@ -151,10 +143,27 @@ Your usage data stays on your device and is never shared.</string>
     <string name="learning_languages_title">Study languages</string>
     <string name="learning_languages_description">Choose languages to study.</string>
     <string name="learning_load_failed">Unable to load sentences. Please reinstall the app.</string>
+    <string name="exercise_check">Check</string>
+    <string name="exercise_dont_know">Skip</string>
+    <string name="exercise_correct">Correct</string>
+    <string name="exercise_wrong">Not this time · asked again next</string>
+    <string name="exercise_prompt">Say this</string>
+    <string name="exercise_reveal_choices">I said it · show choices</string>
+    <string name="exercise_listen_prompt">Listen</string>
+    <string name="exercise_show_text">Text</string>
+    <string name="exercise_dialogue_recap">Recap</string>
+    <string name="exercise_grammar_label">Grammar</string>
+    <string name="exercise_reading_no_bonus">%1$s</string>
+    <string name="exercise_use_bonus">Open %1$s (%2$s)</string>
+    <string name="exercise_next">Next</string>
+    <string name="exercise_correct_bonus">Correct · +%1$s s of bonus time</string>
+    <string name="exercise_correct_cap_reached">Correct · today’s bonus limit is reached</string>
     <string name="learning_saved_title">Saved</string>
     <string name="learning_saved_empty">No saved sentences yet.</string>
     <string name="learning_remove_saved">Remove from saved</string>
     <string name="learning_listen">Listen</string>
+    <string name="learning_stop">Pause</string>
+    <string name="exercise_listen_option">Listen to this sentence</string>
     <string name="learning_custom_category">My sentences</string>
     
     <!-- Dashboard Extras -->
@@ -178,13 +187,7 @@ Your usage data stays on your device and is never shared.</string>
     
     <!-- Current Limit Info -->
     <string name="current_period_info_title">Today</string>
-    <string name="current_period_label">Period</string>
-    <string name="period_limit_label">Limit</string>
-    <string name="usage_so_far_label">Used</string>
     <string name="time_remaining_label">Remaining</string>
-    <string name="next_period_label">Next</string>
-    <string name="next_period_starts_at_label">Starts</string>
-    <string name="next_period_limit_label">Limit</string>
     <string name="quota_exceeded">Limit reached</string>
     <string name="no_daily_limit">No daily limit</string>
     <string name="not_limited_today">Off today</string>
@@ -203,7 +206,6 @@ Your usage data stays on your device and is never shared.</string>
     
     <string name="no_apps_enabled">No active limits</string>
     <string name="time_range_format">%1$s – %2$s</string>
-    <string name="limit_with_carryover">%1$s (+%2$s)</string>
     <string name="delete_app_confirm_message">Remove this app and its limit settings?</string>
     <string name="delete_confirm_button">Remove</string>
 

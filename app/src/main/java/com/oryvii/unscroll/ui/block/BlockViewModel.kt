@@ -1,17 +1,26 @@
 package com.oryvii.unscroll.ui.block
 
 import android.app.Application
+import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.oryvii.unscroll.data.AppDatabase
+import com.oryvii.unscroll.data.learning.BonusBankStore
+import com.oryvii.unscroll.data.learning.BonusSettingsStore
+import com.oryvii.unscroll.data.learning.ExerciseEngine
+import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.PhraseRepository
 import com.oryvii.unscroll.data.learning.ReviewSchedule
 import com.oryvii.unscroll.data.learning.ShownPhrase
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
+import kotlin.random.Random
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,24 +33,81 @@ import kotlinx.coroutines.launch
  */
 class BlockViewModel(application: Application, private val saved: SavedStateHandle) : AndroidViewModel(application) {
     private val settingsStore = LearningSettingsStore(application)
-    private val repository = PhraseRepository(
-        dao = AppDatabase.getDatabase(application).phraseProgressDao(),
-        catalog = { PhraseCatalog.load(application) },
-        settings = { catalog -> settingsStore.read(catalog.languages) }
-    )
+    private val repository = createRepository(application, settingsStore)
 
-    private val _card = MutableStateFlow<PhraseCardState?>(null)
+    private val _card = MutableStateFlow<PhraseCardState?>(
+        if (settingsStore.isEnabled()) PhraseRepository.peekRecent()?.toCardState()?.withReadingSetting() else null
+    )
     val card: StateFlow<PhraseCardState?> = _card
 
+    // True from the start until the first question is ready, so the screen never shows a half-built card.
+    private val _isLoading = MutableStateFlow(settingsStore.isEnabled())
+    val isLoading: StateFlow<Boolean> = _isLoading
+
     private var loadJob: Job? = null
+
+    private val bonusSettings = BonusSettingsStore(application)
+    private val bonusBank = BonusBankStore(application)
+    private val _exercise = MutableStateFlow<ExerciseUi?>(null)
+
+    /** The multiple-choice question of the current sentence; null only while it is being prepared or when learning is off. */
+    val exercise: StateFlow<ExerciseUi?> = _exercise
+
+    // Why the app was blocked: decides whether a right answer earns bonus time.
+    private var blockReason: String? = null
+
+    // The question being answered: the moment its choices appeared (the bonus shrinks the longer the answer takes).
+    private var choicesShownAtMs = 0L
+    private var answered = false
+
+    // True whenever pinyin/reading was enabled at any point during this question: earns no bonus time.
+    private var usedReading = false
+
+    // A miss is asked again straight away; that second try is practice only: no rating and no bonus.
+    private var retryMissed = false
+    private var isRetry = false
 
     init {
         load()
     }
 
+    /** The reason of the block; bonus time is earned only against a used-up daily or period quota. */
+    fun setBlockContext(reason: String?) {
+        blockReason = reason
+        val current = _exercise.value ?: return
+        if (current.step is ExerciseStep.Choosing && current.bonusMaxSeconds == null) {
+            val (maxSeconds, capLeftMs) = currentBonusPreviewConfig()
+            if (maxSeconds != null) {
+                _exercise.value = current.copy(bonusMaxSeconds = maxSeconds, bonusCapLeftMs = capLeftMs)
+            }
+        }
+    }
+
+    private fun currentBonusPreviewConfig(): Pair<Int?, Long> {
+        val settings = bonusSettings.read()
+        val eligible = !isRetry && settings.enabled && (blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
+            blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED)
+        if (!eligible) return null to 0L
+        val capLeftMs = (settings.capMinutes * 60_000L - bonusBank.read().earnedTodayMs).coerceAtLeast(0L)
+        return (if (capLeftMs > 0L) settings.bonusSeconds else null) to capLeftMs
+    }
+
     /** The activity is still alive and got another block: a sentence is picked again. */
     fun onBlockedAgain() {
         load()
+    }
+
+    /** The learner wants another question after the last answer. */
+    fun nextQuestion() {
+        // Cố nhớ, không ra, xem đáp án, lặp lại: a missed sentence is asked once more at once, before moving on.
+        val missed = _card.value
+        if (retryMissed && missed != null) {
+            retryMissed = false
+            isRetry = true
+            viewModelScope.launch { guarded { startExercise(missed) } }
+            return
+        }
+        load(restart = true)
     }
 
     fun toggleFavorite() {
@@ -55,44 +121,255 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         }
     }
 
-    fun rate(remembered: Boolean) {
+    private suspend fun applyRating(remembered: Boolean) {
         val card = _card.value ?: return
-        viewModelScope.launch {
-            guarded {
-                repository.rate(card.phrase.id, card.language.tag, remembered)?.let { updated ->
-                    _card.value = _card.value?.copy(
-                        rating = remembered,
-                        daysUntilReview = ReviewSchedule.daysUntilNextReview(updated, repository.now())
-                    )
-                }
-            }
+        repository.rate(card.phrase.id, card.language.tag, remembered)?.let { updated ->
+            _card.value = _card.value?.copy(
+                rating = remembered,
+                daysUntilReview = ReviewSchedule.daysUntilNextReview(updated, repository.now())
+            )
         }
     }
 
-    private fun load() {
+    /**
+     * Picks the sentence and prepares its question. Opening the screen again within the reuse window gives the
+     * same sentence: its question is kept as it is (a chosen option stays chosen, an answered question is not
+     * asked or credited twice). [restart] always begins a new question.
+     */
+    private fun load(restart: Boolean = false) {
         loadJob?.cancel()
+        retryMissed = false
+        isRetry = false
+        if (_card.value == null || _exercise.value == null) {
+            _isLoading.value = settingsStore.isEnabled()
+        }
         loadJob = viewModelScope.launch {
-            guarded {
-                val shown = repository.next()
-                val current = _card.value
-                // The same sentence again (reopened within the reuse window): keep the rating state.
-                _card.value = if (shown != null && current != null &&
-                    current.phrase.id == shown.phrase.id && current.language == shown.language
-                ) {
-                    current.copy(references = shown.references)
-                } else {
-                    shown?.toCardState()
+            try {
+                guarded {
+                    val shown = repository.next()
+                    val current = _card.value
+                    val same = shown != null && current != null &&
+                        current.phrase.id == shown.phrase.id && current.language == shown.language
+                    _card.value = if (same && !restart) {
+                        current
+                    } else {
+                        shown?.toCardState()?.withReadingSetting()
+                    }
+                    val card = _card.value
+                    when {
+                        card == null -> _exercise.value = null
+                        !same || restart || _exercise.value == null -> startExercise(card)
+                    }
                 }
+            } finally {
+                _isLoading.value = false
             }
         }
     }
 
-    private fun ShownPhrase.toCardState() = PhraseCardState(
-        phrase = phrase,
-        language = language,
-        references = references,
-        favorite = progress.favorite
-    )
+    /** The multiple-choice question of the shown sentence: the meaning is the cue, the sentences are the options. */
+    private suspend fun startExercise(card: PhraseCardState) {
+        val catalog = PhraseCatalog.load(getApplication())
+        // The distractors come from the same track, so an English question has English-track sentences only.
+        // Built-in and custom sentences of the language alike, so even a few custom sentences get four options.
+        val track = catalog.phrases.filter { it.inTrackOf(card.language) }.ifEmpty { catalog.phrases.filter { it.supports(card.language) } }
+        val hasReading = card.language.hasReading
+        val showReading = hasReading && settingsStore.showReading()
+        val sentenceText = card.phrase.text(card.language)
+        val sentenceReading = card.phrase.reading(card.language)
+
+        // Progressive difficulty by reviewStage: 0-1 Choose, 2/4+ Cloze, 3 Listen.
+        val desiredMode = ExerciseEngine.modeFor(card.reviewStage)
+        val clozeQuestion = if (desiredMode == ExerciseMode.CLOZE) {
+            ExerciseEngine.cloze(card.phrase, track, card.language, Random.Default)
+        } else null
+        val mode = when {
+            desiredMode == ExerciseMode.CLOZE && clozeQuestion != null -> ExerciseMode.CLOZE
+            desiredMode == ExerciseMode.LISTEN && track.size >= ExerciseEngine.OPTION_COUNT -> ExerciseMode.LISTEN
+            else -> ExerciseMode.CHOOSE
+        }
+        val options = when (mode) {
+            ExerciseMode.CLOZE -> clozeQuestion!!.options
+            ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, track, Random.Default)
+            ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, track, card.language, hard = false, Random.Default)
+        }
+        val targetAnswer = when (mode) {
+            ExerciseMode.CLOZE -> clozeQuestion!!.answer
+            ExerciseMode.LISTEN -> card.phrase.meaning
+            ExerciseMode.CHOOSE -> sentenceText
+        }
+        val optionTag = if (mode == ExerciseMode.LISTEN) card.phrase.meaningTag else card.language.tag
+
+        choicesShownAtMs = 0L
+        answered = false
+        // The recall phase shows no answer and no reading. Eligibility starts only after choices are revealed.
+        usedReading = false
+        val scenePhrases = track.filter { it.category.id == card.phrase.category.id }
+        val turnIndex = scenePhrases.indexOfFirst { it.id == card.phrase.id }
+        val miniChunk = if (turnIndex >= 0 && scenePhrases.isNotEmpty()) {
+            val chunkStart = (turnIndex / MINI_DIALOGUE_SIZE) * MINI_DIALOGUE_SIZE
+            val chunkEnd = minOf(chunkStart + MINI_DIALOGUE_SIZE, scenePhrases.size)
+            scenePhrases.subList(chunkStart, chunkEnd)
+        } else emptyList()
+        val inChunkIndex = if (miniChunk.isNotEmpty()) turnIndex % MINI_DIALOGUE_SIZE else -1
+        val sceneLabel = if (inChunkIndex >= 0 && miniChunk.isNotEmpty()) {
+            "${card.phrase.category.title(Locale.getDefault().language)} · ${inChunkIndex + 1}/${miniChunk.size}"
+        } else {
+            ""
+        }
+        // Prefer the phrase's own conversational lead-in; otherwise use the preceding turn in the scene.
+        val explicitLeadIn = card.phrase.leadIn(card.language)
+        val contextPhrase = when {
+            explicitLeadIn != null -> null
+            turnIndex > 0 -> scenePhrases[turnIndex - 1]
+            else -> null
+        }
+        val leadInText = explicitLeadIn ?: contextPhrase?.text(card.language)
+        val leadInReading = if (explicitLeadIn != null) {
+            card.phrase.leadInReading(card.language)
+        } else {
+            contextPhrase?.reading(card.language)
+        }
+        val leadInMeaning = if (explicitLeadIn != null) {
+            card.phrase.leadInMeaning
+        } else {
+            contextPhrase?.meaning
+        }
+        _exercise.value = ExerciseUi(
+            mode = mode,
+            cue = card.phrase.meaning,
+            cueTag = card.phrase.meaningTag,
+            grammarHint = card.phrase.grammar(card.language),
+            applicationPrompt = card.phrase.note,
+            languageName = card.language.name,
+            optionTag = optionTag,
+            studyLanguageTag = card.language.tag,
+            target = targetAnswer,
+            fullSentence = sentenceText,
+            fullSentenceReading = sentenceReading,
+            clozeSentence = clozeQuestion?.maskedSentence,
+            step = ExerciseStep.Recall(options),
+            optionReadings = if (hasReading && mode == ExerciseMode.CHOOSE) {
+                // Only resolve readings for the 4 shown options instead of hashing the entire catalog.
+                val known = HashMap<String, String>(options.size)
+                sentenceReading?.let { known[sentenceText] = it }
+                card.phrase.distractors(card.language).zip(card.phrase.distractorReadings(card.language)).forEach { (text, reading) ->
+                    known[text] = reading
+                }
+                if (known.size < options.size) {
+                    val needed = options.filterTo(HashSet()) { it !in known }
+                    for (p in track) {
+                        val t = p.text(card.language)
+                        if (t in needed) {
+                            p.reading(card.language)?.let { known[t] = it }
+                            needed.remove(t)
+                            if (needed.isEmpty()) break
+                        }
+                    }
+                }
+                options.mapNotNull { option -> known[option]?.let { option to it } }.toMap()
+            } else emptyMap(),
+            readingShown = showReading,
+            readingUsedForQuestion = false,
+            readingName = card.language.readingSystem.takeIf { hasReading && mode == ExerciseMode.CHOOSE },
+            choicesShownAtMs = 0L,
+            bonusMaxSeconds = null,
+            bonusCapLeftMs = 0L,
+            sceneLabel = sceneLabel,
+            previousTurnText = leadInText,
+            previousTurnReading = leadInReading,
+            previousTurnMeaning = leadInMeaning
+        )
+    }
+
+    /** Ends the production-first phase and only now exposes recognition choices and starts bonus timing. */
+    fun revealChoices() {
+        val current = _exercise.value ?: return
+        val recall = current.step as? ExerciseStep.Recall ?: return
+        choicesShownAtMs = SystemClock.elapsedRealtime()
+        usedReading = current.readingShown && current.mode == ExerciseMode.CHOOSE
+        val (bonusMaxSeconds, bonusCapLeftMs) = currentBonusPreviewConfig()
+        _exercise.value = current.copy(
+            step = ExerciseStep.Choosing(recall.options, selected = null),
+            readingUsedForQuestion = usedReading,
+            choicesShownAtMs = choicesShownAtMs,
+            bonusMaxSeconds = bonusMaxSeconds,
+            bonusCapLeftMs = bonusCapLeftMs
+        )
+    }
+
+    /** Reveals the spoken sentence in [ExerciseMode.LISTEN] when the learner is in a quiet place. */
+    fun revealListenText() {
+        val current = _exercise.value ?: return
+        if (current.mode != ExerciseMode.LISTEN || current.listenTextRevealed) return
+        _exercise.value = current.copy(listenTextRevealed = true)
+    }
+
+    /**
+     * Remembers the learner's pinyin/reading toggle across cards. Having reading enabled at any point during
+     * a question forfeits bonus time for that question (even if turned off again before checking).
+     */
+    fun setReadingShown(shown: Boolean) {
+        val current = _exercise.value ?: return
+        if (current.readingShown == shown) return
+        settingsStore.setShowReading(shown)
+        if (shown) usedReading = true
+        _exercise.value = current.copy(readingShown = shown, readingUsedForQuestion = usedReading)
+        _card.value = _card.value?.copy(showReading = shown)
+    }
+
+    fun selectOption(index: Int) {
+        val current = _exercise.value ?: return
+        val step = current.step as? ExerciseStep.Choosing ?: return
+        _exercise.value = current.copy(step = step.copy(selected = index))
+    }
+
+    fun checkExercise() {
+        val current = _exercise.value ?: return
+        val step = current.step as? ExerciseStep.Choosing ?: return
+        val pickedIndex = step.selected ?: return
+        val picked = step.options.getOrNull(pickedIndex) ?: return
+        finish(current, step.options, selected = pickedIndex, correct = picked == current.target)
+    }
+
+    fun giveUpExercise() {
+        val current = _exercise.value ?: return
+        val step = current.step as? ExerciseStep.Choosing ?: return
+        finish(current, step.options, selected = null, correct = false)
+    }
+
+    /**
+     * The answer is final: credit the bonus, record the rating (right = remembered) and reveal the correct
+     * answer right inside the choices so the learner sees immediately which option is right.
+     */
+    private fun finish(current: ExerciseUi, options: List<String>, selected: Int?, correct: Boolean) {
+        if (answered) return
+        answered = true
+        val thinkingMs = SystemClock.elapsedRealtime() - choicesShownAtMs
+        viewModelScope.launch {
+            var result = ExerciseStep.Result(correct = correct, options = options, selected = selected)
+            if (!isRetry) {
+                retryMissed = !correct
+                guarded {
+                    result = creditBonus(correct, thinkingMs).copy(options = options, selected = selected)
+                    applyRating(remembered = correct)
+                }
+            }
+            _exercise.value = current.copy(step = result)
+        }
+    }
+
+    /** Puts the bonus a right answer earns into the shared bank, under the daily cap; any limited app can spend it. */
+    private fun creditBonus(correct: Boolean, thinkingMs: Long): ExerciseStep.Result {
+        val settings = bonusSettings.read()
+        val eligible = settings.enabled && (blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
+            blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED)
+        if (!correct || !eligible || usedReading) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
+        val earnedMs = ExerciseEngine.choiceBonusMsForSeconds(correct, thinkingMs, settings.bonusSeconds)
+        if (earnedMs <= 0L) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
+        val added = bonusBank.credit(earnedMs, settings.capMinutes * 60_000L)
+        return ExerciseStep.Result(correct, bonusMs = added, capReached = added < earnedMs, balanceMs = bonusBank.balanceMs())
+    }
 
     private suspend fun guarded(block: suspend () -> Unit) {
         try {
@@ -104,7 +381,47 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         }
     }
 
-    private companion object {
-        const val TAG = "BlockViewModel"
+    // The pinyin switch of the learning settings, read when a card is made so a change shows at the next question.
+    private fun PhraseCardState.withReadingSetting() = copy(showReading = settingsStore.showReading())
+
+    companion object {
+        private const val TAG = "BlockViewModel"
+        private const val MINI_DIALOGUE_SIZE = 5
+
+        private fun createRepository(
+            context: Context,
+            settingsStore: LearningSettingsStore = LearningSettingsStore(context)
+        ): PhraseRepository {
+            val appContext = context.applicationContext
+            return PhraseRepository(
+                dao = AppDatabase.getDatabase(appContext).phraseProgressDao(),
+                catalog = { PhraseCatalog.load(appContext) },
+                settings = { catalog -> settingsStore.read(catalog.languages) }
+            )
+        }
+
+        private fun ShownPhrase.toCardState() = PhraseCardState(
+            phrase = phrase,
+            language = language,
+            favorite = progress.favorite,
+            reviewStage = progress.reviewStage
+        )
+
+        /**
+         * Preloads the sentence into [PhraseRepository]'s in-memory recent cache right before
+         * [BlockActivity] is started, so Frame 0 of [BlockActivity] renders the card immediately
+         * without flashing an empty or fallback Time's Up screen first.
+         */
+        suspend fun prepareBeforeLaunch(context: Context) {
+            try {
+                val settingsStore = LearningSettingsStore(context)
+                if (!settingsStore.isEnabled()) return
+                createRepository(context, settingsStore).next()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.e(TAG, "Preloading phrase before block screen launch failed", error)
+            }
+        }
     }
 }

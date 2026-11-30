@@ -2,15 +2,25 @@ package com.oryvii.unscroll
 
 import android.app.Application
 import android.content.ComponentCallbacks2
+import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.service.MonitorWorker
 import com.oryvii.unscroll.ui.components.clearAppIconCache
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class UnscrollApplication : Application() {
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     override fun onCreate() {
         super.onCreate()
         // Remove the legacy 15-minute heartbeat. The foreground service is sticky and
         // already restarts after boot, so periodic wake-ups only waste battery.
         MonitorWorker.cancel(this)
+        appScope.launch {
+            runCatching { PhraseCatalog.load(this@UnscrollApplication) }
+        }
     }
 
     override fun onTrimMemory(level: Int) {

@@ -13,13 +13,11 @@ object BlockConstants {
     const val HEADER_BADGE_SIZE = 30
     const val HEADER_ICON_SIZE = 16
     const val EMPTY_BADGE_SIZE = 80
-    const val CONTENT_PADDING_HORIZONTAL = 18
-    const val CONTENT_PADDING_VERTICAL = 12
+    const val CONTENT_PADDING_HORIZONTAL = 14
+    const val CONTENT_PADDING_VERTICAL = 8
     const val CONTENT_MAX_WIDTH = 560
-    const val VERTICAL_SPACING_TINY = 6
-    const val VERTICAL_SPACING_SMALL = 10
-    const val VERTICAL_SPACING_MEDIUM = 12
-    const val VERTICAL_SPACING_LARGE = 24
-    const val BUTTON_MIN_HEIGHT = 42
-    const val CARD_CORNER_RADIUS = 22
+    const val VERTICAL_SPACING_SMALL = 6
+    const val VERTICAL_SPACING_LARGE = 20
+    const val BUTTON_MIN_HEIGHT = 36
+    const val CARD_CORNER_RADIUS = 20
 }
