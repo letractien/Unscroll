@@ -261,6 +261,7 @@ Your usage data stays on your device and is never shared.</string>
     <string name="reward_available_time">Available time</string>
     <string name="reward_progress">Progress: %1$dm %2$ds / %3$dm</string>
     <string name="reward_enable">Enable Earn time</string>
+    <string name="reward_setup_hint">Select at least one focus app and one reward app to enable.</string>
     <string name="reward_select_apps">Select apps</string>
     <string name="reward_type">Reward mode</string>
     <string name="reward_mode_percentage">Percentage</string>

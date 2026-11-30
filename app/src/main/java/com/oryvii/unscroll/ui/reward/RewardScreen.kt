@@ -42,12 +42,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.IntOffset
 import com.oryvii.unscroll.ui.components.AppPickerScreen
 import com.oryvii.unscroll.ui.components.MonitorPermissionWarning
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import kotlinx.coroutines.CancellationException
 
 class RewardViewModel(application: Application) : AndroidViewModel(application) {
@@ -146,18 +153,63 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
         )
     }
     val requestBack = { if (config != savedConfig) showUnsavedDialog = true else onBack() }
+    val focusPickerApps = remember(apps, targets) { apps.filter { it.packageName !in targets } }
+    val rewardPickerApps = remember(apps, sources) { apps.filter { it.packageName !in sources } }
 
-    if (picker != null) {
-        BackHandler {
+    BackHandler(enabled = picker != null || !saving) {
+        if (picker != null) {
             draftSources = sources
             draftTargets = targets
             picker = null
+        } else {
+            requestBack()
         }
-        key(picker) {
-            val focusPicker = picker == "focus"
+    }
+
+    if (showUnsavedDialog) {
+        AlertDialog(
+            onDismissRequest = { showUnsavedDialog = false },
+            title = { Text(stringResource(R.string.unsaved_changes_title)) },
+            text = { Text(stringResource(R.string.reward_unsaved_changes_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = { showUnsavedDialog = false; model.save(config, onBack) },
+                    enabled = !enabled || config.isValid()
+                ) { Text(stringResource(R.string.save_button)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showUnsavedDialog = false; onBack() }) { Text(stringResource(R.string.discard_button)) }
+            }
+        )
+    }
+
+    AnimatedContent(
+        targetState = picker,
+        transitionSpec = {
+            val slideSpec = tween<IntOffset>(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)
+            if (targetState != null) {
+                slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = slideSpec) togetherWith
+                    slideOutOfContainer(
+                        AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = slideSpec,
+                        targetOffset = { it / 4 }
+                    )
+            } else {
+                slideIntoContainer(
+                    AnimatedContentTransitionScope.SlideDirection.Right,
+                    animationSpec = slideSpec,
+                    initialOffset = { it / 4 }
+                ) togetherWith
+                    slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = slideSpec)
+            }
+        },
+        label = "rewardPickerTransition"
+    ) { activePicker ->
+        if (activePicker != null) {
+            val focusPicker = activePicker == "focus"
             AppPickerScreen(
                 title = stringResource(if (focusPicker) R.string.reward_focus_apps else R.string.reward_reward_apps),
-                apps = if (focusPicker) apps.filter { it.packageName !in targets } else apps.filter { it.packageName !in sources },
+                apps = if (focusPicker) focusPickerApps else rewardPickerApps,
                 selectedPackages = if (focusPicker) draftSources.toSet() else draftTargets.toSet(),
                 isLoading = appsLoading,
                 singleSelection = false,
@@ -188,33 +240,19 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                         targets = draftTargets
                         sources = sources.filter { it !in targets }
                     }
+                    if (!savedConfig.enabled && savedConfig.sources.isEmpty() && savedConfig.targets.isEmpty() &&
+                        sources.isNotEmpty() && targets.isNotEmpty()
+                    ) {
+                        enabled = true
+                    }
                     picker = null
                 },
                 header = { error?.let { Text(stringResource(it), Modifier.padding(20.dp), color = MaterialTheme.colorScheme.error) } }
             )
+            return@AnimatedContent
         }
-        return
-    }
 
-    BackHandler(enabled = !saving) { requestBack() }
-    if (showUnsavedDialog) {
-        AlertDialog(
-            onDismissRequest = { showUnsavedDialog = false },
-            title = { Text(stringResource(R.string.unsaved_changes_title)) },
-            text = { Text(stringResource(R.string.reward_unsaved_changes_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = { showUnsavedDialog = false; model.save(config, onBack) },
-                    enabled = !enabled || config.isValid()
-                ) { Text(stringResource(R.string.save_button)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showUnsavedDialog = false; onBack() }) { Text(stringResource(R.string.discard_button)) }
-            }
-        )
-    }
-
-    Scaffold(
+        Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -294,13 +332,13 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             ),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_normal))
         ) {
-            item { MonitorPermissionWarning() }
+            item(key = "permission_warning", contentType = "permission_warning") { MonitorPermissionWarning() }
 
             // Available Reward Time Card
-            item {
+            item(key = "available_time", contentType = "available_time") {
                 Card(
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
                     ),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
@@ -313,7 +351,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
                                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                                 modifier = Modifier.size(56.dp)
                             ) {
@@ -372,38 +410,52 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             }
 
             // Enable Switch Card
-            item {
+            item(key = "enable_switch", contentType = "switch_card") {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation_medium)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .toggleable(value = enabled, role = Role.Switch, onValueChange = { enabled = it })
-                            .padding(dimensionResource(R.dimen.spacing_large)),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                            .padding(dimensionResource(R.dimen.spacing_large))
                     ) {
-                        Text(
-                            text = stringResource(R.string.reward_enable),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Switch(
-                            checked = enabled,
-                            onCheckedChange = null // the row toggles
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = stringResource(R.string.reward_enable),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Switch(
+                                checked = enabled,
+                                onCheckedChange = null // the row toggles
+                            )
+                        }
+                        if (enabled && !config.isValid()) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = stringResource(R.string.reward_setup_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }
 
             // Focus Apps Card
-            item {
+            item(key = "focus_apps", contentType = "app_choice_card") {
                 AppChoiceCard(
                     title = stringResource(R.string.reward_focus_apps),
                     value = when {
@@ -421,7 +473,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             }
 
             // Reward Apps Card
-            item {
+            item(key = "reward_apps", contentType = "app_choice_card") {
                 AppChoiceCard(
                     title = stringResource(R.string.reward_reward_apps),
                     value = if (targets.isEmpty()) stringResource(R.string.reward_select_apps)
@@ -432,10 +484,12 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             }
 
             // Reward Type & Configuration Card
-            item {
+            item(key = "reward_config", contentType = "reward_config") {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation_medium)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -465,33 +519,17 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
                         ) {
-                            FilterChip(
-                                selected = mode == RewardMode.PERCENT,
+                            RewardPresetChip(
+                                label = stringResource(R.string.reward_mode_percentage),
+                                isSelected = mode == RewardMode.PERCENT,
                                 onClick = { mode = RewardMode.PERCENT },
-                                label = {
-                                    Text(
-                                        stringResource(R.string.reward_mode_percentage),
-                                        modifier = Modifier.fillMaxWidth(),
-                                        textAlign = TextAlign.Center,
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                },
-                                modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+                                modifier = Modifier.weight(1f)
                             )
-                            FilterChip(
-                                selected = mode == RewardMode.MILESTONE,
+                            RewardPresetChip(
+                                label = stringResource(R.string.reward_mode_milestone),
+                                isSelected = mode == RewardMode.MILESTONE,
                                 onClick = { mode = RewardMode.MILESTONE },
-                                label = {
-                                    Text(
-                                        stringResource(R.string.reward_mode_milestone),
-                                        modifier = Modifier.fillMaxWidth(),
-                                        textAlign = TextAlign.Center,
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                },
-                                modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+                                modifier = Modifier.weight(1f)
                             )
                         }
 
@@ -673,10 +711,12 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             }
 
             // Daily Limit Inclusion Card
-            item {
+            item(key = "daily_inclusion", contentType = "switch_card") {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation_medium)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -719,7 +759,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             }
 
             error?.let { messageRes ->
-                item {
+                item(key = "error_card", contentType = "error_card") {
                     Card(
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                         shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
@@ -735,10 +775,11 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                 }
             }
 
-            item {
+            item(key = "bottom_spacer", contentType = "spacer") {
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
             }
         }
+    }
     }
     if (showHelp) AlertDialog(
         onDismissRequest = { showHelp = false },
@@ -790,8 +831,10 @@ private fun AppChoiceCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation_medium))
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Row(
             modifier = Modifier
@@ -805,11 +848,11 @@ private fun AppChoiceCard(
                     contentDescription = null,
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)))
                 )
             } else {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
                     color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                     modifier = Modifier.size(44.dp)
                 ) {
