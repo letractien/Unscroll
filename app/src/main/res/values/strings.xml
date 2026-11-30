@@ -10,31 +10,31 @@
     <string name="get_started">Add app</string>
     
     <!-- App Selection Screen -->
-    <string name="select_app">Select App</string>
+    <string name="select_app">Select app</string>
     <string name="search_placeholder">Search apps</string>
     <string name="clear_search">Clear search</string>
-    <string name="no_matching_apps">No matching apps</string>
+    <string name="no_matching_apps">No apps found</string>
     <string name="permission_usage_title">Usage access</string>
-    <string name="permission_granted">Allowed</string>
-    <string name="grant_permission_button">Allow</string>
+    <string name="permission_granted">Enabled</string>
+    <string name="grant_permission_button">Enable</string>
     <string name="permission_overlay_title">Display over apps</string>
     <string name="permission_notifications_title">Status notification</string>
     <string name="permission_hide">Hide</string>
-    <string name="disclosure_usage_title">Allow Usage Access</string>
-    <string name="disclosure_usage_body">Unscroll uses Usage Access to see which app is open and how long you have used the apps you chose to limit. This is how it measures your time, enforces your limits and calculates earned time.
+    <string name="disclosure_usage_title">Allow usage access</string>
+    <string name="disclosure_usage_body">Unscroll uses Usage Access to track time spent on your selected apps and enforce your limits.
 
-This data stays on your phone. It is never uploaded, shared or sold.</string>
-    <string name="disclosure_overlay_title">Allow display over other apps</string>
-    <string name="disclosure_overlay_body">Unscroll needs this permission to show the break screen on top of an app when its limit is reached. It is not used for anything else.</string>
+Your usage data stays on your device and is never shared.</string>
+    <string name="disclosure_overlay_title">Allow display over apps</string>
+    <string name="disclosure_overlay_body">Unscroll needs this permission to show the break screen when an app reaches its limit.</string>
     <string name="disclosure_continue">Continue</string>
     <string name="disclosure_not_now">Not now</string>
     
     <!-- Limit Config Screen -->
     <string name="app_settings_title">App limit</string>
-    <string name="auto_resume_title">Turn back on after pause</string>
+    <string name="auto_resume_title">Auto-resume after pause</string>
     <plurals name="auto_resume_desc">
-        <item quantity="one">Max %1$d pause a day</item>
-        <item quantity="other">Max %1$d pauses a day</item>
+        <item quantity="one">Up to %1$d pause per day</item>
+        <item quantity="other">Up to %1$d pauses per day</item>
     </plurals>
     <string name="pause_limit_reached">%1$s: no pauses left today</string>
     <plurals name="pauses_left_today">
@@ -44,13 +44,13 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="daily_usage_limit">Daily limit</string>
     <string name="per_day">/ day</string>
     <string name="distribute_time">Split evenly</string>
-    <string name="add_schedule_title">Add time</string>
+    <string name="add_schedule_title">Block time range</string>
     <string name="start_time_label">From</string>
     <string name="end_time_label">To</string>
-    <string name="add_schedule_button">Add</string>
-    <string name="invalid_time_error">Enter valid, different start and end times. Use 24:00 for the end of the day.</string>
-    <string name="duplicate_schedule_error">Time already added.</string>
-    <string name="overlapping_schedule_error">This time overlaps another block.</string>
+    <string name="add_schedule_button">Add block</string>
+    <string name="invalid_time_error">Start and end times must be different.</string>
+    <string name="duplicate_schedule_error">This time range is already added.</string>
+    <string name="overlapping_schedule_error">This time range overlaps another block.</string>
     <string name="delete_schedule_button">Remove</string>
     <string name="block_schedules_title">Blocked times</string>
     
@@ -69,18 +69,18 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="edit_period_limit_for">Edit limit for %1$s</string>
     <string name="hours_label">Hours</string>
     <string name="minutes_label">Minutes</string>
-    <string name="period_limit_dialog_title">%1$s Limit</string>
+    <string name="period_limit_dialog_title">%1$s limit</string>
     <string name="apply">Apply</string>
     <string name="cancel">Cancel</string>
     <string name="enable_periods_first">Select a period</string>
-    <string name="no_period_warning_message">Enable a period first.</string>
+    <string name="no_period_warning_message">Enable at least one period first.</string>
     <string name="ok">OK</string>
     <string name="save_button">Save</string>
     <string name="discard_button">Discard</string>
     <string name="unsaved_changes_title">Save changes?</string>
-    <string name="reward_unsaved_changes_message">Your changes to Earn Time have not been saved yet.</string>
-    <string name="unsaved_changes_message">Your changes to this limit have not been saved yet.</string>
-    <string name="save_error">Unable to save. Try again.</string>
+    <string name="reward_unsaved_changes_message">Your changes have not been saved yet.</string>
+    <string name="unsaved_changes_message">Your changes have not been saved yet.</string>
+    <string name="save_error">Unable to save. Please try again.</string>
     <string name="redirect_app_title">Open after limit</string>
     <string name="choose_redirect_app">Choose app</string>
     <string name="change_redirect_app">Change app</string>
@@ -90,8 +90,8 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="preset_1h">1h</string>
     <string name="preset_2h">2h</string>
     <string name="preset_3h">3h</string>
-    <string name="weekly_schedule_title">Days</string>
-    <string name="apply_all_days">All</string>
+    <string name="weekly_schedule_title">Active days</string>
+    <string name="apply_all_days">Every day</string>
     <string name="apply_weekdays">Mon–Fri</string>
     <string name="apply_weekends">Sat–Sun</string>
     <string name="day_sun">Sun</string>
@@ -121,38 +121,38 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
         <item quantity="other">%1$d minutes blocked</item>
     </plurals>
     <string name="blocked_duration_mixed">%1$d hr %2$d min blocked</string>
-    <string name="close_app_button">Close App</string>
+    <string name="close_app_button">Close app</string>
     <string name="open_redirect_app_button">Open %1$s</string>
 
     <!-- Language learning: sentence card on the block screen -->
     <string name="phrase_card_label">%1$s · %2$s</string>
     <string name="phrase_card_tap_to_learn">Tap to learn</string>
     <string name="phrase_card_also_in">In %1$s</string>
-    <string name="phrase_card_usage">When to use it</string>
+    <string name="phrase_card_usage">When to use</string>
     <string name="phrase_card_listen">Listen</string>
     <string name="phrase_card_slow">Slow</string>
     <string name="phrase_card_save">Save</string>
     <string name="phrase_card_saved">Saved</string>
     <string name="phrase_card_again">Review again</string>
     <string name="phrase_card_got_it">Got it</string>
-    <string name="phrase_card_again_result">It’ll come back in a few hours.</string>
+    <string name="phrase_card_again_result">Will appear again in a few hours.</string>
     <plurals name="phrase_card_next_review">
         <item quantity="one">Next review in %1$d day.</item>
         <item quantity="other">Next review in %1$d days.</item>
     </plurals>
-    <string name="phrase_voice_missing">No %1$s voice is installed. Add one in Settings, Text-to-speech.</string>
-    <string name="phrase_voice_not_ready">Speech is not ready yet. Try again in a moment.</string>
-    <string name="phrase_voice_unavailable">Text-to-speech is not available on this device.</string>
+    <string name="phrase_voice_missing">No %1$s voice installed. Add one in system Text-to-speech settings.</string>
+    <string name="phrase_voice_not_ready">Voice engine starting. Try again in a moment.</string>
+    <string name="phrase_voice_unavailable">Text-to-speech is unavailable on this device.</string>
 
     <!-- Language learning: settings screen -->
     <string name="learning_title">Language learning</string>
-    <string name="learning_enable_title">Show a sentence when time is up</string>
-    <string name="learning_enable_description">One complete, ready-to-use sentence appears each time a limit is reached.</string>
-    <string name="learning_languages_title">Languages</string>
-    <string name="learning_languages_description">Choose one or more. With several, sentences take turns and each card also shows the others.</string>
-    <string name="learning_load_failed">The sentences could not be loaded. Reinstalling the app restores them.</string>
-    <string name="learning_saved_title">Saved sentences</string>
-    <string name="learning_saved_empty">Tap Save on a sentence to keep it here.</string>
+    <string name="learning_enable_title">Practice on break</string>
+    <string name="learning_enable_description">1 sentence per break</string>
+    <string name="learning_languages_title">Study languages</string>
+    <string name="learning_languages_description">Choose languages to study.</string>
+    <string name="learning_load_failed">Unable to load sentences. Please reinstall the app.</string>
+    <string name="learning_saved_title">Saved</string>
+    <string name="learning_saved_empty">No saved sentences yet.</string>
     <string name="learning_remove_saved">Remove from saved</string>
     <string name="learning_listen">Listen</string>
     <string name="learning_custom_category">My sentences</string>
@@ -160,7 +160,7 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <!-- Dashboard Extras -->
     <string name="dashboard_title">Unscroll</string>
     <string name="recently_used_title">Apps</string>
-    <string name="no_recent_apps">No recent apps</string>
+    <string name="no_recent_apps">No apps added</string>
     <string name="limit_switch_description">Limit for %1$s</string>
     
     <!-- Duration Formats -->
@@ -171,55 +171,55 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="customize_periods">Customize periods</string>
     <string name="hide_period_details">Hide periods</string>
     <string name="hour_range_format">%1$d:00 - %2$d:00</string>
-    <string name="full_day_period">Full Day</string>
-    <string name="enable_all">All on</string>
+    <string name="full_day_period">Full day</string>
+    <string name="enable_all">Enable all</string>
     <string name="carry_over_unused">Carry over unused time</string>
-    <string name="disable_all">All off</string>
+    <string name="disable_all">Disable all</string>
     
     <!-- Current Limit Info -->
     <string name="current_period_info_title">Today</string>
     <string name="current_period_label">Period</string>
     <string name="period_limit_label">Limit</string>
     <string name="usage_so_far_label">Used</string>
-    <string name="time_remaining_label">Left</string>
+    <string name="time_remaining_label">Remaining</string>
     <string name="next_period_label">Next</string>
     <string name="next_period_starts_at_label">Starts</string>
     <string name="next_period_limit_label">Limit</string>
     <string name="quota_exceeded">Limit reached</string>
     <string name="no_daily_limit">No daily limit</string>
-    <string name="not_limited_today">Not limited today</string>
+    <string name="not_limited_today">Off today</string>
     <string name="remaining_summary">%1$s left</string>
-    <string name="no_limit_now">No limit right now</string>
+    <string name="no_limit_now">No active limit</string>
     <string name="used_today_summary">%1$s used today</string>
     
     <!-- Usage Monitor Service -->
-    <string name="notification_channel_name">App Usage Monitor</string>
+    <string name="notification_channel_name">App usage monitor</string>
     <string name="notification_title">Unscroll</string>
-    <string name="notification_block_refused">Unscroll cannot show the break screen. Allow pop-ups while in the background in the app settings.</string>
+    <string name="notification_block_refused">Cannot show the break screen. Allow background pop-ups in system settings.</string>
     <string name="notification_alert_channel_name">Limit warnings</string>
-    <string name="notification_stopped">Limits are paused — tap to resume</string>
+    <string name="notification_stopped">Limits paused — tap to resume</string>
     <string name="notification_content">Monitoring app usage…</string>
-    <string name="notification_permissions_missing">Monitoring paused — open Unscroll to restore permissions</string>
+    <string name="notification_permissions_missing">Monitoring paused — tap to restore permissions</string>
     
-    <string name="no_apps_enabled">No apps enabled</string>
+    <string name="no_apps_enabled">No active limits</string>
     <string name="time_range_format">%1$s – %2$s</string>
     <string name="limit_with_carryover">%1$s (+%2$s)</string>
-    <string name="delete_app_confirm_message">Remove this app and all its limit settings?</string>
+    <string name="delete_app_confirm_message">Remove this app and its limit settings?</string>
     <string name="delete_confirm_button">Remove</string>
 
     <!-- Earn time / misc -->
-    <string name="reward_error_load_apps">Could not load apps. Please reopen this screen.</string>
-    <string name="reward_error_read_usage">Cannot read usage. Check Usage Access permission.</string>
-    <string name="reward_error_save">Could not save. Try again.</string>
+    <string name="reward_error_load_apps">Unable to load apps. Please reopen this screen.</string>
+    <string name="reward_error_read_usage">Unable to read usage. Check Usage Access permission.</string>
+    <string name="reward_error_save">Unable to save. Please try again.</string>
     <string name="reward_focus_apps">Focus apps</string>
     <string name="reward_reward_apps">Reward apps</string>
-    <string name="reward_title">Earn Time</string>
+    <string name="reward_title">Earn time</string>
     <string name="help_content_description">Help</string>
-    <string name="reward_available_time">Available Reward Time</string>
+    <string name="reward_available_time">Available time</string>
     <string name="reward_progress">Progress: %1$dm %2$ds / %3$dm</string>
-    <string name="reward_enable">Enable</string>
+    <string name="reward_enable">Enable Earn time</string>
     <string name="reward_select_apps">Select apps</string>
-    <string name="reward_type">Reward Type</string>
+    <string name="reward_type">Reward mode</string>
     <string name="reward_mode_percentage">Percentage</string>
     <string name="reward_mode_milestone">Milestone</string>
     <string name="reward_rate">Reward rate</string>
@@ -227,18 +227,18 @@ This data stays on your phone. It is never uploaded, shared or sold.</string>
     <string name="reward_focus_goal">Focus goal</string>
     <string name="reward_amount">Reward</string>
     <string name="reward_milestone_description">Every %1$d min of focus earns %2$d min.</string>
-    <string name="reward_saving_resets_progress">Saving resets milestone progress.</string>
-    <string name="reward_count_towards_daily">Count towards daily limit</string>
-    <string name="reward_count_towards_daily_on">Reward time is counted into the daily limit</string>
-    <string name="reward_count_towards_daily_off">Extra reward time is calculated separately</string>
+    <string name="reward_saving_resets_progress">Saving resets current milestone progress.</string>
+    <string name="reward_count_towards_daily">Count toward daily limit</string>
+    <string name="reward_count_towards_daily_on">Earned time counts toward each app’s daily limit</string>
+    <string name="reward_count_towards_daily_off">Earned time is added on top of daily limits</string>
     <string name="reward_help_title">How it works</string>
-    <string name="reward_help_earn">Use your focus apps to earn time shared by your reward apps. When the balance runs out they are blocked, unless an app has its own limit switched on: that limit applies then.</string>
-    <string name="reward_help_modes">Percentage earns continuously. Milestone awards minutes only after each full goal; unfinished progress carries over.</string>
-    <string name="reward_help_persistence">Balance and progress are saved across days and restarts. Changing the focus apps, reward type or milestone settings resets progress, but keeps earned time.</string>
-    <string name="reward_help_schedules">While you have earned time, these apps ignore their scheduled limits. Your focus apps stay available. Turning the rule off restores the schedules.</string>
+    <string name="reward_help_earn">Use your focus apps to earn time for your reward apps. When earned time runs out, reward apps are blocked.</string>
+    <string name="reward_help_modes">Percentage earns time continuously. Milestone awards minutes after completing each focus goal.</string>
+    <string name="reward_help_persistence">Balance and progress carry over across days. Changing focus apps or milestone settings resets current progress.</string>
+    <string name="reward_help_schedules">While you have earned time, reward apps bypass their scheduled limits.</string>
     <string name="got_it">Got it</string>
     <string name="resumes_at">Resumes at %1$s</string>
-    <string name="resume_after">After</string>
+    <string name="resume_after">Resume after</string>
     <string name="done_with_count">Done (%1$d)</string>
     <plurals name="reward_apps_selected">
         <item quantity="one">%1$d app selected</item>
