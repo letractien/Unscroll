@@ -78,15 +78,16 @@ class PhraseRepository(
         )
         val rows = rowsByLanguage.getValue(language).associateBy { it.phraseId }
         // Each language studies its own track (its levels), one group a week; the card shows that language only.
-        val track = data.studyTrack(language, config.source)
+        val own = config.of(language.tag)
+        val track = data.studyTrack(language, own.source)
         val group = FocusPlan.groupOfTheWeek(FocusPlan.groupsOf(data.categories, track), now)
         val phrase = withContext(Dispatchers.Default) {
             PhraseSelector(data.poolWeights, random).pick(
                 track, rows, now, dayStart, language.levels, group?.id,
                 complexityOf = if (language.simplestFirst) { p -> ExerciseEngine.units(p.text(language)).size } else null,
                 levelOf = { it.level(language) },
-                dailyNew = config.dailyNew,
-                lessonOrder = if (config.source == LearningSource.SAMPLES) language.startWith else emptyList(),
+                dailyNew = own.dailyNew,
+                lessonOrder = if (own.source == LearningSource.SAMPLES) language.startWith else emptyList(),
                 grammarOf = { it.grammar(language) }
             )
         }

@@ -139,9 +139,12 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
 
     fun setEnabled(enabled: Boolean) = update { it.copy(enabled = enabled) }
 
-    fun setDailyNew(amount: Int) = update { if (amount in LearningSettings.DAILY_CHOICES) it.copy(dailyNew = amount) else it }
+    fun setDailyNew(language: StudyLanguage, amount: Int) = update { settings ->
+        if (amount in LearningSettings.DAILY_CHOICES) settings.withSettings(language.tag) { it.copy(dailyNew = amount) } else settings
+    }
 
-    fun setSource(source: LearningSource) = update { it.copy(source = source) }
+    fun setSource(language: StudyLanguage, source: LearningSource) =
+        update { settings -> settings.withSettings(language.tag) { it.copy(source = source) } }
 
     fun setShowReading(show: Boolean) = update { it.copy(showReading = show) }
 

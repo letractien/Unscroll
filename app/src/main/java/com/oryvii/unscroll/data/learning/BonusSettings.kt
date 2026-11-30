@@ -44,30 +44,48 @@ data class BonusSettings(
     }
 }
 
-/** Stored next to the other learning settings, in the same preferences file. */
+/**
+ * Stored next to the other learning settings, in the same preferences file. The switch and the seconds per answer
+ * belong to one study language; the daily cap belongs to the bank, which all languages and apps share. A language
+ * without its own value keeps the one older builds stored for all languages.
+ */
 class BonusSettingsStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("learning", Context.MODE_PRIVATE)
 
-    fun read(): BonusSettings {
-        val seconds = if (prefs.contains(KEY_BONUS_SECONDS)) {
-            prefs.getInt(KEY_BONUS_SECONDS, BonusSettings.DEFAULT_BONUS_SECONDS)
-        } else if (prefs.contains(KEY_LEGACY_RATIO)) {
-            BonusSettings.secondsFromLegacyRatio(prefs.getInt(KEY_LEGACY_RATIO, 5))
-        } else {
-            BonusSettings.DEFAULT_BONUS_SECONDS
+    fun read(tag: String): BonusSettings {
+        val ownSeconds = keyOf(KEY_BONUS_SECONDS, tag)
+        val seconds = when {
+            prefs.contains(ownSeconds) -> prefs.getInt(ownSeconds, BonusSettings.DEFAULT_BONUS_SECONDS)
+            prefs.contains(KEY_BONUS_SECONDS) -> prefs.getInt(KEY_BONUS_SECONDS, BonusSettings.DEFAULT_BONUS_SECONDS)
+            prefs.contains(KEY_LEGACY_RATIO) -> BonusSettings.secondsFromLegacyRatio(prefs.getInt(KEY_LEGACY_RATIO, 5))
+            else -> BonusSettings.DEFAULT_BONUS_SECONDS
         }
         return BonusSettings.normalised(
-            prefs.getBoolean(KEY_ENABLED, false),
+            prefs.getBoolean(keyOf(KEY_ENABLED, tag), prefs.getBoolean(KEY_ENABLED, false)),
             prefs.getInt(KEY_CAP, BonusSettings.DEFAULT_CAP),
             seconds
         )
     }
 
-    fun write(settings: BonusSettings) = prefs.edit {
-        putBoolean(KEY_ENABLED, settings.enabled)
-        putInt(KEY_CAP, settings.capMinutes)
-        putInt(KEY_BONUS_SECONDS, settings.bonusSeconds)
+    /** Whether any language earns bonus time: only then may the bank be spent. */
+    fun anyEnabled(): Boolean =
+        prefs.all.any { (key, value) -> (key == KEY_ENABLED || key.startsWith("${KEY_ENABLED}_")) && value == true }
+
+    /** Saves the choices of [tag]; [allTags] are every study language, so the others keep what they had. */
+    fun write(tag: String, settings: BonusSettings, allTags: Collection<String>) {
+        val all = allTags.associateWith { if (it == tag) settings else read(it) }
+        prefs.edit {
+            all.forEach { (language, own) ->
+                putBoolean(keyOf(KEY_ENABLED, language), own.enabled)
+                putInt(keyOf(KEY_BONUS_SECONDS, language), own.bonusSeconds)
+            }
+            // The shared switch of older builds would otherwise keep the bank open with every language off.
+            remove(KEY_ENABLED)
+            putInt(KEY_CAP, settings.capMinutes)
+        }
     }
+
+    private fun keyOf(key: String, tag: String) = "${key}_$tag"
 
     private companion object {
         const val KEY_ENABLED = "bonus_enabled"

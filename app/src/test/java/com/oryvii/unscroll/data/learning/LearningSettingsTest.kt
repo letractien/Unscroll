@@ -63,14 +63,23 @@ class LearningSettingsTest {
 
     @Test
     fun dailyAmountAndSourceAreReadDefensively() {
-        val read = LearningSettings.fromStored(true, listOf(first.tag), languages, dailyNew = 8, source = "MINE")
-        assertEquals(8, read.dailyNew)
-        assertEquals(LearningSource.MINE, read.source)
+        val read = LearningSettings.fromStored(true, listOf(first.tag), languages, dailyNew = { 8 }, source = { "MINE" })
+        assertEquals(8, read.of(first.tag).dailyNew)
+        assertEquals(LearningSource.MINE, read.of(first.tag).source)
         // A value that is not on offer, or an unknown source, falls back to the default.
-        val odd = LearningSettings.fromStored(true, listOf(first.tag), languages, dailyNew = 99, source = "nonsense")
-        assertEquals(LearningSettings.DEFAULT_DAILY_NEW, odd.dailyNew)
-        assertEquals(LearningSource.SAMPLES, odd.source)
+        val odd = LearningSettings.fromStored(true, listOf(first.tag), languages, dailyNew = { 99 }, source = { "nonsense" })
+        assertEquals(LearningSettings.DEFAULT_DAILY_NEW, odd.of(first.tag).dailyNew)
+        assertEquals(LearningSource.SAMPLES, odd.of(first.tag).source)
         assertTrue(LearningSettings.DEFAULT_DAILY_NEW in LearningSettings.DAILY_CHOICES)
+    }
+
+    @Test
+    fun changingOneLanguageLeavesTheOtherAsItWas() {
+        val start = LearningSettings.fromStored(true, listOf(first.tag, second.tag), languages, dailyNew = { 8 })
+        val changed = start.withSettings(first.tag) { it.copy(dailyNew = 30, source = LearningSource.MINE) }
+        assertEquals(30, changed.of(first.tag).dailyNew)
+        assertEquals(LearningSource.MINE, changed.of(first.tag).source)
+        assertEquals(start.of(second.tag), changed.of(second.tag))
     }
 
     @Test

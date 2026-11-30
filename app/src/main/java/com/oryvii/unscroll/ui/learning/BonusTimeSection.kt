@@ -47,13 +47,13 @@ import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
  * The daily cap is fixed ([BonusSettings.DEFAULT_CAP]) and only named in the description.
  */
 @Composable
-internal fun BonusTimeContent() {
+internal fun BonusTimeContent(languageTag: String, allTags: List<String>) {
     val context = LocalContext.current
     val store = remember { BonusSettingsStore(context) }
-    var settings by remember { mutableStateOf(store.read()) }
+    var settings by remember(languageTag) { mutableStateOf(store.read(languageTag)) }
     fun update(next: BonusSettings) {
         settings = next
-        store.write(next)
+        store.write(languageTag, next, allTags)
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {

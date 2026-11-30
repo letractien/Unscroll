@@ -177,6 +177,8 @@ A new or just missed sentence is always `CHOOSE`. The other forms open once **10
 
 ## 12. Daily amount, the two languages, pinyin and your own sentences
 
+**Per language.** The card under the language tabs sets only the language of the selected tab: *Sentences per day*, *Which sentences* (and the own sentences listed and added there) and *Bonus time* (switch and seconds per answer). The feature switch, the language switches, the bonus cap and the bonus bank are shared. A language without its own value yet keeps what an older build stored for all.
+
 **Little, every day.** The Language learning screen has **Sentences per day** (3, 5, 8, 10, 15, 20, 25 or 30; 5 by default): this many *new* sentences a day in each language, plus as many reviews (`LearningSettings.dailyNew`, passed to `PhraseSelector.pick`). Once the day's amount is reached the break screen only repeats sentences already seen, so a day never brings more new material, and the same sentences come back often (the review schedule of section 5).
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).

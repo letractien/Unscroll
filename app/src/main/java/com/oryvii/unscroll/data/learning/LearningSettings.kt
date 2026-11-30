@@ -3,22 +3,35 @@ package com.oryvii.unscroll.data.learning
 import android.content.Context
 import androidx.core.content.edit
 
+/** The choices of one study language. */
+data class LanguageSettings(
+    /** New sentences per day; the same number of reviews is asked too. Small on purpose: little, every day. */
+    val dailyNew: Int = LearningSettings.DEFAULT_DAILY_NEW,
+    val source: LearningSource = LearningSource.SAMPLES
+)
+
 /**
  * The learner's choices. [languages] holds BCP 47 tags of study languages and is never empty; with
- * more than one, the block screen alternates between them and shows the others as reference lines.
+ * more than one, the block screen alternates between them. [enabled] and [languages] are about the whole
+ * feature; how a language is studied is its own entry of [perLanguage].
  */
 data class LearningSettings(
     val enabled: Boolean,
     val languages: Set<String>,
-    /** New sentences per day in each language; the same number of reviews is asked too. Small on purpose: little, every day. */
-    val dailyNew: Int = DEFAULT_DAILY_NEW,
-    val source: LearningSource = LearningSource.SAMPLES,
+    val perLanguage: Map<String, LanguageSettings> = emptyMap(),
     /** Shows the reading (pinyin) of a sentence in a language that has one; off = characters only. */
     val showReading: Boolean = true
 ) {
     init {
         require(languages.isNotEmpty()) { "At least one study language is required" }
     }
+
+    /** The choices of the language [tag]; the defaults when it has none yet. */
+    fun of(tag: String): LanguageSettings = perLanguage[tag] ?: LanguageSettings()
+
+    /** Changes the choices of the language [tag] only. */
+    fun withSettings(tag: String, change: (LanguageSettings) -> LanguageSettings): LearningSettings =
+        copy(perLanguage = perLanguage + (tag to change(of(tag))))
 
     /** Turns a language on or off; the last remaining language cannot be turned off. */
     fun withLanguage(tag: String, selected: Boolean): LearningSettings {
@@ -35,25 +48,28 @@ data class LearningSettings(
         fun default(available: List<StudyLanguage>) = LearningSettings(true, setOf(available.first().tag))
 
         /**
-         * Reads stored tags defensively: tags that are no longer in the registry are dropped, and when
-         * nothing valid remains the first registry language is used.
+         * Reads stored values defensively: tags that are no longer in the registry are dropped, and when
+         * nothing valid remains the first registry language is used. [dailyNew] and [source] give the stored
+         * value of one language.
          */
         fun fromStored(
             enabled: Boolean,
             stored: Collection<String>?,
             available: List<StudyLanguage>,
-            dailyNew: Int = DEFAULT_DAILY_NEW,
-            source: String? = null,
+            dailyNew: (tag: String) -> Int = { DEFAULT_DAILY_NEW },
+            source: (tag: String) -> String? = { null },
             showReading: Boolean = true
         ): LearningSettings {
             val valid = available.map { it.tag }.filterTo(LinkedHashSet()) { it in stored.orEmpty() }
-            return LearningSettings(
-                enabled,
-                valid.ifEmpty { setOf(available.first().tag) },
-                dailyNew.takeIf { it in DAILY_CHOICES } ?: DEFAULT_DAILY_NEW,
-                LearningSource.entries.firstOrNull { it.name == source } ?: LearningSource.SAMPLES,
-                showReading
-            )
+            val perLanguage = available.associate { language ->
+                val amount = dailyNew(language.tag)
+                val chosen = source(language.tag)
+                language.tag to LanguageSettings(
+                    amount.takeIf { it in DAILY_CHOICES } ?: DEFAULT_DAILY_NEW,
+                    LearningSource.entries.firstOrNull { it.name == chosen } ?: LearningSource.SAMPLES
+                )
+            }
+            return LearningSettings(enabled, valid.ifEmpty { setOf(available.first().tag) }, perLanguage, showReading)
         }
     }
 }
@@ -74,18 +90,25 @@ class LearningSettingsStore(context: Context) {
             isEnabled(),
             prefs.getStringSet(KEY_LANGUAGES, null),
             available,
-            prefs.getInt(KEY_DAILY_NEW, LearningSettings.DEFAULT_DAILY_NEW),
-            prefs.getString(KEY_SOURCE, null),
-            showReading()
+            // A language without its own value yet keeps the one older builds stored for all languages.
+            dailyNew = { tag ->
+                prefs.getInt(keyOf(KEY_DAILY_NEW, tag), prefs.getInt(KEY_DAILY_NEW, LearningSettings.DEFAULT_DAILY_NEW))
+            },
+            source = { tag -> prefs.getString(keyOf(KEY_SOURCE, tag), null) ?: prefs.getString(KEY_SOURCE, null) },
+            showReading = showReading()
         )
 
     fun write(settings: LearningSettings) = prefs.edit {
         putBoolean(KEY_ENABLED, settings.enabled)
         putStringSet(KEY_LANGUAGES, HashSet(settings.languages))
-        putInt(KEY_DAILY_NEW, settings.dailyNew)
-        putString(KEY_SOURCE, settings.source.name)
+        settings.perLanguage.forEach { (tag, own) ->
+            putInt(keyOf(KEY_DAILY_NEW, tag), own.dailyNew)
+            putString(keyOf(KEY_SOURCE, tag), own.source.name)
+        }
         putBoolean(KEY_SHOW_READING, settings.showReading)
     }
+
+    private fun keyOf(key: String, tag: String) = "${key}_$tag"
 
     private companion object {
         const val FILE = "learning"

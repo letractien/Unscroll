@@ -163,8 +163,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val lessonCategories = remember(ui.categories, selectedLanguage) {
             selectedLanguage.startWith.mapNotNull { id -> ui.categories.firstOrNull { it.id == id } }
         }
-        val starterProgress = remember(ui.phrases, lessonCategories, seenIds, selectedLanguage, ui.settings.source) {
-            if (ui.settings.source != LearningSource.SAMPLES || lessonCategories.isEmpty()) null
+        val starterProgress = remember(ui.phrases, lessonCategories, seenIds, selectedLanguage, ui.settings.of(selectedLanguage.tag).source) {
+            if (ui.settings.of(selectedLanguage.tag).source != LearningSource.SAMPLES || lessonCategories.isEmpty()) null
             else {
                 val starterIds = lessonCategories.mapTo(HashSet()) { it.id }
                 val starterPhrases = ui.phrases.filter {
@@ -308,7 +308,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     categories = trackCategories,
                     newCountToday = languageNewCount,
                     reviewCountToday = languageReviewCount,
-                    dailyNew = ui.settings.dailyNew,
+                    dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
                     starterSeen = starterProgress?.first,
                     starterTotal = starterProgress?.second,
@@ -399,24 +399,33 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             }
 
             // Gom gọn các tùy chọn cài đặt vào 1 card duy nhất
-            item(key = "learning_settings_card", contentType = "section_card") {
+            item(key = "learning_settings_card_${selectedLanguage.tag}", contentType = "section_card") {
+                val own = ui.settings.of(selectedLanguage.tag)
                 SectionCard {
-                    DailyAmountContent(settings = ui.settings, onSelect = model::setDailyNew)
+                    // The card changes the language of the selected tab only, and says which one.
+                    Text(
+                        text = localizedText(selectedLanguage.name, selectedLanguage.tag),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    DailyAmountContent(dailyNew = own.dailyNew, onSelect = { model.setDailyNew(selectedLanguage, it) })
                     Spacer(Modifier.height(14.dp))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                     Spacer(Modifier.height(14.dp))
                     CustomSentencesContent(
-                        languages = ui.languages,
-                        settings = ui.settings,
-                        custom = ui.custom,
-                        onSource = model::setSource,
+                        language = selectedLanguage,
+                        source = own.source,
+                        custom = ui.custom.filter { it.language == selectedLanguage.tag },
+                        onSource = { model.setSource(selectedLanguage, it) },
                         onAdd = model::addCustom,
                         onRemove = model::removeCustom
                     )
                     Spacer(Modifier.height(14.dp))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                     Spacer(Modifier.height(14.dp))
-                    BonusTimeContent()
+                    BonusTimeContent(languageTag = selectedLanguage.tag, allTags = ui.languages.map { it.tag })
                 }
             }
 

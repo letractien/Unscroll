@@ -86,7 +86,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     }
 
     private fun currentBonusPreviewConfig(): Pair<Int?, Long> {
-        val settings = bonusSettings.read()
+        // Bonus time is set per language: the one of the question counts.
+        val tag = _card.value?.language?.tag ?: return null to 0L
+        val settings = bonusSettings.read(tag)
         val eligible = !isRetry && settings.enabled && (blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
             blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED)
         if (!eligible) return null to 0L
@@ -381,7 +383,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
 
     /** Puts the bonus a right answer earns into the shared bank, under the daily cap; any limited app can spend it. */
     private fun creditBonus(correct: Boolean, thinkingMs: Long): ExerciseStep.Result {
-        val settings = bonusSettings.read()
+        val tag = _card.value?.language?.tag ?: return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
+        val settings = bonusSettings.read(tag)
         val eligible = settings.enabled && (blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
             blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED)
         if (!correct || !eligible || usedReading) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())

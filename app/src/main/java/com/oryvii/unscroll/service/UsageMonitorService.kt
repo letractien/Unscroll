@@ -693,7 +693,7 @@ class UsageMonitorService : Service() {
         }
 
         /** Bonus time in the shared bank; 0 while "Bonus time from learning" is switched off. */
-        private fun bonusBankMs(): Long = if (bonusSettings.read().enabled) bonusBank.balanceMs() else 0L
+        private fun bonusBankMs(): Long = if (bonusSettings.anyEnabled()) bonusBank.balanceMs() else 0L
 
         /**
          * The limit of [currentApp] is used up but the bank has bonus time: let the app run and take the time that passes

@@ -53,7 +53,7 @@ private const val DAILY_CHIPS_PER_ROW = 4
 
 /** How many new sentences a day, in each language. */
 @Composable
-internal fun DailyAmountContent(settings: LearningSettings, onSelect: (Int) -> Unit) {
+internal fun DailyAmountContent(dailyNew: Int, onSelect: (Int) -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -66,7 +66,7 @@ internal fun DailyAmountContent(settings: LearningSettings, onSelect: (Int) -> U
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = stringResource(R.string.learning_daily_amount_value, settings.dailyNew),
+                text = stringResource(R.string.learning_daily_amount_value, dailyNew),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary
@@ -80,7 +80,7 @@ internal fun DailyAmountContent(settings: LearningSettings, onSelect: (Int) -> U
                     amounts.forEach { amount ->
                         SettingChip(
                             label = amount.toString(),
-                            isSelected = settings.dailyNew == amount,
+                            isSelected = dailyNew == amount,
                             onClick = { onSelect(amount) },
                             modifier = Modifier.weight(1f)
                         )
@@ -94,8 +94,8 @@ internal fun DailyAmountContent(settings: LearningSettings, onSelect: (Int) -> U
 /** Built-in sentences or the learner's own, the list of their own, and the form to add one. */
 @Composable
 internal fun CustomSentencesContent(
-    languages: List<StudyLanguage>,
-    settings: LearningSettings,
+    language: StudyLanguage,
+    source: LearningSource,
     custom: List<CustomPhrase>,
     onSource: (LearningSource) -> Unit,
     onAdd: (CustomPhrase) -> List<CustomPhrase.Problem>,
@@ -112,19 +112,19 @@ internal fun CustomSentencesContent(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             SettingChip(
                 label = stringResource(R.string.learning_source_samples),
-                isSelected = settings.source == LearningSource.SAMPLES,
+                isSelected = source == LearningSource.SAMPLES,
                 onClick = { onSource(LearningSource.SAMPLES) },
                 modifier = Modifier.weight(1f)
             )
             SettingChip(
                 label = stringResource(R.string.learning_source_mine, custom.size),
-                isSelected = settings.source == LearningSource.MINE,
+                isSelected = source == LearningSource.MINE,
                 onClick = { onSource(LearningSource.MINE) },
                 modifier = Modifier.weight(1f)
             )
         }
         AnimatedVisibility(
-            visible = settings.source == LearningSource.MINE,
+            visible = source == LearningSource.MINE,
             enter = expandVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
                 fadeIn(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)),
             exit = shrinkVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
@@ -194,7 +194,7 @@ internal fun CustomSentencesContent(
     }
     if (showForm) {
         CustomSentenceDialog(
-            languages = languages,
+            languages = listOf(language),
             onDismiss = { showForm = false },
             onSave = { entry ->
                 val problems = onAdd(entry)
