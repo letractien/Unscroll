@@ -26,10 +26,10 @@
     },
     "cloze": {
       "en-US": [
-        "of",
-        "at",
-        "from",
-        "to"
+        "the second of May",
+        "the May of second",
+        "second the of May",
+        "the second at May"
       ]
     }
   },
@@ -60,10 +60,10 @@
     },
     "cloze": {
       "en-US": [
-        "on",
-        "in",
-        "at",
-        "of"
+        "on June eighth",
+        "in June eighth",
+        "at June eighth",
+        "on eighth June of"
       ]
     }
   },
@@ -94,10 +94,10 @@
     },
     "cloze": {
       "en-US": [
-        "on",
-        "in",
-        "at",
-        "of"
+        "on July ninth",
+        "in July ninth",
+        "at July ninth",
+        "on ninth July of"
       ]
     }
   },
@@ -128,10 +128,10 @@
     },
     "cloze": {
       "en-US": [
-        "is",
-        "are",
-        "has",
-        "be"
+        "is October tenth",
+        "are October tenth",
+        "is tenth October of",
+        "has October tenth"
       ]
     }
   },
@@ -162,10 +162,10 @@
     },
     "cloze": {
       "en-US": [
-        "your",
-        "you",
-        "yours",
-        "yourself"
+        "is your birthday",
+        "are your birthday",
+        "your birthday is",
+        "is you birthday"
       ]
     }
   },
@@ -196,10 +196,10 @@
     },
     "cloze": {
       "en-US": [
-        "his",
-        "him",
-        "he",
-        "himself"
+        "his telephone number",
+        "him telephone number",
+        "his number telephone",
+        "he telephone number"
       ]
     }
   },
@@ -230,10 +230,10 @@
     },
     "cloze": {
       "en-US": [
-        "My",
-        "Me",
-        "I",
-        "Mine"
+        "My telephone number",
+        "My number telephone",
+        "Me telephone number",
+        "I telephone number"
       ]
     }
   },
@@ -264,10 +264,10 @@
     },
     "cloze": {
       "en-US": [
-        "is",
-        "are",
-        "has",
-        "be"
+        "This number",
+        "These number",
+        "Number this",
+        "This numbers"
       ]
     }
   },
@@ -287,7 +287,7 @@
     },
     "leadIn": {
       "en-US": "How many days are there in a year?",
-      "vi": "Một năm có mấy ngày?"
+      "vi": "Một năm có bao nhiêu ngày?"
     },
     "distractors": {
       "en-US": [
@@ -298,10 +298,10 @@
     },
     "cloze": {
       "en-US": [
-        "days",
-        "day",
-        "daily",
-        "today"
+        "three hundred sixty-five days",
+        "three hundreds sixty-five days",
+        "three hundred sixty-five day",
+        "sixty-five three hundred days"
       ]
     }
   },
@@ -321,7 +321,7 @@
     },
     "leadIn": {
       "en-US": "How many days does the year 2026 have?",
-      "vi": "Năm 2026 có mấy ngày?"
+      "vi": "Năm 2026 có bao nhiêu ngày?"
     },
     "distractors": {
       "en-US": [
@@ -332,10 +332,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "having",
-        "are"
+        "The year 2026",
+        "The 2026 of year",
+        "Year the 2026",
+        "The 2026th years"
       ]
     }
   }

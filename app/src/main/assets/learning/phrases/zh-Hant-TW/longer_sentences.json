@@ -1,0 +1,472 @@
+[
+  {
+    "id": "long_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我哥哥有兩本中文辭典。",
+      "vi": "Anh trai tôi có hai quyển từ điển tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ gē ge yǒu liǎng běn zhōng wén cí diǎn."
+    },
+    "note": {
+      "vi": "Hãy đổi người, số lượng và loại sách rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你哥哥有幾本辭典？",
+      "vi": "Anh trai bạn có mấy quyển từ điển?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ gē ge yǒu jǐ běn cí diǎn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我哥哥有二本中文辭典。",
+        "我哥哥有兩張中文辭典。",
+        "我哥哥是兩本中文辭典。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ gē ge yǒu èr běn zhōng wén cí diǎn.",
+        "Wǒ gē ge yǒu liǎng zhāng zhōng wén cí diǎn.",
+        "Wǒ gē ge shì liǎng běn zhōng wén cí diǎn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩本中文辭典",
+        "兩本辭典中文",
+        "兩張中文辭典",
+        "中文兩辭典本"
+      ]
+    }
+  },
+  {
+    "id": "long_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "王老師的學生都是越南人。",
+      "vi": "Học sinh của thầy/cô Vương đều là người Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng lǎo shī de xué shēng dōu shì yuè nán rén."
+    },
+    "note": {
+      "vi": "Hãy dùng 的 và 都 để nói về một nhóm người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 的 + N + 都是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王老師的學生是哪國人？",
+      "vi": "Học sinh của thầy/cô Vương là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng lǎo shī de xué shēng shì nǎ guó rén?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王老師的學生是都越南人。",
+        "王老師的都學生是越南人。",
+        "王老師的學生都是越南話。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng lǎo shī de xué shēng shì dōu yuè nán rén.",
+        "Wáng lǎo shī de dōu xué shēng shì yuè nán rén.",
+        "Wáng lǎo shī de xué shēng dōu shì yuè nán huà."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "王老師的學生",
+        "王老師的都學生",
+        "王老師個學生",
+        "的王老師學生"
+      ]
+    }
+  },
+  {
+    "id": "long_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那三本中文書是我妹妹的。",
+      "vi": "Ba quyển sách tiếng Trung kia là của em gái tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà sān běn zhōng wén shū shì wǒ mèi mei de."
+    },
+    "note": {
+      "vi": "Hãy đổi số lượng, đồ vật và chủ sở hữu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + Num+M + N + 是 + N + 的。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那三本中文書是誰的？",
+      "vi": "Ba quyển sách tiếng Trung kia là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà sān běn zhōng wén shū shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那三張中文書是我妹妹的。",
+        "那三本書中文是我妹妹的。",
+        "那三本中文書是的我妹妹。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà sān zhāng zhōng wén shū shì wǒ mèi mei de.",
+        "Nà sān běn shū zhōng wén shì wǒ mèi mei de.",
+        "Nà sān běn zhōng wén shū shì de wǒ mèi mei."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "那三本中文書",
+        "那三張中文書",
+        "三那本中文書",
+        "那三本書中文"
+      ]
+    }
+  },
+  {
+    "id": "long_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我們家有一隻貓和兩隻狗。",
+      "vi": "Nhà chúng tôi có một con mèo và hai con chó."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men jiā yǒu yì zhī māo hàn liǎng zhī gǒu."
+    },
+    "note": {
+      "vi": "Hãy kể hai thứ có trong nhà bạn bằng một câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N + 和 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們家有什麼動物？",
+      "vi": "Nhà các bạn có con vật gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men jiā yǒu shén me dòng wù?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們家有一本貓和兩本狗。",
+        "我們家是一隻貓和兩隻狗。",
+        "我們家有一隻貓和二隻狗。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men jiā yǒu yì běn māo hàn liǎng běn gǒu.",
+        "Wǒ men jiā shì yì zhī māo hàn liǎng zhī gǒu.",
+        "Wǒ men jiā yǒu yì zhī māo hàn èr zhī gǒu."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一隻貓和兩隻狗",
+        "一本貓和兩本狗",
+        "一貓隻和兩狗隻",
+        "隻一貓和隻兩狗"
+      ]
+    }
+  },
+  {
+    "id": "long_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這位醫生是我同學的爸爸。",
+      "vi": "Vị bác sĩ này là bố của bạn học tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè wèi yī shēng shì wǒ tóng xué de bà ba."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người qua quan hệ với người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + N + 是 + N + 的 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這位醫生是誰？",
+      "vi": "Vị bác sĩ này là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè wèi yī shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本醫生是我同學的爸爸。",
+        "這位醫生是的我同學爸爸。",
+        "這位醫生有我同學的爸爸。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn yī shēng shì wǒ tóng xué de bà ba.",
+        "Zhè wèi yī shēng shì de wǒ tóng xué bà ba.",
+        "Zhè wèi yī shēng yǒu wǒ tóng xué de bà ba."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我同學的爸爸",
+        "同學我的爸爸",
+        "同學的我爸爸",
+        "的我同學爸爸"
+      ]
+    }
+  },
+  {
+    "id": "long_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "桌子上的那支筆是老師的。",
+      "vi": "Cây bút trên bàn kia là của giáo viên."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhuō zi shàng de nà zhī bǐ shì lǎo shī de."
+    },
+    "note": {
+      "vi": "Hãy tả một đồ vật theo vị trí rồi nói nó của ai."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 的 + 那 + M + N + 是 + N + 的。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "桌子上的那支筆是誰的？",
+      "vi": "Cây bút trên bàn kia là của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhuō zi shàng de nà zhī bǐ shì shéi de?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "桌子上的那本筆是老師的。",
+        "上桌子的那支筆是老師的。",
+        "桌子上的那支筆是的老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhuō zi shàng de nà běn bǐ shì lǎo shī de.",
+        "Shàng zhuō zi de nà zhī bǐ shì lǎo shī de.",
+        "Zhuō zi shàng de nà zhī bǐ shì de lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "桌子上的那支筆",
+        "桌子上的那本筆",
+        "上桌子的那支筆",
+        "桌子上那的支筆"
+      ]
+    }
+  },
+  {
+    "id": "long_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我朋友的媽媽是護士。",
+      "vi": "Mẹ của bạn tôi là y tá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ péng yǒu de mā ma shì hù shì."
+    },
+    "note": {
+      "vi": "Hãy nói nghề của người thân một người bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 的 + N + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你朋友的媽媽做什麼工作？",
+      "vi": "Mẹ của người bạn của bạn làm nghề gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ péng yǒu de mā ma zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我朋友的媽媽有護士。",
+        "我朋友的媽媽護士是。",
+        "我媽媽的朋友是護士。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ péng yǒu de mā ma yǒu hù shì.",
+        "Wǒ péng yǒu de mā ma hù shì shì.",
+        "Wǒ mā ma de péng yǒu shì hù shì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我朋友的媽媽",
+        "朋友媽媽我的",
+        "朋友的我媽媽",
+        "的我朋友媽媽"
+      ]
+    }
+  },
+  {
+    "id": "long_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他姐姐也有三件新衣服。",
+      "vi": "Chị gái anh ấy cũng có ba chiếc áo mới."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā jiě jie yě yǒu sān jiàn xīn yī fú."
+    },
+    "note": {
+      "vi": "Hãy dùng 也 để thêm một người có cùng thứ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 也 + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我姐姐有三件新衣服，他姐姐呢？",
+      "vi": "Chị gái mình có ba chiếc áo mới, còn chị gái anh ấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ jiě jie yǒu sān jiàn xīn yī fú, tā jiě jie ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他姐姐有也三件新衣服。",
+        "他姐姐也有三本新衣服。",
+        "他姐姐也是三件新衣服。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā jiě jie yǒu yě sān jiàn xīn yī fú.",
+        "Tā jiě jie yě yǒu sān běn xīn yī fú.",
+        "Tā jiě jie yě shì sān jiàn xīn yī fú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "也有三件新衣服",
+        "有也三件新衣服",
+        "也有三本新衣服",
+        "也是三件新衣服"
+      ]
+    }
+  },
+  {
+    "id": "long_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今天是我弟弟的生日。",
+      "vi": "Hôm nay là sinh nhật em trai tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān shì wǒ dì di de shēng rì."
+    },
+    "note": {
+      "vi": "Hãy đổi người rồi nói lại câu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 是 + N + 的 + 生日。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天是誰的生日？",
+      "vi": "Hôm nay là sinh nhật của ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān shì shéi de shēng rì?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今天是的我弟弟生日。",
+        "今天有我弟弟的生日。",
+        "今天是我生日的弟弟。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Jīn tiān shì de wǒ dì di shēng rì.",
+        "Jīn tiān yǒu wǒ dì di de shēng rì.",
+        "Jīn tiān shì wǒ shēng rì de dì di."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我弟弟的生日",
+        "我弟弟的日生",
+        "生日的我弟弟",
+        "我生日的弟弟"
+      ]
+    }
+  },
+  {
+    "id": "long_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那個高的男生是我哥哥。",
+      "vi": "Chàng trai cao kia là anh trai tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà ge gāo de nán shēng shì wǒ gē ge."
+    },
+    "note": {
+      "vi": "Hãy tả một người rồi giới thiệu đó là ai."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + M + Adj + 的 + N + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那個高的男生是誰？",
+      "vi": "Chàng trai cao kia là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà ge gāo de nán shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那本高的男生是我哥哥。",
+        "那個高的男生是哥哥我。",
+        "那個高的男生有我哥哥。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà běn gāo de nán shēng shì wǒ gē ge.",
+        "Nà ge gāo de nán shēng shì gē ge wǒ.",
+        "Nà ge gāo de nán shēng yǒu wǒ gē ge."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "那個高的男生",
+        "那本高的男生",
+        "那高的個男生",
+        "個那高的男生"
+      ]
+    }
+  }
+]

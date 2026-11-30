@@ -165,6 +165,7 @@ Your usage data stays on your device and is never shared.</string>
     <string name="exercise_prompt_arrange">Build the sentence</string>
     <string name="exercise_prompt_pinyin">Type how it is read</string>
     <string name="exercise_reading_input_hint">No tone marks needed</string>
+    <string name="exercise_toggle_meaning">Meaning</string>
     <string name="exercise_reveal_choices">I said it · show choices</string>
     <string name="exercise_listen_prompt">Listen</string>
     <string name="exercise_show_text">Text</string>

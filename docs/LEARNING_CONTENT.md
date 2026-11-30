@@ -39,8 +39,8 @@ All files are UTF-8, Unicode NFC, LF line endings. `.vscode/settings.json` maps 
 | `languages[].tag` | Canonical BCP 47 tag (`zh-Hant-TW`: language, ISO 15924 script, region). It is the key of the language in the content, in the database and in the settings, so **never change it**: a renamed tag orphans that language's progress and saved sentences and resets the learner's choice (renaming one needs a Room migration like `MIGRATION_12_13` and a settings rewrite). |
 | `languages[].name` | The language's own name, shown on the language chips. |
 | `languages[].speech` | Locale given to text-to-speech; may be less specific than `tag`. |
-| `languages[].startWith` | Optional list of category ids a language starts with. Traditional Chinese lists all eight PDF-derived lessons in manifest order, so the learner meets the foundation before mixed review. Each lesson contains 8–10 short items. |
-| `languages[].levels` | Optional track of the language. The rebuilt source set is deliberately A1 only: 72 short items covering greetings, identity, countries, objects, numbers, dates, measure words and possession. |
+| `languages[].startWith` | Optional list of category ids a language starts with. Traditional Chinese lists all ten lessons in manifest order; new sentences are taken in turn from the lesson seen least. Each lesson contains 8–10 items. |
+| `languages[].levels` | Optional track of the language. The rebuilt source set is deliberately A1 only: 92 items: greetings, identity, countries, objects, numbers, dates, measure words, possession, then longer and linked sentences. |
 | `languages[].simplestFirst` | Optional boolean: teach this language from the simplest sentence to the most complex. New sentences then come from the easiest (shortest) third of what is left in the current group, so the track climbs as the easy ones are used up. On for Traditional Chinese, because the learner is just beginning in it; English takes complex and compound sentences of every kind from the start. |
 | `languages[].readingSystem` | Optional transcription shown under the sentence. When present, every phrase must carry a reading for the language. |
 | `pools[].weight` | Desired percentage of *new* sentences drawn from the pool (a selection weight, not a share of study time). |
@@ -147,7 +147,7 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 
 ## 11. Questions and bonus time
 
-**How the question follows the learning principles** (rebuilt 2026-11-30): (1) *Reverse learning*: the card shows a Vietnamese cue and a short conversational lead-in. (2) *Production before recognition*: no choices are visible at first; the learner must think and say the whole answer, then explicitly tap to reveal choices. (3) *Retrieval practice*: the checked answer drives the spaced review schedule. Later reviews use listening and an automatically generated cloze rather than only repeating multiple choice. (4) *Application*: after checking, every item shows a Vietnamese transfer prompt asking the learner to change the person, number, object or polarity and say a new sentence. (5) *Few but used a lot*: the current foundation is 72 A1 items in eight lessons derived from the two supplied PDFs. A miss is asked again immediately and then returns through spaced review.
+**How the question follows the learning principles** (rebuilt 2026-11-30): (1) *Reverse learning*: the card shows a Vietnamese cue and a short conversational lead-in. (2) *Production before recognition*: no choices are visible at first; the learner must think and say the whole answer, then explicitly tap to reveal choices. (3) *Retrieval practice*: the checked answer drives the spaced review schedule. Later reviews use listening and an automatically generated cloze rather than only repeating multiple choice. (4) *Application*: after checking, every item shows a Vietnamese transfer prompt asking the learner to change the person, number, object or polarity and say a new sentence. (5) *Few but used a lot*: the current bank is 92 A1 items in ten lessons: eight derived from the two supplied PDFs, two of longer sentences built from the same words. A miss is asked again immediately and then returns through spaced review.
 
 **The question.** `BlockViewModel` builds it from the shown sentence. Opening the block screen again within the 60-second reuse window gives the same sentence and keeps its question. The answer is recorded as a rating: right means *remembered*, wrong or *I don't know* means *review again* (section 5). After a miss, *Next question* asks the same sentence once more (that second try changes no rating and earns no bonus).
 
@@ -156,7 +156,7 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 | Form | Shown | The learner |
 |---|---|---|
 | `CHOOSE` | lead-in, meaning | picks the sentence among its own wrong options |
-| `CLOZE` | lead-in, meaning, sentence with a blank | picks the missing word |
+| `CLOZE` | lead-in, meaning, sentence with a blank | picks the missing chunk (noun phrase, verb + object, clause) |
 | `MEANING` | the sentence, no reading | picks what it means (quick recognition) |
 | `ARRANGE` | lead-in, meaning, first tile | builds the sentence from tiles, some of which do not belong |
 | `PINYIN` | the sentence, no reading (at most 8 Han characters) | types the reading; tone marks and spaces are ignored, `v` = `ü` |
@@ -164,7 +164,11 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 
 A new or just missed sentence is always `CHOOSE`. The other forms open once **10 sentences of the language** are at review stage 1 or higher (`ADVANCED_UNLOCK_COUNT`). Stages 1-2 take turns through `CLOZE`, `MEANING`, `ARRANGE`; from stage 3 on through `ARRANGE`, `PINYIN`, `MEANING`, `LISTEN`, `CLOZE`, by the number of times the sentence was seen. A form that does not fit a sentence is skipped.
 
-**One right answer.** Each built-in sentence has its own `leadIn` (the line it replies to), three `distractors` and a `cloze` list (the blanked word, then three wrong words). A wrong option must **not be a possible reply to the lead-in**: it is ungrammatical, talks about the wrong person or answers a different kind of line. Never write another number, date, owner or country as a wrong option, and never take wrong options from other sentences of a lesson. `ARRANGE` gives the first tile, so a sentence that can be turned around still has one answer. The tests check the form of these fields, not their truth: read every row when editing.
+**The blank is a unit of meaning.** `cloze` is a chunk and three broken forms of it (wrong order, measure word or verb form), never a character cut out of a word. `checkChunk` in the generator rejects a chunk that is one character or word, the whole sentence, not exactly once in the sentence, or that starts or ends inside a word of its `WORDS` list (add new words there).
+
+**Translation switch** (*Meaning* chip, kept per language as `showMeaning_<tag>`, on by default). Off, a `CHOOSE` or `CLOZE` question shows the lead-in only in the study language, and instead of the meaning only the structure: the sentence formula, or the sentence with its blank. The translation returns with the result. `ARRANGE` is skipped while it is off, because tiles can often be put in two orders. A sentence without its own lead-in and wrong options (a custom one) has no chip and always shows its meaning. So every wrong option must be wrong **without** the translation.
+
+**One right answer.** Each built-in sentence has its own `leadIn` (the line it replies to), three `distractors` and a `cloze` list (the blanked chunk, then three wrong chunks). A wrong option must **not be a possible reply to the lead-in**: it is ungrammatical, talks about the wrong person or answers a different kind of line. Never write another number, date, owner or country as a wrong option, and never take wrong options from other sentences of a lesson. `ARRANGE` gives the first tile, so a sentence that can be turned around still has one answer. The tests check the form of these fields, not their truth: read every row when editing.
 
 **Bonus time** (off by default; switch and ratio on the Language learning screen, stored in `learning.xml` by `BonusSettingsStore`). With it on, a right answer adds time to the app that was blocked:
 
@@ -183,7 +187,7 @@ A new or just missed sentence is always `CHOOSE`. The other forms open once **10
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).
 
-**Pinyin fades out.** A sentence of a language with a reading system (pinyin) shows the reading under each option while the sentence is new (review stage 0). Once it was remembered once (`ExerciseEngine.READING_HIDDEN_FROM_STAGE`) the options appear without it, so the learner reads the characters; a small switch at the top of the card (next to the question label, so it takes no row of its own) shows and hides it again; turning it on when it had faded costs the bonus of that answer (the label then reads "showing it = no bonus"). A miss sends the stage back to 0 and the pinyin returns. The sentence card after the answer always shows the reading.
+**Pinyin fades out.** A sentence of a language with a reading system (pinyin) shows the reading under each option while the sentence is new (review stage 0). Once it was remembered once (`ExerciseEngine.READING_HIDDEN_FROM_STAGE`) the options appear without it, so the learner reads the characters; a chip at the top of the card (beside the *Meaning* chip) shows and hides it again; turning it on when it had faded costs the bonus of that answer (the label then reads "showing it = no bonus"). A miss sends the stage back to 0 and the pinyin returns. The sentence card after the answer always shows the reading.
 
 **Your own sentences.** *Which sentences* chooses the built-in sentences or the learner's own (`LearningSource`). With *My sentences* a language that has none of the learner's sentences uses the built-in ones, so a break always has a question. A sentence of your own is added with a form whose fields are the fields of an entry of `phrases/<category>.json`, for one study language:
 
@@ -201,6 +205,6 @@ The sentences are kept by `CustomPhraseStore` in the app's private file `learnin
 
 ## 13. Compact track and generated practice
 
-The built-in track contains 72 A1 items, 8–10 per lesson. This is intentionally the size of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
+The built-in track contains 92 A1 items, 8–10 per lesson. It stays close to the vocabulary of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
 
-Hand-written near-miss distractors are optional. Multiple-choice questions draw other short items from the same lesson first. Cloze review hides one real character or word and fills its options from vocabulary already present in the compact bank, so the content stays maintainable without tripling every source entry.
+Every built-in item has hand-written wrong sentences and a hand-written blank (section 11). Custom sentences have neither: their choices come from other sentences and they are never asked as `CLOZE`.

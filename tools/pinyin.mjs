@@ -19,14 +19,14 @@ const SYLLABLES = {
   "牛": "niú", "狗": "gǒu", "王": "wáng", "瑪": "mǎ", "生": "shēng", "男": "nán", "百": "bǎi", "的": "de",
   "看": "kàn", "瑞": "ruì", "碼": "mǎ", "程": "chéng", "第": "dì", "筆": "bǐ", "紙": "zhǐ", "給": "gěi",
   "美": "měi", "羊": "yáng", "老": "lǎo", "臺": "tái", "興": "xìng", "衛": "wèi", "英": "yīng", "號": "hào",
-  "蛇": "shé", "衣": "yī", "西": "xī", "要": "yào", "見": "jiàn", "視": "shì", "話": "huà", "詞": "cí",
+  "蛇": "shé", "衣": "yī", "西": "xī", "要": "yào", "見": "jiàn", "視": "shì", "話": "huà", "詞": "cí", "辭": "cí",
   "課": "kè", "誰": "shéi", "謝": "xiè", "豬": "zhū", "貓": "māo", "起": "qǐ", "越": "yuè", "車": "chē",
   "這": "zhè", "過": "guò", "那": "nà", "邊": "biān", "醫": "yī", "院": "yuàn", "還": "hái", "士": "shì", "作": "zuò", "女": "nǚ",
   "阮": "ruǎn", "雙": "shuāng", "隻": "zhī", "雞": "jī", "零": "líng", "電": "diàn", "遲": "chí", "高": "gāo",
   "鴨": "yā", "麗": "lì", "麼": "me", "典": "diǎn", "報": "bào", "書": "shū", "內": "nèi", "頭": "tóu",
   "先": "xiān", "可": "kě", "以": "yǐ", "名": "míng", "問": "wèn", "題": "tí", "拿": "ná", "何": "hé",
   "同": "tóng", "關": "guān", "係": "xì", "呢": "ne", "吧": "ba", "啊": "a", 
-  "都": "dōu", "和": "hàn", "坐": "zuò", "魚": "yú",
+  "都": "dōu",  "朋": "péng", "和": "hàn", "坐": "zuò", "魚": "yú",
 };
 
 const REDUPLICATED = new Set(["哥", "姐", "妹", "弟", "爸", "媽", "謝", "太"]);
@@ -66,7 +66,7 @@ export function pinyin(sentence) {
     const next = chars[i + 1] && HAN.test(chars[i + 1]) ? chars[i + 1] : null;
     if (ch === "不") syllable = next && toneOf(base[i + 1]) === 4 ? "bú" : "bù";
     if (ch === "一") {
-      const keeps = !next || DIGITS.has(next) || (i > 0 && "第十百千萬之期".includes(chars[i - 1]));
+      const keeps = !next || DIGITS.has(next) || (i > 0 && "第十百千萬之期月".includes(chars[i - 1]));
       if (!keeps) syllable = [4, 5].includes(toneOf(base[i + 1])) ? "yí" : "yì";
     }
     if (capital) {

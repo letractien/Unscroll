@@ -252,15 +252,15 @@ object ExerciseEngine {
 
     /**
      * Tiles to build the sentence from, or null when it is too short or too long for it. The first unit is given,
-     * so a sentence that could be turned around still has one answer. Extra tiles come from the wrong words of
-     * its blank question.
+     * so a sentence that could be turned around still has one answer. Extra tiles come from the wrong chunks and
+     * wrong sentences written with it.
      */
     fun arrange(target: Phrase, language: StudyLanguage, random: Random): ArrangeQuestion? {
         val sentence = target.text(language)
         val all = tileUnits(sentence)
         val max = if (hasHan(sentence)) MAX_ARRANGE_HAN else MAX_ARRANGE_WORDS
         if (all.size !in 3..max) return null
-        val extras = target.cloze(language).drop(1)
+        val extras = (target.cloze(language).drop(1) + target.distractors(language))
             .flatMap { tileUnits(it) }
             .distinct()
             .filter { it !in all }

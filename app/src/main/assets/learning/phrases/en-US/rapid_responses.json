@@ -4,7 +4,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "Teacher, hello to you!",
+      "en-US": "Hello to you, teacher!",
       "vi": "Chào thầy/cô!"
     },
     "note": {
@@ -19,17 +19,17 @@
     },
     "distractors": {
       "en-US": [
-        "Teacher, goodbye to you!",
-        "Teacher, thank you too!",
-        "Teacher, sorry to you!"
+        "Sorry to you, teacher!",
+        "Hello to your, teacher!",
+        "Hello at you, teacher!"
       ]
     },
     "cloze": {
       "en-US": [
-        "hello",
-        "goodbye",
-        "sorry",
-        "thanks"
+        "Hello to you",
+        "Goodbye to you",
+        "Sorry to you",
+        "Hello to your"
       ]
     }
   },
@@ -38,7 +38,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "Classmate, hello to you!",
+      "en-US": "Hello to you, classmate!",
       "vi": "Chào bạn học!"
     },
     "note": {
@@ -53,17 +53,17 @@
     },
     "distractors": {
       "en-US": [
-        "Classmate, goodbye to you!",
-        "Classmate, sorry to you!",
-        "Classmate, hello to your!"
+        "Goodbye to you, classmate!",
+        "Sorry to you, classmate!",
+        "Hello to your, classmate!"
       ]
     },
     "cloze": {
       "en-US": [
-        "hello",
-        "goodbye",
-        "sorry",
-        "thanks"
+        "Hello to you",
+        "Goodbye to you",
+        "Sorry to you",
+        "Hello to your"
       ]
     }
   },
@@ -72,8 +72,8 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "Hello to all of you!",
-      "vi": "Chào mọi người!"
+      "en-US": "Hello, teacher and classmates!",
+      "vi": "Chào thầy cô và các bạn!"
     },
     "note": {
       "vi": "Hãy tưởng tượng bước vào lớp và nói câu này thành tiếng."
@@ -82,22 +82,22 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Please welcome our new teacher!",
-      "vi": "Hãy chào đón giáo viên mới!"
+      "en-US": "This is our new classmate.",
+      "vi": "Đây là bạn học mới của chúng ta."
     },
     "distractors": {
       "en-US": [
-        "Goodbye to all of you!",
-        "Sorry to all of you!",
-        "Hello to all of your!"
+        "Goodbye, teacher and classmates!",
+        "Sorry, teacher and classmates!",
+        "Hello, teacher classmates and!"
       ]
     },
     "cloze": {
       "en-US": [
-        "all",
-        "every",
-        "much",
-        "alls"
+        "teacher and classmates",
+        "teacher and classmate's",
+        "teacher classmates and",
+        "and teacher classmates"
       ]
     }
   },
@@ -128,10 +128,10 @@
     },
     "cloze": {
       "en-US": [
-        "thank",
-        "thanks",
-        "thanking",
-        "thankful"
+        "thank you very much",
+        "thank you very many",
+        "thanks you very much",
+        "thank you much very"
       ]
     }
   },
@@ -162,10 +162,10 @@
     },
     "cloze": {
       "en-US": [
-        "welcome",
-        "sorry",
-        "hello",
-        "goodbye"
+        "you are very welcome",
+        "you is very welcome",
+        "you are very welcoming",
+        "your are very welcome"
       ]
     }
   },
@@ -196,10 +196,10 @@
     },
     "cloze": {
       "en-US": [
-        "sorry",
-        "welcome",
-        "sorrow",
-        "apology"
+        "I am very sorry",
+        "I is very sorry",
+        "I am very sorrow",
+        "I very am sorry"
       ]
     }
   },
@@ -230,10 +230,10 @@
     },
     "cloze": {
       "en-US": [
-        "alright",
-        "welcome",
-        "sorry",
-        "thanks"
+        "that is quite alright",
+        "that are quite alright",
+        "that is quite welcome",
+        "that is quite sorry"
       ]
     }
   },
@@ -242,7 +242,7 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Teacher, goodbye and see you!",
+      "en-US": "Goodbye to you, teacher!",
       "vi": "Tạm biệt thầy/cô!"
     },
     "note": {
@@ -257,17 +257,17 @@
     },
     "distractors": {
       "en-US": [
-        "Teacher, hello to you!",
-        "Teacher, goodbye and saw you!",
-        "Teacher, hello and see you!"
+        "Hello to your, teacher!",
+        "Goodbye to your, teacher!",
+        "Goodbye at you, teacher!"
       ]
     },
     "cloze": {
       "en-US": [
-        "goodbye",
-        "hello",
-        "welcome",
-        "goodly"
+        "Goodbye to you",
+        "Hello to you",
+        "Sorry to you",
+        "Goodbye to your"
       ]
     }
   }

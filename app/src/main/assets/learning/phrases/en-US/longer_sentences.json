@@ -1,0 +1,342 @@
+[
+  {
+    "id": "long_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My older brother has two Chinese dictionaries.",
+      "vi": "Anh trai tôi có hai quyển từ điển tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy đổi người, số lượng và loại sách rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "How many dictionaries does your older brother have?",
+      "vi": "Anh trai bạn có mấy quyển từ điển?"
+    },
+    "distractors": {
+      "en-US": [
+        "My older brother have two Chinese dictionaries.",
+        "My older brother has two Chinese dictionary.",
+        "My older brother is two Chinese dictionaries."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has two Chinese dictionaries",
+        "have two Chinese dictionaries",
+        "has two Chinese dictionary",
+        "has two dictionaries Chinese"
+      ]
+    }
+  },
+  {
+    "id": "long_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Teacher Wang's students are all Vietnamese.",
+      "vi": "Học sinh của thầy/cô Vương đều là người Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy dùng 的 và 都 để nói về một nhóm người khác."
+    },
+    "grammar": {
+      "en-US": "S + be + all + N."
+    },
+    "leadIn": {
+      "en-US": "Which country are Teacher Wang's students from?",
+      "vi": "Học sinh của thầy/cô Vương là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "Teacher Wang's students is all Vietnamese.",
+        "Teacher Wang's students all be Vietnamese.",
+        "Teacher Wang's student are all Vietnamese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "are all Vietnamese",
+        "is all Vietnamese",
+        "all be Vietnamese",
+        "are all Vietnam"
+      ]
+    }
+  },
+  {
+    "id": "long_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Those three Chinese books belong to my younger sister.",
+      "vi": "Ba quyển sách tiếng Trung kia là của em gái tôi."
+    },
+    "note": {
+      "vi": "Hãy đổi số lượng, đồ vật và chủ sở hữu."
+    },
+    "grammar": {
+      "en-US": "Those + Num + N + belong + to + N."
+    },
+    "leadIn": {
+      "en-US": "Whose are those three Chinese books?",
+      "vi": "Ba quyển sách tiếng Trung kia là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "Those three Chinese books belongs to my younger sister.",
+        "Those three Chinese book belong to my younger sister.",
+        "Those three Chinese books belong of my younger sister."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "belong to my younger sister",
+        "belongs to my younger sister",
+        "belong of my younger sister",
+        "are belong to my younger sister"
+      ]
+    }
+  },
+  {
+    "id": "long_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Our family has one cat and two dogs.",
+      "vi": "Nhà chúng tôi có một con mèo và hai con chó."
+    },
+    "note": {
+      "vi": "Hãy kể hai thứ có trong nhà bạn bằng một câu."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N + and + Num + N."
+    },
+    "leadIn": {
+      "en-US": "What animals does your family have?",
+      "vi": "Nhà các bạn có con vật gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Our family has one cats and two dog.",
+        "Our family is one cat and two dogs.",
+        "Our family has one cat and two dog."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "one cat and two dogs",
+        "one cats and two dog",
+        "one cat and two dog",
+        "one cat two and dogs"
+      ]
+    }
+  },
+  {
+    "id": "long_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This doctor is my classmate's father.",
+      "vi": "Vị bác sĩ này là bố của bạn học tôi."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người qua quan hệ với người khác."
+    },
+    "grammar": {
+      "en-US": "This + N + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is this doctor?",
+      "vi": "Vị bác sĩ này là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "This doctor has my classmate's father.",
+        "These doctor is my classmate's father.",
+        "This doctor is me classmate's father."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my classmate's father",
+        "me classmate's father",
+        "my classmate father's",
+        "my father's of classmate"
+      ]
+    }
+  },
+  {
+    "id": "long_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The pen on that table belongs to the teacher.",
+      "vi": "Cây bút trên bàn kia là của giáo viên."
+    },
+    "note": {
+      "vi": "Hãy tả một đồ vật theo vị trí rồi nói nó của ai."
+    },
+    "grammar": {
+      "en-US": "The + N + Place + belongs + to + N."
+    },
+    "leadIn": {
+      "en-US": "Whose is the pen on that table?",
+      "vi": "Cây bút trên bàn kia là của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "The pen on that table belong to the teacher.",
+        "The pen on that table belongs of the teacher.",
+        "The pen on that table is belongs to the teacher."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "on that table",
+        "on table that",
+        "on those table",
+        "that table on"
+      ]
+    }
+  },
+  {
+    "id": "long_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My friend's mother is a nurse.",
+      "vi": "Mẹ của bạn tôi là y tá."
+    },
+    "note": {
+      "vi": "Hãy nói nghề của người thân một người bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N."
+    },
+    "leadIn": {
+      "en-US": "What does your friend's mother do?",
+      "vi": "Mẹ của người bạn của bạn làm nghề gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "My friend's mother has a nurse.",
+        "My friend's mother are a nurse.",
+        "My mother's friend is a nurse."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "My friend's mother",
+        "Me friend's mother",
+        "My friend mother's",
+        "My friends mother"
+      ]
+    }
+  },
+  {
+    "id": "long_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "His older sister also has three new pieces of clothing.",
+      "vi": "Chị gái anh ấy cũng có ba chiếc áo mới."
+    },
+    "note": {
+      "vi": "Hãy dùng 也 để thêm một người có cùng thứ."
+    },
+    "grammar": {
+      "en-US": "S + also + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "My sister has three new pieces of clothing. What about his sister?",
+      "vi": "Chị gái mình có ba chiếc áo mới, còn chị gái anh ấy?"
+    },
+    "distractors": {
+      "en-US": [
+        "His older sister also have three new pieces of clothing.",
+        "His older sister also has three new piece of clothing.",
+        "His older sister also is three new pieces of clothing."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "also has three new pieces of clothing",
+        "also have three new pieces of clothing",
+        "also has three new piece of clothing",
+        "has three also new pieces of clothing"
+      ]
+    }
+  },
+  {
+    "id": "long_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Today is my younger brother's birthday.",
+      "vi": "Hôm nay là sinh nhật em trai tôi."
+    },
+    "note": {
+      "vi": "Hãy đổi người rồi nói lại câu này."
+    },
+    "grammar": {
+      "en-US": "Time + be + N."
+    },
+    "leadIn": {
+      "en-US": "Whose birthday is it today?",
+      "vi": "Hôm nay là sinh nhật của ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "Today has my younger brother's birthday.",
+        "Today is me younger brother's birthday.",
+        "Today is my younger brother birthday's."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my younger brother's birthday",
+        "me younger brother's birthday",
+        "my younger brother birthday's",
+        "my brother's younger birthday"
+      ]
+    }
+  },
+  {
+    "id": "long_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That tall boy is my older brother.",
+      "vi": "Chàng trai cao kia là anh trai tôi."
+    },
+    "note": {
+      "vi": "Hãy tả một người rồi giới thiệu đó là ai."
+    },
+    "grammar": {
+      "en-US": "That + Adj + N + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who is that tall boy?",
+      "vi": "Chàng trai cao kia là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "That tall boy has my older brother.",
+        "That tall boy are my older brother.",
+        "That tall boy is me older brother."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "That tall boy",
+        "Those tall boy",
+        "That boy tall",
+        "Tall that boy"
+      ]
+    }
+  }
+]

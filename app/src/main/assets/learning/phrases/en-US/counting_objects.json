@@ -26,10 +26,10 @@
     },
     "cloze": {
       "en-US": [
-        "have",
-        "has",
-        "am",
-        "having"
+        "have one book",
+        "has one book",
+        "have one books",
+        "am one book"
       ]
     }
   },
@@ -60,10 +60,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has two dictionaries",
+        "have two dictionaries",
+        "has two dictionary",
+        "is two dictionaries"
       ]
     }
   },
@@ -94,10 +94,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has three pens",
+        "have three pens",
+        "has three pen",
+        "is three pens"
       ]
     }
   },
@@ -128,10 +128,10 @@
     },
     "cloze": {
       "en-US": [
-        "sheets",
-        "sheet",
-        "piece",
-        "paper"
+        "four sheets of paper",
+        "four sheet of paper",
+        "four sheets of papers",
+        "four sheets paper of"
       ]
     }
   },
@@ -162,10 +162,10 @@
     },
     "cloze": {
       "en-US": [
-        "books",
-        "book",
-        "booking",
-        "booked"
+        "five Chinese books",
+        "five Chinese book",
+        "five books Chinese",
+        "five Chinese's books"
       ]
     }
   },
@@ -196,10 +196,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has six cats",
+        "have six cats",
+        "has six cat",
+        "is six cats"
       ]
     }
   },
@@ -208,32 +208,32 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Mother has seven sets of clothes.",
-      "vi": "Mẹ có bảy bộ quần áo."
+      "en-US": "Mother has seven pieces of clothing.",
+      "vi": "Mẹ có bảy chiếc áo."
     },
     "note": {
-      "vi": "Hãy dùng số thật hoặc số bạn đoán về quần áo của mình."
+      "vi": "Hãy nói bạn có mấy chiếc áo, dùng số thật hoặc số bạn đoán."
     },
     "grammar": {
       "en-US": "S + have + Num + N."
     },
     "leadIn": {
-      "en-US": "How many sets of clothes does Mother have?",
-      "vi": "Mẹ có mấy bộ quần áo?"
+      "en-US": "How many pieces of clothing does Mother have?",
+      "vi": "Mẹ có mấy chiếc áo?"
     },
     "distractors": {
       "en-US": [
-        "Mother have seven sets of clothes.",
-        "Mother has seven set of clothes.",
-        "Mother has seven sets of clothe."
+        "Mother have seven pieces of clothing.",
+        "Mother has seven piece of clothing.",
+        "Mother is seven pieces of clothing."
       ]
     },
     "cloze": {
       "en-US": [
-        "sets",
-        "set",
-        "setting",
-        "piece"
+        "seven pieces of clothing",
+        "seven piece of clothing",
+        "seven pieces of clothings",
+        "seven pieces clothing of"
       ]
     }
   },
@@ -264,10 +264,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has eight dogs",
+        "have eight dogs",
+        "has eight dog",
+        "is eight dogs"
       ]
     }
   },
@@ -298,10 +298,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has nine chairs",
+        "have nine chairs",
+        "has nine chair",
+        "is nine chairs"
       ]
     }
   },
@@ -332,10 +332,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has ten students",
+        "have ten students",
+        "has ten student",
+        "is ten students"
       ]
     }
   }

@@ -39,10 +39,10 @@
     },
     "cloze": {
       "zh-Hant-TW": [
-        "好",
-        "是",
-        "有",
-        "的"
+        "你好",
+        "再見",
+        "謝謝你",
+        "對不起"
       ]
     }
   },
@@ -86,10 +86,10 @@
     },
     "cloze": {
       "zh-Hant-TW": [
-        "好",
-        "是",
-        "個",
-        "嗎"
+        "你好",
+        "再見",
+        "對不起",
+        "沒關係"
       ]
     }
   },
@@ -98,45 +98,45 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "大家，你們好！",
-      "vi": "Chào mọi người!"
+      "zh-Hant-TW": "老師、同學，大家好！",
+      "vi": "Chào thầy cô và các bạn!"
     },
     "reading": {
-      "zh-Hant-TW": "Dà jiā, nǐ men hǎo!"
+      "zh-Hant-TW": "Lǎo shī, tóng xué, dà jiā hǎo!"
     },
     "note": {
       "vi": "Hãy tưởng tượng bước vào lớp và nói câu này thành tiếng."
     },
     "grammar": {
-      "zh-Hant-TW": "N + 好！"
+      "zh-Hant-TW": "N + 大家好！"
     },
     "leadIn": {
-      "zh-Hant-TW": "請歡迎新老師！",
-      "vi": "Hãy chào đón giáo viên mới!"
+      "zh-Hant-TW": "這是我們的新同學。",
+      "vi": "Đây là bạn học mới của chúng ta."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Qǐng huān yíng xīn lǎo shī!"
+      "zh-Hant-TW": "Zhè shì wǒ men de xīn tóng xué."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "大家，再見！",
-        "大家，對不起！",
-        "大家，你好們！"
+        "老師、同學，大家再見！",
+        "老師、同學，大家對不起！",
+        "老師、同學，大家好們！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà jiā, zài jiàn!",
-        "Dà jiā, duì bù qǐ!",
-        "Dà jiā, nǐ hǎo men!"
+        "Lǎo shī, tóng xué, dà jiā zài jiàn!",
+        "Lǎo shī, tóng xué, dà jiā duì bù qǐ!",
+        "Lǎo shī, tóng xué, dà jiā hǎo men!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "們",
-        "的",
-        "是",
-        "嗎"
+        "大家好",
+        "大家再見",
+        "大家對不起",
+        "大家好們"
       ]
     }
   },
@@ -180,10 +180,10 @@
     },
     "cloze": {
       "zh-Hant-TW": [
-        "謝謝",
-        "再見",
-        "很好",
-        "什麼"
+        "謝謝你",
+        "對不起",
+        "不客氣",
+        "沒關係"
       ]
     }
   },
@@ -227,10 +227,10 @@
     },
     "cloze": {
       "zh-Hant-TW": [
-        "客氣",
-        "高興",
-        "喜歡",
-        "可以"
+        "不客氣",
+        "對不起",
+        "你好嗎",
+        "不可以"
       ]
     }
   },
@@ -321,10 +321,10 @@
     },
     "cloze": {
       "zh-Hant-TW": [
-        "關係",
-        "客氣",
-        "高興",
-        "名字"
+        "沒關係",
+        "不客氣",
+        "謝謝你",
+        "對不起"
       ]
     }
   },
@@ -370,8 +370,8 @@
       "zh-Hant-TW": [
         "再見",
         "你好",
-        "客氣",
-        "沒有"
+        "對不起",
+        "不客氣"
       ]
     }
   }

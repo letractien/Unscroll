@@ -1,0 +1,342 @@
+[
+  {
+    "id": "link_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am Vietnamese, and he is Vietnamese too.",
+      "vi": "Tôi là người Việt Nam, anh ấy cũng là người Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy đổi quốc tịch và người thứ hai rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + be + N, + and + S + be + N + too."
+    },
+    "leadIn": {
+      "en-US": "Which country are you two from?",
+      "vi": "Các bạn là người nước nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "I am Vietnamese, and he are Vietnamese too.",
+        "I am Vietnamese, and he is Vietnam too.",
+        "I is Vietnamese, and he is Vietnamese too."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "he is Vietnamese too",
+        "he are Vietnamese too",
+        "he is Vietnam too",
+        "him is Vietnamese too"
+      ]
+    }
+  },
+  {
+    "id": "link_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I do not have a dog, but I have two cats.",
+      "vi": "Tôi không có chó, nhưng tôi có hai con mèo."
+    },
+    "note": {
+      "vi": "Hãy nói một thứ bạn không có và một thứ bạn có."
+    },
+    "grammar": {
+      "en-US": "S + do + not + have + N, + but + S + have + N."
+    },
+    "leadIn": {
+      "en-US": "Is there a dog in your home?",
+      "vi": "Nhà bạn có chó không?"
+    },
+    "distractors": {
+      "en-US": [
+        "I does not have a dog, but I have two cats.",
+        "I do not have a dog, but I has two cats.",
+        "I do not have a dog, but I have two cat."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "but I have two cats",
+        "but I has two cats",
+        "but I have two cat",
+        "but me have two cats"
+      ]
+    }
+  },
+  {
+    "id": "link_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He is not a teacher but our classmate.",
+      "vi": "Anh ấy không phải giáo viên mà là bạn học của chúng tôi."
+    },
+    "note": {
+      "vi": "Hãy phủ định một vai trò rồi nói vai trò đúng."
+    },
+    "grammar": {
+      "en-US": "S + be + not + N + but + N."
+    },
+    "leadIn": {
+      "en-US": "Is he your teacher?",
+      "vi": "Anh ấy là giáo viên của các bạn phải không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He not is a teacher but our classmate.",
+        "He is not a teacher but us classmate.",
+        "He is not a teacher but our classmates."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "but our classmate",
+        "but us classmate",
+        "but our classmates",
+        "but we classmate"
+      ]
+    }
+  },
+  {
+    "id": "link_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This one is a Chinese book, and that one is a Chinese dictionary.",
+      "vi": "Quyển này là sách tiếng Trung, quyển kia là từ điển tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy chỉ hai đồ vật gần và xa rồi gọi tên chúng."
+    },
+    "grammar": {
+      "en-US": "This + N + be + N, + and + that + N + be + N."
+    },
+    "leadIn": {
+      "en-US": "What are these two books?",
+      "vi": "Hai quyển này là sách gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "This one is a Chinese book, and that one are a Chinese dictionary.",
+        "This one is a Chinese book, and that one is a dictionary Chinese.",
+        "This one is a book Chinese, and that one is a Chinese dictionary."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "that one is a Chinese dictionary",
+        "that one are a Chinese dictionary",
+        "that one is a dictionary Chinese",
+        "those one is a Chinese dictionary"
+      ]
+    }
+  },
+  {
+    "id": "link_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Dad is an engineer, and Mom is a doctor.",
+      "vi": "Bố là kỹ sư, mẹ là bác sĩ."
+    },
+    "note": {
+      "vi": "Hãy nói nghề của hai người trong gia đình bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N, + and + S + be + N."
+    },
+    "leadIn": {
+      "en-US": "What do your parents do?",
+      "vi": "Bố mẹ bạn làm nghề gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Dad is a engineer, and Mom is a doctor.",
+        "Dad is an engineer, and Mom has a doctor.",
+        "Dad is an engineer, and Mom are a doctor."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Mom is a doctor",
+        "Mom has a doctor",
+        "Mom are a doctor",
+        "Mom is an doctor"
+      ]
+    }
+  },
+  {
+    "id": "link_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My brother has one book, and my sister has two pens.",
+      "vi": "Anh trai có một quyển sách, chị gái có hai cây bút."
+    },
+    "note": {
+      "vi": "Hãy đổi đồ vật và nhớ đổi cả lượng từ."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N, + and + S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "What do your brother and sister have in their hands?",
+      "vi": "Anh trai và chị gái đang cầm gì trên tay?"
+    },
+    "distractors": {
+      "en-US": [
+        "My brother have one book, and my sister has two pens.",
+        "My brother has one book, and my sister has two pen.",
+        "My brother has one book, and my sister is two pens."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my sister has two pens",
+        "my sister have two pens",
+        "my sister has two pen",
+        "my sister is two pens"
+      ]
+    }
+  },
+  {
+    "id": "link_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiao An and Xiao Li are both my friends.",
+      "vi": "Tiểu An và Tiểu Lệ đều là bạn của tôi."
+    },
+    "note": {
+      "vi": "Hãy dùng 和 và 都 để nói về hai người khác."
+    },
+    "grammar": {
+      "en-US": "N + and + N + be + both + N."
+    },
+    "leadIn": {
+      "en-US": "Who are Xiao An and Xiao Li?",
+      "vi": "Tiểu An và Tiểu Lệ là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiao An and Xiao Li is both my friends.",
+        "Xiao An and Xiao Li are both my friend.",
+        "Xiao An and Xiao Li are both me friends."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "are both my friends",
+        "is both my friends",
+        "are both my friend",
+        "both are me friends"
+      ]
+    }
+  },
+  {
+    "id": "link_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Our teacher is very nice, and our classmates are nice too.",
+      "vi": "Giáo viên của chúng tôi rất tốt, các bạn học cũng rất tốt."
+    },
+    "note": {
+      "vi": "Hãy khen hai người hoặc hai nhóm trong một câu."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj, + and + S + be + Adj + too."
+    },
+    "leadIn": {
+      "en-US": "How are your teacher and classmates?",
+      "vi": "Giáo viên và bạn học của các bạn thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "Our teacher are very nice, and our classmates are nice too.",
+        "Our teacher is very nice, and our classmates is nice too.",
+        "Us teacher is very nice, and our classmates are nice too."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "our classmates are nice too",
+        "our classmates is nice too",
+        "our classmates are nicely too",
+        "us classmates are nice too"
+      ]
+    }
+  },
+  {
+    "id": "link_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He has many books, but he has no dictionary.",
+      "vi": "Anh ấy có rất nhiều sách nhưng không có từ điển."
+    },
+    "note": {
+      "vi": "Hãy nói bạn có nhiều thứ gì nhưng thiếu thứ gì."
+    },
+    "grammar": {
+      "en-US": "S + have + many + N, + but + S + have + no + N."
+    },
+    "leadIn": {
+      "en-US": "Does he have many books?",
+      "vi": "Anh ấy có nhiều sách không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He have many books, but he has no dictionary.",
+        "He has many book, but he has no dictionary.",
+        "He has many books, but he have no dictionary."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "but he has no dictionary",
+        "but he have no dictionary",
+        "but he has not dictionary",
+        "but him has no dictionary"
+      ]
+    }
+  },
+  {
+    "id": "link_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Today is not May first but May second.",
+      "vi": "Hôm nay không phải ngày 1 tháng 5 mà là ngày 2 tháng 5."
+    },
+    "note": {
+      "vi": "Hãy sửa một ngày sai thành ngày đúng hôm nay."
+    },
+    "grammar": {
+      "en-US": "Time + be + not + N + but + N."
+    },
+    "leadIn": {
+      "en-US": "Is today May first?",
+      "vi": "Hôm nay là ngày 1 tháng 5 phải không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Today not is May first but May second.",
+        "Today is not May first but second May of.",
+        "Today are not May first but May second."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "but May second",
+        "but second May of",
+        "but May two of",
+        "but of May second"
+      ]
+    }
+  }
+]

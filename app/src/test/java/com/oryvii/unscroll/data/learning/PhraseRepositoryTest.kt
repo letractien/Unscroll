@@ -189,6 +189,8 @@ class PhraseRepositoryTest {
     fun aLanguageWithLessonsInterleavesAcrossItsStarterLessons() = runBlocking {
         val withLessons = catalog.languages.first { it.startWith.isNotEmpty() }
         settings = LearningSettings(true, setOf(withLessons.tag))
+        // Enough new sentences a day to reach every lesson, however many there are.
+        settings = settings.withSettings(withLessons.tag) { it.copy(dailyNew = LearningSettings.DAILY_CHOICES.last()) }
         val repository = repository()
         val shownCategories = mutableListOf<String>()
         repeat(withLessons.startWith.size) {

@@ -26,10 +26,10 @@
     },
     "cloze": {
       "en-US": [
-        "have",
-        "has",
-        "am",
-        "having"
+        "have one cat",
+        "has one cat",
+        "have one cats",
+        "am one cat"
       ]
     }
   },
@@ -60,10 +60,10 @@
     },
     "cloze": {
       "en-US": [
-        "do",
-        "does",
-        "am",
-        "is"
+        "do not have a dog",
+        "does not have a dog",
+        "am not have a dog",
+        "not do have a dog"
       ]
     }
   },
@@ -94,10 +94,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has two chickens",
+        "have two chickens",
+        "has two chicken",
+        "is two chickens"
       ]
     }
   },
@@ -128,10 +128,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has three ducks",
+        "have three ducks",
+        "has three duck",
+        "is three ducks"
       ]
     }
   },
@@ -162,10 +162,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has four fish",
+        "have four fish",
+        "has four fishes of",
+        "is four fish"
       ]
     }
   },
@@ -196,10 +196,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has five cows",
+        "have five cows",
+        "has five cow",
+        "is five cows"
       ]
     }
   },
@@ -230,10 +230,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has six pigs",
+        "have six pigs",
+        "has six pig",
+        "is six pigs"
       ]
     }
   },
@@ -264,10 +264,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has seven sheep",
+        "have seven sheep",
+        "has seven sheeps",
+        "is seven sheep"
       ]
     }
   },
@@ -298,10 +298,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has one snake",
+        "have one snake",
+        "has one snakes",
+        "is one snake"
       ]
     }
   },
@@ -332,10 +332,10 @@
     },
     "cloze": {
       "en-US": [
-        "does",
-        "do",
-        "is",
-        "has"
+        "does not have a cat",
+        "do not have a cat",
+        "does not has a cat",
+        "not does have a cat"
       ]
     }
   }

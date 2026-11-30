@@ -85,6 +85,13 @@ class LearningSettingsStore(context: Context) {
         putBoolean(KEY_SHOW_READING, shown)
     }
 
+    /** Whether the translation is shown with the question and its lead-in, set per study language. */
+    fun showMeaning(tag: String): Boolean = prefs.getBoolean(keyOf(KEY_SHOW_MEANING, tag), true)
+
+    fun setShowMeaning(tag: String, shown: Boolean) = prefs.edit {
+        putBoolean(keyOf(KEY_SHOW_MEANING, tag), shown)
+    }
+
     fun read(available: List<StudyLanguage>): LearningSettings =
         LearningSettings.fromStored(
             isEnabled(),
@@ -117,5 +124,6 @@ class LearningSettingsStore(context: Context) {
         const val KEY_DAILY_NEW = "dailyNew"
         const val KEY_SOURCE = "source"
         const val KEY_SHOW_READING = "showReading"
+        const val KEY_SHOW_MEANING = "showMeaning"
     }
 }

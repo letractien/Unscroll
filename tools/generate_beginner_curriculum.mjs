@@ -13,14 +13,14 @@ const categories = [
     pool: "reflex",
     title: { en: "Quick responses", vi: "Phản xạ tức thì" },
     items: [
-      ["老師，你好！", "Lǎo shī, nǐ hǎo!", "Chào thầy/cô!", "Teacher, hello to you!", "Hãy nhìn một người rồi đổi cách xưng hô và nói lại."],
-      ["同學，你好！", "Tóng xué, nǐ hǎo!", "Chào bạn học!", "Classmate, hello to you!", "Hãy chào một bạn học thật nhanh, không nhìn lại câu."],
-      ["大家，你們好！", "Dà jiā, nǐ men hǎo!", "Chào mọi người!", "Hello to all of you!", "Hãy tưởng tượng bước vào lớp và nói câu này thành tiếng."],
+      ["老師，你好！", "Lǎo shī, nǐ hǎo!", "Chào thầy/cô!", "Hello to you, teacher!", "Hãy nhìn một người rồi đổi cách xưng hô và nói lại."],
+      ["同學，你好！", "Tóng xué, nǐ hǎo!", "Chào bạn học!", "Hello to you, classmate!", "Hãy chào một bạn học thật nhanh, không nhìn lại câu."],
+      ["老師、同學，大家好！", "Lǎo shī, tóng xué, dà jiā hǎo!", "Chào thầy cô và các bạn!", "Hello, teacher and classmates!", "Hãy tưởng tượng bước vào lớp và nói câu này thành tiếng.", "N + 大家好！"],
       ["老師，謝謝你！", "Lǎo shī, xiè xie nǐ!", "Cảm ơn thầy/cô!", "Teacher, thank you very much!", "Hãy đổi thầy/cô thành một người bạn muốn cảm ơn."],
       ["同學，不客氣！", "Tóng xué, bú kè qì!", "Bạn học, không có gì!", "Classmate, you are very welcome!", "Hãy đáp ngay sau khi tưởng tượng có người vừa cảm ơn mình."],
       ["老師，對不起！", "Lǎo shī, duì bù qǐ!", "Thưa thầy/cô, em xin lỗi!", "Teacher, I am very sorry!", "Hãy nghĩ ra một tình huống đi muộn và nói câu này."],
       ["同學，沒關係！", "Tóng xué, méi guān xì!", "Bạn học, không sao đâu!", "Classmate, that is quite alright!", "Hãy đáp lại ngay khi tưởng tượng một bạn vừa xin lỗi."],
-      ["老師，再見！", "Lǎo shī, zài jiàn!", "Tạm biệt thầy/cô!", "Teacher, goodbye and see you!", "Hãy đổi người nghe rồi nói lại câu tạm biệt một lần."],
+      ["老師，再見！", "Lǎo shī, zài jiàn!", "Tạm biệt thầy/cô!", "Goodbye to you, teacher!", "Hãy đổi người nghe rồi nói lại câu tạm biệt một lần."],
     ],
   },
   {
@@ -62,7 +62,7 @@ const categories = [
     title: { en: "Things and questions", vi: "Đồ vật và câu hỏi" },
     items: [
       ["這是中文書。", "Zhè shì zhōng wén shū.", "Đây là sách tiếng Trung.", "This is a Chinese book.", "Hãy chỉ vào một đồ vật thật và thay danh từ cuối câu."],
-      ["那是中文詞典。", "Nà shì zhōng wén cí diǎn.", "Kia là từ điển tiếng Trung.", "That is a Chinese dictionary.", "Hãy đổi 那 thành 這 rồi nói lại."],
+      ["那是中文辭典。", "Nà shì zhōng wén cí diǎn.", "Kia là từ điển tiếng Trung.", "That is a Chinese dictionary.", "Hãy đổi 那 thành 這 rồi nói lại."],
       ["這不是報紙。", "Zhè bú shì bào zhǐ.", "Đây không phải là báo.", "This is not a newspaper.", "Hãy nói tiếp một câu khẳng định cho biết đây là gì."],
       ["那是王老師的筆。", "Nà shì wáng lǎo shī de bǐ.", "Kia là bút của thầy/cô Vương.", "That pen belongs to Teacher Wang.", "Hãy thay chủ sở hữu bằng một người khác."],
       ["這是誰的書？", "Zhè shì shéi de shū?", "Đây là sách của ai?", "Whose book is this?", "Hãy nhìn một đồ vật gần bạn và hỏi nó của ai."],
@@ -78,12 +78,12 @@ const categories = [
     title: { en: "Counting objects", vi: "Đếm đồ vật" },
     items: [
       ["我有一本書。", "Wǒ yǒu yì běn shū.", "Tôi có một quyển sách.", "I have one book.", "Hãy nhìn quanh và nói số sách thật bạn có."],
-      ["他有兩本詞典。", "Tā yǒu liǎng běn cí diǎn.", "Anh ấy có hai quyển từ điển.", "He has two dictionaries.", "Hãy đổi 兩 thành một số khác và nói lại."],
+      ["他有兩本辭典。", "Tā yǒu liǎng běn cí diǎn.", "Anh ấy có hai quyển từ điển.", "He has two dictionaries.", "Hãy đổi 兩 thành một số khác và nói lại."],
       ["她有三支筆。", "Tā yǒu sān zhī bǐ.", "Cô ấy có ba cây bút.", "She has three pens.", "Hãy đếm bút gần bạn và tạo câu đúng với thực tế."],
       ["王老師有四張紙。", "Wáng lǎo shī yǒu sì zhāng zhǐ.", "Thầy/cô Vương có bốn tờ giấy.", "Teacher Wang has four sheets of paper.", "Hãy thay người, số và đồ vật để tạo câu mới."],
       ["小明有五本中文書。", "Xiǎo míng yǒu wǔ běn zhōng wén shū.", "Tiểu Minh có năm quyển sách tiếng Trung.", "Xiaoming has five Chinese books.", "Hãy nói số sách tiếng Trung bạn muốn có."],
       ["小安有六隻貓。", "Xiǎo ān yǒu liù zhī māo.", "Tiểu An có sáu con mèo.", "Xiao An has six cats.", "Hãy đổi mèo thành chó và tự chọn số lượng."],
-      ["媽媽有七件衣服。", "Mā ma yǒu qī jiàn yī fú.", "Mẹ có bảy bộ quần áo.", "Mother has seven sets of clothes.", "Hãy dùng số thật hoặc số bạn đoán về quần áo của mình."],
+      ["媽媽有七件衣服。", "Mā ma yǒu qī jiàn yī fú.", "Mẹ có bảy chiếc áo.", "Mother has seven pieces of clothing.", "Hãy nói bạn có mấy chiếc áo, dùng số thật hoặc số bạn đoán."],
       ["妹妹有八隻狗。", "Mèi mei yǒu bā zhī gǒu.", "Em gái có tám con chó.", "My younger sister has eight dogs.", "Hãy đổi chủ ngữ và con vật rồi nói lại."],
       ["老師有九把椅子。", "Lǎo shī yǒu jiǔ bǎ yǐ zi.", "Giáo viên có chín cái ghế.", "The teacher has nine chairs.", "Hãy nhìn một căn phòng và thay bằng số hợp lý hơn."],
       ["王老師有十個學生。", "Wáng lǎo shī yǒu shí ge xué shēng.", "Thầy/cô Vương có mười học sinh.", "Teacher Wang has ten students.", "Hãy đổi mười thành số học sinh trong một nhóm bạn biết."],
@@ -121,7 +121,7 @@ const categories = [
       ["這把刀是媽媽的。", "Zhè bǎ dāo shì mā ma de.", "Con dao này là của mẹ.", "This knife belongs to Mother.", "Hãy thay chủ sở hữu và giữ đúng lượng từ."],
       ["那張桌子是小明的。", "Nà zhāng zhuō zi shì xiǎo míng de.", "Cái bàn kia là của Tiểu Minh.", "That table belongs to Xiaoming.", "Hãy đổi bàn thành giấy và nói lại với 張."],
       ["這把椅子是妹妹的。", "Zhè bǎ yǐ zi shì mèi mei de.", "Cái ghế này là của em gái.", "This chair belongs to my younger sister.", "Hãy đổi em gái thành một người thân khác."],
-      ["這件衣服是哥哥的。", "Zhè jiàn yī fú shì gē ge de.", "Bộ quần áo này là của anh trai.", "These clothes belong to my older brother.", "Hãy nói về một bộ quần áo thật của bạn."],
+      ["這件衣服是哥哥的。", "Zhè jiàn yī fú shì gē ge de.", "Chiếc áo này là của anh trai.", "This piece of clothing belongs to my older brother.", "Hãy nói về một chiếc áo thật của bạn."],
       ["河內有七條河。", "Hé nèi yǒu qī tiáo hé.", "Hà Nội có bảy con sông.", "Hanoi has seven rivers.", "Hãy thay địa điểm và số lượng để tạo một câu mới."],
     ],
   },
@@ -141,6 +141,42 @@ const categories = [
       ["媽媽有七頭羊。", "Mā ma yǒu qī tóu yáng.", "Mẹ có bảy con cừu.", "Mother has seven sheep.", "Hãy tạo một câu mới với 頭 và một con vật lớn."],
       ["弟弟有一條蛇。", "Dì di yǒu yì tiáo shé.", "Em trai có một con rắn.", "My younger brother has one snake.", "Hãy đổi câu này sang phủ định bằng 沒有."],
       ["小安沒有貓。", "Xiǎo ān méi yǒu māo.", "Tiểu An không có mèo.", "Xiao An does not have a cat.", "Hãy nói tiếp một câu cho biết Tiểu An có con gì."],
+    ],
+  },
+  {
+    id: "longer_sentences",
+    prefix: "long",
+    pool: "application",
+    title: { en: "Longer sentences", vi: "Câu mở rộng" },
+    items: [
+      ["我哥哥有兩本中文辭典。", "Wǒ gē ge yǒu liǎng běn zhōng wén cí diǎn.", "Anh trai tôi có hai quyển từ điển tiếng Trung.", "My older brother has two Chinese dictionaries.", "Hãy đổi người, số lượng và loại sách rồi nói lại.", "S + 有 + Num+M + N。", "S + have + Num + N."],
+      ["王老師的學生都是越南人。", "Wáng lǎo shī de xué shēng dōu shì yuè nán rén.", "Học sinh của thầy/cô Vương đều là người Việt Nam.", "Teacher Wang's students are all Vietnamese.", "Hãy dùng 的 và 都 để nói về một nhóm người khác.", "N + 的 + N + 都是 + N。", "S + be + all + N."],
+      ["那三本中文書是我妹妹的。", "Nà sān běn zhōng wén shū shì wǒ mèi mei de.", "Ba quyển sách tiếng Trung kia là của em gái tôi.", "Those three Chinese books belong to my younger sister.", "Hãy đổi số lượng, đồ vật và chủ sở hữu.", "那 + Num+M + N + 是 + N + 的。", "Those + Num + N + belong + to + N."],
+      ["我們家有一隻貓和兩隻狗。", "Wǒ men jiā yǒu yì zhī māo hàn liǎng zhī gǒu.", "Nhà chúng tôi có một con mèo và hai con chó.", "Our family has one cat and two dogs.", "Hãy kể hai thứ có trong nhà bạn bằng một câu.", "S + 有 + Num+M + N + 和 + Num+M + N。", "S + have + Num + N + and + Num + N."],
+      ["這位醫生是我同學的爸爸。", "Zhè wèi yī shēng shì wǒ tóng xué de bà ba.", "Vị bác sĩ này là bố của bạn học tôi.", "This doctor is my classmate's father.", "Hãy giới thiệu một người qua quan hệ với người khác.", "這 + M + N + 是 + N + 的 + N。", "This + N + be + N."],
+      ["桌子上的那支筆是老師的。", "Zhuō zi shàng de nà zhī bǐ shì lǎo shī de.", "Cây bút trên bàn kia là của giáo viên.", "The pen on that table belongs to the teacher.", "Hãy tả một đồ vật theo vị trí rồi nói nó của ai.", "Place + 的 + 那 + M + N + 是 + N + 的。", "The + N + Place + belongs + to + N."],
+      ["我朋友的媽媽是護士。", "Wǒ péng yǒu de mā ma shì hù shì.", "Mẹ của bạn tôi là y tá.", "My friend's mother is a nurse.", "Hãy nói nghề của người thân một người bạn.", "N + 的 + N + 是 + N。", "S + be + N."],
+      ["他姐姐也有三件新衣服。", "Tā jiě jie yě yǒu sān jiàn xīn yī fú.", "Chị gái anh ấy cũng có ba chiếc áo mới.", "His older sister also has three new pieces of clothing.", "Hãy dùng 也 để thêm một người có cùng thứ.", "S + 也 + 有 + Num+M + N。", "S + also + have + Num + N."],
+      ["今天是我弟弟的生日。", "Jīn tiān shì wǒ dì di de shēng rì.", "Hôm nay là sinh nhật em trai tôi.", "Today is my younger brother's birthday.", "Hãy đổi người rồi nói lại câu này.", "Time + 是 + N + 的 + 生日。", "Time + be + N."],
+      ["那個高的男生是我哥哥。", "Nà ge gāo de nán shēng shì wǒ gē ge.", "Chàng trai cao kia là anh trai tôi.", "That tall boy is my older brother.", "Hãy tả một người rồi giới thiệu đó là ai.", "那 + M + Adj + 的 + N + 是 + N。", "That + Adj + N + be + N."],
+    ],
+  },
+  {
+    id: "linked_sentences",
+    prefix: "link",
+    pool: "thinking",
+    title: { en: "Linking ideas", vi: "Câu ghép ý" },
+    items: [
+      ["我是越南人，他也是越南人。", "Wǒ shì yuè nán rén, tā yě shì yuè nán rén.", "Tôi là người Việt Nam, anh ấy cũng là người Việt Nam.", "I am Vietnamese, and he is Vietnamese too.", "Hãy đổi quốc tịch và người thứ hai rồi nói lại.", "S + 是 + N， + S + 也 + 是 + N。", "S + be + N, + and + S + be + N + too."],
+      ["我沒有狗，可是我有兩隻貓。", "Wǒ méi yǒu gǒu, kě shì wǒ yǒu liǎng zhī māo.", "Tôi không có chó, nhưng tôi có hai con mèo.", "I do not have a dog, but I have two cats.", "Hãy nói một thứ bạn không có và một thứ bạn có.", "S + 沒有 + N， + 可是 + S + 有 + N。", "S + do + not + have + N, + but + S + have + N."],
+      ["他不是老師，他是我們的同學。", "Tā bú shì lǎo shī, tā shì wǒ men de tóng xué.", "Anh ấy không phải giáo viên mà là bạn học của chúng tôi.", "He is not a teacher but our classmate.", "Hãy phủ định một vai trò rồi nói vai trò đúng.", "S + 不是 + N， + S + 是 + N。", "S + be + not + N + but + N."],
+      ["這本是中文書，那本是中文辭典。", "Zhè běn shì zhōng wén shū, nà běn shì zhōng wén cí diǎn.", "Quyển này là sách tiếng Trung, quyển kia là từ điển tiếng Trung.", "This one is a Chinese book, and that one is a Chinese dictionary.", "Hãy chỉ hai đồ vật gần và xa rồi gọi tên chúng.", "這 + M + 是 + N， + 那 + M + 是 + N。", "This + N + be + N, + and + that + N + be + N."],
+      ["爸爸是工程師，媽媽是醫生。", "Bà ba shì gōng chéng shī, mā ma shì yī shēng.", "Bố là kỹ sư, mẹ là bác sĩ.", "Dad is an engineer, and Mom is a doctor.", "Hãy nói nghề của hai người trong gia đình bạn.", "S + 是 + N， + S + 是 + N。", "S + be + N, + and + S + be + N."],
+      ["哥哥有一本書，姐姐有兩支筆。", "Gē ge yǒu yì běn shū, jiě jie yǒu liǎng zhī bǐ.", "Anh trai có một quyển sách, chị gái có hai cây bút.", "My brother has one book, and my sister has two pens.", "Hãy đổi đồ vật và nhớ đổi cả lượng từ.", "S + 有 + Num+M + N， + S + 有 + Num+M + N。", "S + have + Num + N, + and + S + have + Num + N."],
+      ["小安和小麗都是我的朋友。", "Xiǎo ān hàn xiǎo lì dōu shì wǒ de péng yǒu.", "Tiểu An và Tiểu Lệ đều là bạn của tôi.", "Xiao An and Xiao Li are both my friends.", "Hãy dùng 和 và 都 để nói về hai người khác.", "N + 和 + N + 都是 + N。", "N + and + N + be + both + N."],
+      ["我們老師很好，同學也很好。", "Wǒ men lǎo shī hěn hǎo, tóng xué yě hěn hǎo.", "Giáo viên của chúng tôi rất tốt, các bạn học cũng rất tốt.", "Our teacher is very nice, and our classmates are nice too.", "Hãy khen hai người hoặc hai nhóm trong một câu.", "S + 很 + Adj， + S + 也 + 很 + Adj。", "S + be + very + Adj, + and + S + be + Adj + too."],
+      ["他有很多書，可是沒有辭典。", "Tā yǒu hěn duō shū, kě shì méi yǒu cí diǎn.", "Anh ấy có rất nhiều sách nhưng không có từ điển.", "He has many books, but he has no dictionary.", "Hãy nói bạn có nhiều thứ gì nhưng thiếu thứ gì.", "S + 有 + 很多 + N， + 可是 + 沒有 + N。", "S + have + many + N, + but + S + have + no + N."],
+      ["今天不是五月一日，是五月二日。", "Jīn tiān bú shì wǔ yuè yī rì, shì wǔ yuè èr rì.", "Hôm nay không phải ngày 1 tháng 5 mà là ngày 2 tháng 5.", "Today is not May first but May second.", "Hãy sửa một ngày sai thành ngày đúng hôm nay.", "Time + 不是 + N， + 是 + N。", "Time + be + not + N + but + N."],
     ],
   },
 ];
@@ -195,9 +231,42 @@ function questionOf(id) {
   return question;
 }
 
-writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note], index) => {
+// A blank may only be a whole unit of meaning: it never starts or ends inside one of these words.
+const WORDS = [
+  "老師", "同學", "大家", "你們", "我們", "你好", "謝謝", "客氣", "不客氣", "對不起", "沒關係", "再見", "學生", "醫生",
+  "護士", "工程師", "越南", "中國", "臺灣", "美國", "英國", "什麼", "中文", "辭典", "報紙", "沒有", "不是", "生日",
+  "電話", "號碼", "今天", "先生", "太太", "桌子", "椅子", "衣服", "媽媽", "爸爸", "哥哥", "姐姐", "弟弟", "妹妹",
+  "小安", "小明", "小麗", "大衛", "瑪麗", "阮文日", "王小明", "河內", "朋友", "可是", "很多", "男生",
+];
+
+const count = (text, part) => text.split(part).length - 1;
+
+function checkChunk(id, sentence, chunk, chinese) {
+  const fail = (why) => {
+    throw new Error(`${id}: blank '${chunk}' ${why} in '${sentence}'`);
+  };
+  if (count(sentence, chunk) !== 1) fail("is not exactly once");
+  const from = sentence.indexOf(chunk);
+  const to = from + chunk.length;
+  if (chinese) {
+    const han = (text) => [...text].filter((ch) => /\p{Script=Han}/u.test(ch)).length;
+    if (han(chunk) < 2 || han(chunk) >= han(sentence)) fail("is a single character or the whole sentence");
+    for (const word of WORDS) {
+      for (let at = sentence.indexOf(word); at >= 0; at = sentence.indexOf(word, at + 1)) {
+        const end = at + word.length;
+        if ((from > at && from < end) || (to > at && to < end)) fail(`cuts the word '${word}'`);
+      }
+    }
+  } else {
+    if (chunk.split(" ").length < 2 || chunk.split(" ").length >= sentence.split(" ").length) fail("is a single word or the whole sentence");
+    if (/[A-Za-z']/.test(sentence[from - 1] ?? "") || /[A-Za-z']/.test(sentence[to] ?? "")) fail("cuts a word");
+  }
+}
+
+writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note, formula], index) => {
   const id = idOf(category, index);
   const { lead, d, c } = questionOf(id);
+  checkChunk(id, zh, c[0], true);
   // The hand-written readings of the sentences double as a check of the pinyin table.
   const derived = pinyin(zh);
   if (derived.toLowerCase() !== reading.toLowerCase()) console.warn(`${id}: written '${reading}', derived '${derived}'`);
@@ -208,7 +277,7 @@ writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note], index) => {
     text: { "zh-Hant-TW": zh, vi },
     reading: { "zh-Hant-TW": reading },
     note: { vi: note },
-    grammar: { "zh-Hant-TW": chineseGrammar(zh) },
+    grammar: { "zh-Hant-TW": formula ?? chineseGrammar(zh) },
     leadIn: { "zh-Hant-TW": lead[0], vi: lead[1] },
     leadInReading: { "zh-Hant-TW": pinyin(lead[0]) },
     distractors: { "zh-Hant-TW": d },
@@ -217,16 +286,17 @@ writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note], index) => {
   };
 });
 
-writeLanguage("en-US", (category, [, , vi, en, note], index) => {
+writeLanguage("en-US", (category, [, , vi, en, note, , formula], index) => {
   const id = idOf(category, index);
   const { lead, e, ec } = questionOf(id);
+  checkChunk(id, en, ec[0], false);
   return {
     id,
     level: "A1",
     frequency: index < 4 ? 5 : 4,
     text: { "en-US": en, vi },
     note: { vi: note },
-    grammar: { "en-US": englishGrammar(category.id) },
+    grammar: { "en-US": formula ?? englishGrammar(category.id) },
     leadIn: { "en-US": lead[2], vi: lead[1] },
     distractors: { "en-US": e },
     cloze: { "en-US": ec },

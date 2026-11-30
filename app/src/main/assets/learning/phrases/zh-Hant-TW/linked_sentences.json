@@ -1,0 +1,472 @@
+[
+  {
+    "id": "link_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我是越南人，他也是越南人。",
+      "vi": "Tôi là người Việt Nam, anh ấy cũng là người Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ shì yuè nán rén, tā yě shì yuè nán rén."
+    },
+    "note": {
+      "vi": "Hãy đổi quốc tịch và người thứ hai rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N， + S + 也 + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們是哪國人？",
+      "vi": "Các bạn là người nước nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men shì nǎ guó rén?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我是越南人，他是也越南人。",
+        "我是越南人，也他是越南人。",
+        "我是越南人，他也有越南人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ shì yuè nán rén, tā shì yě yuè nán rén.",
+        "Wǒ shì yuè nán rén, yě tā shì yuè nán rén.",
+        "Wǒ shì yuè nán rén, tā yě yǒu yuè nán rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是越南人",
+        "是也越南人",
+        "也有越南人",
+        "也是越南話"
+      ]
+    }
+  },
+  {
+    "id": "link_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我沒有狗，可是我有兩隻貓。",
+      "vi": "Tôi không có chó, nhưng tôi có hai con mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ méi yǒu gǒu, kě shì wǒ yǒu liǎng zhī māo."
+    },
+    "note": {
+      "vi": "Hãy nói một thứ bạn không có và một thứ bạn có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 沒有 + N， + 可是 + S + 有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有狗嗎？",
+      "vi": "Nhà bạn có chó không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu gǒu ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我不有狗，可是我有兩隻貓。",
+        "我沒有狗，可是我有二隻貓。",
+        "我沒有狗，可是我是兩隻貓。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bù yǒu gǒu, kě shì wǒ yǒu liǎng zhī māo.",
+        "Wǒ méi yǒu gǒu, kě shì wǒ yǒu èr zhī māo.",
+        "Wǒ méi yǒu gǒu, kě shì wǒ shì liǎng zhī māo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我有兩隻貓",
+        "我有兩本貓",
+        "我是兩隻貓",
+        "我兩隻有貓"
+      ]
+    }
+  },
+  {
+    "id": "link_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他不是老師，他是我們的同學。",
+      "vi": "Anh ấy không phải giáo viên mà là bạn học của chúng tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā bú shì lǎo shī, tā shì wǒ men de tóng xué."
+    },
+    "note": {
+      "vi": "Hãy phủ định một vai trò rồi nói vai trò đúng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + N， + S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他是你們的老師嗎？",
+      "vi": "Anh ấy là giáo viên của các bạn phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì nǐ men de lǎo shī ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他是不老師，他是我們的同學。",
+        "他不是老師，他是同學的我們。",
+        "他不是老師，他有我們的同學。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā shì bù lǎo shī, tā shì wǒ men de tóng xué.",
+        "Tā bú shì lǎo shī, tā shì tóng xué de wǒ men.",
+        "Tā bú shì lǎo shī, tā yǒu wǒ men de tóng xué."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我們的同學",
+        "我們的學同",
+        "同學的我們",
+        "的我們同學"
+      ]
+    }
+  },
+  {
+    "id": "link_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這本是中文書，那本是中文辭典。",
+      "vi": "Quyển này là sách tiếng Trung, quyển kia là từ điển tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè běn shì zhōng wén shū, nà běn shì zhōng wén cí diǎn."
+    },
+    "note": {
+      "vi": "Hãy chỉ hai đồ vật gần và xa rồi gọi tên chúng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + 是 + N， + 那 + M + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這兩本是什麼書？",
+      "vi": "Hai quyển này là sách gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè liǎng běn shì shén me shū?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這張是中文書，那張是中文辭典。",
+        "這本是中文書，那本是辭典中文。",
+        "這本中文是書，那本是中文辭典。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè zhāng shì zhōng wén shū, nà zhāng shì zhōng wén cí diǎn.",
+        "Zhè běn shì zhōng wén shū, nà běn shì cí diǎn zhōng wén.",
+        "Zhè běn zhōng wén shì shū, nà běn shì zhōng wén cí diǎn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "那本是中文辭典",
+        "那張是中文辭典",
+        "那本是辭典中文",
+        "本那是中文辭典"
+      ]
+    }
+  },
+  {
+    "id": "link_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "爸爸是工程師，媽媽是醫生。",
+      "vi": "Bố là kỹ sư, mẹ là bác sĩ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bà ba shì gōng chéng shī, mā ma shì yī shēng."
+    },
+    "note": {
+      "vi": "Hãy nói nghề của hai người trong gia đình bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N， + S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你爸爸媽媽做什麼工作？",
+      "vi": "Bố mẹ bạn làm nghề gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ bà ba mā ma zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "爸爸是工程師，媽媽有醫生。",
+        "爸爸有工程師，媽媽是醫生。",
+        "爸爸是工程師，媽媽醫生是。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Bà ba shì gōng chéng shī, mā ma yǒu yī shēng.",
+        "Bà ba yǒu gōng chéng shī, mā ma shì yī shēng.",
+        "Bà ba shì gōng chéng shī, mā ma yī shēng shì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "媽媽是醫生",
+        "媽媽有醫生",
+        "媽媽很醫生",
+        "媽媽醫生是"
+      ]
+    }
+  },
+  {
+    "id": "link_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "哥哥有一本書，姐姐有兩支筆。",
+      "vi": "Anh trai có một quyển sách, chị gái có hai cây bút."
+    },
+    "reading": {
+      "zh-Hant-TW": "Gē ge yǒu yì běn shū, jiě jie yǒu liǎng zhī bǐ."
+    },
+    "note": {
+      "vi": "Hãy đổi đồ vật và nhớ đổi cả lượng từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N， + S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "哥哥和姐姐手上有什麼？",
+      "vi": "Anh trai và chị gái đang cầm gì trên tay?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Gē ge hàn jiě jie shǒu shàng yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "哥哥有一張書，姐姐有兩支筆。",
+        "哥哥有一本書，姐姐有二支筆。",
+        "哥哥有一本書，姐姐是兩支筆。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Gē ge yǒu yì zhāng shū, jiě jie yǒu liǎng zhī bǐ.",
+        "Gē ge yǒu yì běn shū, jiě jie yǒu èr zhī bǐ.",
+        "Gē ge yǒu yì běn shū, jiě jie shì liǎng zhī bǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "姐姐有兩支筆",
+        "姐姐有兩本筆",
+        "姐姐是兩支筆",
+        "姐姐兩支有筆"
+      ]
+    }
+  },
+  {
+    "id": "link_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小安和小麗都是我的朋友。",
+      "vi": "Tiểu An và Tiểu Lệ đều là bạn của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo ān hàn xiǎo lì dōu shì wǒ de péng yǒu."
+    },
+    "note": {
+      "vi": "Hãy dùng 和 và 都 để nói về hai người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 和 + N + 都是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小安和小麗是誰？",
+      "vi": "Tiểu An và Tiểu Lệ là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo ān hàn xiǎo lì shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小安和小麗是都我的朋友。",
+        "小安和小麗都有我的朋友。",
+        "小安和小麗都是朋友的我。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo ān hàn xiǎo lì shì dōu wǒ de péng yǒu.",
+        "Xiǎo ān hàn xiǎo lì dōu yǒu wǒ de péng yǒu.",
+        "Xiǎo ān hàn xiǎo lì dōu shì péng yǒu de wǒ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "都是我的朋友",
+        "是都我的朋友",
+        "都有我的朋友",
+        "都是朋友的我"
+      ]
+    }
+  },
+  {
+    "id": "link_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我們老師很好，同學也很好。",
+      "vi": "Giáo viên của chúng tôi rất tốt, các bạn học cũng rất tốt."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men lǎo shī hěn hǎo, tóng xué yě hěn hǎo."
+    },
+    "note": {
+      "vi": "Hãy khen hai người hoặc hai nhóm trong một câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很 + Adj， + S + 也 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們的老師和同學怎麼樣？",
+      "vi": "Giáo viên và bạn học của các bạn thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men de lǎo shī hàn tóng xué zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們老師很好，同學很也好。",
+        "我們老師好很，同學也很好。",
+        "我們老師很好，也同學很好。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men lǎo shī hěn hǎo, tóng xué hěn yě hǎo.",
+        "Wǒ men lǎo shī hǎo hěn, tóng xué yě hěn hǎo.",
+        "Wǒ men lǎo shī hěn hǎo, yě tóng xué hěn hǎo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "同學也很好",
+        "同學很也好",
+        "也同學很好",
+        "同學也好很"
+      ]
+    }
+  },
+  {
+    "id": "link_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他有很多書，可是沒有辭典。",
+      "vi": "Anh ấy có rất nhiều sách nhưng không có từ điển."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā yǒu hěn duō shū, kě shì méi yǒu cí diǎn."
+    },
+    "note": {
+      "vi": "Hãy nói bạn có nhiều thứ gì nhưng thiếu thứ gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + 很多 + N， + 可是 + 沒有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他的書多不多？",
+      "vi": "Anh ấy có nhiều sách không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā de shū duō bù duō?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他有多很書，可是沒有辭典。",
+        "他有很多書，可是不有辭典。",
+        "他是很多書，可是沒有辭典。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā yǒu duō hěn shū, kě shì méi yǒu cí diǎn.",
+        "Tā yǒu hěn duō shū, kě shì bù yǒu cí diǎn.",
+        "Tā shì hěn duō shū, kě shì méi yǒu cí diǎn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "可是沒有辭典",
+        "可是不有辭典",
+        "沒有可是辭典",
+        "可是有沒辭典"
+      ]
+    }
+  },
+  {
+    "id": "link_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今天不是五月一日，是五月二日。",
+      "vi": "Hôm nay không phải ngày 1 tháng 5 mà là ngày 2 tháng 5."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān bú shì wǔ yuè yī rì, shì wǔ yuè èr rì."
+    },
+    "note": {
+      "vi": "Hãy sửa một ngày sai thành ngày đúng hôm nay."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 不是 + N， + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天是五月一日嗎？",
+      "vi": "Hôm nay là ngày 1 tháng 5 phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān shì wǔ yuè yī rì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今天不是五月一日，是二日五月。",
+        "今天是不五月一日，是五月二日。",
+        "今天不是五月一日，有五月二日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Jīn tiān bú shì wǔ yuè yī rì, shì èr rì wǔ yuè.",
+        "Jīn tiān shì bù wǔ yuè yī rì, shì wǔ yuè èr rì.",
+        "Jīn tiān bú shì wǔ yuè yī rì, yǒu wǔ yuè èr rì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是五月二日",
+        "是二日五月",
+        "有五月二日",
+        "是五月兩日"
+      ]
+    }
+  }
+]

@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -46,7 +47,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.Switch
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,7 +56,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -150,7 +150,11 @@ data class ExerciseUi(
     /** Partner turn leading naturally into this question and answer. */
     val previousTurnText: String? = null,
     val previousTurnReading: String? = null,
-    val previousTurnMeaning: String? = null
+    val previousTurnMeaning: String? = null,
+    /** Whether the translation is shown before the answer; it is always shown after it. */
+    val meaningShown: Boolean = true,
+    /** False where the translation cannot be hidden (it is needed to have one right answer) or is not shown anyway. */
+    val meaningSwitchable: Boolean = false
 )
 
 /**
@@ -171,6 +175,7 @@ fun ExerciseCard(
     onReadingToggle: (Boolean) -> Unit = {},
     onRevealChoices: () -> Unit = {},
     onRevealListenText: () -> Unit = {},
+    onMeaningToggle: (Boolean) -> Unit = {},
     speakingKey: String? = null,
     onListenOption: (String) -> Unit = {},
     onToggleTile: (Int) -> Unit = {},
@@ -178,6 +183,7 @@ fun ExerciseCard(
     modifier: Modifier = Modifier
 ) {
     val step = exercise.step
+    val translated = exercise.meaningShown || step is ExerciseStep.Result
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -199,9 +205,9 @@ fun ExerciseCard(
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                FlowRow(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    itemVerticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -214,8 +220,7 @@ fun ExerciseCard(
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.weight(1f)
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -228,26 +233,21 @@ fun ExerciseCard(
                                 capLeftMs = exercise.bonusCapLeftMs
                             )
                         }
+                        // Not after the answer: the translation is shown then anyway.
+                        if (step !is ExerciseStep.Result && exercise.meaningSwitchable) {
+                            ToggleChip(
+                                label = stringResource(R.string.exercise_toggle_meaning),
+                                checked = exercise.meaningShown,
+                                onChange = onMeaningToggle
+                            )
+                        }
                         // The switch is only for a language with a reading system, and only while choosing.
                         if (step is ExerciseStep.Choosing && exercise.optionReadings.isNotEmpty() && exercise.readingName != null) {
-                            val name = exercise.readingName.replaceFirstChar { it.uppercase() }
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                Text(
-                                    text = name,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1
-                                )
-                                Switch(
-                                    checked = exercise.readingShown,
-                                    onCheckedChange = onReadingToggle,
-                                    modifier = Modifier.scale(0.8f)
-                                )
-                            }
+                            ToggleChip(
+                                label = exercise.readingName.replaceFirstChar { it.uppercase() },
+                                checked = exercise.readingShown,
+                                onChange = onReadingToggle
+                            )
                         }
                     }
                 }
@@ -255,10 +255,13 @@ fun ExerciseCard(
                     DialogueContextBox(
                         exercise = exercise,
                         speakingKey = speakingKey,
-                        onListenOption = onListenOption
+                        onListenOption = onListenOption,
+                        translated = translated
                     )
                 }
-                Surface(
+                val showsFormula = exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE
+                // With the translation hidden a chosen sentence has only its formula here; without one there is no box.
+                if (translated || exercise.mode != ExerciseMode.CHOOSE || showsFormula) Surface(
                     shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f),
                     modifier = Modifier.fillMaxWidth()
@@ -295,7 +298,7 @@ fun ExerciseCard(
                                 }
                             }
                             ExerciseMode.CHOOSE, ExerciseMode.ARRANGE -> {
-                                Text(
+                                if (translated) Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
                                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.cueTag)
                                     ),
@@ -304,7 +307,7 @@ fun ExerciseCard(
                                 )
                             }
                             ExerciseMode.CLOZE -> {
-                                Text(
+                                if (translated) Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
                                     style = MaterialTheme.typography.bodyMedium.copy(
                                         localeList = LocaleList(exercise.cueTag)
@@ -421,7 +424,7 @@ fun ExerciseCard(
                             }
                         }
                         // The formula spells out fixed words, which would answer the harder forms.
-                        if (exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE) {
+                        if (showsFormula) {
                             Text(
                                 text = localizedText(exercise.grammarHint, exercise.studyLanguageTag),
                                 style = MaterialTheme.typography.bodyMedium.copy(
@@ -667,10 +670,23 @@ private fun ReadingInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck
 }
 
 @Composable
+private fun ToggleChip(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    FilterChip(
+        selected = checked,
+        onClick = { onChange(!checked) },
+        label = { Text(text = label, style = MaterialTheme.typography.labelLarge, maxLines = 1) },
+        leadingIcon = if (checked) {
+            { Icon(imageVector = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(14.dp)) }
+        } else null
+    )
+}
+
+@Composable
 private fun DialogueContextBox(
     exercise: ExerciseUi,
     speakingKey: String?,
-    onListenOption: (String) -> Unit
+    onListenOption: (String) -> Unit,
+    translated: Boolean
 ) {
     val turnText = exercise.previousTurnText ?: return
     val playing = speakingKey == PhraseSpeaker.keyOf(turnText, exercise.studyLanguageTag)
@@ -706,7 +722,7 @@ private fun DialogueContextBox(
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
-                if (!exercise.previousTurnMeaning.isNullOrBlank()) {
+                if (translated && !exercise.previousTurnMeaning.isNullOrBlank()) {
                     Text(
                         text = localizedText(exercise.previousTurnMeaning, exercise.cueTag),
                         style = MaterialTheme.typography.bodyMedium.copy(

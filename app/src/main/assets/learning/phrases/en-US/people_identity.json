@@ -26,10 +26,10 @@
     },
     "cloze": {
       "en-US": [
-        "am",
-        "is",
-        "are",
-        "be"
+        "am a student",
+        "is a student",
+        "have a student",
+        "am a study"
       ]
     }
   },
@@ -60,10 +60,10 @@
     },
     "cloze": {
       "en-US": [
-        "Are",
-        "Is",
-        "Am",
-        "Do"
+        "you a teacher",
+        "you an teacher",
+        "your a teacher",
+        "you teacher a"
       ]
     }
   },
@@ -94,10 +94,10 @@
     },
     "cloze": {
       "en-US": [
-        "not",
-        "no",
-        "none",
-        "don't"
+        "is not a doctor",
+        "not is a doctor",
+        "does not a doctor",
+        "is no a doctor"
       ]
     }
   },
@@ -128,10 +128,10 @@
     },
     "cloze": {
       "en-US": [
-        "is",
-        "are",
-        "am",
-        "be"
+        "is a nurse",
+        "has a nurse",
+        "are a nurse",
+        "is an nurse"
       ]
     }
   },
@@ -162,10 +162,10 @@
     },
     "cloze": {
       "en-US": [
-        "an",
-        "a",
-        "are",
-        "at"
+        "is an engineer",
+        "has an engineer",
+        "is a engineer",
+        "are an engineer"
       ]
     }
   },
@@ -196,10 +196,10 @@
     },
     "cloze": {
       "en-US": [
-        "my",
-        "me",
-        "I",
-        "mine"
+        "is my classmate",
+        "has my classmate",
+        "is me classmate",
+        "are my classmate"
       ]
     }
   },
@@ -230,10 +230,10 @@
     },
     "cloze": {
       "en-US": [
-        "brother",
-        "sister",
-        "mother",
-        "aunt"
+        "is my older brother",
+        "has my older brother",
+        "is me older brother",
+        "are my older brother"
       ]
     }
   },
@@ -264,10 +264,10 @@
     },
     "cloze": {
       "en-US": [
-        "sister",
-        "brother",
-        "father",
-        "uncle"
+        "is my younger sister",
+        "has my younger sister",
+        "is me younger sister",
+        "are my younger sister"
       ]
     }
   }

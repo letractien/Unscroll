@@ -11,7 +11,7 @@ class StructureBalanceTest {
 
     @Test
     fun theSourceChaptersStayCompactAndLessonSized() {
-        assertEquals(8, catalog.categories.size)
+        assertEquals(10, catalog.categories.size)
         catalog.categories.forEach { category ->
             val size = catalog.phrases.count { it.category == category }
             assertTrue("${category.id} has $size items", size in 8..10)

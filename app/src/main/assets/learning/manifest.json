@@ -27,7 +27,9 @@
         "counting_objects",
         "dates_phones",
         "measure_words",
-        "have_animals"
+        "have_animals",
+        "longer_sentences",
+        "linked_sentences"
       ]
     }
   ],
@@ -117,6 +119,24 @@
       "title": {
         "en": "Have and do not have",
         "vi": "Có và không có"
+      }
+    },
+    {
+      "id": "longer_sentences",
+      "idPrefix": "long",
+      "pool": "application",
+      "title": {
+        "en": "Longer sentences",
+        "vi": "Câu mở rộng"
+      }
+    },
+    {
+      "id": "linked_sentences",
+      "idPrefix": "link",
+      "pool": "thinking",
+      "title": {
+        "en": "Linking ideas",
+        "vi": "Câu ghép ý"
       }
     }
   ]

@@ -26,10 +26,10 @@
     },
     "cloze": {
       "en-US": [
-        "is",
-        "are",
-        "has",
-        "be"
+        "This gentleman",
+        "These gentleman",
+        "This gentlemen",
+        "Gentleman this"
       ]
     }
   },
@@ -60,10 +60,10 @@
     },
     "cloze": {
       "en-US": [
-        "is",
-        "are",
-        "has",
-        "be"
+        "That lady",
+        "Those lady",
+        "That ladies",
+        "Lady that"
       ]
     }
   },
@@ -94,10 +94,10 @@
     },
     "cloze": {
       "en-US": [
-        "This",
-        "These",
-        "Those",
-        "They"
+        "This student",
+        "These student",
+        "This students",
+        "Student this"
       ]
     }
   },
@@ -128,10 +128,10 @@
     },
     "cloze": {
       "en-US": [
-        "me",
-        "I",
-        "my",
-        "mine"
+        "belongs to me",
+        "belong to me",
+        "belongs to I",
+        "belongs of me"
       ]
     }
   },
@@ -162,10 +162,10 @@
     },
     "cloze": {
       "en-US": [
-        "to",
-        "of",
-        "at",
-        "for"
+        "belongs to the teacher",
+        "belong to the teacher",
+        "belongs of the teacher",
+        "belongs the teacher to"
       ]
     }
   },
@@ -196,10 +196,10 @@
     },
     "cloze": {
       "en-US": [
-        "belongs",
-        "belong",
-        "belonging",
-        "is"
+        "belongs to Mother",
+        "belong to Mother",
+        "belongs of Mother",
+        "is belongs to Mother"
       ]
     }
   },
@@ -230,10 +230,10 @@
     },
     "cloze": {
       "en-US": [
-        "to",
-        "of",
-        "at",
-        "for"
+        "belongs to Xiaoming",
+        "belong to Xiaoming",
+        "belongs of Xiaoming",
+        "is belongs to Xiaoming"
       ]
     }
   },
@@ -264,10 +264,10 @@
     },
     "cloze": {
       "en-US": [
-        "my",
-        "me",
-        "I",
-        "mine"
+        "my younger sister",
+        "me younger sister",
+        "I younger sister",
+        "my sister younger"
       ]
     }
   },
@@ -276,32 +276,32 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "These clothes belong to my older brother.",
-      "vi": "Bộ quần áo này là của anh trai."
+      "en-US": "This piece of clothing belongs to my older brother.",
+      "vi": "Chiếc áo này là của anh trai."
     },
     "note": {
-      "vi": "Hãy nói về một bộ quần áo thật của bạn."
+      "vi": "Hãy nói về một chiếc áo thật của bạn."
     },
     "grammar": {
       "en-US": "S + be + N."
     },
     "leadIn": {
-      "en-US": "Whose clothes are these?",
-      "vi": "Bộ quần áo này là của ai?"
+      "en-US": "Whose is this piece of clothing?",
+      "vi": "Chiếc áo này là của ai?"
     },
     "distractors": {
       "en-US": [
-        "These clothes belongs to my older brother.",
-        "This clothes belong to my older brother.",
-        "These clothes belong of my older brother."
+        "This piece of clothing belong to my older brother.",
+        "This pieces of clothing belongs to my older brother.",
+        "This piece of clothing belongs of my older brother."
       ]
     },
     "cloze": {
       "en-US": [
-        "belong",
-        "belongs",
-        "belonging",
-        "are"
+        "belongs to my older brother",
+        "belong to my older brother",
+        "belongs of my older brother",
+        "is belongs to my older brother"
       ]
     }
   },
@@ -332,10 +332,10 @@
     },
     "cloze": {
       "en-US": [
-        "has",
-        "have",
-        "is",
-        "having"
+        "has seven rivers",
+        "have seven rivers",
+        "has seven river",
+        "is seven rivers"
       ]
     }
   }
