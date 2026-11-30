@@ -1,0 +1,148 @@
+{
+  "_comment": "Rules that hold for every lesson. See docs/CHINESE_CONTENT_RULES.md.",
+  "lessonSize": {
+    "min": 35,
+    "max": 70,
+    "reason": "5 new sentences a day (the default) for 7 to 14 days"
+  },
+  "categorySize": {
+    "min": 8,
+    "max": 10
+  },
+  "grammarMinItems": 3,
+  "situationMinItems": 3,
+  "wordMinSentences": 2,
+  "functionWords": {
+    "我 你 他 她 們 您": "pronouns the vocabulary tables leave out",
+    "的 嗎 呢 很 在 請": "particles and function words needed for a complete sentence"
+  },
+  "measureWords": {
+    "書": [
+      "本"
+    ],
+    "辭典": [
+      "本"
+    ],
+    "報紙": [
+      "份",
+      "張"
+    ],
+    "紙": [
+      "張"
+    ],
+    "桌子": [
+      "張"
+    ],
+    "床": [
+      "張"
+    ],
+    "椅子": [
+      "把",
+      "張"
+    ],
+    "刀": [
+      "把"
+    ],
+    "筆": [
+      "支",
+      "枝"
+    ],
+    "衣服": [
+      "件"
+    ],
+    "事情": [
+      "件"
+    ],
+    "路": [
+      "條"
+    ],
+    "河": [
+      "條"
+    ],
+    "蛇": [
+      "條"
+    ],
+    "魚": [
+      "條"
+    ],
+    "狗": [
+      "隻",
+      "條"
+    ],
+    "貓": [
+      "隻"
+    ],
+    "雞": [
+      "隻"
+    ],
+    "鴨": [
+      "隻"
+    ],
+    "牛": [
+      "頭"
+    ],
+    "豬": [
+      "頭",
+      "隻"
+    ],
+    "羊": [
+      "頭",
+      "隻"
+    ],
+    "先生": [
+      "位"
+    ],
+    "太太": [
+      "位"
+    ],
+    "小姐": [
+      "位"
+    ],
+    "老師": [
+      "位",
+      "個"
+    ],
+    "醫生": [
+      "位",
+      "個"
+    ],
+    "學生": [
+      "個",
+      "位"
+    ]
+  },
+  "laterStructures": [
+    {
+      "id": "le_completed",
+      "pattern": "了"
+    },
+    {
+      "id": "ba_disposal",
+      "pattern": "(?<![一二三四五六七八九十兩幾這那哪])把"
+    },
+    {
+      "id": "bei_passive",
+      "pattern": "被"
+    },
+    {
+      "id": "guo_experience",
+      "pattern": "過(?!生日)"
+    },
+    {
+      "id": "zhe_ongoing",
+      "pattern": "著"
+    },
+    {
+      "id": "bi_comparison",
+      "pattern": "比"
+    },
+    {
+      "id": "because_so",
+      "pattern": "因為|所以"
+    },
+    {
+      "id": "if_then",
+      "pattern": "如果|要是"
+    }
+  ]
+}

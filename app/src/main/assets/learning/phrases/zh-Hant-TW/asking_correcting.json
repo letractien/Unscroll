@@ -1,0 +1,378 @@
+[
+  {
+    "id": "ask_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "阮先生，您好！",
+      "vi": "Chào ông Nguyễn ạ!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn xiān shēng, nín hǎo!"
+    },
+    "note": {
+      "vi": "Hãy chào một người lớn tuổi bằng 您 thay vì 你."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 您好！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我是阮先生。",
+      "vi": "Tôi là ông Nguyễn."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ shì ruǎn xiān shēng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮先生，再見！",
+        "先生阮，您好！",
+        "阮先生，好您！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn xiān shēng, zài jiàn!",
+        "Xiān shēng ruǎn, nín hǎo!",
+        "Ruǎn xiān shēng, hǎo nín!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "您好",
+        "再見",
+        "好您",
+        "您好們"
+      ]
+    }
+  },
+  {
+    "id": "ask_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你是不是學生？",
+      "vi": "Bạn có phải là học sinh không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ shì bú shì xué shēng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi lại câu này với một nghề nghiệp khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是不是 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我每天在學校上課。",
+      "vi": "Ngày nào mình cũng học ở trường."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ měi tiān zài xué xiào shàng kè."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你是不是學生嗎？",
+        "你不是是學生？",
+        "你是不學生是？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ shì bú shì xué shēng ma?",
+        "Nǐ bú shì shì xué shēng?",
+        "Nǐ shì bù xué shēng shì?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是不是學生",
+        "是不學生是",
+        "不是是學生",
+        "是是不學生"
+      ]
+    }
+  },
+  {
+    "id": "ask_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他是不是阮老師？",
+      "vi": "Anh ấy có phải là thầy Nguyễn không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì bú shì ruǎn lǎo shī?"
+    },
+    "note": {
+      "vi": "Hãy đổi thầy Nguyễn thành một người khác rồi hỏi lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是不是 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那位先生也在學校教中文。",
+      "vi": "Vị kia cũng dạy tiếng Trung ở trường."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà wèi xiān shēng yě zài xué xiào jiāo zhōng wén."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他是不是阮老師嗎？",
+        "他不是是阮老師？",
+        "他是不阮老師是？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā shì bú shì ruǎn lǎo shī ma?",
+        "Tā bú shì shì ruǎn lǎo shī?",
+        "Tā shì bù ruǎn lǎo shī shì?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是不是阮老師",
+        "是不阮老師是",
+        "不是是阮老師",
+        "是是不阮老師"
+      ]
+    }
+  },
+  {
+    "id": "ask_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "不是，我是越南人。",
+      "vi": "Không phải, tôi là người Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bú shì, wǒ shì yuè nán rén."
+    },
+    "note": {
+      "vi": "Hãy trả lời câu hỏi này bằng quốc tịch thật của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不是， + S + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你是不是中國人？",
+      "vi": "Bạn có phải người Trung Quốc không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shì bú shì zhōng guó rén?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "沒有，我是越南人。",
+        "不是，我有越南人。",
+        "不是，我是越南話。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Méi yǒu, wǒ shì yuè nán rén.",
+        "Bú shì, wǒ yǒu yuè nán rén.",
+        "Bú shì, wǒ shì yuè nán huà."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我是越南人",
+        "我有越南人",
+        "我是越南話",
+        "我越南是人"
+      ]
+    }
+  },
+  {
+    "id": "ask_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那不是辭典，而是中文書。",
+      "vi": "Đó không phải từ điển mà là sách tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà bú shì cí diǎn, ér shì zhōng wén shū."
+    },
+    "note": {
+      "vi": "Hãy chỉ một đồ vật và sửa lại một tên gọi sai về nó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + N， + 而是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那是不是辭典？",
+      "vi": "Kia có phải là từ điển không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà shì bú shì cí diǎn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那不是辭典，而中文書是。",
+        "那是不辭典，而是中文書。",
+        "那不是辭典，而有中文書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà bú shì cí diǎn, ér zhōng wén shū shì.",
+        "Nà shì bù cí diǎn, ér shì zhōng wén shū.",
+        "Nà bú shì cí diǎn, ér yǒu zhōng wén shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "而是中文書",
+        "而中文書是",
+        "而有中文書",
+        "而是書中文"
+      ]
+    }
+  },
+  {
+    "id": "ask_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他不是醫生，而是工程師。",
+      "vi": "Anh ấy không phải bác sĩ mà là kỹ sư."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā bú shì yī shēng, ér shì gōng chéng shī."
+    },
+    "note": {
+      "vi": "Hãy đổi cả hai nghề trong câu rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + N， + 而是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你哥哥是不是醫生？",
+      "vi": "Anh trai bạn có phải bác sĩ không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ gē ge shì bú shì yī shēng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他不是醫生，而有工程師。",
+        "他是不醫生，而是工程師。",
+        "他不是醫生，而工程師是。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā bú shì yī shēng, ér yǒu gōng chéng shī.",
+        "Tā shì bù yī shēng, ér shì gōng chéng shī.",
+        "Tā bú shì yī shēng, ér gōng chéng shī shì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "而是工程師",
+        "而有工程師",
+        "而工程師是",
+        "是而工程師"
+      ]
+    }
+  },
+  {
+    "id": "ask_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我們兩個人也都是越南人。",
+      "vi": "Hai chúng tôi cũng đều là người Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
+    },
+    "note": {
+      "vi": "Hãy dùng 兩 để nói về hai người bạn khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 兩 + M + 人 + 也 + 都是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他們都是越南人，你們呢？",
+      "vi": "Họ đều là người Việt Nam, còn các bạn?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā men dōu shì yuè nán rén, nǐ men ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們二個人也都是越南人。",
+        "我們兩個人都也是越南人。",
+        "我們兩本人也都是越南人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men èr ge rén yě dōu shì yuè nán rén.",
+        "Wǒ men liǎng ge rén dōu yě shì yuè nán rén.",
+        "Wǒ men liǎng běn rén yě dōu shì yuè nán rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩個人",
+        "二個人",
+        "兩本人",
+        "兩人個"
+      ]
+    }
+  },
+  {
+    "id": "ask_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你們是不是同學？",
+      "vi": "Các bạn có phải là bạn học không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ men shì bú shì tóng xué?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về hai người khác bằng cùng cách hỏi này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是不是 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們兩個人都在這個學校。",
+      "vi": "Hai chúng tôi đều ở trường này."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men liǎng ge rén dōu zài zhè ge xué xiào."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你們是不是同學嗎？",
+        "你們不是是同學？",
+        "你們是不同學是？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ men shì bú shì tóng xué ma?",
+        "Nǐ men bú shì shì tóng xué?",
+        "Nǐ men shì bù tóng xué shì?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是不是同學",
+        "是不同學是",
+        "不是是同學",
+        "是是不同學"
+      ]
+    }
+  }
+]

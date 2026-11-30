@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pinyin } from "./pinyin.mjs";
 import { questions } from "./curriculum_questions.mjs";
+import { run as checkLessons } from "./check_lessons.mjs";
 
 const root = process.cwd();
 const phraseRoot = join(root, "app", "src", "main", "assets", "learning", "phrases");
@@ -179,6 +180,56 @@ const categories = [
       ["今天不是五月一日，是五月二日。", "Jīn tiān bú shì wǔ yuè yī rì, shì wǔ yuè èr rì.", "Hôm nay không phải ngày 1 tháng 5 mà là ngày 2 tháng 5.", "Today is not May first but May second.", "Hãy sửa một ngày sai thành ngày đúng hôm nay.", "Time + 不是 + N， + 是 + N。", "Time + be + not + N + but + N."],
     ],
   },
+  {
+    id: "asking_correcting",
+    prefix: "ask",
+    pool: "application",
+    title: { en: "Asking and correcting", vi: "Hỏi lại và đính chính" },
+    items: [
+      ["阮先生，您好！", null, "Chào ông Nguyễn ạ!", "Hello to you, Mr Ruan!", "Hãy chào một người lớn tuổi bằng 您 thay vì 你.", "N + 您好！", "Hello + to + N."],
+      ["你是不是學生？", null, "Bạn có phải là học sinh không?", "Are you a student?", "Hãy hỏi lại câu này với một nghề nghiệp khác.", "S + 是不是 + N？", "Be + S + N?"],
+      ["他是不是阮老師？", null, "Anh ấy có phải là thầy Nguyễn không?", "Is he Teacher Ruan?", "Hãy đổi thầy Nguyễn thành một người khác rồi hỏi lại.", "S + 是不是 + N？", "Be + S + N?"],
+      ["不是，我是越南人。", null, "Không phải, tôi là người Việt Nam.", "No, I am from Vietnam.", "Hãy trả lời câu hỏi này bằng quốc tịch thật của bạn.", "不是， + S + 是 + N。", "No, + S + be + from + Place."],
+      ["那不是辭典，而是中文書。", null, "Đó không phải từ điển mà là sách tiếng Trung.", "That is not a dictionary but a Chinese book.", "Hãy chỉ một đồ vật và sửa lại một tên gọi sai về nó.", "S + 不是 + N， + 而是 + N。", "S + be + not + N + but + N."],
+      ["他不是醫生，而是工程師。", null, "Anh ấy không phải bác sĩ mà là kỹ sư.", "He is not a doctor but an engineer.", "Hãy đổi cả hai nghề trong câu rồi nói lại.", "S + 不是 + N， + 而是 + N。", "S + be + not + N + but + N."],
+      ["我們兩個人也都是越南人。", null, "Hai chúng tôi cũng đều là người Việt Nam.", "The two of us are Vietnamese too.", "Hãy dùng 兩 để nói về hai người bạn khác.", "S + 兩 + M + 人 + 也 + 都是 + N。", "N + of + us + be + N + too."],
+      ["你們是不是同學？", null, "Các bạn có phải là bạn học không?", "Are you two classmates?", "Hãy hỏi về hai người khác bằng cùng cách hỏi này.", "S + 是不是 + N？", "Be + S + N?"],
+    ],
+  },
+  {
+    id: "large_numbers",
+    prefix: "num",
+    pool: "thinking",
+    title: { en: "Large numbers", vi: "Số lớn" },
+    items: [
+      ["八千加二是八千零二。", null, "Tám nghìn cộng hai là tám nghìn không trăm linh hai.", "Eight thousand plus two is eight thousand two.", "Hãy đọc số ba trăm linh bảy, chỉ đọc một chữ số không.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      ["三百加十是三百一十。", null, "Ba trăm cộng mười là ba trăm mười.", "Three hundred plus ten is three hundred ten.", "Hãy đọc số chín nghìn một trăm mười sáu, nhớ đọc đủ hàng chục.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      ["也可以說一百二。", null, "Cũng có thể nói gọn là “một trăm hai”.", "You can also say one twenty.", "Hãy nói gọn số ba nghìn năm trăm theo cách tương tự.", "也 + 可以 + 說 + Num。", "S + can + also + say + Num."],
+      ["一百加一百是兩百。", null, "Một trăm cộng một trăm là hai trăm.", "One hundred plus one hundred is two hundred.", "Hãy cộng hai số hàng nghìn và đọc kết quả thành tiếng.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      ["我們學校有兩千個學生。", null, "Trường chúng tôi có hai nghìn học sinh.", "Our school has two thousand students.", "Hãy đoán số học sinh của một trường bạn biết rồi nói lại.", "S + 有 + Num+M + N。", "S + have + Num + N."],
+      ["九千加一千是一萬。", null, "Chín nghìn cộng một nghìn là một vạn.", "Nine thousand plus one thousand is ten thousand.", "Hãy đọc số hai vạn và số năm vạn bằng cùng đơn vị.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      ["九萬加一萬是十萬。", null, "Chín vạn cộng một vạn là mười vạn.", "Ninety thousand plus ten thousand is one hundred thousand.", "Hãy đọc số hai mươi vạn và đổi ra nghìn để kiểm tra.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      ["一百個一萬是一百萬。", null, "Một trăm lần một vạn là một triệu.", "One hundred times ten thousand is one million.", "Hãy đọc số ba triệu theo đơn vị trăm vạn.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
+      ["十個一百萬是一千萬。", null, "Mười lần một triệu là mười triệu.", "Ten times one million is ten million.", "Hãy đọc số ba mươi triệu theo đơn vị nghìn vạn.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
+      ["十個一千萬是一億。", null, "Mười lần mười triệu là một trăm triệu.", "Ten times ten million is one hundred million.", "Hãy đọc số chín trăm tám mươi triệu bằng đơn vị lớn nhất.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
+    ],
+  },
+  {
+    id: "more_words",
+    prefix: "word",
+    pool: "reflex",
+    title: { en: "More everyday words", vi: "Từ bổ sung" },
+    items: [
+      ["那位是王小姐。", null, "Vị kia là cô Vương.", "That lady is Miss Wang.", "Hãy giới thiệu một người phụ nữ trẻ bằng họ của người đó.", "那 + 位 + 是 + N。", "N + be + Miss + N."],
+      ["那是我朋友阿南。", null, "Đó là bạn của tôi, A Nam.", "That is my friend A Nan.", "Hãy giới thiệu một người bạn bằng tên thân mật.", "那 + 是 + 我 + 朋友 + N。", "S + be + my + friend + N."],
+      ["對不起，我不知道。", null, "Xin lỗi, tôi không biết.", "Sorry, I do not know.", "Hãy trả lời một câu hỏi mà bạn chưa biết đáp án.", "S + 不 + 知道。", "S + do + not + know."],
+      ["我家有一張床。", null, "Nhà tôi có một cái giường.", "My home has one bed.", "Hãy kể một đồ đạc khác trong nhà cùng lượng từ của nó.", "S + 有 + Num+M + N。", "S + have + Num + N."],
+      ["前面是一條路。", null, "Phía trước là một con đường.", "There is a road ahead.", "Hãy nói phía trước bạn đang có gì.", "Place + 是 + Num+M + N。", "There + be + N + Place."],
+      ["我有一件事情要問你。", null, "Tôi có một việc muốn hỏi bạn.", "I have something to ask you.", "Hãy mở lời hỏi một người bạn bằng câu này.", "S + 有 + Num+M + N + 要 + V + O。", "S + have + O + to + V + O."],
+      ["這是第二課。", null, "Đây là bài thứ hai.", "This is the second lesson.", "Hãy nói số thứ tự của bài bạn sẽ học tiếp theo.", "這 + 是 + 第 + Num + 課。", "This + be + N."],
+      ["今天是星期二。", null, "Hôm nay là thứ Ba.", "It is Tuesday today.", "Hãy nói hôm nay và ngày mai là thứ mấy.", "Time + 是 + 星期 + Num。", "It + be + N + today."],
+    ],
+  },
 ];
 
 function chineseGrammar(text) {
@@ -237,6 +288,7 @@ const WORDS = [
   "護士", "工程師", "越南", "中國", "臺灣", "美國", "英國", "什麼", "中文", "辭典", "報紙", "沒有", "不是", "生日",
   "電話", "號碼", "今天", "先生", "太太", "桌子", "椅子", "衣服", "媽媽", "爸爸", "哥哥", "姐姐", "弟弟", "妹妹",
   "小安", "小明", "小麗", "大衛", "瑪麗", "阮文日", "王小明", "河內", "朋友", "可是", "很多", "男生",
+  "小姐", "知道", "事情", "星期", "阿南", "而是", "是不是", "十萬", "百萬", "千萬",
 ];
 
 const count = (text, part) => text.split(part).length - 1;
@@ -269,13 +321,13 @@ writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note, formula], index
   checkChunk(id, zh, c[0], true);
   // The hand-written readings of the sentences double as a check of the pinyin table.
   const derived = pinyin(zh);
-  if (derived.toLowerCase() !== reading.toLowerCase()) console.warn(`${id}: written '${reading}', derived '${derived}'`);
+  if (reading && derived.toLowerCase() !== reading.toLowerCase()) console.warn(`${id}: written '${reading}', derived '${derived}'`);
   return {
     id,
     level: "A1",
     frequency: index < 4 ? 5 : 4,
     text: { "zh-Hant-TW": zh, vi },
-    reading: { "zh-Hant-TW": reading },
+    reading: { "zh-Hant-TW": reading ?? derived },
     note: { vi: note },
     grammar: { "zh-Hant-TW": formula ?? chineseGrammar(zh) },
     leadIn: { "zh-Hant-TW": lead[0], vi: lead[1] },
@@ -334,3 +386,6 @@ writeFileSync(
 );
 
 console.log(`Generated ${categories.reduce((sum, category) => sum + category.items.length, 0)} beginner items in ${categories.length} categories.`);
+
+// The rules of docs/CHINESE_CONTENT_RULES.md: a new lesson that breaks one fails the generation.
+if (!checkLessons()) process.exitCode = 1;

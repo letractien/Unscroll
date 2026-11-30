@@ -39,8 +39,8 @@ All files are UTF-8, Unicode NFC, LF line endings. `.vscode/settings.json` maps 
 | `languages[].tag` | Canonical BCP 47 tag (`zh-Hant-TW`: language, ISO 15924 script, region). It is the key of the language in the content, in the database and in the settings, so **never change it**: a renamed tag orphans that language's progress and saved sentences and resets the learner's choice (renaming one needs a Room migration like `MIGRATION_12_13` and a settings rewrite). |
 | `languages[].name` | The language's own name, shown on the language chips. |
 | `languages[].speech` | Locale given to text-to-speech; may be less specific than `tag`. |
-| `languages[].startWith` | Optional list of category ids a language starts with. Traditional Chinese lists all ten lessons in manifest order; new sentences are taken in turn from the lesson seen least. Each lesson contains 8–10 items. |
-| `languages[].levels` | Optional track of the language. The rebuilt source set is deliberately A1 only: 92 items: greetings, identity, countries, objects, numbers, dates, measure words, possession, then longer and linked sentences. |
+| `languages[].startWith` | Optional list of category ids a language starts with. Traditional Chinese lists all thirteen lessons in manifest order; new sentences are taken in turn from the lesson seen least. Each lesson contains 8–10 items. |
+| `languages[].levels` | Optional track of the language. The rebuilt source set is deliberately A1 only: 118 items: greetings, identity, countries, objects, numbers, dates, measure words, possession, longer and linked sentences, then yes-or-no questions, large numbers and the remaining course words. |
 | `languages[].simplestFirst` | Optional boolean: teach this language from the simplest sentence to the most complex. New sentences then come from the easiest (shortest) third of what is left in the current group, so the track climbs as the easy ones are used up. On for Traditional Chinese, because the learner is just beginning in it; English takes complex and compound sentences of every kind from the start. |
 | `languages[].readingSystem` | Optional transcription shown under the sentence. When present, every phrase must carry a reading for the language. |
 | `pools[].weight` | Desired percentage of *new* sentences drawn from the pool (a selection weight, not a share of study time). |
@@ -147,7 +147,7 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 
 ## 11. Questions and bonus time
 
-**How the question follows the learning principles** (rebuilt 2026-11-30): (1) *Reverse learning*: the card shows a Vietnamese cue and a short conversational lead-in. (2) *Production before recognition*: no choices are visible at first; the learner must think and say the whole answer, then explicitly tap to reveal choices. (3) *Retrieval practice*: the checked answer drives the spaced review schedule. Later reviews use listening and an automatically generated cloze rather than only repeating multiple choice. (4) *Application*: after checking, every item shows a Vietnamese transfer prompt asking the learner to change the person, number, object or polarity and say a new sentence. (5) *Few but used a lot*: the current bank is 92 A1 items in ten lessons: eight derived from the two supplied PDFs, two of longer sentences built from the same words. A miss is asked again immediately and then returns through spaced review.
+**How the question follows the learning principles** (rebuilt 2026-11-30): (1) *Reverse learning*: the card shows a Vietnamese cue and a short conversational lead-in. (2) *Production before recognition*: no choices are visible at first; the learner must think and say the whole answer, then explicitly tap to reveal choices. (3) *Retrieval practice*: the checked answer drives the spaced review schedule. Later reviews use listening and an automatically generated cloze rather than only repeating multiple choice. (4) *Application*: after checking, every item shows a Vietnamese transfer prompt asking the learner to change the person, number, object or polarity and say a new sentence. (5) *Few but used a lot*: the current bank is 118 A1 items in thirteen lessons derived from the two supplied PDFs. A miss is asked again immediately and then returns through spaced review.
 
 **The question.** `BlockViewModel` builds it from the shown sentence. Opening the block screen again within the 60-second reuse window gives the same sentence and keeps its question. The answer is recorded as a rating: right means *remembered*, wrong or *I don't know* means *review again* (section 5). After a miss, *Next question* asks the same sentence once more (that second try changes no rating and earns no bonus).
 
@@ -205,6 +205,6 @@ The sentences are kept by `CustomPhraseStore` in the app's private file `learnin
 
 ## 13. Compact track and generated practice
 
-The built-in track contains 92 A1 items, 8–10 per lesson. It stays close to the vocabulary of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
+The built-in track contains 118 A1 items, 8–10 per lesson. It stays close to the vocabulary of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
 
 Every built-in item has hand-written wrong sentences and a hand-written blank (section 11). Custom sentences have neither: their choices come from other sentences and they are never asked as `CLOZE`.

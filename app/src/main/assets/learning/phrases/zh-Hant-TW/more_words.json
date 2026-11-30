@@ -1,0 +1,378 @@
+[
+  {
+    "id": "word_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那位是王小姐。",
+      "vi": "Vị kia là cô Vương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà wèi shì wáng xiǎo jiě."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người phụ nữ trẻ bằng họ của người đó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + 位 + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，那位是誰？",
+      "vi": "Xin hỏi, vị kia là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, nà wèi shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那本是王小姐。",
+        "那位是小姐王。",
+        "那位有王小姐。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà běn shì wáng xiǎo jiě.",
+        "Nà wèi shì xiǎo jiě wáng.",
+        "Nà wèi yǒu wáng xiǎo jiě."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "王小姐",
+        "小姐王",
+        "王姐小",
+        "姐王小"
+      ]
+    }
+  },
+  {
+    "id": "word_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那是我朋友阿南。",
+      "vi": "Đó là bạn của tôi, A Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà shì wǒ péng yǒu ā nán."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người bạn bằng tên thân mật."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + 是 + 我 + 朋友 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小明，那是誰？",
+      "vi": "Tiểu Minh, đó là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo míng, nà shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那有我朋友阿南。",
+        "那是朋友我阿南。",
+        "那是我朋友南阿。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà yǒu wǒ péng yǒu ā nán.",
+        "Nà shì péng yǒu wǒ ā nán.",
+        "Nà shì wǒ péng yǒu nán ā."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我朋友阿南",
+        "朋友我阿南",
+        "我朋友南阿",
+        "我阿朋友南"
+      ]
+    }
+  },
+  {
+    "id": "word_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "對不起，我不知道。",
+      "vi": "Xin lỗi, tôi không biết."
+    },
+    "reading": {
+      "zh-Hant-TW": "Duì bù qǐ, wǒ bù zhī dào."
+    },
+    "note": {
+      "vi": "Hãy trả lời một câu hỏi mà bạn chưa biết đáp án."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不 + 知道。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王老師在哪裡？",
+      "vi": "Thầy Vương ở đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng lǎo shī zài nǎ lǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "對不起，我知道不。",
+        "對不起，我知不道。",
+        "對不起，不我知道。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Duì bù qǐ, wǒ zhī dào bù.",
+        "Duì bù qǐ, wǒ zhī bú dào.",
+        "Duì bù qǐ, bù wǒ zhī dào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不知道",
+        "知道不",
+        "知不道",
+        "道不知"
+      ]
+    }
+  },
+  {
+    "id": "word_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我家有一張床。",
+      "vi": "Nhà tôi có một cái giường."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu yì zhāng chuáng."
+    },
+    "note": {
+      "vi": "Hãy kể một đồ đạc khác trong nhà cùng lượng từ của nó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有床嗎？",
+      "vi": "Nhà bạn có giường không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu chuáng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我家有一本床。",
+        "我家有一把床。",
+        "我家是一張床。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu yì běn chuáng.",
+        "Wǒ jiā yǒu yì bǎ chuáng.",
+        "Wǒ jiā shì yì zhāng chuáng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一張床",
+        "一本床",
+        "一把床",
+        "一床張"
+      ]
+    }
+  },
+  {
+    "id": "word_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "前面是一條路。",
+      "vi": "Phía trước là một con đường."
+    },
+    "reading": {
+      "zh-Hant-TW": "Qián miàn shì yì tiáo lù."
+    },
+    "note": {
+      "vi": "Hãy nói phía trước bạn đang có gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 是 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "前面是什麼？",
+      "vi": "Phía trước là gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qián miàn shì shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "前面是一本路。",
+        "前面是一張路。",
+        "前面是一路條。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qián miàn shì yì běn lù.",
+        "Qián miàn shì yì zhāng lù.",
+        "Qián miàn shì yí lù tiáo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一條路",
+        "一本路",
+        "一張路",
+        "一路條"
+      ]
+    }
+  },
+  {
+    "id": "word_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我有一件事情要問你。",
+      "vi": "Tôi có một việc muốn hỏi bạn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yǒu yí jiàn shì qíng yào wèn nǐ."
+    },
+    "note": {
+      "vi": "Hãy mở lời hỏi một người bạn bằng câu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N + 要 + V + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你找我嗎？",
+      "vi": "Bạn tìm mình à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zhǎo wǒ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我有一本事情要問你。",
+        "我有一事情件要問你。",
+        "我有一件事情問要你。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yì běn shì qíng yào wèn nǐ.",
+        "Wǒ yǒu yí shì qíng jiàn yào wèn nǐ.",
+        "Wǒ yǒu yí jiàn shì qíng wèn yào nǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一件事情",
+        "一本事情",
+        "一事情件",
+        "件一事情"
+      ]
+    }
+  },
+  {
+    "id": "word_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是第二課。",
+      "vi": "Đây là bài thứ hai."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì dì èr kè."
+    },
+    "note": {
+      "vi": "Hãy nói số thứ tự của bài bạn sẽ học tiếp theo."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 是 + 第 + Num + 課。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是第幾課？",
+      "vi": "Đây là bài số mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì dì jǐ kè?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是第兩課。",
+        "這是二第課。",
+        "這是第二本課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì dì liǎng kè.",
+        "Zhè shì èr dì kè.",
+        "Zhè shì dì èr běn kè."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "第二課",
+        "第兩課",
+        "二第課",
+        "第課二"
+      ]
+    }
+  },
+  {
+    "id": "word_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今天是星期二。",
+      "vi": "Hôm nay là thứ Ba."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān shì xīng qí èr."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay và ngày mai là thứ mấy."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 是 + 星期 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天星期幾？",
+      "vi": "Hôm nay là thứ mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān xīng qí jǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今天是星期兩。",
+        "今天是二星期。",
+        "今天是星期第二。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Jīn tiān shì xīng qí liǎng.",
+        "Jīn tiān shì èr xīng qí.",
+        "Jīn tiān shì xīng qí dì èr."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "星期二",
+        "星期兩",
+        "二星期",
+        "期星二"
+      ]
+    }
+  }
+]

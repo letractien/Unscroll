@@ -1,0 +1,373 @@
+{
+  "pdf": "[PT] 1 Mở đầu.pdf",
+  "title": "Câu thể từ vị ngữ",
+  "legacy": true,
+  "categories": [
+    "rapid_responses",
+    "people_identity",
+    "countries_people",
+    "things_questions",
+    "asking_correcting"
+  ],
+  "vocabulary": [
+    [
+      "老師",
+      "lǎo shī",
+      "giáo viên"
+    ],
+    [
+      "學生",
+      "xué shēng",
+      "học sinh"
+    ],
+    [
+      "醫生",
+      "yī shēng",
+      "bác sĩ"
+    ],
+    [
+      "越南",
+      "yuè nán",
+      "Việt Nam"
+    ],
+    [
+      "中國",
+      "zhōng guó",
+      "Trung Quốc"
+    ],
+    [
+      "國",
+      "guó",
+      "nước"
+    ],
+    [
+      "人",
+      "rén",
+      "người"
+    ],
+    [
+      "書",
+      "shū",
+      "sách"
+    ],
+    [
+      "筆",
+      "bǐ",
+      "bút"
+    ],
+    [
+      "報紙",
+      "bào zhǐ",
+      "báo"
+    ],
+    [
+      "是",
+      "shì",
+      "là"
+    ],
+    [
+      "這",
+      "zhè",
+      "này, đây"
+    ],
+    [
+      "那",
+      "nà",
+      "kia, đó"
+    ],
+    [
+      "阮文日",
+      "ruǎn wén rì",
+      "Nguyễn Văn Nhật"
+    ],
+    [
+      "王小明",
+      "wáng xiǎo míng",
+      "Vương Tiểu Minh"
+    ],
+    [
+      "大衛",
+      "dà wèi",
+      "David"
+    ],
+    [
+      "瑪麗",
+      "mǎ lì",
+      "Mary"
+    ],
+    [
+      "小安",
+      "xiǎo ān",
+      "Tiểu An"
+    ],
+    [
+      "臺灣",
+      "tái wān",
+      "Đài Loan"
+    ],
+    [
+      "美國",
+      "měi guó",
+      "Mỹ"
+    ],
+    [
+      "英國",
+      "yīng guó",
+      "Anh"
+    ],
+    [
+      "工程師",
+      "gōng chéng shī",
+      "kỹ sư"
+    ],
+    [
+      "護士",
+      "hù shì",
+      "y tá"
+    ],
+    [
+      "不",
+      "bù",
+      "không"
+    ],
+    [
+      "而",
+      "ér",
+      "mà"
+    ],
+    [
+      "嗎",
+      "ma",
+      "trợ từ hỏi"
+    ],
+    [
+      "誰",
+      "shéi",
+      "ai"
+    ],
+    [
+      "哪",
+      "nǎ",
+      "nào"
+    ],
+    [
+      "什麼",
+      "shén me",
+      "gì"
+    ],
+    [
+      "中文",
+      "zhōng wén",
+      "tiếng Trung"
+    ],
+    [
+      "辭典",
+      "cí diǎn",
+      "từ điển"
+    ],
+    [
+      "也",
+      "yě",
+      "cũng"
+    ],
+    [
+      "都",
+      "dōu",
+      "đều"
+    ],
+    [
+      "同學",
+      "tóng xué",
+      "bạn học"
+    ],
+    [
+      "哥哥",
+      "gē ge",
+      "anh trai"
+    ],
+    [
+      "弟弟",
+      "dì di",
+      "em trai"
+    ],
+    [
+      "大家",
+      "dà jiā",
+      "mọi người"
+    ],
+    [
+      "好",
+      "hǎo",
+      "tốt"
+    ],
+    [
+      "謝謝",
+      "xiè xie",
+      "cảm ơn"
+    ],
+    [
+      "不客氣",
+      "bú kè qì",
+      "không có gì"
+    ],
+    [
+      "對不起",
+      "duì bù qǐ",
+      "xin lỗi"
+    ],
+    [
+      "沒關係",
+      "méi guān xi",
+      "không sao"
+    ],
+    [
+      "再見",
+      "zài jiàn",
+      "tạm biệt"
+    ],
+    [
+      "和",
+      "hàn",
+      "và"
+    ],
+    [
+      "先生",
+      "xiān shēng",
+      "ông"
+    ],
+    [
+      "太太",
+      "tài tai",
+      "bà"
+    ],
+    [
+      "小姐",
+      "xiǎo jiě",
+      "cô"
+    ],
+    [
+      "阿",
+      "ā",
+      "tiền tố thân mật"
+    ],
+    [
+      "知道",
+      "zhī dào",
+      "biết"
+    ]
+  ],
+  "excludedVocabulary": [],
+  "grammar": [
+    {
+      "id": "shi",
+      "name": "Khẳng định: S + 是 + N",
+      "pattern": "(?<![不而])是(?!不)"
+    },
+    {
+      "id": "bu_shi",
+      "name": "Phủ định: 不是",
+      "pattern": "(?<!是)不是"
+    },
+    {
+      "id": "ma",
+      "name": "Câu hỏi 嗎",
+      "pattern": "嗎"
+    },
+    {
+      "id": "shi_bu_shi",
+      "name": "Câu hỏi 是不是",
+      "pattern": "是不是"
+    },
+    {
+      "id": "question_words",
+      "name": "Từ để hỏi 誰, 哪, 什麼",
+      "pattern": "誰|哪|什麼"
+    },
+    {
+      "id": "ye",
+      "name": "也",
+      "pattern": "也"
+    },
+    {
+      "id": "dou",
+      "name": "都",
+      "pattern": "都"
+    },
+    {
+      "id": "er_shi",
+      "name": "不是…而是…",
+      "pattern": "而是"
+    }
+  ],
+  "excludedGrammar": [],
+  "situations": [
+    {
+      "id": "greet",
+      "name": "Chào hỏi và đáp lễ",
+      "source": "BÀI KHÓA, mục 1",
+      "items": [
+        "react_001",
+        "react_002",
+        "react_003",
+        "react_004",
+        "react_005",
+        "react_006",
+        "react_007",
+        "react_008",
+        "ask_001"
+      ]
+    },
+    {
+      "id": "who",
+      "name": "Hỏi ai, làm nghề gì",
+      "source": "會話 1, 會話 3",
+      "items": [
+        "person_001",
+        "person_002",
+        "person_003",
+        "person_004",
+        "person_005",
+        "person_006",
+        "person_007",
+        "person_008",
+        "ask_002",
+        "ask_003",
+        "ask_006",
+        "ask_008"
+      ]
+    },
+    {
+      "id": "nationality",
+      "name": "Hỏi quốc tịch",
+      "source": "會話 2",
+      "items": [
+        "country_001",
+        "country_002",
+        "country_003",
+        "country_004",
+        "country_005",
+        "country_006",
+        "country_007",
+        "country_008",
+        "ask_004",
+        "ask_007"
+      ]
+    },
+    {
+      "id": "things",
+      "name": "Hỏi đồ vật",
+      "source": "會話 4, 讀一讀",
+      "items": [
+        "thing_001",
+        "thing_002",
+        "thing_003",
+        "thing_004",
+        "thing_005",
+        "thing_006",
+        "thing_007",
+        "thing_008",
+        "ask_005"
+      ]
+    }
+  ]
+}

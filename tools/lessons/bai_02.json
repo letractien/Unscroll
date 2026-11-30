@@ -1,0 +1,503 @@
+{
+  "pdf": "[PT] 1.1 Số từ lượng từ BT.pdf",
+  "title": "Số từ và lượng từ",
+  "legacy": true,
+  "categories": [
+    "counting_objects",
+    "dates_phones",
+    "measure_words",
+    "have_animals",
+    "longer_sentences",
+    "linked_sentences",
+    "large_numbers",
+    "more_words"
+  ],
+  "vocabulary": [
+    [
+      "零",
+      "líng",
+      "0"
+    ],
+    [
+      "一",
+      "yī",
+      "1"
+    ],
+    [
+      "二",
+      "èr",
+      "2"
+    ],
+    [
+      "三",
+      "sān",
+      "3"
+    ],
+    [
+      "四",
+      "sì",
+      "4"
+    ],
+    [
+      "五",
+      "wǔ",
+      "5"
+    ],
+    [
+      "六",
+      "liù",
+      "6"
+    ],
+    [
+      "七",
+      "qī",
+      "7"
+    ],
+    [
+      "八",
+      "bā",
+      "8"
+    ],
+    [
+      "九",
+      "jiǔ",
+      "9"
+    ],
+    [
+      "十",
+      "shí",
+      "10"
+    ],
+    [
+      "百",
+      "bǎi",
+      "trăm"
+    ],
+    [
+      "千",
+      "qiān",
+      "nghìn"
+    ],
+    [
+      "萬",
+      "wàn",
+      "vạn"
+    ],
+    [
+      "十萬",
+      "shí wàn",
+      "trăm nghìn"
+    ],
+    [
+      "百萬",
+      "bǎi wàn",
+      "triệu"
+    ],
+    [
+      "千萬",
+      "qiān wàn",
+      "chục triệu"
+    ],
+    [
+      "億",
+      "yì",
+      "trăm triệu"
+    ],
+    [
+      "電話",
+      "diàn huà",
+      "điện thoại"
+    ],
+    [
+      "號碼",
+      "hào mǎ",
+      "số hiệu"
+    ],
+    [
+      "多少",
+      "duō shǎo",
+      "bao nhiêu"
+    ],
+    [
+      "生日",
+      "shēng rì",
+      "sinh nhật"
+    ],
+    [
+      "的",
+      "de",
+      "của"
+    ],
+    [
+      "幾",
+      "jǐ",
+      "mấy"
+    ],
+    [
+      "年",
+      "nián",
+      "năm"
+    ],
+    [
+      "月",
+      "yuè",
+      "tháng"
+    ],
+    [
+      "日",
+      "rì",
+      "ngày"
+    ],
+    [
+      "個",
+      "ge",
+      "lượng từ chung"
+    ],
+    [
+      "位",
+      "wèi",
+      "lượng từ chỉ người (kính)"
+    ],
+    [
+      "隻",
+      "zhī",
+      "lượng từ con vật"
+    ],
+    [
+      "本",
+      "běn",
+      "lượng từ sách"
+    ],
+    [
+      "張",
+      "zhāng",
+      "lượng từ vật phẳng"
+    ],
+    [
+      "把",
+      "bǎ",
+      "lượng từ vật có cán"
+    ],
+    [
+      "條",
+      "tiáo",
+      "lượng từ vật dài"
+    ],
+    [
+      "件",
+      "jiàn",
+      "lượng từ áo, việc"
+    ],
+    [
+      "狗",
+      "gǒu",
+      "chó"
+    ],
+    [
+      "貓",
+      "māo",
+      "mèo"
+    ],
+    [
+      "紙",
+      "zhǐ",
+      "giấy"
+    ],
+    [
+      "桌子",
+      "zhuō zi",
+      "bàn"
+    ],
+    [
+      "椅子",
+      "yǐ zi",
+      "ghế"
+    ],
+    [
+      "刀",
+      "dāo",
+      "dao"
+    ],
+    [
+      "路",
+      "lù",
+      "đường"
+    ],
+    [
+      "蛇",
+      "shé",
+      "rắn"
+    ],
+    [
+      "衣服",
+      "yī fú",
+      "quần áo"
+    ],
+    [
+      "事情",
+      "shì qíng",
+      "sự việc"
+    ],
+    [
+      "小麗",
+      "xiǎo lì",
+      "Tiểu Lệ"
+    ],
+    [
+      "雞",
+      "jī",
+      "gà"
+    ],
+    [
+      "有",
+      "yǒu",
+      "có"
+    ],
+    [
+      "沒有",
+      "méi yǒu",
+      "không có"
+    ],
+    [
+      "豬",
+      "zhū",
+      "heo"
+    ],
+    [
+      "羊",
+      "yáng",
+      "dê, cừu"
+    ],
+    [
+      "鴨",
+      "yā",
+      "vịt"
+    ],
+    [
+      "牛",
+      "niú",
+      "bò"
+    ],
+    [
+      "魚",
+      "yú",
+      "cá"
+    ],
+    [
+      "頭",
+      "tóu",
+      "lượng từ gia súc"
+    ],
+    [
+      "天",
+      "tiān",
+      "ngày"
+    ],
+    [
+      "兩",
+      "liǎng",
+      "hai (đếm)"
+    ],
+    [
+      "今天",
+      "jīn tiān",
+      "hôm nay"
+    ],
+    [
+      "媽媽",
+      "mā ma",
+      "mẹ"
+    ],
+    [
+      "妹妹",
+      "mèi mei",
+      "em gái"
+    ],
+    [
+      "床",
+      "chuáng",
+      "giường"
+    ],
+    [
+      "河內",
+      "hé nèi",
+      "Hà Nội"
+    ],
+    [
+      "河",
+      "hé",
+      "sông"
+    ]
+  ],
+  "excludedVocabulary": [],
+  "grammar": [
+    {
+      "id": "measure_order",
+      "name": "Chỉ định/số + lượng từ + danh từ",
+      "pattern": "[這那哪幾一兩三四五六七八九十][本張支隻把件條頭位個]"
+    },
+    {
+      "id": "liang",
+      "name": "兩 trước lượng từ và đơn vị",
+      "pattern": "兩[本張支隻把件條頭位個百千萬]"
+    },
+    {
+      "id": "date",
+      "name": "Ngày tháng",
+      "pattern": "月.{1,3}日|星期"
+    },
+    {
+      "id": "digits",
+      "name": "Đọc từng chữ số (năm, số điện thoại)",
+      "pattern": "[零一二三四五六七八九]{3}"
+    },
+    {
+      "id": "zero",
+      "name": "零 giữa số",
+      "pattern": "[百千萬]零"
+    },
+    {
+      "id": "yishi",
+      "name": "一十 trong số từ ba chữ số",
+      "pattern": "百一十"
+    },
+    {
+      "id": "short_number",
+      "name": "Cách đọc số rút gọn",
+      "pattern": "一百二(?![十百])"
+    },
+    {
+      "id": "large_units",
+      "name": "千, 萬, 億",
+      "pattern": "[千萬億]"
+    },
+    {
+      "id": "you",
+      "name": "有",
+      "pattern": "(?<!沒)有"
+    },
+    {
+      "id": "meiyou",
+      "name": "沒有",
+      "pattern": "沒有"
+    }
+  ],
+  "excludedGrammar": [
+    {
+      "id": "yao",
+      "reason": "幺: PDF ghi ít dùng ở Đài Loan"
+    },
+    {
+      "id": "daxie",
+      "reason": "Số viết kiểu 大寫: PDF chỉ giới thiệu thêm"
+    }
+  ],
+  "situations": [
+    {
+      "id": "count",
+      "name": "Đếm đồ vật, vật nuôi của mình và người khác",
+      "source": "會話 2, 會話 5",
+      "items": [
+        "count_001",
+        "count_002",
+        "count_003",
+        "count_004",
+        "count_005",
+        "count_006",
+        "count_007",
+        "count_008",
+        "count_009",
+        "count_010",
+        "have_001",
+        "have_002",
+        "have_003",
+        "have_004",
+        "have_005",
+        "have_006",
+        "have_007",
+        "have_008",
+        "have_009",
+        "have_010",
+        "long_001",
+        "long_003",
+        "long_004",
+        "long_008",
+        "link_002",
+        "link_006",
+        "link_009",
+        "word_004"
+      ]
+    },
+    {
+      "id": "date_phone",
+      "name": "Ngày sinh, ngày tháng, số điện thoại",
+      "source": "Hoạt động 1, 2",
+      "items": [
+        "date_001",
+        "date_002",
+        "date_003",
+        "date_004",
+        "date_005",
+        "date_006",
+        "date_007",
+        "date_008",
+        "date_009",
+        "date_010",
+        "long_009",
+        "link_010",
+        "word_008"
+      ]
+    },
+    {
+      "id": "whose",
+      "name": "Chỉ người, đồ vật và chủ sở hữu",
+      "source": "BÀI KHÓA, 會話 4",
+      "items": [
+        "measure_001",
+        "measure_002",
+        "measure_003",
+        "measure_004",
+        "measure_005",
+        "measure_006",
+        "measure_007",
+        "measure_008",
+        "measure_009",
+        "measure_010",
+        "long_002",
+        "long_005",
+        "long_006",
+        "long_007",
+        "long_010",
+        "link_001",
+        "link_003",
+        "link_004",
+        "link_005",
+        "link_007",
+        "link_008",
+        "word_001",
+        "word_002",
+        "word_003",
+        "word_005",
+        "word_006",
+        "word_007"
+      ]
+    },
+    {
+      "id": "numbers",
+      "name": "Đọc và tính số lớn",
+      "source": "NGỮ PHÁP, Luyện tập 1, 2",
+      "items": [
+        "num_001",
+        "num_002",
+        "num_003",
+        "num_004",
+        "num_005",
+        "num_006",
+        "num_007",
+        "num_008",
+        "num_009",
+        "num_010"
+      ]
+    }
+  ]
+}

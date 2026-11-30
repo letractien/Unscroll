@@ -1,0 +1,342 @@
+[
+  {
+    "id": "num_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Eight thousand plus two is eight thousand two.",
+      "vi": "Tám nghìn cộng hai là tám nghìn không trăm linh hai."
+    },
+    "note": {
+      "vi": "Hãy đọc số ba trăm linh bảy, chỉ đọc một chữ số không."
+    },
+    "grammar": {
+      "en-US": "Num + plus + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is eight thousand plus two?",
+      "vi": "Tám nghìn cộng hai là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Eight thousand plus two is eight thousand twenty.",
+        "Eight thousand plus two is eight thousands two.",
+        "Eight thousand plus two are eight thousand two."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "eight thousand two",
+        "eight thousand twenty",
+        "eight thousands two",
+        "two eight thousand"
+      ]
+    }
+  },
+  {
+    "id": "num_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Three hundred plus ten is three hundred ten.",
+      "vi": "Ba trăm cộng mười là ba trăm mười."
+    },
+    "note": {
+      "vi": "Hãy đọc số chín nghìn một trăm mười sáu, nhớ đọc đủ hàng chục."
+    },
+    "grammar": {
+      "en-US": "Num + plus + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is three hundred plus ten?",
+      "vi": "Ba trăm cộng mười là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Three hundred plus ten is three hundred one.",
+        "Three hundred plus ten is three hundreds ten.",
+        "Three hundred plus ten are three hundred ten."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "three hundred ten",
+        "three hundred one",
+        "three hundreds ten",
+        "ten three hundred"
+      ]
+    }
+  },
+  {
+    "id": "num_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "You can also say one twenty.",
+      "vi": "Cũng có thể nói gọn là “một trăm hai”."
+    },
+    "note": {
+      "vi": "Hãy nói gọn số ba nghìn năm trăm theo cách tương tự."
+    },
+    "grammar": {
+      "en-US": "S + can + also + say + Num."
+    },
+    "leadIn": {
+      "en-US": "How else can you say one hundred twenty?",
+      "vi": "Một trăm hai mươi còn nói cách nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "You can also says one twenty.",
+        "You can also say one two.",
+        "You can to say one twenty."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "say one twenty",
+        "says one twenty",
+        "say one two",
+        "say twenty one"
+      ]
+    }
+  },
+  {
+    "id": "num_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "One hundred plus one hundred is two hundred.",
+      "vi": "Một trăm cộng một trăm là hai trăm."
+    },
+    "note": {
+      "vi": "Hãy cộng hai số hàng nghìn và đọc kết quả thành tiếng."
+    },
+    "grammar": {
+      "en-US": "Num + plus + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is one hundred plus one hundred?",
+      "vi": "Một trăm cộng một trăm là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "One hundred plus one hundred is two hundreds.",
+        "One hundred plus one hundred is two ten.",
+        "One hundred plus one hundred are two hundred."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is two hundred",
+        "is two hundreds",
+        "are two hundred",
+        "is hundred two"
+      ]
+    }
+  },
+  {
+    "id": "num_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Our school has two thousand students.",
+      "vi": "Trường chúng tôi có hai nghìn học sinh."
+    },
+    "note": {
+      "vi": "Hãy đoán số học sinh của một trường bạn biết rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "How many students does your school have?",
+      "vi": "Trường các bạn có bao nhiêu học sinh?"
+    },
+    "distractors": {
+      "en-US": [
+        "Our school have two thousand students.",
+        "Our school has two thousands students.",
+        "Our school has two thousand student."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "two thousand students",
+        "two thousands students",
+        "two thousand student",
+        "thousand two students"
+      ]
+    }
+  },
+  {
+    "id": "num_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Nine thousand plus one thousand is ten thousand.",
+      "vi": "Chín nghìn cộng một nghìn là một vạn."
+    },
+    "note": {
+      "vi": "Hãy đọc số hai vạn và số năm vạn bằng cùng đơn vị."
+    },
+    "grammar": {
+      "en-US": "Num + plus + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is nine thousand plus one thousand?",
+      "vi": "Chín nghìn cộng một nghìn là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Nine thousand plus one thousand is one thousand.",
+        "Nine thousand plus one thousand is ten thousands.",
+        "Nine thousand plus one thousand are ten thousand."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is ten thousand",
+        "is one thousand",
+        "is ten thousands",
+        "are ten thousand"
+      ]
+    }
+  },
+  {
+    "id": "num_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Ninety thousand plus ten thousand is one hundred thousand.",
+      "vi": "Chín vạn cộng một vạn là mười vạn."
+    },
+    "note": {
+      "vi": "Hãy đọc số hai mươi vạn và đổi ra nghìn để kiểm tra."
+    },
+    "grammar": {
+      "en-US": "Num + plus + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is ninety thousand plus ten thousand?",
+      "vi": "Chín vạn cộng một vạn là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Ninety thousand plus ten thousand is one thousand.",
+        "Ninety thousand plus ten thousand is one hundred thousands.",
+        "Ninety thousand plus ten thousand are one hundred thousand."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is one hundred thousand",
+        "is one hundred thousands",
+        "are one hundred thousand",
+        "is hundred one thousand"
+      ]
+    }
+  },
+  {
+    "id": "num_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "One hundred times ten thousand is one million.",
+      "vi": "Một trăm lần một vạn là một triệu."
+    },
+    "note": {
+      "vi": "Hãy đọc số ba triệu theo đơn vị trăm vạn."
+    },
+    "grammar": {
+      "en-US": "Num + times + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is one hundred times ten thousand?",
+      "vi": "Một trăm lần một vạn là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "One hundred times ten thousand is one billion.",
+        "One hundred times ten thousand is one millions.",
+        "One hundred times ten thousand are one million."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is one million",
+        "is one billion",
+        "is one millions",
+        "are one million"
+      ]
+    }
+  },
+  {
+    "id": "num_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Ten times one million is ten million.",
+      "vi": "Mười lần một triệu là mười triệu."
+    },
+    "note": {
+      "vi": "Hãy đọc số ba mươi triệu theo đơn vị nghìn vạn."
+    },
+    "grammar": {
+      "en-US": "Num + times + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is ten times one million?",
+      "vi": "Mười lần một triệu là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Ten times one million is one million.",
+        "Ten times one million is ten millions.",
+        "Ten times one million are ten million."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is ten million",
+        "is one million",
+        "is ten millions",
+        "are ten million"
+      ]
+    }
+  },
+  {
+    "id": "num_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Ten times ten million is one hundred million.",
+      "vi": "Mười lần mười triệu là một trăm triệu."
+    },
+    "note": {
+      "vi": "Hãy đọc số chín trăm tám mươi triệu bằng đơn vị lớn nhất."
+    },
+    "grammar": {
+      "en-US": "Num + times + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is ten times ten million?",
+      "vi": "Mười lần mười triệu là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Ten times ten million is one hundred millions.",
+        "Ten times ten million is one million.",
+        "Ten times ten million are one hundred million."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is one hundred million",
+        "is one hundred millions",
+        "are one hundred million",
+        "is hundred one million"
+      ]
+    }
+  }
+]

@@ -1,0 +1,216 @@
+// Checks the Traditional Chinese content against the lesson specs in tools/lessons (docs/CHINESE_CONTENT_RULES.md).
+//
+//   node tools/check_lessons.mjs                 report every lesson; fails on a problem of a lesson that is not legacy
+//   node tools/check_lessons.mjs --selftest      proves that each rule reports deliberately bad data
+//   node tools/check_lessons.mjs --print <id>    prints the questions of a category in both languages, to be read
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const learning = join(root, "app", "src", "main", "assets", "learning");
+const specs = join(root, "tools", "lessons");
+const ZH = "zh-Hant-TW";
+const HAN = /\p{Script=Han}/u;
+const MEASURES = "本張支枝隻把件條頭位個份";
+const NUMERALS = "一二三四五六七八九十兩幾這那哪";
+
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+const phrasesOf = (tag, category) => readJson(join(learning, "phrases", tag, `${category}.json`));
+const hanOf = (text) => [...text].filter((ch) => HAN.test(ch));
+
+export function load() {
+  const shared = readJson(join(specs, "shared.json"));
+  const lessons = readdirSync(specs)
+    .filter((name) => /^bai_\d+\.json$/.test(name))
+    .sort()
+    .map((name) => ({ name: name.replace(".json", ""), ...readJson(join(specs, name)) }));
+  const categories = readJson(join(learning, "manifest.json")).categories.map((c) => c.id);
+  const content = Object.fromEntries(
+    categories.map((id) => [
+      id,
+      phrasesOf(ZH, id).map((p) => ({
+        id: p.id,
+        text: p.text[ZH],
+        lead: p.leadIn?.[ZH] ?? "",
+        distractors: p.distractors?.[ZH] ?? [],
+        blanks: p.cloze?.[ZH] ?? [],
+      })),
+    ]),
+  );
+  return { shared, lessons, categories, content };
+}
+
+/** The measure word standing before each known noun of [text], as [measure, noun] pairs. */
+function measurePairs(text, table) {
+  const nouns = Object.keys(table).sort((a, b) => b.length - a.length).join("|");
+  const pattern = new RegExp(`[${NUMERALS}]([${MEASURES}])(?:中文|新|高的)?(${nouns})`, "gu");
+  return [...text.matchAll(pattern)].map((m) => [m[1], m[2]]);
+}
+
+export function check({ shared, lessons, categories, content }) {
+  const problems = [];
+  const report = (lesson, rule, message) => problems.push({ lesson: lesson?.name ?? "-", legacy: !!lesson?.legacy, rule, message });
+
+  for (const id of categories) {
+    const owners = lessons.filter((l) => l.categories.includes(id));
+    if (owners.length !== 1) report(owners[0], "mapping", `category ${id} belongs to ${owners.length} lessons, wanted 1`);
+  }
+
+  const known = new Set(Object.keys(shared.functionWords).flatMap((words) => hanOf(words)));
+  for (const lesson of lessons) {
+    lesson.vocabulary.forEach(([word]) => hanOf(word).forEach((ch) => known.add(ch)));
+    const items = lesson.categories.flatMap((id) => content[id] ?? []);
+
+    // Size: one to two weeks of study.
+    const { min, max } = shared.lessonSize;
+    if (items.length < min || items.length > max) report(lesson, "size", `${items.length} sentences, wanted ${min}-${max}`);
+    for (const id of lesson.categories) {
+      const count = content[id]?.length ?? 0;
+      if (count < shared.categorySize.min || count > shared.categorySize.max) {
+        report(lesson, "size", `category ${id} has ${count} sentences, wanted ${shared.categorySize.min}-${shared.categorySize.max}`);
+      }
+    }
+
+    // Vocabulary: every word of the PDF is studied and comes back, and nothing unknown slips in.
+    const excluded = new Set((lesson.excludedVocabulary ?? []).map((e) => e.word));
+    for (const [word] of lesson.vocabulary) {
+      if (excluded.has(word)) continue;
+      const answers = items.filter((p) => p.text.includes(word)).length;
+      const sentences = items.filter((p) => p.text.includes(word) || p.lead.includes(word)).length;
+      if (answers === 0) report(lesson, "word-missing", `${word} is in no sentence to learn`);
+      else if (sentences < shared.wordMinSentences) report(lesson, "word-once", `${word} appears in only ${sentences} sentence`);
+    }
+    const unknown = new Map();
+    for (const p of items) {
+      for (const text of [p.text, p.lead, ...p.distractors, ...p.blanks]) {
+        for (const ch of hanOf(text)) {
+          if (!known.has(ch) && !unknown.has(ch)) unknown.set(ch, p.id);
+        }
+      }
+    }
+    if (unknown.size) {
+      report(lesson, "unknown-word", `${unknown.size} characters not taught yet: ${[...unknown].map(([ch, id]) => `${ch}(${id})`).join(" ")}`);
+    }
+
+    // Grammar: every point of the PDF is practised, and nothing from a later lesson appears.
+    for (const point of lesson.grammar) {
+      const pattern = new RegExp(point.pattern, "u");
+      const count = items.filter((p) => pattern.test(p.text)).length;
+      if (count < shared.grammarMinItems) report(lesson, "grammar", `${point.name}: ${count} sentences, wanted ${shared.grammarMinItems}`);
+    }
+    const taught = new Set(lessons.slice(0, lessons.indexOf(lesson) + 1).flatMap((l) => l.teaches ?? []));
+    for (const later of shared.laterStructures.filter((s) => !taught.has(s.id))) {
+      const pattern = new RegExp(later.pattern, "u");
+      const hits = items.filter((p) => pattern.test(p.text)).map((p) => p.id);
+      if (hits.length) report(lesson, "later-structure", `${later.id} is not taught yet: ${hits.join(" ")}`);
+    }
+    for (const p of items) {
+      const own = measurePairs(p.text, shared.measureWords);
+      for (const [measure, noun] of own) {
+        if (!shared.measureWords[noun].includes(measure)) report(lesson, "measure-word", `${p.id}: ${measure} does not count ${noun}`);
+      }
+      // A wrong option must not swap in another measure word that is also right.
+      for (const wrong of p.distractors) {
+        for (const [measure, noun] of measurePairs(wrong, shared.measureWords)) {
+          const answer = own.find(([, n]) => n === noun);
+          if (answer && answer[0] !== measure && shared.measureWords[noun].includes(measure)) {
+            report(lesson, "measure-word", `${p.id}: wrong option '${wrong}' uses ${measure}, which also counts ${noun}`);
+          }
+        }
+      }
+    }
+
+    // Situations: every situation of the PDF is practised and every sentence belongs to one.
+    const ids = new Set(items.map((p) => p.id));
+    const placed = new Set();
+    for (const situation of lesson.situations) {
+      const here = situation.items.filter((id) => ids.has(id));
+      here.forEach((id) => placed.add(id));
+      const gone = situation.items.filter((id) => !ids.has(id));
+      if (gone.length) report(lesson, "situation", `${situation.id} names sentences that are not in this lesson: ${gone.join(" ")}`);
+      if (here.length < shared.situationMinItems) report(lesson, "situation", `${situation.name}: ${here.length} sentences, wanted ${shared.situationMinItems}`);
+    }
+    const loose = [...ids].filter((id) => !placed.has(id));
+    if (loose.length) report(lesson, "situation", `sentences without a situation: ${loose.join(" ")}`);
+  }
+  return problems;
+}
+
+/** Prints the report and returns false when a lesson that must comply does not. */
+export function run() {
+  const data = load();
+  const problems = check(data);
+  for (const lesson of data.lessons) {
+    const own = problems.filter((p) => p.lesson === lesson.name);
+    const count = lesson.categories.reduce((sum, id) => sum + (data.content[id]?.length ?? 0), 0);
+    console.log(`${lesson.name}${lesson.legacy ? " (legacy, report only)" : ""}: ${count} sentences, ${own.length} problems`);
+    own.forEach((p) => console.log(`  [${p.rule}] ${p.message}`));
+  }
+  problems.filter((p) => p.lesson === "-").forEach((p) => console.log(`[${p.rule}] ${p.message}`));
+  return problems.every((p) => p.legacy);
+}
+
+function selftest() {
+  const shared = {
+    lessonSize: { min: 1, max: 3 },
+    categorySize: { min: 1, max: 2 },
+    grammarMinItems: 1,
+    situationMinItems: 1,
+    wordMinSentences: 1,
+    functionWords: { "我": "" },
+    measureWords: { "書": ["本"], "羊": ["頭", "隻"] },
+    laterStructures: [{ id: "le", pattern: "了" }],
+  };
+  const lesson = {
+    name: "bai_01",
+    categories: ["a"],
+    vocabulary: [["有"], ["一"], ["本"], ["書"], ["頭"], ["隻"], ["羊"]],
+    grammar: [{ name: "have", pattern: "有" }],
+    situations: [{ id: "s", name: "s", items: ["x_1"] }],
+  };
+  const item = (id, text, distractors = []) => ({ id, text, lead: "", distractors, blanks: [] });
+  const good = [item("x_1", "我有一本書。")];
+  const rules = (items, change = {}) =>
+    new Set(check({ shared, lessons: [{ ...lesson, ...change }], categories: ["a"], content: { a: items } }).map((p) => p.rule));
+
+  const cases = [
+    ["unknown-word", rules([item("x_1", "我有一本詞。")])],
+    ["later-structure", rules([item("x_1", "我有一本書了。")])],
+    ["word-missing", rules(good, { vocabulary: [...lesson.vocabulary, ["貓"]] })],
+    ["size", rules([...good, item("x_2", "我有書。"), item("x_3", "我有本書。")])],
+    ["grammar", rules(good, { grammar: [{ name: "no", pattern: "沒" }] })],
+    ["situation", rules([...good, item("x_2", "我有書。")])],
+    ["measure-word", rules([item("x_1", "我有一頭書。")])],
+    ["measure-word", rules([item("x_1", "我有一頭羊。", ["我有一隻羊。"])], { vocabulary: lesson.vocabulary })],
+    ["mapping", rules(good, { categories: [] })],
+  ];
+  const quiet = [...rules(good)].filter((rule) => rule !== "word-missing");
+  const failed = cases.filter(([rule, found]) => !found.has(rule)).map(([rule]) => rule);
+  if (failed.length || quiet.length) {
+    console.log(`selftest FAILED: not reported ${failed.join(" ")}; reported on good data ${quiet.join(" ")}`);
+    return false;
+  }
+  console.log(`selftest passed: ${cases.length} bad cases reported`);
+  return true;
+}
+
+function print(category) {
+  const zh = phrasesOf(ZH, category);
+  const en = phrasesOf("en-US", category);
+  zh.forEach((p, i) => {
+    for (const [tag, q] of [[ZH, p], ["en-US", en[i]]]) {
+      const blank = q.cloze[tag][0];
+      console.log(`${p.id} ${q.leadIn[tag]} > ${q.text[tag].replace(blank, `[${blank}]`)}`);
+      console.log(`    blank x ${q.cloze[tag].slice(1).join(" / ")} || choose x ${q.distractors[tag].join(" / ")}`);
+    }
+    console.log(`    ${p.reading[ZH]} | ${p.text.vi} | ${p.leadIn.vi} | ${p.note.vi}`);
+  });
+}
+
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode, argument] = process.argv.slice(2);
+  if (mode === "--print") print(argument);
+  else if (mode === "--selftest") process.exitCode = selftest() ? 0 : 1;
+  else process.exitCode = run() ? 0 : 1;
+}

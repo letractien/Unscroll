@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ask_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Hello to you, Mr Ruan!",
+      "vi": "Chào ông Nguyễn ạ!"
+    },
+    "note": {
+      "vi": "Hãy chào một người lớn tuổi bằng 您 thay vì 你."
+    },
+    "grammar": {
+      "en-US": "Hello + to + N."
+    },
+    "leadIn": {
+      "en-US": "I am Mr Ruan.",
+      "vi": "Tôi là ông Nguyễn."
+    },
+    "distractors": {
+      "en-US": [
+        "Goodbye to you, Mr Ruan!",
+        "Hello to your, Mr Ruan!",
+        "Hello at you, Mr Ruan!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Hello to you",
+        "Goodbye to you",
+        "Hello to your",
+        "Hello at you"
+      ]
+    }
+  },
+  {
+    "id": "ask_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Are you a student?",
+      "vi": "Bạn có phải là học sinh không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi lại câu này với một nghề nghiệp khác."
+    },
+    "grammar": {
+      "en-US": "Be + S + N?"
+    },
+    "leadIn": {
+      "en-US": "I have classes at school every day.",
+      "vi": "Ngày nào mình cũng học ở trường."
+    },
+    "distractors": {
+      "en-US": [
+        "Is you a student?",
+        "Are your a student?",
+        "Are you an student?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "a student",
+        "an student",
+        "a students",
+        "student a"
+      ]
+    }
+  },
+  {
+    "id": "ask_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Is he Teacher Ruan?",
+      "vi": "Anh ấy có phải là thầy Nguyễn không?"
+    },
+    "note": {
+      "vi": "Hãy đổi thầy Nguyễn thành một người khác rồi hỏi lại."
+    },
+    "grammar": {
+      "en-US": "Be + S + N?"
+    },
+    "leadIn": {
+      "en-US": "That man also teaches Chinese at the school.",
+      "vi": "Vị kia cũng dạy tiếng Trung ở trường."
+    },
+    "distractors": {
+      "en-US": [
+        "Are he Teacher Ruan?",
+        "Is him Teacher Ruan?",
+        "Is he Ruan Teacher?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Teacher Ruan",
+        "Ruan Teacher",
+        "a Teacher Ruan",
+        "Teacher the Ruan"
+      ]
+    }
+  },
+  {
+    "id": "ask_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "No, I am from Vietnam.",
+      "vi": "Không phải, tôi là người Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy trả lời câu hỏi này bằng quốc tịch thật của bạn."
+    },
+    "grammar": {
+      "en-US": "No, + S + be + from + Place."
+    },
+    "leadIn": {
+      "en-US": "Are you from China?",
+      "vi": "Bạn có phải người Trung Quốc không?"
+    },
+    "distractors": {
+      "en-US": [
+        "No, I is from Vietnam.",
+        "No, I am from Vietnamese.",
+        "No, I am to Vietnam."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "from Vietnam",
+        "from Vietnamese",
+        "to Vietnam",
+        "Vietnam from"
+      ]
+    }
+  },
+  {
+    "id": "ask_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That is not a dictionary but a Chinese book.",
+      "vi": "Đó không phải từ điển mà là sách tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy chỉ một đồ vật và sửa lại một tên gọi sai về nó."
+    },
+    "grammar": {
+      "en-US": "S + be + not + N + but + N."
+    },
+    "leadIn": {
+      "en-US": "Is that a dictionary?",
+      "vi": "Kia có phải là từ điển không?"
+    },
+    "distractors": {
+      "en-US": [
+        "That not is a dictionary but a Chinese book.",
+        "That is not a dictionary but a book Chinese.",
+        "That is not a dictionary but an Chinese book."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "but a Chinese book",
+        "but a book Chinese",
+        "but an Chinese book",
+        "a Chinese but book"
+      ]
+    }
+  },
+  {
+    "id": "ask_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He is not a doctor but an engineer.",
+      "vi": "Anh ấy không phải bác sĩ mà là kỹ sư."
+    },
+    "note": {
+      "vi": "Hãy đổi cả hai nghề trong câu rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + be + not + N + but + N."
+    },
+    "leadIn": {
+      "en-US": "Is your older brother a doctor?",
+      "vi": "Anh trai bạn có phải bác sĩ không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He not is a doctor but an engineer.",
+        "He is not a doctor but a engineer.",
+        "He is not a doctor but has engineer."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "but an engineer",
+        "but a engineer",
+        "an but engineer",
+        "but engineer an"
+      ]
+    }
+  },
+  {
+    "id": "ask_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The two of us are Vietnamese too.",
+      "vi": "Hai chúng tôi cũng đều là người Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy dùng 兩 để nói về hai người bạn khác."
+    },
+    "grammar": {
+      "en-US": "N + of + us + be + N + too."
+    },
+    "leadIn": {
+      "en-US": "They are all Vietnamese. What about you two?",
+      "vi": "Họ đều là người Việt Nam, còn các bạn?"
+    },
+    "distractors": {
+      "en-US": [
+        "The two of us is Vietnamese too.",
+        "The two of we are Vietnamese too.",
+        "The two of us are Vietnam too."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "The two of us",
+        "The two of we",
+        "The two us of",
+        "Two the of us"
+      ]
+    }
+  },
+  {
+    "id": "ask_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Are you two classmates?",
+      "vi": "Các bạn có phải là bạn học không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về hai người khác bằng cùng cách hỏi này."
+    },
+    "grammar": {
+      "en-US": "Be + S + N?"
+    },
+    "leadIn": {
+      "en-US": "The two of us are both at this school.",
+      "vi": "Hai chúng tôi đều ở trường này."
+    },
+    "distractors": {
+      "en-US": [
+        "Is you two classmates?",
+        "Are you two classmate?",
+        "Are your two classmates?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "two classmates",
+        "two classmate",
+        "classmates two",
+        "a two classmates"
+      ]
+    }
+  }
+]

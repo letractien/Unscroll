@@ -29,7 +29,10 @@
         "measure_words",
         "have_animals",
         "longer_sentences",
-        "linked_sentences"
+        "linked_sentences",
+        "asking_correcting",
+        "large_numbers",
+        "more_words"
       ]
     }
   ],
@@ -137,6 +140,33 @@
       "title": {
         "en": "Linking ideas",
         "vi": "Câu ghép ý"
+      }
+    },
+    {
+      "id": "asking_correcting",
+      "idPrefix": "ask",
+      "pool": "application",
+      "title": {
+        "en": "Asking and correcting",
+        "vi": "Hỏi lại và đính chính"
+      }
+    },
+    {
+      "id": "large_numbers",
+      "idPrefix": "num",
+      "pool": "thinking",
+      "title": {
+        "en": "Large numbers",
+        "vi": "Số lớn"
+      }
+    },
+    {
+      "id": "more_words",
+      "idPrefix": "word",
+      "pool": "reflex",
+      "title": {
+        "en": "More everyday words",
+        "vi": "Từ bổ sung"
       }
     }
   ]

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "word_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That lady is Miss Wang.",
+      "vi": "Vị kia là cô Vương."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người phụ nữ trẻ bằng họ của người đó."
+    },
+    "grammar": {
+      "en-US": "N + be + Miss + N."
+    },
+    "leadIn": {
+      "en-US": "Excuse me, who is that?",
+      "vi": "Xin hỏi, vị kia là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "That lady has Miss Wang.",
+        "That lady is Wang Miss.",
+        "Those lady is Miss Wang."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is Miss Wang",
+        "is Wang Miss",
+        "are Miss Wang",
+        "has Miss Wang"
+      ]
+    }
+  },
+  {
+    "id": "word_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That is my friend A Nan.",
+      "vi": "Đó là bạn của tôi, A Nam."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người bạn bằng tên thân mật."
+    },
+    "grammar": {
+      "en-US": "S + be + my + friend + N."
+    },
+    "leadIn": {
+      "en-US": "Xiaoming, who is that?",
+      "vi": "Tiểu Minh, đó là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "That has my friend A Nan.",
+        "That is me friend A Nan.",
+        "That is friend my A Nan."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my friend A Nan",
+        "me friend A Nan",
+        "friend my A Nan",
+        "my A friend Nan"
+      ]
+    }
+  },
+  {
+    "id": "word_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Sorry, I do not know.",
+      "vi": "Xin lỗi, tôi không biết."
+    },
+    "note": {
+      "vi": "Hãy trả lời một câu hỏi mà bạn chưa biết đáp án."
+    },
+    "grammar": {
+      "en-US": "S + do + not + know."
+    },
+    "leadIn": {
+      "en-US": "Where is Teacher Wang?",
+      "vi": "Thầy Vương ở đâu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Sorry, I does not know.",
+        "Sorry, I not do know.",
+        "Sorry, I do not knows."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "do not know",
+        "does not know",
+        "not do know",
+        "do not knows"
+      ]
+    }
+  },
+  {
+    "id": "word_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My home has one bed.",
+      "vi": "Nhà tôi có một cái giường."
+    },
+    "note": {
+      "vi": "Hãy kể một đồ đạc khác trong nhà cùng lượng từ của nó."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "Is there a bed in your home?",
+      "vi": "Nhà bạn có giường không?"
+    },
+    "distractors": {
+      "en-US": [
+        "My home have one bed.",
+        "My home has one beds.",
+        "My home is one bed."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has one bed",
+        "have one bed",
+        "has one beds",
+        "is one bed"
+      ]
+    }
+  },
+  {
+    "id": "word_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There is a road ahead.",
+      "vi": "Phía trước là một con đường."
+    },
+    "note": {
+      "vi": "Hãy nói phía trước bạn đang có gì."
+    },
+    "grammar": {
+      "en-US": "There + be + N + Place."
+    },
+    "leadIn": {
+      "en-US": "What is ahead of us?",
+      "vi": "Phía trước là gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "There are a road ahead.",
+        "There is an road ahead.",
+        "There is road a ahead."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "a road ahead",
+        "an road ahead",
+        "road a ahead",
+        "a ahead road"
+      ]
+    }
+  },
+  {
+    "id": "word_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have something to ask you.",
+      "vi": "Tôi có một việc muốn hỏi bạn."
+    },
+    "note": {
+      "vi": "Hãy mở lời hỏi một người bạn bằng câu này."
+    },
+    "grammar": {
+      "en-US": "S + have + O + to + V + O."
+    },
+    "leadIn": {
+      "en-US": "Were you looking for me?",
+      "vi": "Bạn tìm mình à?"
+    },
+    "distractors": {
+      "en-US": [
+        "I has something to ask you.",
+        "I have something to asks you.",
+        "I have something ask to you."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "something to ask you",
+        "something to asks you",
+        "something ask to you",
+        "to something ask you"
+      ]
+    }
+  },
+  {
+    "id": "word_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This is the second lesson.",
+      "vi": "Đây là bài thứ hai."
+    },
+    "note": {
+      "vi": "Hãy nói số thứ tự của bài bạn sẽ học tiếp theo."
+    },
+    "grammar": {
+      "en-US": "This + be + N."
+    },
+    "leadIn": {
+      "en-US": "Which lesson is this?",
+      "vi": "Đây là bài số mấy?"
+    },
+    "distractors": {
+      "en-US": [
+        "This is the two lesson.",
+        "This are the second lesson.",
+        "This is second the lesson."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "the second lesson",
+        "the two lesson",
+        "second the lesson",
+        "the lesson second"
+      ]
+    }
+  },
+  {
+    "id": "word_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "It is Tuesday today.",
+      "vi": "Hôm nay là thứ Ba."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay và ngày mai là thứ mấy."
+    },
+    "grammar": {
+      "en-US": "It + be + N + today."
+    },
+    "leadIn": {
+      "en-US": "What day of the week is it?",
+      "vi": "Hôm nay là thứ mấy?"
+    },
+    "distractors": {
+      "en-US": [
+        "It are Tuesday today.",
+        "It has Tuesday today.",
+        "It be Tuesday today."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is Tuesday",
+        "are Tuesday",
+        "has Tuesday",
+        "be Tuesday"
+      ]
+    }
+  }
+]

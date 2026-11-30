@@ -193,14 +193,19 @@ class PhraseRepositoryTest {
         settings = settings.withSettings(withLessons.tag) { it.copy(dailyNew = LearningSettings.DAILY_CHOICES.last()) }
         val repository = repository()
         val shownCategories = mutableListOf<String>()
-        repeat(withLessons.startWith.size) {
-            shownCategories += repository.next()!!.phrase.category.id
+        // A day brings at most the largest daily amount of new sentences, so that many lessons can be reached.
+        val reachable = minOf(withLessons.startWith.size, LearningSettings.DAILY_CHOICES.last())
+        repeat(reachable) {
+            val shown = repository.next()!!
+            shownCategories += shown.phrase.category.id
+            // An unanswered sentence stays due and would take every later turn.
+            repository.rate(shown.phrase.id, shown.language.tag, true)
             PhraseRepository.forgetRecent()
             now += 3 * 60 * 60 * 1000L // past the repeat cooldown, still the same day's quota of new sentences
         }
         assertTrue(shownCategories.all { it in withLessons.startWith })
         assertEquals(withLessons.startWith.first(), shownCategories.first())
-        assertTrue(shownCategories.toSet().size >= withLessons.startWith.size - 2)
+        assertTrue(shownCategories.toSet().size >= reachable - 2)
     }
 
     @Test

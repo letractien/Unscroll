@@ -1,6 +1,6 @@
 # Bộ nhập môn tiếng Trung phồn thể
 
-Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và `[PT] 1.1 Số từ lượng từ BT.pdf`. Bộ cũ gồm nhiều câu dài và chủ đề ngoài phạm vi hai bài đã được loại khỏi manifest; ứng dụng nạp 72 mục A1 ngắn trong 8 bài, cộng 20 câu dài hơn trong 2 bài (9, 10) ghép từ cùng vốn từ.
+Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và `[PT] 1.1 Số từ lượng từ BT.pdf`. Bộ cũ gồm nhiều câu dài và chủ đề ngoài phạm vi hai bài đã được loại khỏi manifest; ứng dụng nạp 72 mục A1 ngắn trong 8 bài, cộng 20 câu dài hơn trong 2 bài (9, 10) và 26 câu phủ phần còn lại của hai PDF trong 3 bài (11-13): tổng 118 câu.
 
 ## Lộ trình
 
@@ -14,6 +14,9 @@ Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và
 8. Có và không có: `有`, `沒有`, vật nuôi và gia súc.
 9. Câu mở rộng: cụm danh từ dài với `的`, số + lượng từ + danh từ, `和`.
 10. Câu ghép ý: hai vế với `也`, `可是`, `很`, `不是…是…`.
+11. Hỏi lại và đính chính: `您好`, `是不是`, `不是…而是…`, `兩個人`.
+12. Số lớn: `零` giữa số, `一十`, cách nói gọn, `兩百`, `千`, `萬`, `億`.
+13. Từ bổ sung: `小姐`, `阿`, `知道`, `床`, `路`, `事情`, `第`, `星期`.
 
 ## Một lượt học
 
@@ -21,6 +24,8 @@ Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và
 2. **Kiểm tra:** sau khi bấm “đã nói”, bốn lựa chọn mới xuất hiện. Pinyin có thể được ẩn dần khi câu đã nhớ.
 3. **Vận dụng:** sau khi trả lời, ứng dụng đưa một yêu cầu đổi người, số, đồ vật hoặc trạng thái để người học tự tạo câu mới.
 4. **Khó dần:** khi đã nhớ được 10 câu, các lần ôn sau luân phiên điền từ, nhìn chữ chọn nghĩa, ghép câu, gõ pinyin và nghe; đáp sai được hỏi lại ngay, rồi quay lại theo lịch ôn cách quãng (xem LEARNING_CONTENT.md mục 11).
+
+Quy trình và rule bắt buộc khi thêm bài mới: [CHINESE_CONTENT_RULES.md](CHINESE_CONTENT_RULES.md).
 
 ## Quy tắc biên soạn
 
