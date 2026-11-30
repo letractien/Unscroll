@@ -33,7 +33,11 @@ import com.oryvii.unscroll.data.RewardRepository
 import com.oryvii.unscroll.data.RewardSnapshot
 import com.oryvii.unscroll.data.TimePeriod
 import com.oryvii.unscroll.data.previousDayOfWeek
+import com.oryvii.unscroll.data.learning.BonusBankStore
+import com.oryvii.unscroll.data.learning.BonusSpending
+import com.oryvii.unscroll.data.learning.BonusSettingsStore
 import com.oryvii.unscroll.ui.block.BlockActivity
+import com.oryvii.unscroll.ui.block.BlockViewModel
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.util.PermissionManager
 import com.oryvii.unscroll.util.QuotaDecision
@@ -285,16 +289,19 @@ class UsageMonitorService : Service() {
         }
     }
 
-    private fun triggerCustomBlock(
+    private suspend fun triggerCustomBlock(
         appName: String,
         redirectPackageName: String?,
         rewardBlocked: Boolean = false,
-        reason: String? = null
+        reason: String? = null,
+        blockedPackage: String? = null
     ) {
+        BlockViewModel.prepareBeforeLaunch(applicationContext)
         val intent = Intent(this, BlockActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra(LimitConfigConstants.EXTRA_REWARD_BLOCKED, rewardBlocked)
             putExtra(LimitConfigConstants.EXTRA_BLOCK_REASON, reason)
+            putExtra(LimitConfigConstants.EXTRA_PACKAGE_NAME, blockedPackage)
             putExtra(LimitConfigConstants.EXTRA_APP_NAME, appName)
             putExtra(LimitConfigConstants.EXTRA_REDIRECT_PACKAGE_NAME, redirectPackageName)
         }
@@ -310,6 +317,11 @@ class UsageMonitorService : Service() {
         private val enabledLimits = MutableStateFlow<Map<String, AppLimit>>(emptyMap())
         private val allLimits = MutableStateFlow<Map<String, AppLimit>>(emptyMap())
         private val rewardRepository = RewardRepository(applicationContext)
+        private val bonusSettings = BonusSettingsStore(applicationContext)
+        private val bonusBank = BonusBankStore(applicationContext)
+
+        // The moment bonus time was last taken out of the bank while a limited app ran past its limit; null when none is being spent.
+        private var lastBonusSpendElapsed: Long? = null
         private val foregroundTracker = ForegroundActivityTracker()
 
         // Foreground scanning. Events are read incrementally; a rebuild re-reads a longer window.
@@ -597,6 +609,9 @@ class UsageMonitorService : Service() {
             if (memo != null && !clockChanged && memo.app == currentApp && memo.limit == limit &&
                 memo.period == currentPeriod && memo.dayKey == cycleKey
             ) {
+                // A used-up quota stays used up, but bonus time in the shared bank pays for the time that is spent now.
+                if (bonusBankMs() > 0L) return spendBonus(currentApp, limit, reward, memo.decision)
+                lastBonusSpendElapsed = null
                 return block(currentApp, limit, reward, memo.decision)
             }
             syncUsageIfNeeded(currentApp, limit, currentPeriod, isHourly, nowCal, elapsed, clockChanged)
@@ -608,11 +623,14 @@ class UsageMonitorService : Service() {
 
             val decision = evaluateQuota(limit, currentPeriod, dayOfWeek, secondOfDay)
             if (decision.blockReason != null) {
-                exhausted = if (decision.blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
+                val usedUp = decision.blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
                     decision.blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED
-                ) ExhaustedQuota(currentApp, limit, currentPeriod, cycleKey, decision) else null
+                exhausted = if (usedUp) ExhaustedQuota(currentApp, limit, currentPeriod, cycleKey, decision) else null
+                if (usedUp && bonusBankMs() > 0L) return spendBonus(currentApp, limit, reward, decision)
+                lastBonusSpendElapsed = null
                 return block(currentApp, limit, reward, decision)
             }
+            lastBonusSpendElapsed = null
             exhausted = null
             val quotaDelay = MonitorTiming.quotaDelayMs(decision.minRemainingSeconds)
             nextQuotaCheckElapsed = elapsed + quotaDelay
@@ -674,6 +692,26 @@ class UsageMonitorService : Service() {
             )
         }
 
+        /** Bonus time in the shared bank; 0 while "Bonus time from learning" is switched off. */
+        private fun bonusBankMs(): Long = if (bonusSettings.read().enabled) bonusBank.balanceMs() else 0L
+
+        /**
+         * The limit of [currentApp] is used up but the bank has bonus time: let the app run and take the time that passes
+         * out of the bank, so the same minutes are not spent twice by two apps. When the bank runs out the app is blocked.
+         */
+        private suspend fun spendBonus(currentApp: String, limit: AppLimit, reward: RewardSnapshot, decision: QuotaDecision): Long {
+            val now = SystemClock.elapsedRealtime()
+            // A long gap means the screen was off or another app was in front: that time was not spent here.
+            val spent = BonusSpending.spentMs(lastBonusSpendElapsed, now)
+            lastBonusSpendElapsed = now
+            val left = bonusBank.spend(spent)
+            if (left <= 0L) {
+                lastBonusSpendElapsed = null
+                return block(currentApp, limit, reward, decision)
+            }
+            return minOf(LIMITED_APP_POLL_MS, left)
+        }
+
         private suspend fun block(currentApp: String, limit: AppLimit, reward: RewardSnapshot, decision: QuotaDecision): Long {
             // Discard a decision computed before a limit was disabled or edited.
             if (appLimitDao.getLimit(currentApp) != limit || rewardRepository.snapshot().config != reward.config) {
@@ -689,7 +727,7 @@ class UsageMonitorService : Service() {
             )
             val redirectPackageName = limit.redirectPackageName
                 .takeUnless { decision.blockReason == LimitConfigConstants.REASON_RESTRICTED_SESSION }
-            triggerCustomBlock(limit.appName, redirectPackageName, reason = decision.blockReason)
+            triggerCustomBlock(limit.appName, redirectPackageName, reason = decision.blockReason, blockedPackage = currentApp)
             // Blocked state: check fast to prevent bypass. Normally the block screen is in front after a
             // tick or two and this is not reached again. If the same app is still in front after several
             // attempts, the system refuses to show our screen (for example a vendor "pop-ups in background"
