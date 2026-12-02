@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "en-US": "This gentleman is a doctor.",
-      "vi": "Vị tiên sinh này là bác sĩ."
+      "vi": "Người đàn ông này là bác sĩ."
     },
     "note": {
       "vi": "Hãy thay bác sĩ bằng một nghề khác."
@@ -39,7 +39,7 @@
     "frequency": 5,
     "text": {
       "en-US": "That lady is a teacher.",
-      "vi": "Vị phu nhân kia là giáo viên."
+      "vi": "Người phụ nữ kia là giáo viên."
     },
     "note": {
       "vi": "Hãy đổi 那 thành 這 và nói lại."
@@ -277,7 +277,7 @@
     "frequency": 4,
     "text": {
       "en-US": "This piece of clothing belongs to my older brother.",
-      "vi": "Chiếc áo này là của anh trai."
+      "vi": "Món quần áo này là của anh trai."
     },
     "note": {
       "vi": "Hãy nói về một chiếc áo thật của bạn."
@@ -310,32 +310,32 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Hanoi has seven rivers.",
-      "vi": "Hà Nội có bảy con sông."
+      "en-US": "I saw seven rivers in Hanoi.",
+      "vi": "Ở Hà Nội, tôi thấy bảy con sông."
     },
     "note": {
       "vi": "Hãy thay địa điểm và số lượng để tạo một câu mới."
     },
     "grammar": {
-      "en-US": "S + be + N."
+      "en-US": "S + saw + Num + N + in + Place."
     },
     "leadIn": {
-      "en-US": "How many rivers does Hanoi have?",
-      "vi": "Hà Nội có mấy con sông?"
+      "en-US": "How many rivers did you see in Hanoi?",
+      "vi": "Bạn thấy mấy con sông ở Hà Nội?"
     },
     "distractors": {
       "en-US": [
-        "Hanoi have seven rivers.",
-        "Hanoi has seven river.",
-        "Hanoi is seven rivers."
+        "I seen seven rivers in Hanoi.",
+        "I saw seven river in Hanoi.",
+        "I saw seven rivers at Hanoi."
       ]
     },
     "cloze": {
       "en-US": [
-        "has seven rivers",
-        "have seven rivers",
-        "has seven river",
-        "is seven rivers"
+        "saw seven rivers",
+        "seen seven rivers",
+        "saw seven river",
+        "saw rivers seven"
       ]
     }
   }

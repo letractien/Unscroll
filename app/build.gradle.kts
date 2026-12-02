@@ -100,6 +100,7 @@ dependencies {
 // an up-to-date or cached result.
 tasks.withType<Test>().configureEach {
     inputs.dir("src/main/assets/learning").withPropertyName("learningContent").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.file("tools/lessons")).withPropertyName("lessonSpecifications").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("learning-schema").withPropertyName("learningSchemas").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("schemas").withPropertyName("roomSchemas").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.files(fileTree("src") { include("**/*.kt", "main/res/values*/*.xml") })

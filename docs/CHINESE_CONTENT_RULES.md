@@ -44,8 +44,9 @@ Trong `bai_NN.json`:
 
 ### Ngôn ngữ Đài Loan
 * Phồn thể theo cách dùng Đài Loan, kể cả khi PDF viết khác: `辭典` (không `詞典`), `沒關係`, `號`, `豬`, `河內`.
-* Tra [重編國語辭典](https://dict.revised.moe.edu.tw/) khi nghi ngờ. Ghi rõ phần nào chưa tra.
-* Pinyin có dấu thanh, mỗi chữ một âm tiết. 一 và 不 ghi theo biến điệu, có ngoại lệ khi đọc từng chữ số và thứ trong tuần. Liên từ 和 hiển thị hàn và chấp nhận cả hé.
+* Ưu tiên nghĩa và cách đọc của từ hiện đại theo [國語辭典簡編本](https://dict.concised.moe.edu.tw/). Dùng [重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) để kiểm tra nghĩa hoặc âm đọc bổ sung. Với tên riêng và cụm không có mục tra riêng, đối chiếu từng thành phần và nghĩa của cả cụm. Bản dữ liệu đối chiếu của cả hai từ điển là 2026-09-29.
+* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu và đầu tên riêng. 一 và 不 ghi theo biến điệu, với ngoại lệ khi đọc từng chữ số và thứ trong tuần. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`.
+* Tra bộ thủ theo [CNS11643](https://data.gov.tw/dataset/5961). Tra âm Hán Việt theo [Hán Việt tự điển của Thiều Chửu](https://github.com/catusf/tudien) và [Từ điển Hán Nôm](https://hvdic.thivien.net/), chọn âm phù hợp với nghĩa đang dạy. Ví dụ, 好 trong 好喝 đọc Hán Việt là *hảo* và trong 愛好 là *hiếu*.
 * Đã chọn giữ theo PDF: `姐姐`, `護士`.
 
 ### Câu hỏi trên màn hình khóa

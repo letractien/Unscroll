@@ -165,7 +165,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
-        "Wáng lǎo shī yǒu shí ge xué shēng.",
+        "Wáng lǎo shī yǒu shí gè xué shēng.",
         "Mā ma yǒu qī jiàn yī fú."
       ]
     },
@@ -208,7 +208,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng lǎo shī yǒu shí ge xué shēng.",
+        "Wáng lǎo shī yǒu shí gè xué shēng.",
         "Wǒ yǒu yì běn shū.",
         "Tā yǒu liǎng běn cí diǎn."
       ]
@@ -269,13 +269,13 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "媽媽有七件衣服。",
-      "vi": "Mẹ có bảy chiếc áo."
+      "vi": "Mẹ có bảy món quần áo."
     },
     "reading": {
       "zh-Hant-TW": "Mā ma yǒu qī jiàn yī fú."
     },
     "note": {
-      "vi": "Hãy nói bạn có mấy chiếc áo, dùng số thật hoặc số bạn đoán."
+      "vi": "Hãy nói bạn có bao nhiêu món quần áo."
     },
     "grammar": {
       "zh-Hant-TW": "S + 有 + N。"
@@ -385,7 +385,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wáng lǎo shī yǒu sì zhāng zhǐ.",
-        "Wáng lǎo shī yǒu shí ge xué shēng.",
+        "Wáng lǎo shī yǒu shí gè xué shēng.",
         "Mā ma yǒu qī jiàn yī fú."
       ]
     },
@@ -404,7 +404,12 @@
       "vi": "Thầy/cô Vương có mười học sinh."
     },
     "reading": {
-      "zh-Hant-TW": "Wáng lǎo shī yǒu shí ge xué shēng."
+      "zh-Hant-TW": "Wáng lǎo shī yǒu shí gè xué shēng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wáng lǎo shī yǒu shí ge xué shēng."
+      ]
     },
     "note": {
       "vi": "Hãy đổi mười thành số học sinh trong một nhóm bạn biết."
@@ -417,7 +422,7 @@
       "vi": "Thầy/cô Vương có mấy học sinh?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wáng lǎo shī yǒu jǐ ge xué shēng?"
+      "zh-Hant-TW": "Wáng lǎo shī yǒu jǐ gè xué shēng?"
     },
     "distractors": {
       "zh-Hant-TW": [

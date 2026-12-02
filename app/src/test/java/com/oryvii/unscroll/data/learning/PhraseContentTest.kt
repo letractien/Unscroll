@@ -260,7 +260,7 @@ class PhraseContentTest {
 
     private fun pinyinProblems(sentence: String, reading: String): List<String> {
         val tokens = pinyinTokens(reading)
-        val hanChars = sentence.filter(::isHan)
+        val hanChars = rules.withoutErhuaSuffix(sentence).filter(::isHan)
         val han = hanChars.length
         return buildList {
             if (tokens.size != han) add("${tokens.size} syllables for $han characters")
@@ -271,7 +271,7 @@ class PhraseContentTest {
                 if (token.tone == NEUTRAL && tokens.size == han && !mayBeNeutral(hanChars, index)) {
                     add("'${token.text}' (${hanChars[index]}) is missing a tone mark")
                 }
-                if (token.text.first().isUpperCase() != expectCapital) add("'${token.text}' has wrong capitalization")
+                if (expectCapital && !token.text.first().isUpperCase()) add("'${token.text}' must start with a capital")
                 expectCapital = token.endsSentence
             }
         }
@@ -279,15 +279,16 @@ class PhraseContentTest {
 
     private fun sandhiProblems(sentence: String, reading: String): List<String> {
         val tokens = pinyinTokens(reading)
-        if (tokens.size != sentence.count(::isHan)) return emptyList() // reported by pinyinProblems
+        val aligned = rules.withoutErhuaSuffix(sentence)
+        if (tokens.size != aligned.count(::isHan)) return emptyList() // reported by pinyinProblems
         return buildList {
             var han = -1
-            sentence.forEachIndexed { i, ch ->
+            aligned.forEachIndexed { i, ch ->
                 if (!isHan(ch)) return@forEachIndexed
                 han++
-                val next = sentence.getOrNull(i + 1)?.takeIf(::isHan)
+                val next = aligned.getOrNull(i + 1)?.takeIf(::isHan)
                 val nextTone = next?.let { tokens[han + 1].tone }
-                val prev = sentence.getOrNull(i - 1)
+                val prev = aligned.getOrNull(i - 1)
                 val written = tokens[han].text.lowercase()
                 when (ch) {
                     rules.negation.character -> {

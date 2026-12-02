@@ -174,14 +174,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "He knows more than ten Chinese friends.",
-      "vi": "Anh ấy quen hơn mười người bạn Trung Quốc."
+      "en-US": "He knows a dozen or so Chinese friends.",
+      "vi": "Anh ấy quen mười mấy người bạn Trung Quốc."
     },
     "note": {
-      "vi": "Hãy dùng 十幾 để nói một số lượng hơn mười."
+      "vi": "Hãy dùng 十幾 để nói một số lượng từ mười một đến mười chín."
     },
     "grammar": {
-      "en-US": "S + V + more + than + ten + N."
+      "en-US": "S + V + a + dozen + or + so + N."
     },
     "leadIn": {
       "en-US": "Does he have Chinese friends?",
@@ -189,17 +189,17 @@
     },
     "distractors": {
       "en-US": [
-        "He knows more than ten Chinese friend.",
-        "He know more than ten Chinese friends.",
-        "He knows more ten than Chinese friends."
+        "He knows a dozen or so Chinese friend.",
+        "He know a dozen or so Chinese friends.",
+        "He knows a dozen so or Chinese friends."
       ]
     },
     "cloze": {
       "en-US": [
-        "more than ten Chinese friends",
-        "more than ten Chinese friend",
-        "more ten than Chinese friends",
-        "more than Chinese ten friends"
+        "a dozen or so Chinese friends",
+        "a dozen or so Chinese friend",
+        "a dozen so or Chinese friends",
+        "a dozen or so Chinese ten friends"
       ]
     }
   },

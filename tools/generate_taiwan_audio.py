@@ -44,11 +44,14 @@ def phonemes(reading, symbols):
     ids, tones = [0], [0]
     for syllable in reading.split():
         bare = syllable.rstrip(PUNCTUATION)
-        bopo = converter.to_bopomofo(bare)
+        erhua = bare != "er" and bare.endswith("r") and len(bare) > 2
+        bopo = converter.to_bopomofo(bare[:-1] if erhua else bare)
         tone = TONE.get(bopo[-1], 1)
         phones = bopo[:-1] if bopo[-1] in TONE else bopo
         if phones in tuple("ㄓㄔㄕㄖㄗㄘㄙ"):
             phones += "ㄭ"
+        if erhua:
+            phones += "ㄦ"
         for phone in phones:
             ids.extend((symbols[phone], 0))
             tones.extend((tone, 0))

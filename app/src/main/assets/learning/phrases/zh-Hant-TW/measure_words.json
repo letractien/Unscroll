@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "這位先生是醫生。",
-      "vi": "Vị tiên sinh này là bác sĩ."
+      "vi": "Người đàn ông này là bác sĩ."
     },
     "reading": {
       "zh-Hant-TW": "Zhè wèi xiān shēng shì yī shēng."
@@ -32,7 +32,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè ge xué shēng shì xiǎo ān.",
+        "Zhè gè xué shēng shì Xiǎo ān.",
         "Nà wèi tài tai shì lǎo shī.",
         "Zhè bǎ dāo shì mā ma de."
       ]
@@ -49,7 +49,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "那位太太是老師。",
-      "vi": "Vị phu nhân kia là giáo viên."
+      "vi": "Người phụ nữ kia là giáo viên."
     },
     "reading": {
       "zh-Hant-TW": "Nà wèi tài tai shì lǎo shī."
@@ -78,7 +78,7 @@
       "zh-Hant-TW": [
         "Nà zhāng zhǐ shì lǎo shī de.",
         "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè ge xué shēng shì xiǎo ān."
+        "Zhè gè xué shēng shì Xiǎo ān."
       ]
     },
     "cloze": {
@@ -96,7 +96,12 @@
       "vi": "Học sinh này là Tiểu An."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè ge xué shēng shì xiǎo ān."
+      "zh-Hant-TW": "Zhè gè xué shēng shì Xiǎo ān."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè ge xué shēng shì Xiǎo ān."
+      ]
     },
     "note": {
       "vi": "Hãy dùng tên một người thật thay cho Tiểu An."
@@ -109,7 +114,7 @@
       "vi": "Học sinh này là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè ge xué shēng shì shéi?"
+      "zh-Hant-TW": "Zhè gè xué shēng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -166,7 +171,7 @@
       "zh-Hant-TW": [
         "Zhè bǎ dāo shì mā ma de.",
         "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè ge xué shēng shì xiǎo ān."
+        "Zhè gè xué shēng shì Xiǎo ān."
       ]
     },
     "cloze": {
@@ -209,7 +214,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà wèi tài tai shì lǎo shī.",
-        "Nà zhāng zhuō zi shì xiǎo míng de.",
+        "Nà zhāng zhuō zi shì Xiǎo míng de.",
         "Zhè bǎ dāo shì mā ma de."
       ]
     },
@@ -254,7 +259,7 @@
       "zh-Hant-TW": [
         "Zhè bǎ yǐ zi shì mèi mei de.",
         "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè ge xué shēng shì xiǎo ān."
+        "Zhè gè xué shēng shì Xiǎo ān."
       ]
     },
     "cloze": {
@@ -272,7 +277,7 @@
       "vi": "Cái bàn kia là của Tiểu Minh."
     },
     "reading": {
-      "zh-Hant-TW": "Nà zhāng zhuō zi shì xiǎo míng de."
+      "zh-Hant-TW": "Nà zhāng zhuō zi shì Xiǎo míng de."
     },
     "note": {
       "vi": "Hãy đổi bàn thành giấy và nói lại với 張."
@@ -341,7 +346,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè bǎ dāo shì mā ma de.",
-        "Nà zhāng zhuō zi shì xiǎo míng de.",
+        "Nà zhāng zhuō zi shì Xiǎo míng de.",
         "Zhè jiàn yī fú shì gē ge de."
       ]
     },
@@ -357,7 +362,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "這件衣服是哥哥的。",
-      "vi": "Chiếc áo này là của anh trai."
+      "vi": "Món quần áo này là của anh trai."
     },
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú shì gē ge de."
@@ -386,7 +391,7 @@
       "zh-Hant-TW": [
         "Zhè bǎ yǐ zi shì mèi mei de.",
         "Zhè bǎ dāo shì mā ma de.",
-        "Nà zhāng zhuō zi shì xiǎo míng de."
+        "Nà zhāng zhuō zi shì Xiǎo míng de."
       ]
     },
     "cloze": {
@@ -400,37 +405,37 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "河內有七條河。",
-      "vi": "Hà Nội có bảy con sông."
+      "zh-Hant-TW": "在河內，我看到七條河。",
+      "vi": "Ở Hà Nội, tôi thấy bảy con sông."
     },
     "reading": {
-      "zh-Hant-TW": "Hé nèi yǒu qī tiáo hé."
+      "zh-Hant-TW": "Zài Hé nèi, wǒ kàn dào qī tiáo hé."
     },
     "note": {
       "vi": "Hãy thay địa điểm và số lượng để tạo một câu mới."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "在 + Place， + S + 看到 + Num + 條 + 河。"
     },
     "leadIn": {
-      "zh-Hant-TW": "河內有幾條河？",
-      "vi": "Hà Nội có mấy con sông?"
+      "zh-Hant-TW": "你在河內看到幾條河？",
+      "vi": "Bạn thấy mấy con sông ở Hà Nội?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Hé nèi yǒu jǐ tiáo hé?"
+      "zh-Hant-TW": "Nǐ zài Hé nèi kàn dào jǐ tiáo hé?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這本書是我的。",
-        "這位先生是醫生。",
-        "那位太太是老師。"
+        "那張桌子是小明的。",
+        "這把椅子是妹妹的。",
+        "這件衣服是哥哥的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè běn shū shì wǒ de.",
-        "Zhè wèi xiān shēng shì yī shēng.",
-        "Nà wèi tài tai shì lǎo shī."
+        "Nà zhāng zhuō zi shì Xiǎo míng de.",
+        "Zhè bǎ yǐ zi shì mèi mei de.",
+        "Zhè jiàn yī fú shì gē ge de."
       ]
     },
     "cloze": {

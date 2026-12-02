@@ -26,15 +26,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "我們學習中文。",
-        "他沒去學校。",
-        "我愛越南。"
+        "我很愛越南。",
+        "他沒去學校。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ men xué xí zhōng wén.",
-        "Tā méi qù xué xiào.",
-        "Wǒ ài yuè nán."
+        "Wǒ hěn ài Yuè nán.",
+        "Tā méi qù xué xiào."
       ]
     },
     "cloze": {
@@ -71,14 +71,14 @@
       "zh-Hant-TW": [
         "老師教中文。",
         "昨天我沒睡覺。",
-        "爸爸不喜歡狗。"
+        "我很愛越南。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Lǎo shī jiāo zhōng wén.",
         "Zuó tiān wǒ méi shuì jiào.",
-        "Bà ba bù xǐ huān gǒu."
+        "Wǒ hěn ài Yuè nán."
       ]
     },
     "cloze": {
@@ -92,24 +92,24 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "我愛越南。",
-      "vi": "Tôi yêu Việt Nam."
+      "zh-Hant-TW": "我很愛越南。",
+      "vi": "Tôi rất yêu Việt Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ ài yuè nán."
+      "zh-Hant-TW": "Wǒ hěn ài Yuè nán."
     },
     "note": {
       "vi": "Hãy thay Việt Nam bằng nơi bạn yêu thích."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 愛 + O。"
+      "zh-Hant-TW": "S + 很 + 愛 + O。"
     },
     "leadIn": {
       "zh-Hant-TW": "你喜歡越南嗎？",
       "vi": "Bạn có thích Việt Nam không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ xǐ huān yuè nán ma?"
+      "zh-Hant-TW": "Nǐ xǐ huān Yuè nán ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -247,14 +247,14 @@
       "zh-Hant-TW": [
         "老師教中文。",
         "我們學習中文。",
-        "昨天我沒睡覺。"
+        "我很愛越南。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Lǎo shī jiāo zhōng wén.",
         "Wǒ men xué xí zhōng wén.",
-        "Zuó tiān wǒ méi shuì jiào."
+        "Wǒ hěn ài Yuè nán."
       ]
     },
     "cloze": {
@@ -290,15 +290,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "我們學習中文。",
-        "爸爸不喜歡狗。",
-        "小蘭今天不上課。"
+        "我很愛越南。",
+        "爸爸不喜歡狗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ men xué xí zhōng wén.",
-        "Bà ba bù xǐ huān gǒu.",
-        "Xiǎo lán jīn tiān bú shàng kè."
+        "Wǒ hěn ài Yuè nán.",
+        "Bà ba bù xǐ huān gǒu."
       ]
     },
     "cloze": {
@@ -316,7 +316,7 @@
       "vi": "Tiểu Minh xem tivi, Tiểu Vương học bài."
     },
     "reading": {
-      "zh-Hant-TW": "Xiǎo míng kàn diàn shì, xiǎo wáng dú shū."
+      "zh-Hant-TW": "Xiǎo míng kàn diàn shì, Xiǎo wáng dú shū."
     },
     "note": {
       "vi": "Hãy nói hai người đang làm hai việc khác nhau."
@@ -329,7 +329,7 @@
       "vi": "Tiểu Minh và Tiểu Vương làm gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo míng hàn xiǎo wáng zuò shén me?"
+      "zh-Hant-TW": "Xiǎo míng hàn Xiǎo wáng zuò shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -384,7 +384,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo míng kàn diàn shì, xiǎo wáng dú shū.",
+        "Xiǎo míng kàn diàn shì, Xiǎo wáng dú shū.",
         "Tā méi qù xué xiào.",
         "Wǒ men xué xí zhōng wén."
       ]

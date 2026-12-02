@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "en-US": "Excuse me, what is your surname?",
-      "vi": "Xin hỏi, quý danh của ông là gì?"
+      "vi": "Xin hỏi, ông họ gì ạ?"
     },
     "note": {
       "vi": "Hãy hỏi họ của một người lớn tuổi một cách lịch sự."
@@ -49,7 +49,7 @@
     },
     "leadIn": {
       "en-US": "Excuse me, what is your surname?",
-      "vi": "Xin hỏi, quý danh của ông là gì?"
+      "vi": "Xin hỏi, ông họ gì ạ?"
     },
     "distractors": {
       "en-US": [

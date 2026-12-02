@@ -133,7 +133,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "給",
-      "vi": "cho"
+      "vi": "cho, đưa"
     },
     "reading": {
       "zh-Hant-TW": "gěi"
@@ -474,7 +474,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "shuǐ",
-        "chén",
+        "Chén",
         "qù"
       ]
     }
@@ -506,7 +506,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "gēn",
-        "chén",
+        "Chén",
         "zuò"
       ]
     }
@@ -520,7 +520,7 @@
       "vi": "Trần (họ)"
     },
     "reading": {
-      "zh-Hant-TW": "chén"
+      "zh-Hant-TW": "Chén"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -633,7 +633,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "chén",
+        "Chén",
         "shuǐ",
         "tīng"
       ]
@@ -923,7 +923,7 @@
       "zh-Hant-TW": [
         "xiǎo shēng",
         "shǒu jī",
-        "nǎi nǎi"
+        "nǎi nai"
       ]
     }
   },
@@ -954,7 +954,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "liáo tiān",
-        "nǎi nǎi",
+        "nǎi nai",
         "tóng yì"
       ]
     }
@@ -968,7 +968,7 @@
       "vi": "bà nội"
     },
     "reading": {
-      "zh-Hant-TW": "nǎi nǎi"
+      "zh-Hant-TW": "nǎi nai"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -1017,7 +1017,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "nǎi nǎi",
+        "nǎi nai",
         "lǚ xíng",
         "xiǎo shēng"
       ]
@@ -1051,7 +1051,7 @@
       "zh-Hant-TW": [
         "tóng yì",
         "dú shū",
-        "nǎi nǎi"
+        "nǎi nai"
       ]
     }
   },
@@ -1082,7 +1082,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "lǚ xíng",
-        "běi jīng",
+        "Běi jīng",
         "tóng yì"
       ]
     }
@@ -1096,7 +1096,7 @@
       "vi": "Bắc Kinh"
     },
     "reading": {
-      "zh-Hant-TW": "běi jīng"
+      "zh-Hant-TW": "Běi jīng"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -1157,7 +1157,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "上課",
-      "vi": "đi học"
+      "vi": "đi học, vào tiết học"
     },
     "reading": {
       "zh-Hant-TW": "shàng kè"
@@ -1177,7 +1177,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "běi jīng",
+        "Běi jīng",
         "huí jiā",
         "dú shū"
       ]
@@ -1242,7 +1242,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "shàng kè",
-        "běi jīng",
+        "Běi jīng",
         "diàn yǐng"
       ]
     }
@@ -1317,7 +1317,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "部",
-      "vi": "bộ (lượng từ phim)"
+      "vi": "bộ, chiếc (lượng từ cho phim, máy móc)"
     },
     "reading": {
       "zh-Hant-TW": "bù"
@@ -2138,7 +2138,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "huò zhě",
-        "ài hǎo",
+        "ài hào",
         "zhōu mò"
       ]
     }
@@ -2149,10 +2149,10 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "愛好",
-      "vi": "sở thích"
+      "vi": "ưa thích, ham thích"
     },
     "reading": {
-      "zh-Hant-TW": "ài hǎo"
+      "zh-Hant-TW": "ài hào"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2233,7 +2233,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "ài hǎo",
+        "ài hào",
         "suī rán",
         "lǎo bǎn"
       ]
@@ -2363,7 +2363,7 @@
       "zh-Hant-TW": [
         "lǎo bǎn",
         "yǒu shì",
-        "yǒu kōng"
+        "yǒu kòng"
       ]
     }
   },
@@ -2394,7 +2394,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "gōng rén",
-        "yǒu kōng",
+        "yǒu kòng",
         "lǎo bǎn"
       ]
     }
@@ -2408,7 +2408,7 @@
       "vi": "rảnh"
     },
     "reading": {
-      "zh-Hant-TW": "yǒu kōng"
+      "zh-Hant-TW": "yǒu kòng"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2457,7 +2457,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "yǒu kōng",
+        "yǒu kòng",
         "yǒu shì",
         "shàng bān"
       ]
@@ -2469,7 +2469,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "借",
-      "vi": "mượn"
+      "vi": "mượn, cho mượn"
     },
     "reading": {
       "zh-Hant-TW": "jiè"
@@ -2693,7 +2693,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "騎車",
-      "vi": "đi xe"
+      "vi": "đi xe đạp hoặc xe máy"
     },
     "reading": {
       "zh-Hant-TW": "qí chē"
@@ -3109,7 +3109,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "貴姓",
-      "vi": "quý danh"
+      "vi": "họ gì (cách hỏi lịch sự)"
     },
     "reading": {
       "zh-Hant-TW": "guì xìng"
@@ -3353,7 +3353,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "rì běn",
+        "Rì běn",
         "chēng hū",
         "bà ba"
       ]
@@ -3432,7 +3432,7 @@
       "vi": "Nhật Bản"
     },
     "reading": {
-      "zh-Hant-TW": "rì běn"
+      "zh-Hant-TW": "Rì běn"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -3545,7 +3545,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "rì běn",
+        "Rì běn",
         "rì wén",
         "kě yǐ"
       ]

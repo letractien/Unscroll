@@ -242,8 +242,8 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "One year has three hundred sixty-five days.",
-      "vi": "Một năm có 365 ngày."
+      "en-US": "A common year has three hundred sixty-five days.",
+      "vi": "Một năm không nhuận có 365 ngày."
     },
     "note": {
       "vi": "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại."
@@ -252,14 +252,14 @@
       "en-US": "S + be + Time."
     },
     "leadIn": {
-      "en-US": "How many days are there in a year?",
-      "vi": "Một năm có bao nhiêu ngày?"
+      "en-US": "How many days are there in a common year?",
+      "vi": "Một năm không nhuận có bao nhiêu ngày?"
     },
     "distractors": {
       "en-US": [
-        "One year have three hundred sixty-five days.",
-        "One year has three hundred sixty-five day.",
-        "One year is have three hundred sixty-five days."
+        "A common year have three hundred sixty-five days.",
+        "A common year has three hundred sixty-five day.",
+        "A common year is have three hundred sixty-five days."
       ]
     },
     "cloze": {

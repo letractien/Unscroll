@@ -38,7 +38,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "Mrs. Wang is not a teacher, she is a doctor.",
+      "en-US": "Mrs. Wang is not a teacher, but she is a doctor.",
       "vi": "Bà Vương không phải giáo viên mà là bác sĩ."
     },
     "note": {
@@ -53,9 +53,9 @@
     },
     "distractors": {
       "en-US": [
-        "Mrs. Wang not is a teacher, she is a doctor.",
-        "Mrs. Wang is not a teacher, she has a doctor.",
-        "Mrs. Wang is not a teacher, she doctor is."
+        "Mrs. Wang not is a teacher, but she is a doctor.",
+        "Mrs. Wang is not a teacher, but she has a doctor.",
+        "Mrs. Wang is not a teacher, but she doctor is."
       ]
     },
     "cloze": {

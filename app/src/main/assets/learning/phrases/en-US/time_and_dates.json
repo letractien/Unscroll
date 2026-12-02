@@ -208,18 +208,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "It's already ten to nine.",
-      "vi": "Bây giờ đã chín giờ kém mười rồi."
+      "en-US": "It's ten to nine now.",
+      "vi": "Bây giờ còn mười phút nữa là chín giờ."
     },
     "note": {
       "vi": "Hãy dùng 差十分 để nói một giờ còn thiếu mười phút."
     },
     "grammar": {
-      "en-US": "It + be + already + Num + to + Num."
+      "en-US": "It + be + Num + to + Num + now."
     },
     "leadIn": {
       "en-US": "Is it half past eight already?",
-      "vi": "Bây giờ tám giờ rưỡi rồi à?"
+      "vi": "Bây giờ đã tám giờ rưỡi rồi à?"
     }
   },
   {

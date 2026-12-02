@@ -52,7 +52,12 @@
       "vi": "Trường chúng tôi có hai nghìn học sinh."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng."
+      "zh-Hant-TW": "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng."
+      ]
     },
     "note": {
       "vi": "Hãy đoán số học sinh của một trường bạn biết rồi nói lại."
@@ -76,7 +81,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng.",
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng.",
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
@@ -140,7 +145,12 @@
       "vi": "Trường chúng tôi có một nghìn hai trăm học sinh."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng."
+      "zh-Hant-TW": "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng."
+      ]
     },
     "note": {
       "vi": "Hãy đọc 1200 và 2200 theo cách này."
@@ -164,7 +174,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng.",
+        "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
         "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
       ]
@@ -210,7 +220,7 @@
       "zh-Hant-TW": [
         "Wǒ jiā yǒu sān bǎi líng qī běn shū.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng."
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng."
       ]
     },
     "cloze": {
@@ -241,7 +251,7 @@
       "vi": "Đài Loan có hai mươi ba triệu dân, còn Việt Nam thì sao?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tái wān yǒu liǎng qiān sān bǎi wàn rén, yuè nán ne?"
+      "zh-Hant-TW": "Tái wān yǒu liǎng qiān sān bǎi wàn rén, Yuè nán ne?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -254,7 +264,7 @@
       "zh-Hant-TW": [
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
-        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng."
+        "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng."
       ]
     },
     "cloze": {
@@ -296,7 +306,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng.",
+        "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
         "Yuè nán yǒu yí yì rén."
       ]
@@ -341,7 +351,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
-        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng.",
+        "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
         "Yuè nán yǒu yí yì rén."
       ]
     },
@@ -417,7 +427,7 @@
       "vi": "Một trăm nghìn có năm số 0. Vậy mười triệu có phải một trăm triệu không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Shí wàn yǒu wǔ ge líng. Nà yì qiān wàn shì yí yì ma?"
+      "zh-Hant-TW": "Shí wàn yǒu wǔ gè líng. Nà yì qiān wàn shì yí yì ma?"
     },
     "distractors": {
       "zh-Hant-TW": [

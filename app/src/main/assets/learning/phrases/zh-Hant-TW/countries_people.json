@@ -8,7 +8,7 @@
       "vi": "Tôi là người Việt Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ shì yuè nán rén."
+      "zh-Hant-TW": "Wǒ shì Yuè nán rén."
     },
     "note": {
       "vi": "Hãy trả lời bằng quốc tịch thật của bạn."
@@ -32,9 +32,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì zhōng guó rén.",
-        "Tā shì tái wān rén.",
-        "Dà wèi shì měi guó rén."
+        "Tā shì Zhōng guó rén.",
+        "Tā shì Tái wān rén.",
+        "Dà wèi shì Měi guó rén."
       ]
     },
     "cloze": {
@@ -52,7 +52,7 @@
       "vi": "Anh ấy là người Trung Quốc."
     },
     "reading": {
-      "zh-Hant-TW": "Tā shì zhōng guó rén."
+      "zh-Hant-TW": "Tā shì Zhōng guó rén."
     },
     "note": {
       "vi": "Hãy đổi người và quốc gia để tạo một câu mới."
@@ -76,9 +76,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā men dōu shì zhōng guó rén.",
-        "Wǒ shì yuè nán rén.",
-        "Tā shì tái wān rén."
+        "Tā men dōu shì Zhōng guó rén.",
+        "Wǒ shì Yuè nán rén.",
+        "Tā shì Tái wān rén."
       ]
     },
     "cloze": {
@@ -96,7 +96,7 @@
       "vi": "Cô ấy là người Đài Loan."
     },
     "reading": {
-      "zh-Hant-TW": "Tā shì tái wān rén."
+      "zh-Hant-TW": "Tā shì Tái wān rén."
     },
     "note": {
       "vi": "Hãy hỏi lại câu này dưới dạng câu hỏi có 嗎."
@@ -120,9 +120,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ shì yuè nán rén.",
-        "Tā shì zhōng guó rén.",
-        "Dà wèi shì měi guó rén."
+        "Wǒ shì Yuè nán rén.",
+        "Tā shì Zhōng guó rén.",
+        "Dà wèi shì Měi guó rén."
       ]
     },
     "cloze": {
@@ -140,7 +140,7 @@
       "vi": "David là người Mỹ."
     },
     "reading": {
-      "zh-Hant-TW": "Dà wèi shì měi guó rén."
+      "zh-Hant-TW": "Dà wèi shì Měi guó rén."
     },
     "note": {
       "vi": "Hãy đổi David thành một tên khác trong bài."
@@ -164,9 +164,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Mǎ lì shì yīng guó rén.",
-        "Tā shì zhōng guó rén.",
-        "Tā men dōu shì zhōng guó rén."
+        "Mǎ lì shì Yīng guó rén.",
+        "Tā shì Zhōng guó rén.",
+        "Tā men dōu shì Zhōng guó rén."
       ]
     },
     "cloze": {
@@ -184,7 +184,7 @@
       "vi": "Mary là người Anh."
     },
     "reading": {
-      "zh-Hant-TW": "Mǎ lì shì yīng guó rén."
+      "zh-Hant-TW": "Mǎ lì shì Yīng guó rén."
     },
     "note": {
       "vi": "Hãy phủ định trước, rồi nói lại câu đúng."
@@ -208,9 +208,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi shì měi guó rén.",
-        "Tā shì zhōng guó rén.",
-        "Tā men dōu shì zhōng guó rén."
+        "Dà wèi shì Měi guó rén.",
+        "Tā shì Zhōng guó rén.",
+        "Tā men dōu shì Zhōng guó rén."
       ]
     },
     "cloze": {
@@ -228,7 +228,7 @@
       "vi": "Nguyễn Văn Nhật là người nước nào?"
     },
     "reading": {
-      "zh-Hant-TW": "Ruǎn wén rì shì nǎ guó rén?"
+      "zh-Hant-TW": "Ruǎn Wén rì shì nǎ guó rén?"
     },
     "note": {
       "vi": "Hãy thay tên bằng một người bạn và hỏi lại."
@@ -241,7 +241,7 @@
       "vi": "Nguyễn Văn Nhật không phải người Trung Quốc."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Ruǎn wén rì bú shì zhōng guó rén."
+      "zh-Hant-TW": "Ruǎn Wén rì bú shì Zhōng guó rén."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -252,7 +252,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì bú shì ruǎn lǎo shī?",
+        "Tā shì bú shì Ruǎn lǎo shī?",
         "Nǐ men shì bú shì tóng xué?",
         "Zhè shì nǎ běn shū?"
       ]
@@ -272,7 +272,7 @@
       "vi": "Thầy/cô Vương cũng là người Việt Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Wáng lǎo shī yě shì yuè nán rén."
+      "zh-Hant-TW": "Wáng lǎo shī yě shì Yuè nán rén."
     },
     "note": {
       "vi": "Hãy dùng 也 để thêm một người cùng quốc tịch."
@@ -285,7 +285,7 @@
       "vi": "Tôi là người Việt Nam, còn thầy/cô Vương?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ shì yuè nán rén, wáng lǎo shī ne?"
+      "zh-Hant-TW": "Wǒ shì Yuè nán rén, Wáng lǎo shī ne?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -296,9 +296,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ shì yuè nán rén.",
-        "Tā men dōu shì zhōng guó rén.",
-        "Dà wèi shì měi guó rén."
+        "Wǒ shì Yuè nán rén.",
+        "Tā men dōu shì Zhōng guó rén.",
+        "Dà wèi shì Měi guó rén."
       ]
     },
     "cloze": {
@@ -316,7 +316,7 @@
       "vi": "Họ đều là người Trung Quốc."
     },
     "reading": {
-      "zh-Hant-TW": "Tā men dōu shì zhōng guó rén."
+      "zh-Hant-TW": "Tā men dōu shì Zhōng guó rén."
     },
     "note": {
       "vi": "Hãy dùng 都 để nói về một nhóm khác."
@@ -340,9 +340,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì zhōng guó rén.",
-        "Dà wèi shì měi guó rén.",
-        "Mǎ lì shì yīng guó rén."
+        "Tā shì Zhōng guó rén.",
+        "Dà wèi shì Měi guó rén.",
+        "Mǎ lì shì Yīng guó rén."
       ]
     },
     "cloze": {

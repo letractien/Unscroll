@@ -1,0 +1,45 @@
+Vocabulary reference data
+
+Radical assignments
+Taiwan Ministry of Digital Affairs, CNS11643 Full Character Library.
+https://www.cns11643.gov.tw/
+https://data.gov.tw/dataset/5961
+Open Government Data License, version 1.0 (https://data.gov.tw/license).
+The learning data includes a selected subset with Vietnamese radical labels.
+
+Character decomposition
+Yi Bai, IDS level 1, revision da1e9f8a09e2ec8faaf176bac99203f978282041.
+https://github.com/yi-bai/ids
+Selected sequences were rendered as Vietnamese spatial descriptions.
+Some layouts were described separately for readability.
+
+MIT License
+
+Copyright (c) 2021 Yi Bai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Sino-Vietnamese readings
+Thiều Chửu, Hán Việt tự điển (1942), Catus Felis digital transcription.
+https://github.com/catusf/tudien/tree/a214ee303eac33528b8be9aa54c5b10cd70270b3
+The selected readings include contextual editorial adjustments and modern forms
+consulted in the Từ điển Hán Nôm (https://hvdic.thivien.net/).
+
+The Unicode Han Database was used to cross-check radical numbers.
+https://www.unicode.org/reports/tr38/

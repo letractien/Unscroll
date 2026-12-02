@@ -21,7 +21,7 @@
       "vi": "Trưa mai bạn rảnh không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Míng tiān zhōng wǔ nǐ yǒu kōng ma?"
+      "zh-Hant-TW": "Míng tiān zhōng wǔ nǐ yǒu kòng ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -32,8 +32,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Qǐng wèn, lín xiān shēng duō dà nián jì le?",
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
@@ -83,7 +83,7 @@
       "zh-Hant-TW": [
         "Hàn nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn.",
         "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
-        "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng."
+        "Lín xiān shēng hěn máng, zuó tiān qù Shàng hǎi, jīn tiān qù Běi jīng."
       ]
     },
     "cloze": {
@@ -101,7 +101,7 @@
       "vi": "Ông Lâm rất bận, hôm qua đi Thượng Hải, hôm nay đi Bắc Kinh."
     },
     "reading": {
-      "zh-Hant-TW": "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng."
+      "zh-Hant-TW": "Lín xiān shēng hěn máng, zuó tiān qù Shàng hǎi, jīn tiān qù Běi jīng."
     },
     "note": {
       "vi": "Hãy kể một người hôm qua và hôm nay đi đâu."
@@ -170,7 +170,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
-        "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng.",
+        "Lín xiān shēng hěn máng, zuó tiān qù Shàng hǎi, jīn tiān qù Běi jīng.",
         "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò."
       ]
     },
@@ -352,7 +352,7 @@
       "zh-Hant-TW": [
         "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
         "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
-        "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng."
+        "Lín xiān shēng hěn máng, zuó tiān qù Shàng hǎi, jīn tiān qù Běi jīng."
       ]
     },
     "cloze": {

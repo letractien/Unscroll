@@ -8,7 +8,12 @@
       "vi": "Căn phòng này rất đẹp, cửa sổ rất to."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà."
+      "zh-Hant-TW": "Zhè gè fáng jiān hěn piào liàng, chuāng hù hěn dà."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà."
+      ]
     },
     "note": {
       "vi": "Hãy tả phòng của bạn bằng hai vế, mỗi vế có 很."
@@ -21,7 +26,7 @@
       "vi": "Bạn thấy căn phòng này thế nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jué de zhè ge fáng jiān zěn me yàng?"
+      "zh-Hant-TW": "Nǐ jué de zhè gè fáng jiān zěn me yàng?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -153,7 +158,7 @@
       "vi": "Phòng này có tủ quần áo không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè ge fáng jiān yǒu yī guì ma?"
+      "zh-Hant-TW": "Zhè gè fáng jiān yǒu yī guì ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -252,7 +257,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà.",
+        "Zhè gè fáng jiān hěn piào liàng, chuāng hù hěn dà.",
         "Zhè jiàn tài xiǎo le, nà jiàn tài cháng le.",
         "Wǒ jué de zhè zhāng chuáng tài jiù le."
       ]
@@ -325,11 +330,11 @@
       "zh-Hant-TW": "N + 太 + 多， + N + 都 + 太 + Adj + 了。"
     },
     "leadIn": {
-      "zh-Hant-TW": "那醫生呢？",
-      "vi": "Còn các bác sĩ thì sao?"
+      "zh-Hant-TW": "醫生今天忙不忙？",
+      "vi": "Hôm nay các bác sĩ có bận không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà yī shēng ne?"
+      "zh-Hant-TW": "Yī shēng jīn tiān máng bù máng?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -385,7 +390,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
-        "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà.",
+        "Zhè gè fáng jiān hěn piào liàng, chuāng hù hěn dà.",
         "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },

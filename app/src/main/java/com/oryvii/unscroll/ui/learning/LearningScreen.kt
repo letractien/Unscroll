@@ -71,6 +71,9 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
     var todayExpanded by rememberSaveable { mutableStateOf(false) }
     var savedExpanded by rememberSaveable { mutableStateOf(false) }
     var libraryExpanded by rememberSaveable { mutableStateOf(false) }
+    var vocabularyExpanded by rememberSaveable { mutableStateOf(false) }
+    var vocabularyLesson by rememberSaveable { mutableIntStateOf(1) }
+    var vocabularyWord by rememberSaveable { mutableStateOf<String?>(null) }
     // Listen tapped while the engine is still starting: speak as soon as it is ready, or explain why it cannot.
     LaunchedEffect(speakerState, pending) {
         val request = pending ?: return@LaunchedEffect
@@ -156,7 +159,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         // Lộ trình của ngôn ngữ đang chọn (cấp độ theo manifest: tiếng Anh câu phức B1 trở lên, tiếng Trung đi từ A1 đến B1)
         val visiblePhrases = remember(ui.phrases, categoryFilter, selectedLanguage) {
             ui.phrases.filter { phrase ->
-                phrase.inTrackOf(selectedLanguage) &&
+                phrase.isSentence && phrase.inTrackOf(selectedLanguage) &&
                     (categoryFilter == null || phrase.category.id == categoryFilter)
             }
         }
@@ -188,6 +191,29 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             visiblePhrases.take(libraryLimit)
         }
         val hasMoreLibrary = libraryLimit < visiblePhrases.size
+        val vocabulary = ui.vocabulary?.takeIf { it.language == selectedLanguage.tag }
+        val lesson = vocabulary?.lessons?.firstOrNull { it.number == vocabularyLesson }
+        val definition = lesson?.words?.firstOrNull { it.text == vocabularyWord }
+        if (definition != null) {
+            val card = remember(definition.text, ui.phrases, selectedLanguage) {
+                ui.phrases.firstOrNull {
+                    it.category.kind == CategoryKind.WORD && it.supports(selectedLanguage) &&
+                        it.text(selectedLanguage) == definition.text
+                }
+            }
+            VocabularyDetailsDialog(
+                word = definition,
+                languageTag = selectedLanguage.tag,
+                playing = speakingKey == PhraseSpeaker.keyOf(definition.text, selectedLanguage),
+                onDismiss = { vocabularyWord = null },
+                onListen = card?.let { entry ->
+                    {
+                        speaker.start()
+                        pending = SavedPhrase(entry, selectedLanguage)
+                    }
+                }
+            )
+        }
 
         LazyColumn(
             state = listState,
@@ -427,6 +453,37 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                     Spacer(Modifier.height(14.dp))
                     BonusTimeContent(languageTag = selectedLanguage.tag, allTags = ui.languages.map { it.tag })
+                }
+            }
+
+            if (vocabulary != null && lesson != null) {
+                item(key = "vocabulary_header", contentType = "collapsible_header") {
+                    CollapsibleSectionHeader(
+                        title = stringResource(R.string.vocabulary_title),
+                        count = vocabulary.lessons.sumOf { it.words.size },
+                        expanded = vocabularyExpanded,
+                        onToggle = { vocabularyExpanded = !vocabularyExpanded }
+                    )
+                }
+                if (vocabularyExpanded) {
+                    item(key = "vocabulary_lessons", contentType = "filter_row") {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(vocabulary.lessons, key = { it.number }) { candidate ->
+                                TealFilterPill(
+                                    selected = lesson.number == candidate.number,
+                                    onClick = { vocabularyLesson = candidate.number },
+                                    label = stringResource(R.string.vocabulary_lesson, candidate.number, candidate.words.size)
+                                )
+                            }
+                        }
+                    }
+                    items(
+                        lesson.words,
+                        key = { "vocab:${lesson.number}:${it.text}" },
+                        contentType = { "vocabulary_word" }
+                    ) { word ->
+                        VocabularyWordRow(word, selectedLanguage.tag, onOpen = { vocabularyWord = word.text })
+                    }
                 }
             }
 

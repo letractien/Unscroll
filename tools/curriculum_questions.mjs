@@ -6,7 +6,7 @@
 
 export const questions = {
   react_001: {
-    lead: ["同學們好！", "Chào các em!", "Good morning, class!"],
+    lead: ["同學們好！", "Chào các em!", "Hello, class!"],
     c: ["你好"],
     e: ["Hello you to, teacher!", "Hello to your, teacher!", "Hello at you, teacher!"],
     ec: ["Hello to you", "Hello you to", "Hello to your", "Hello at you"],
@@ -177,7 +177,7 @@ export const questions = {
     ec: ["belongs to Teacher Wang", "belong to Teacher Wang", "belongs of Teacher Wang", "is belongs to Teacher Wang"],
   },
   thing_005: {
-    lead: ["我看到一本書。", "Tôi thấy có một quyển sách.", "I see a book here."],
+    lead: ["我看到一本書。", "Tôi thấy có một quyển sách.", "I see a book."],
     c: ["誰的書"],
     e: ["Who book is this?", "Whose is book this?", "Whose books is this?"],
     ec: ["Whose book", "Who book", "Whose books", "Who's book"],
@@ -305,12 +305,12 @@ export const questions = {
     ec: ["This number", "These number", "Number this", "This numbers"],
   },
   date_008: {
-    lead: ["一年有多少天？", "Một năm có bao nhiêu ngày?", "How many days are there in a year?"],
+    lead: ["平年有多少天？", "Một năm không nhuận có bao nhiêu ngày?", "How many days are there in a common year?"],
     c: ["三百六十五天"],
     e: [
-      "One year have three hundred sixty-five days.",
-      "One year has three hundred sixty-five day.",
-      "One year is have three hundred sixty-five days.",
+      "A common year have three hundred sixty-five days.",
+      "A common year has three hundred sixty-five day.",
+      "A common year is have three hundred sixty-five days.",
     ],
     ec: ["three hundred sixty-five days", "three hundreds sixty-five days", "three hundred sixty-five day", "sixty-five three hundred days"],
   },
@@ -388,10 +388,10 @@ export const questions = {
     ec: ["belongs to my older brother", "belong to my older brother", "belongs of my older brother", "is belongs to my older brother"],
   },
   measure_010: {
-    lead: ["河內有幾條河？", "Hà Nội có mấy con sông?", "How many rivers does Hanoi have?"],
+    lead: ["你在河內看到幾條河？", "Bạn thấy mấy con sông ở Hà Nội?", "How many rivers did you see in Hanoi?"],
     c: ["七條河"],
-    e: ["Hanoi have seven rivers.", "Hanoi has seven river.", "Hanoi is seven rivers."],
-    ec: ["has seven rivers", "have seven rivers", "has seven river", "is seven rivers"],
+    e: ["I seen seven rivers in Hanoi.", "I saw seven river in Hanoi.", "I saw seven rivers at Hanoi."],
+    ec: ["saw seven rivers", "seen seven rivers", "saw seven river", "saw rivers seven"],
   },
 
   have_001: {
@@ -573,7 +573,7 @@ export const questions = {
   title_002: {
     lead: ["王太太是老師嗎？", "Bà Vương là giáo viên à?", "Is Mrs. Wang a teacher?"],
     c: ["是醫生"],
-    e: ["Mrs. Wang not is a teacher, she is a doctor.", "Mrs. Wang is not a teacher, she has a doctor.", "Mrs. Wang is not a teacher, she doctor is."],
+    e: ["Mrs. Wang not is a teacher, but she is a doctor.", "Mrs. Wang is not a teacher, but she has a doctor.", "Mrs. Wang is not a teacher, but she doctor is."],
     ec: ["she is a doctor", "she has a doctor", "she doctor is", "she are a doctor"],
   },
   title_003: {
@@ -685,7 +685,7 @@ export const questions = {
     ec: ["one hundred sheets of paper", "one hundred sheet of paper", "one hundred sheets paper of", "one hundred papers of sheet"],
   },
   num_003: {
-    lead: ["你家有多少本書？", "Nhà bạn có bao nhiêu quyển sách?", "How many books does your home have?"],
+    lead: ["你家有多少本書？", "Nhà bạn có bao nhiêu quyển sách?", "How many books do you have at home?"],
     c: ["三百零七本書"],
     e: ["My home have three hundred and seven books.", "My home has three hundred and seven book.", "My home has three hundred seven and books."],
     ec: ["three hundred and seven books", "three hundred and seven book", "three hundred seven and books", "three and hundred seven books"],
@@ -861,7 +861,7 @@ export const questions = {
     e: ["This one is too small, and that one are too long.", "This one is too small, and that one is long too.", "This one is too small, and that ones is too long."],
     ec: ["that one is too long", "that one are too long", "that one is long too", "that ones is too long"],
   },
-  room_008: {lead: ["那醫生呢？", "Còn các bác sĩ thì sao?", "What about the doctors?"], c: ["醫生都太忙了"]},
+  room_008: {lead: ["醫生今天忙不忙？", "Hôm nay các bác sĩ có bận không?", "Are the doctors busy today?"], c: ["醫生都太忙了"]},
   room_009: {
     lead: ["你家有什麼？", "Nhà bạn có gì?", "What does your home have?"],
     c: ["它們都很可愛"],
@@ -937,8 +937,8 @@ export const questions = {
   verb_003: {
     lead: ["你喜歡越南嗎？", "Bạn có thích Việt Nam không?", "Do you like Vietnam?"],
     c: ["愛越南"],
-    e: ["I Vietnam love very much.", "I loves Vietnam very much.", "I love to Vietnam very much."],
-    ec: ["love Vietnam very much", "Vietnam love very much", "loves Vietnam very much", "love to Vietnam very much"],
+    e: ["I really Vietnam love.", "I really loves Vietnam.", "I really love to Vietnam."],
+    ec: ["love Vietnam", "Vietnam love", "loves Vietnam", "love to Vietnam"],
   },
   verb_004: {
     lead: ["你爸爸喜歡狗嗎？", "Bố bạn có thích chó không?", "Does your dad like dogs?"],
@@ -995,13 +995,13 @@ export const questions = {
     ec: ["have an older sister", "has an older sister", "have older an sister", "are have an older sister"],
   },
   verbq_005: {
-    lead: ["我們喝點兒東西吧。", "Chúng ta uống chút gì đi.", "Let us have something to drink."],
+    lead: ["我們喝點東西吧。", "Chúng ta uống chút gì đi.", "Let us have something to drink."],
     c: ["茶還是咖啡"],
     e: ["Do you drink tea or coffees?", "Do you drinks tea or coffee?", "Do you drink or tea coffee?"],
     ec: ["tea or coffee", "tea or coffees", "or tea coffee", "tea coffee or"],
   },
   verbq_006: {
-    lead: ["我先去越南，再去中國。", "Tôi đi Việt Nam trước rồi đi Trung Quốc.", "I am going to Vietnam first and then to China."],
+    lead: ["我想去越南，也想去中國。", "Mình muốn đi Việt Nam, cũng muốn đi Trung Quốc.", "I would like to go to Vietnam and China."],
     c: ["去不去中國"],
     e: ["Are you go to China?", "Do you going to China?", "Are going you to China?"],
     ec: ["going to China", "go to China", "going China to", "going at China"],
@@ -1040,8 +1040,8 @@ export const questions = {
   verbp_005: {
     lead: ["他明天去哪裡？", "Ngày mai anh ấy đi đâu?", "Where is he going tomorrow?"],
     c: ["去河內看王先生"],
-    e: ["He goes to Hanoi see Mr. Wang.", "He go to Hanoi to see Mr. Wang.", "He goes to Hanoi to sees Mr. Wang."],
-    ec: ["goes to Hanoi to see", "goes to Hanoi see", "go to Hanoi to see", "goes to Hanoi to sees"],
+    e: ["He will go to Hanoi see Mr. Wang.", "He will goes to Hanoi to see Mr. Wang.", "He will go to Hanoi to sees Mr. Wang."],
+    ec: ["go to Hanoi to see", "go to Hanoi see", "goes to Hanoi to see", "go to Hanoi to sees"],
   },
   verbp_006: {
     lead: ["她怎麼去上班？", "Cô ấy đi làm bằng gì?", "How does she get to work?"],
@@ -1068,7 +1068,7 @@ export const questions = {
     ec: ["what is your surname", "what your surname is", "what is surname your", "what are your surname"],
   },
   life_002: {
-    lead: ["請問，您貴姓？", "Xin hỏi, quý danh của ông là gì?", "Excuse me, what is your surname?"],
+    lead: ["請問，您貴姓？", "Xin hỏi, ông họ gì ạ?", "Excuse me, what is your surname?"],
     c: ["我姓阮"],
     e: ["My surname are Ruan, and I am called Ruan Mingyue.", "Surname my is Ruan, and I am called Ruan Mingyue.", "My surname is Ruan, and I called am Ruan Mingyue."],
     ec: ["My surname is Ruan", "My surname are Ruan", "Surname my is Ruan", "My surnames is Ruan"],
@@ -1145,8 +1145,8 @@ export const questions = {
   qty_006: {
     lead: ["他有中國朋友嗎？", "Anh ấy có bạn Trung Quốc không?", "Does he have Chinese friends?"],
     c: ["十幾個中國朋友"],
-    e: ["He knows more than ten Chinese friend.", "He know more than ten Chinese friends.", "He knows more ten than Chinese friends."],
-    ec: ["more than ten Chinese friends", "more than ten Chinese friend", "more ten than Chinese friends", "more than Chinese ten friends"],
+    e: ["He knows a dozen or so Chinese friend.", "He know a dozen or so Chinese friends.", "He knows a dozen so or Chinese friends."],
+    ec: ["a dozen or so Chinese friends", "a dozen or so Chinese friend", "a dozen so or Chinese friends", "a dozen or so Chinese ten friends"],
   },
   qty_007: {
     lead: ["你好，要買什麼？", "Chào bạn, bạn muốn mua gì?", "Hello, what would you like to buy?"],
@@ -1202,7 +1202,7 @@ export const questions = {
     e: ["She go to work at 8:30 every morning.", "She goes work to at 8:30 every morning.", "She goes to works at 8:30 every morning."],
     ec: ["goes to work at 8:30", "go to work at 8:30", "goes work to at 8:30", "goes to works at 8:30"],
   },
-  time_007: {lead: ["現在八點半了嗎？", "Bây giờ tám giờ rưỡi rồi à?", "Is it half past eight already?"], c: ["差十分九點"]},
+  time_007: {lead: ["現在已經八點半了嗎？", "Bây giờ đã tám giờ rưỡi rồi à?", "Is it half past eight already?"], c: ["差十分就九點"]},
   time_008: {
     lead: ["我想去旅行。", "Mình muốn đi du lịch.", "I want to go on a trip."],
     c: ["什麼時候"],
@@ -1228,7 +1228,7 @@ export const questions = {
     ec: ["is already eighty", "are already eighty", "is already eighties", "already is eighty"],
   },
   cost_003: {
-    lead: ["那位先生是林先生。", "Vị ông kia là ông Lâm.", "That man is Mr. Lin."],
+    lead: ["那位先生是林先生。", "Người đàn ông kia là ông Lâm.", "That man is Mr. Lin."],
     c: ["多大年紀了"],
     e: ["Excuse me, how old Mr. Lin is?", "Excuse me, how is old Mr. Lin?", "Excuse me, how old are Mr. Lin?"],
     ec: ["how old is Mr. Lin", "how old Mr. Lin is", "how is old Mr. Lin", "how old are Mr. Lin"],
@@ -1242,22 +1242,22 @@ export const questions = {
   cost_005: {
     lead: ["這臺電視多少錢？", "Cái tivi này giá bao nhiêu?", "How much is this TV?"],
     c: ["八百九十九元"],
-    e: ["This TV cost eight hundred ninety-nine yuan.", "This TV costs eight hundred ninety-nine yuans.", "This TV costs yuan eight hundred ninety-nine."],
-    ec: ["costs eight hundred ninety-nine yuan", "cost eight hundred ninety-nine yuan", "costs eight hundred ninety-nine yuans", "costs yuan eight hundred ninety-nine"],
+    e: ["This TV cost 899 Taiwan dollars.", "This TV costs 899 Taiwan dollar.", "This TV costs Taiwan dollars 899."],
+    ec: ["costs 899 Taiwan dollars", "cost 899 Taiwan dollars", "costs 899 Taiwan dollar", "costs Taiwan dollars 899"],
   },
   cost_006: {lead: ["蘋果怎麼賣？", "Táo bán thế nào?", "How much are the apples?"], c: ["一斤五十塊"]},
   cost_007: {lead: ["這兩本辭典多少錢？", "Hai quyển từ điển này giá bao nhiêu?", "How much do these two dictionaries cost?"], c: ["一共一千兩百塊"]},
   cost_008: {
     lead: ["那把椅子多少錢？", "Cái ghế kia giá bao nhiêu?", "How much is that chair?"],
     c: ["不貴，三十九元"],
-    e: ["That chair not is expensive, thirty-nine yuan.", "That chair is not expensive, yuan thirty-nine.", "That chairs is not expensive, thirty-nine yuan."],
+    e: ["That chair not is expensive, 39 Taiwan dollars.", "That chair is not expensive, Taiwan dollars 39.", "That chairs is not expensive, 39 Taiwan dollars."],
     ec: ["is not expensive", "not is expensive", "is not expensives", "is expensive not"],
   },
   cost_009: {
     lead: ["蘋果和西瓜多少錢？", "Táo và dưa hấu giá bao nhiêu?", "How much are the apples and watermelon?"],
     c: ["總共十五元"],
-    e: ["The apples and watermelon costs fifteen yuan in total.", "The apples and watermelon cost fifteen yuan total in.", "The apples and watermelon cost fifteens yuan in total."],
-    ec: ["fifteen yuan in total", "fifteen yuan total in", "fifteens yuan in total", "yuan fifteen in total"],
+    e: ["The apples and watermelon costs fifteen Taiwan dollars in total.", "The apples and watermelon cost fifteen Taiwan dollars total in.", "The apples and watermelon cost fifteen Taiwan dollar in total."],
+    ec: ["fifteen Taiwan dollars in total", "fifteen Taiwan dollars total in", "fifteen Taiwan dollar in total", "Taiwan dollars fifteen in total"],
   },
   sched_001: {
     lead: ["明天中午你有空嗎？", "Trưa mai bạn rảnh không?", "Are you free tomorrow at noon?"],
@@ -1302,7 +1302,7 @@ export const questions = {
   num_009: {lead: ["你有多少張紙？", "Bạn có bao nhiêu tờ giấy?", "How many sheets of paper do you have?"], c: ["一百零二張紙"]},
   num_010: {lead: ["三千五百還可以怎麼說？", "Ba nghìn năm trăm còn nói thế nào?", "What is another way to say three thousand five hundred?"], c: ["三千五"]},
   num_011: {lead: ["十萬有五個零。那一千萬是一億嗎？", "Một trăm nghìn có năm số 0. Vậy mười triệu có phải một trăm triệu không?", "One hundred thousand has five zeros. Is ten million the same as one hundred million?"], c: ["不是一億"]},
-  object_009: {lead: ["桌子上的紙都是你的嗎？", "Giấy trên bàn đều của bạn à?", "Are all the sheets on the table yours?"], c: ["一百一十二張紙"]},
+  object_009: {lead: ["桌子上有你的紙。你有多少張？", "Trên bàn có giấy của bạn. Bạn có bao nhiêu tờ?", "Your paper is on the table. How many sheets do you have?"], c: ["一百一十二張紙"]},
   object_010: {lead: ["你家有很多書嗎？", "Nhà bạn có nhiều sách không?", "Do you have many books at home?"], c: ["兩百一十五本書"]},
   object_011: {lead: ["你的紙有三百五十張嗎？", "Bạn có ba trăm năm mươi tờ giấy à?", "Do you have three hundred and fifty sheets of paper?"], c: ["三百五張紙"]},
   object_012: {lead: ["一千萬有七個零，十萬呢？", "Mười triệu có bảy số 0, còn một trăm nghìn thì sao?", "Ten million has seven zeros. What about one hundred thousand?"], c: ["五個零"]},
@@ -1314,13 +1314,13 @@ export const questions = {
   b03e_006: {lead: ["你覺得這件衣服好看嗎？", "Bạn thấy chiếc áo này đẹp không?", "Do you think this shirt looks nice?"], c: ["不太好看"]},
   b03e_007: {lead: ["這件衣服很新。", "Chiếc áo này rất mới.", "This shirt is very new."], c: ["新不新"]},
   b03e_008: {lead: ["這雙鞋怎麼樣？", "Đôi giày này thế nào?", "What are these shoes like?"], c: ["有點舊"]},
-  b03e_009: {lead: ["你喜歡哪雙鞋？", "Bạn thích đôi giày nào?", "Which pair of shoes do you like?"], c: ["非常好看"]},
-  b04e_001: {lead: ["瑪麗明天生日，你有什麼想法？", "Ngày mai là sinh nhật Mary, bạn có ý gì không?", "Tomorrow is Mary's birthday. What do you have in mind?"], c: ["送她一件禮物"]},
+  b03e_009: {lead: ["你覺得這雙鞋怎麼樣？", "Bạn thấy đôi giày này thế nào?", "What do you think of these shoes?"], c: ["非常好看"]},
+  b04e_001: {lead: ["瑪麗明天生日，你有什麼想法？", "Ngày mai là sinh nhật Mary, bạn có ý tưởng gì không?", "Tomorrow is Mary's birthday. What do you have in mind?"], c: ["送她一件禮物"]},
   b04e_002: {lead: ["你送她什麼禮物？", "Bạn tặng cô ấy món quà gì?", "What are you giving her as a gift?"], c: ["一件新衣服"]},
   b04e_003: {lead: ["你要給瑪麗買什麼？", "Bạn định mua gì cho Mary?", "What are you going to buy for Mary?"], c: ["一杯奶茶"]},
   b04e_004: {lead: ["瑪麗喝不喝奶茶？", "Mary có uống trà sữa không?", "Does Mary drink milk tea?"], c: ["不喝奶茶"]},
   b04e_005: {lead: ["你在哪裡做飯？", "Bạn nấu ăn ở đâu?", "Where do you cook?"], c: ["在家做飯"]},
-  b04e_006: {lead: ["他每天什麼時候回家？", "Ngày nào anh ấy về nhà lúc nào?", "When does he get home each day?"], c: ["很晚回家"]},
+  b04e_006: {lead: ["他每天什麼時候回家？", "Hằng ngày anh ấy về nhà lúc mấy giờ?", "When does he get home each day?"], c: ["很晚回家"]},
   b04e_007: {lead: ["你明天去哪裡買書？", "Ngày mai bạn đi đâu mua sách?", "Where are you going to buy books tomorrow?"], c: ["去書店買書"]},
   b04e_008: {lead: ["你想打電話給誰？", "Bạn muốn gọi điện cho ai?", "Who do you want to call?"], c: ["打電話給老師"]},
   b04e_009: {lead: ["瑪麗現在在哪裡？", "Bây giờ Mary ở đâu?", "Where is Mary right now?"], c: ["在學校上課"]},

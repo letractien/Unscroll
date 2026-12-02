@@ -83,7 +83,7 @@
     },
     "leadIn": {
       "en-US": "That man is Mr. Lin.",
-      "vi": "Vị ông kia là ông Lâm."
+      "vi": "Người đàn ông kia là ông Lâm."
     },
     "distractors": {
       "en-US": [
@@ -140,14 +140,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "This TV costs eight hundred ninety-nine yuan.",
-      "vi": "Cái tivi này giá tám trăm chín mươi chín đồng."
+      "en-US": "This TV costs 899 Taiwan dollars.",
+      "vi": "Cái tivi này giá 899 đô la Đài Loan."
     },
     "note": {
       "vi": "Hãy đọc một giá tiền có ba chữ số."
     },
     "grammar": {
-      "en-US": "This + N + cost + Num + yuan."
+      "en-US": "This + N + cost + Num + Taiwan + dollars."
     },
     "leadIn": {
       "en-US": "How much is this TV?",
@@ -155,17 +155,17 @@
     },
     "distractors": {
       "en-US": [
-        "This TV cost eight hundred ninety-nine yuan.",
-        "This TV costs eight hundred ninety-nine yuans.",
-        "This TV costs yuan eight hundred ninety-nine."
+        "This TV cost 899 Taiwan dollars.",
+        "This TV costs 899 Taiwan dollar.",
+        "This TV costs Taiwan dollars 899."
       ]
     },
     "cloze": {
       "en-US": [
-        "costs eight hundred ninety-nine yuan",
-        "cost eight hundred ninety-nine yuan",
-        "costs eight hundred ninety-nine yuans",
-        "costs yuan eight hundred ninety-nine"
+        "costs 899 Taiwan dollars",
+        "cost 899 Taiwan dollars",
+        "costs 899 Taiwan dollar",
+        "costs Taiwan dollars 899"
       ]
     }
   },
@@ -175,7 +175,7 @@
     "frequency": 4,
     "text": {
       "en-US": "Apples cost fifty Taiwan dollars per Taiwanese catty.",
-      "vi": "Táo giá năm mươi tệ Đài Loan một cân Đài."
+      "vi": "Táo giá năm mươi đô la Đài Loan một cân Đài."
     },
     "note": {
       "vi": "Hãy nói giá một cân Đài, tương đương 600 g."
@@ -194,7 +194,7 @@
     "frequency": 4,
     "text": {
       "en-US": "These two dictionaries cost twelve hundred Taiwan dollars in total.",
-      "vi": "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm tệ Đài Loan."
+      "vi": "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm đô la Đài Loan."
     },
     "note": {
       "vi": "Hãy nói tổng giá của hai món bằng 一共."
@@ -212,14 +212,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "That chair is not expensive, thirty-nine yuan.",
-      "vi": "Cái ghế kia không đắt, ba mươi chín đồng."
+      "en-US": "That chair is not expensive, 39 Taiwan dollars.",
+      "vi": "Cái ghế kia không đắt, 39 đô la Đài Loan."
     },
     "note": {
       "vi": "Hãy nói một món đồ không đắt và giá của nó."
     },
     "grammar": {
-      "en-US": "That + N + be + not + expensive, + Num + yuan."
+      "en-US": "That + N + be + not + expensive, + Num + Taiwan + dollars."
     },
     "leadIn": {
       "en-US": "How much is that chair?",
@@ -227,9 +227,9 @@
     },
     "distractors": {
       "en-US": [
-        "That chair not is expensive, thirty-nine yuan.",
-        "That chair is not expensive, yuan thirty-nine.",
-        "That chairs is not expensive, thirty-nine yuan."
+        "That chair not is expensive, 39 Taiwan dollars.",
+        "That chair is not expensive, Taiwan dollars 39.",
+        "That chairs is not expensive, 39 Taiwan dollars."
       ]
     },
     "cloze": {
@@ -246,14 +246,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "The apples and watermelon cost fifteen yuan in total.",
-      "vi": "Táo và dưa hấu tổng cộng mười lăm đồng."
+      "en-US": "The apples and watermelon cost fifteen Taiwan dollars in total.",
+      "vi": "Táo và dưa hấu tổng cộng 15 đô la Đài Loan."
     },
     "note": {
       "vi": "Hãy nói tổng tiền của hai món bằng 總共."
     },
     "grammar": {
-      "en-US": "N + and + N + cost + Num + yuan + in + total."
+      "en-US": "N + and + N + cost + Num + Taiwan + dollars + in + total."
     },
     "leadIn": {
       "en-US": "How much are the apples and watermelon?",
@@ -261,17 +261,17 @@
     },
     "distractors": {
       "en-US": [
-        "The apples and watermelon costs fifteen yuan in total.",
-        "The apples and watermelon cost fifteen yuan total in.",
-        "The apples and watermelon cost fifteens yuan in total."
+        "The apples and watermelon costs fifteen Taiwan dollars in total.",
+        "The apples and watermelon cost fifteen Taiwan dollars total in.",
+        "The apples and watermelon cost fifteen Taiwan dollar in total."
       ]
     },
     "cloze": {
       "en-US": [
-        "fifteen yuan in total",
-        "fifteen yuan total in",
-        "fifteens yuan in total",
-        "yuan fifteen in total"
+        "fifteen Taiwan dollars in total",
+        "fifteen Taiwan dollars total in",
+        "fifteen Taiwan dollar in total",
+        "Taiwan dollars fifteen in total"
       ]
     }
   }

@@ -21,7 +21,7 @@
       "vi": "Cô ơi, ông Vương là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo jiě, wáng xiān shēng shì shéi?"
+      "zh-Hant-TW": "Xiǎo jiě, Wáng xiān shēng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -78,7 +78,7 @@
       "zh-Hant-TW": [
         "Wáng xiān shēng shì wǒ de lǎo shī.",
         "Duì bù qǐ, wǒ bù zhī dào tā shì shéi.",
-        "Zhī dào, dà jiā dōu zhī dào wáng lǎo shī."
+        "Zhī dào, dà jiā dōu zhī dào Wáng lǎo shī."
       ]
     },
     "cloze": {
@@ -96,7 +96,7 @@
       "vi": "Cô ơi, cô là người Đài Loan phải không?"
     },
     "reading": {
-      "zh-Hant-TW": "Xiǎo jiě, nǐ shì tái wān rén ma?"
+      "zh-Hant-TW": "Xiǎo jiě, nǐ shì Tái wān rén ma?"
     },
     "note": {
       "vi": "Hãy hỏi một người phụ nữ trẻ về quốc tịch bằng cách gọi 小姐."
@@ -109,7 +109,7 @@
       "vi": "Chào bạn, mình là Tiểu Vương."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo, wǒ shì xiǎo wáng."
+      "zh-Hant-TW": "Nǐ hǎo, wǒ shì Xiǎo wáng."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -120,7 +120,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ruǎn wén rì shì nǎ guó rén?",
+        "Ruǎn Wén rì shì nǎ guó rén?",
         "Nǐ men shì bú shì tóng xué?",
         "Nǐ shì lǎo shī ma?"
       ]
@@ -258,7 +258,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
-        "Zhī dào, dà jiā dōu zhī dào wáng lǎo shī.",
+        "Zhī dào, dà jiā dōu zhī dào Wáng lǎo shī.",
         "Wáng xiān shēng shì wǒ de lǎo shī."
       ]
     },
@@ -277,7 +277,7 @@
       "vi": "Biết, mọi người đều biết thầy Vương."
     },
     "reading": {
-      "zh-Hant-TW": "Zhī dào, dà jiā dōu zhī dào wáng lǎo shī."
+      "zh-Hant-TW": "Zhī dào, dà jiā dōu zhī dào Wáng lǎo shī."
     },
     "note": {
       "vi": "Hãy thay thầy Vương bằng một người nổi tiếng trong lớp."
@@ -290,7 +290,7 @@
       "vi": "Bạn có biết thầy Vương không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ zhī dào wáng lǎo shī ma?"
+      "zh-Hant-TW": "Nǐ zhī dào Wáng lǎo shī ma?"
     },
     "distractors": {
       "zh-Hant-TW": [

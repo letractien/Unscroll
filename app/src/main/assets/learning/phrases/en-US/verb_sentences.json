@@ -72,14 +72,14 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "I love Vietnam very much.",
-      "vi": "Tôi yêu Việt Nam."
+      "en-US": "I really love Vietnam.",
+      "vi": "Tôi rất yêu Việt Nam."
     },
     "note": {
       "vi": "Hãy thay Việt Nam bằng nơi bạn yêu thích."
     },
     "grammar": {
-      "en-US": "S + love + O + very + much."
+      "en-US": "S + really + love + O."
     },
     "leadIn": {
       "en-US": "Do you like Vietnam?",
@@ -87,17 +87,17 @@
     },
     "distractors": {
       "en-US": [
-        "I Vietnam love very much.",
-        "I loves Vietnam very much.",
-        "I love to Vietnam very much."
+        "I really Vietnam love.",
+        "I really loves Vietnam.",
+        "I really love to Vietnam."
       ]
     },
     "cloze": {
       "en-US": [
-        "love Vietnam very much",
-        "Vietnam love very much",
-        "loves Vietnam very much",
-        "love to Vietnam very much"
+        "love Vietnam",
+        "Vietnam love",
+        "loves Vietnam",
+        "love to Vietnam"
       ]
     }
   },

@@ -175,7 +175,7 @@
     "frequency": 4,
     "text": {
       "en-US": "That school has five thousand and two students.",
-      "vi": "Trường kia có năm nghìn không trăm linh hai học sinh."
+      "vi": "Trường kia có năm nghìn lẻ hai học sinh."
     },
     "note": {
       "vi": "Hãy đọc 5002 và nhớ chỉ đọc một chữ 零."
@@ -218,8 +218,8 @@
       "en-US": "S + have + Num + N."
     },
     "leadIn": {
-      "en-US": "Are all the sheets on the table yours?",
-      "vi": "Giấy trên bàn đều của bạn à?"
+      "en-US": "Your paper is on the table. How many sheets do you have?",
+      "vi": "Trên bàn có giấy của bạn. Bạn có bao nhiêu tờ?"
     }
   },
   {

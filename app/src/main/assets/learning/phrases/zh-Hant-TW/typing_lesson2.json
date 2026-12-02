@@ -613,7 +613,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "號碼",
-      "vi": "số hiệu"
+      "vi": "số, dãy số nhận dạng"
     },
     "reading": {
       "zh-Hant-TW": "hào mǎ"
@@ -872,7 +872,12 @@
       "vi": "cái, người (lượng từ chung)"
     },
     "reading": {
-      "zh-Hant-TW": "ge"
+      "zh-Hant-TW": "gè"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "ge"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -921,7 +926,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "ge",
+        "gè",
         "zhī",
         "běn"
       ]
@@ -955,7 +960,7 @@
       "zh-Hant-TW": [
         "wèi",
         "běn",
-        "ge"
+        "gè"
       ]
     }
   },

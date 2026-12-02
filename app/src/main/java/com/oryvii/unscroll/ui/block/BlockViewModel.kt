@@ -19,6 +19,7 @@ import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.PhraseRepository
 import com.oryvii.unscroll.data.learning.PinyinAnswer
 import com.oryvii.unscroll.data.learning.ReviewSchedule
+import com.oryvii.unscroll.data.learning.VocabularyReference
 import com.oryvii.unscroll.data.learning.ShownPhrase
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import java.util.Locale
@@ -185,11 +186,15 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         val showReading = hasReading && settingsStore.showReading() && ExerciseEngine.readingVisible(card.reviewStage)
         val sentenceText = card.phrase.text(card.language)
         val sentenceReading = card.phrase.reading(card.language)
+        val vocabulary = if (card.phrase.isSentence) null else {
+            VocabularyReference.load(getApplication())?.takeIf { it.language == card.language.tag }?.word(sentenceText)
+        }
 
         // A lead-in alone may fit several natural Chinese options. The translation specifies the target.
         val canHideMeaning = !semanticChoice && card.phrase.leadIn(card.language) != null &&
             card.phrase.distractors(card.language).isNotEmpty()
-        val showMeaning = !canHideMeaning || settingsStore.showMeaning(card.language.tag)
+        val meaningPreference = settingsStore.showMeaning(card.language.tag)
+        val showMeaningInChoices = !canHideMeaning || meaningPreference
 
         // New and missed sentences are chosen; remembered ones take turns through the harder forms.
         var cloze: ClozeQuestion? = null
@@ -207,7 +212,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                     ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it }
                         ?.let { candidate == ExerciseMode.HAN_CLOZE || it.options.size == ExerciseEngine.OPTION_COUNT } == true
                 // Tiles can often be put in two orders (two dates), so building needs the translation.
-                ExerciseMode.ARRANGE -> showMeaning &&
+                ExerciseMode.ARRANGE -> showMeaningInChoices &&
                     ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
                 ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
                 ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
@@ -234,8 +239,6 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
 
         choicesShownAtMs = 0L
         answered = false
-        // The recall phase shows no answer and no reading. Eligibility starts only after choices are revealed.
-        usedReading = false
         val scenePhrases = track.filter { it.category.id == card.phrase.category.id }
         val turnIndex = scenePhrases.indexOfFirst { it.id == card.phrase.id }
         val sceneLabel = if (card.phrase.isSentence && turnIndex >= 0) {
@@ -247,6 +250,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         val leadInText = card.phrase.leadIn(card.language).takeIf { showsLeadIn }
         val leadInReading = card.phrase.leadInReading(card.language)
         val leadInMeaning = card.phrase.leadInMeaning
+        usedReading = showReading && leadInText != null && !leadInReading.isNullOrBlank()
         _exercise.value = ExerciseUi(
             mode = mode,
             cue = card.phrase.meaning,
@@ -259,6 +263,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             target = targetAnswer,
             fullSentence = sentenceText,
             fullSentenceReading = sentenceReading,
+            vocabulary = vocabulary,
             clozeSentence = cloze?.maskedSentence,
             arrangeStart = arrange?.start,
             arrangeAnswer = arrange?.answer.orEmpty(),
@@ -284,7 +289,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 options.mapNotNull { option -> known[option]?.let { option to it } }.toMap()
             } else emptyMap(),
             readingShown = showReading,
-            readingUsedForQuestion = false,
+            readingUsedForQuestion = usedReading,
             readingName = card.language.readingSystem.takeIf {
                 hasReading && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE || mode == ExerciseMode.ARRANGE)
             },
@@ -295,7 +300,11 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             previousTurnText = leadInText,
             previousTurnReading = leadInReading,
             previousTurnMeaning = leadInMeaning,
-            meaningShown = showMeaning,
+            meaningShown = if (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE) {
+                meaningPreference
+            } else {
+                showMeaningInChoices
+            },
             meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE)
         )
         // Reading, tiles and typing start at once; the others first ask to say the sentence unaided.
@@ -308,11 +317,12 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         if (current.mode == ExerciseMode.LISTEN && !current.audioPlayed) return
         val recall = current.step as? ExerciseStep.Recall ?: return
         choicesShownAtMs = SystemClock.elapsedRealtime()
-        usedReading = current.readingShown && current.readingName != null &&
-            (current.mode == ExerciseMode.CHOOSE || current.previousTurnReading != null)
+        usedReading = usedReading || (current.readingShown && current.canToggleReading)
         val (bonusMaxSeconds, bonusCapLeftMs) = currentBonusPreviewConfig()
         _exercise.value = current.copy(
             step = ExerciseStep.Choosing(recall.options, selected = null),
+            // A translation identifies one correct option when the lead-in alone fits several.
+            meaningShown = current.meaningShown || !current.meaningSwitchable,
             readingUsedForQuestion = usedReading,
             choicesShownAtMs = choicesShownAtMs,
             bonusMaxSeconds = bonusMaxSeconds,
@@ -341,18 +351,18 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
      */
     fun setReadingShown(shown: Boolean) {
         val current = _exercise.value ?: return
-        if (current.readingShown == shown) return
+        if (!current.canToggleReading || current.readingShown == shown) return
         settingsStore.setShowReading(shown)
-        if (shown) usedReading = true
+        if (shown && (current.step is ExerciseStep.Choosing || current.hasPreviousTurnReading)) usedReading = true
         _exercise.value = current.copy(readingShown = shown, readingUsedForQuestion = usedReading)
         _card.value = _card.value?.copy(showReading = shown)
     }
 
-    /** The translation switch: off leaves the study-language lead-in and only the structure of the answer. */
+    /** Remembers whether to show the translation when the question allows it to be hidden. */
     fun setMeaningShown(shown: Boolean) {
         val current = _exercise.value ?: return
         val tag = _card.value?.language?.tag ?: return
-        if (!current.meaningSwitchable || current.meaningShown == shown) return
+        if (!current.canToggleMeaning || current.meaningShown == shown) return
         settingsStore.setShowMeaning(tag, shown)
         _exercise.value = current.copy(meaningShown = shown)
     }

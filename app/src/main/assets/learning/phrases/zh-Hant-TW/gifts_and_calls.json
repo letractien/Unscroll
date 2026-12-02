@@ -18,7 +18,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "瑪麗明天生日，你有什麼想法？",
-      "vi": "Ngày mai là sinh nhật Mary, bạn có ý gì không?"
+      "vi": "Ngày mai là sinh nhật Mary, bạn có ý tưởng gì không?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Mǎ lì míng tiān shēng rì, nǐ yǒu shén me xiǎng fǎ?"
@@ -109,7 +109,7 @@
       "vi": "Bạn định mua gì cho Mary?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ yào gěi mǎ lì mǎi shén me?"
+      "zh-Hant-TW": "Nǐ yào gěi Mǎ lì mǎi shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -238,7 +238,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "他每天什麼時候回家？",
-      "vi": "Ngày nào anh ấy về nhà lúc nào?"
+      "vi": "Hằng ngày anh ấy về nhà lúc mấy giờ?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Tā měi tiān shén me shí hòu huí jiā?"
@@ -429,7 +429,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ hē chá hái shì kā fēi?",
-        "Nǐ men dōu qù rì běn, shì ma?",
+        "Nǐ men dōu qù Rì běn, shì ma?",
         "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
       ]
     },

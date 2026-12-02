@@ -369,11 +369,11 @@
       "zh-Hant-TW": "這 + M + N + 非常 + Adj。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你喜歡哪雙鞋？",
-      "vi": "Bạn thích đôi giày nào?"
+      "zh-Hant-TW": "你覺得這雙鞋怎麼樣？",
+      "vi": "Bạn thấy đôi giày này thế nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ xǐ huān nǎ shuāng xié?"
+      "zh-Hant-TW": "Nǐ jué de zhè shuāng xié zěn me yàng?"
     },
     "distractors": {
       "zh-Hant-TW": [

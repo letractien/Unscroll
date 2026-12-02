@@ -209,10 +209,10 @@
     "frequency": 4,
     "text": {
       "en-US": "Mother has seven pieces of clothing.",
-      "vi": "Mẹ có bảy chiếc áo."
+      "vi": "Mẹ có bảy món quần áo."
     },
     "note": {
-      "vi": "Hãy nói bạn có mấy chiếc áo, dùng số thật hoặc số bạn đoán."
+      "vi": "Hãy nói bạn có bao nhiêu món quần áo."
     },
     "grammar": {
       "en-US": "S + have + Num + N."

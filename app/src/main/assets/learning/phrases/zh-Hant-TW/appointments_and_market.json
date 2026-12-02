@@ -8,7 +8,7 @@
       "vi": "Tôi đến Bắc Kinh được ba năm rồi."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ lái běi jīng sān nián le."
+      "zh-Hant-TW": "Wǒ lái Běi jīng sān nián le."
     },
     "note": {
       "vi": "Hãy nói bạn đã ở một nơi bao nhiêu năm."
@@ -21,7 +21,7 @@
       "vi": "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ lái běi jīng duō shǎo nián le?"
+      "zh-Hant-TW": "Nǐ lái Běi jīng duō shǎo nián le?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -76,8 +76,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ lái běi jīng sān nián le.",
-        "Wǒ zhè ge xīng qí rì huí yuè nán.",
+        "Wǒ lái Běi jīng sān nián le.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán.",
         "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
       ]
     },
@@ -121,8 +121,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà wǒ yào mǎi sān jīn píng guǒ.",
-        "Wǒ lái běi jīng sān nián le.",
-        "Wǒ zhè ge xīng qí rì huí yuè nán."
+        "Wǒ lái Běi jīng sān nián le.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán."
       ]
     },
     "cloze": {
@@ -140,7 +140,12 @@
       "vi": "Chủ nhật này tôi về Việt Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ zhè ge xīng qí rì huí yuè nán."
+      "zh-Hant-TW": "Wǒ zhè gè xīng qí rì huí Yuè nán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ zhè ge xīng qí rì huí Yuè nán."
+      ]
     },
     "note": {
       "vi": "Hãy nói khi nào bạn về quê vào tuần này."
@@ -153,7 +158,7 @@
       "vi": "Khi nào bạn về Việt Nam?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ shén me shí hòu huí yuè nán?"
+      "zh-Hant-TW": "Nǐ shén me shí hòu huí Yuè nán?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -165,7 +170,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
-        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái.",
+        "Jīn tiān zhǐ yǒu shí jǐ gè rén lái.",
         "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
       ]
     },
@@ -181,10 +186,15 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "今天只有十幾個人來。",
-      "vi": "Hôm nay chỉ có hơn mười người đến."
+      "vi": "Hôm nay chỉ có mười mấy người đến."
     },
     "reading": {
-      "zh-Hant-TW": "Jīn tiān zhǐ yǒu shí jǐ ge rén lái."
+      "zh-Hant-TW": "Jīn tiān zhǐ yǒu shí jǐ gè rén lái."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái."
+      ]
     },
     "note": {
       "vi": "Hãy đổi 十幾 thành một số lượng ước chừng khác."
@@ -197,7 +207,7 @@
       "vi": "Hôm nay có mấy người đến?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān yǒu jǐ ge rén lái?"
+      "zh-Hant-TW": "Jīn tiān yǒu jǐ gè rén lái?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -208,8 +218,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Shàng lǐ bài měi tiān dōu yǒu jǐ shí ge rén.",
-        "Wǒ zhè ge xīng qí rì huí yuè nán.",
+        "Shàng lǐ bài měi tiān dōu yǒu jǐ shí gè rén.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán.",
         "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
       ]
     },
@@ -228,7 +238,12 @@
       "vi": "Tuần trước ngày nào cũng có mấy chục người."
     },
     "reading": {
-      "zh-Hant-TW": "Shàng lǐ bài měi tiān dōu yǒu jǐ shí ge rén."
+      "zh-Hant-TW": "Shàng lǐ bài měi tiān dōu yǒu jǐ shí gè rén."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Shàng lǐ bài měi tiān dōu yǒu jǐ shí ge rén."
+      ]
     },
     "note": {
       "vi": "Hãy phân biệt 十幾 và 幾十 khi nói số người."
@@ -252,7 +267,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái.",
+        "Jīn tiān zhǐ yǒu shí jǐ gè rén lái.",
         "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
         "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
       ]
@@ -269,7 +284,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "蘋果一斤八十塊。",
-      "vi": "Táo giá tám mươi tệ Đài Loan một cân Đài."
+      "vi": "Táo giá tám mươi đô la Đài Loan một cân Đài."
     },
     "reading": {
       "zh-Hant-TW": "Píng guǒ yì jīn bā shí kuài."
@@ -298,7 +313,7 @@
       "zh-Hant-TW": [
         "Nà wǒ yào mǎi sān jīn píng guǒ.",
         "Píng guǒ yì jīn wǔ shí kuài.",
-        "Wǒ lái běi jīng sān nián le."
+        "Wǒ lái Běi jīng sān nián le."
       ]
     },
     "cloze": {
@@ -341,7 +356,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Píng guǒ yì jīn bā shí kuài.",
-        "Wǒ lái běi jīng sān nián le.",
+        "Wǒ lái Běi jīng sān nián le.",
         "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
       ]
     },
@@ -385,8 +400,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
-        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái.",
-        "Wǒ zhè ge xīng qí rì huí yuè nán."
+        "Jīn tiān zhǐ yǒu shí jǐ gè rén lái.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán."
       ]
     },
     "cloze": {
@@ -428,7 +443,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?",
         "Nǐ yào jǐ bēi kā fēi?"
       ]

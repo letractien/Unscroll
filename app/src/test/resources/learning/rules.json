@@ -35,6 +35,7 @@
     "橘子"
   ],
   "pinyinSandhi": {
+    "erhuaWords": ["這兒"],
     "negation": {
       "character": "不",
       "beforeFourthTone": "bú",

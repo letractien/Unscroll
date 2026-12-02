@@ -1721,7 +1721,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "bù hǎo yì sī",
+        "bù hǎo yì si",
         "shén me shí hòu",
         "duō dà nián jì"
       ]
@@ -1832,7 +1832,7 @@
       "vi": "xin lỗi, ngại quá"
     },
     "reading": {
-      "zh-Hant-TW": "bù hǎo yì sī"
+      "zh-Hant-TW": "bù hǎo yì si"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2169,7 +2169,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "shū shū",
+        "shú shu",
         "yàng zi",
         "niú nǎi"
       ]
@@ -2184,7 +2184,7 @@
       "vi": "chú"
     },
     "reading": {
-      "zh-Hant-TW": "shū shū"
+      "zh-Hant-TW": "shú shu"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2203,7 +2203,7 @@
       "zh-Hant-TW": [
         "jǐng chá",
         "yàng zi",
-        "tóu fà"
+        "tóu fǎ"
       ]
     }
   },
@@ -2233,8 +2233,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "shū shū",
-        "tóu fà",
+        "shú shu",
+        "tóu fǎ",
         "jǐng chá"
       ]
     }
@@ -2248,7 +2248,7 @@
       "vi": "tóc"
     },
     "reading": {
-      "zh-Hant-TW": "tóu fà"
+      "zh-Hant-TW": "tóu fǎ"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2267,7 +2267,7 @@
       "zh-Hant-TW": [
         "yàng zi",
         "yǎn jīng",
-        "shū shū"
+        "shú shu"
       ]
     }
   },
@@ -2297,7 +2297,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "tóu fà",
+        "tóu fǎ",
         "bí zi",
         "yàng zi"
       ]
@@ -2330,7 +2330,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "yǎn jīng",
-        "tóu fà",
+        "tóu fǎ",
         "hóng sè"
       ]
     }
@@ -2393,7 +2393,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "xiǎo lán",
+        "Xiǎo lán",
         "bí zi",
         "nǚ ér"
       ]
@@ -2408,7 +2408,7 @@
       "vi": "Tiểu Lan"
     },
     "reading": {
-      "zh-Hant-TW": "xiǎo lán"
+      "zh-Hant-TW": "Xiǎo lán"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2457,7 +2457,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "xiǎo lán",
+        "Xiǎo lán",
         "hóng sè",
         "xué xí"
       ]

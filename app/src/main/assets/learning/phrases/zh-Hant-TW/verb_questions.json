@@ -8,7 +8,7 @@
       "vi": "Ngày mai bạn đi Bắc Kinh à?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ míng tiān qù běi jīng ma?"
+      "zh-Hant-TW": "Nǐ míng tiān qù Běi jīng ma?"
     },
     "note": {
       "vi": "Hãy hỏi một người bạn ngày mai đi đâu bằng 嗎."
@@ -21,7 +21,7 @@
       "vi": "Ngày mai mọi người đều đi Bắc Kinh."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Míng tiān dà jiā dōu qù běi jīng."
+      "zh-Hant-TW": "Míng tiān dà jiā dōu qù Běi jīng."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -32,9 +32,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān yǒu kōng ma?",
+        "Nǐ míng tiān yǒu kòng ma?",
         "Nǐ hē chá hái shì kā fēi?",
-        "Nǐ qù bú qù zhōng guó?"
+        "Nǐ qù bú qù Zhōng guó?"
       ]
     },
     "cloze": {
@@ -76,7 +76,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ qù bú qù zhōng guó?",
+        "Nǐ qù bú qù Zhōng guó?",
         "Nǐ hē chá hái shì kā fēi?",
         "Nǐ rèn shì tā ma?"
       ]
@@ -109,7 +109,7 @@
       "vi": "Cô ấy là y tá Vương."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā shì wáng hù shì."
+      "zh-Hant-TW": "Tā shì Wáng hù shì."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -121,8 +121,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ hē bù hē chá?",
-        "Nǐ míng tiān yǒu kōng ma?",
-        "Nǐ míng tiān qù běi jīng ma?"
+        "Nǐ míng tiān yǒu kòng ma?",
+        "Nǐ míng tiān qù Běi jīng ma?"
       ]
     },
     "cloze": {
@@ -153,7 +153,7 @@
       "vi": "Mình có hai anh trai."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ yǒu liǎng ge gē ge."
+      "zh-Hant-TW": "Wǒ yǒu liǎng gè gē ge."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -164,9 +164,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān yǒu kōng ma?",
-        "Nǐ qù bú qù zhōng guó?",
-        "Nǐ míng tiān qù běi jīng ma?"
+        "Nǐ míng tiān yǒu kòng ma?",
+        "Nǐ qù bú qù Zhōng guó?",
+        "Nǐ míng tiān qù Běi jīng ma?"
       ]
     },
     "cloze": {
@@ -193,11 +193,11 @@
       "zh-Hant-TW": "S + V + N + 還是 + N？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我們喝點兒東西吧。",
+      "zh-Hant-TW": "我們喝點東西吧。",
       "vi": "Chúng ta uống chút gì đi."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ men hē diǎn ér dōng xi ba."
+      "zh-Hant-TW": "Wǒ men hē diǎn dōng xi ba."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -208,7 +208,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ míng tiān qù Běi jīng ma?",
         "Nǐ hē bù hē chá?",
         "Nǐ yǒu méi yǒu jiě jie?"
       ]
@@ -228,7 +228,7 @@
       "vi": "Bạn có đi Trung Quốc không?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ qù bú qù zhōng guó?"
+      "zh-Hant-TW": "Nǐ qù bú qù Zhōng guó?"
     },
     "note": {
       "vi": "Hãy hỏi một người có đi một nơi nào đó không."
@@ -237,11 +237,11 @@
       "zh-Hant-TW": "S + V + 不 + V + O？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我先去越南，再去中國。",
-      "vi": "Tôi đi Việt Nam trước rồi đi Trung Quốc."
+      "zh-Hant-TW": "我想去越南，也想去中國。",
+      "vi": "Mình muốn đi Việt Nam, cũng muốn đi Trung Quốc."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ xiān qù yuè nán, zài qù zhōng guó."
+      "zh-Hant-TW": "Wǒ xiǎng qù Yuè nán, yě xiǎng qù Zhōng guó."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -253,7 +253,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ hē bù hē chá?",
-        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ míng tiān qù Běi jīng ma?",
         "Nǐ yǒu méi yǒu jiě jie?"
       ]
     },
@@ -272,7 +272,7 @@
       "vi": "Ngày mai bạn có rảnh không?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ míng tiān yǒu kōng ma?"
+      "zh-Hant-TW": "Nǐ míng tiān yǒu kòng ma?"
     },
     "note": {
       "vi": "Hãy hỏi một người có rảnh vào cuối tuần không."
@@ -296,7 +296,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ míng tiān qù Běi jīng ma?",
         "Nǐ yǒu méi yǒu jiě jie?",
         "Nǐ rèn shì tā ma?"
       ]
@@ -316,7 +316,7 @@
       "vi": "Các bạn đều đi Nhật Bản, phải không?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ men dōu qù rì běn, shì ma?"
+      "zh-Hant-TW": "Nǐ men dōu qù Rì běn, shì ma?"
     },
     "note": {
       "vi": "Hãy xác nhận lại một việc bằng 是嗎."
@@ -340,7 +340,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ míng tiān qù Běi jīng ma?",
         "Nǐ hē chá hái shì kā fēi?",
         "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
       ]
@@ -384,8 +384,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ men dōu qù rì běn, shì ma?",
-        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ men dōu qù Rì běn, shì ma?",
+        "Nǐ míng tiān qù Běi jīng ma?",
         "Nǐ hē chá hái shì kā fēi?"
       ]
     },

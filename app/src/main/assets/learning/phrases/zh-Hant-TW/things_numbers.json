@@ -109,7 +109,7 @@
       "vi": "Phía trước nhà bạn ở Hà Nội có gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ zài hé nèi de jiā qián miàn yǒu shén me?"
+      "zh-Hant-TW": "Nǐ zài Hé nèi de jiā qián miàn yǒu shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -225,10 +225,17 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "那個學校有五千零二個學生。",
-      "vi": "Trường kia có năm nghìn không trăm linh hai học sinh."
+      "vi": "Trường kia có năm nghìn lẻ hai học sinh."
     },
     "reading": {
-      "zh-Hant-TW": "Nà ge xué xiào yǒu wǔ qiān líng èr ge xué shēng."
+      "zh-Hant-TW": "Nà gè xué xiào yǒu wǔ qiān líng èr gè xué shēng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà gè xué xiào yǒu wǔ qiān líng èr ge xué shēng.",
+        "Nà ge xué xiào yǒu wǔ qiān líng èr gè xué shēng.",
+        "Nà ge xué xiào yǒu wǔ qiān líng èr ge xué shēng."
+      ]
     },
     "note": {
       "vi": "Hãy đọc 5002 và nhớ chỉ đọc một chữ 零."
@@ -241,7 +248,7 @@
       "vi": "Trường kia có bao nhiêu học sinh?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà ge xué xiào yǒu duō shǎo xué shēng?"
+      "zh-Hant-TW": "Nà gè xué xiào yǒu duō shǎo xué shēng?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -281,11 +288,11 @@
       "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "桌子上的紙都是你的嗎？",
-      "vi": "Giấy trên bàn đều của bạn à?"
+      "zh-Hant-TW": "桌子上有你的紙。你有多少張？",
+      "vi": "Trên bàn có giấy của bạn. Bạn có bao nhiêu tờ?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhuō zi shàng de zhǐ dōu shì nǐ de ma?"
+      "zh-Hant-TW": "Zhuō zi shàng yǒu nǐ de zhǐ. Nǐ yǒu duō shǎo zhāng?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -404,7 +411,12 @@
       "vi": "Một trăm nghìn có năm chữ số 0."
     },
     "reading": {
-      "zh-Hant-TW": "Shí wàn yǒu wǔ ge líng."
+      "zh-Hant-TW": "Shí wàn yǒu wǔ gè líng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Shí wàn yǒu wǔ ge líng."
+      ]
     },
     "note": {
       "vi": "Hãy nói số chữ số 0 trong 10.000 và 100.000."
@@ -417,7 +429,7 @@
       "vi": "Mười triệu có bảy số 0, còn một trăm nghìn thì sao?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Yì qiān wàn yǒu qī ge líng, shí wàn ne?"
+      "zh-Hant-TW": "Yì qiān wàn yǒu qī gè líng, shí wàn ne?"
     },
     "distractors": {
       "zh-Hant-TW": [

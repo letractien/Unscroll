@@ -34,7 +34,7 @@
       "zh-Hant-TW": [
         "Nà shì zhōng wén cí diǎn.",
         "Zhè bú shì bào zhǐ.",
-        "Nà shì wáng lǎo shī de bǐ."
+        "Nà shì Wáng lǎo shī de bǐ."
       ]
     },
     "cloze": {
@@ -77,7 +77,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè shì zhōng wén shū.",
-        "Nà shì wáng lǎo shī de bǐ.",
+        "Nà shì Wáng lǎo shī de bǐ.",
         "Zhè bú shì bào zhǐ."
       ]
     },
@@ -122,7 +122,7 @@
       "zh-Hant-TW": [
         "Zhè shì zhōng wén shū.",
         "Nà shì zhōng wén cí diǎn.",
-        "Nà shì wáng lǎo shī de bǐ."
+        "Nà shì Wáng lǎo shī de bǐ."
       ]
     },
     "cloze": {
@@ -140,7 +140,7 @@
       "vi": "Kia là bút của thầy/cô Vương."
     },
     "reading": {
-      "zh-Hant-TW": "Nà shì wáng lǎo shī de bǐ."
+      "zh-Hant-TW": "Nà shì Wáng lǎo shī de bǐ."
     },
     "note": {
       "vi": "Hãy thay chủ sở hữu bằng một người khác."
@@ -329,7 +329,7 @@
       "vi": "Bạn xem cái này đi."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ kàn zhè ge dōng xi."
+      "zh-Hant-TW": "Nǐ kàn zhè gè dōng xi."
     },
     "distractors": {
       "zh-Hant-TW": [

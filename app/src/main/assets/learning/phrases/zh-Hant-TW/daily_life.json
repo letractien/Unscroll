@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "請問，您貴姓？",
-      "vi": "Xin hỏi, quý danh của ông là gì?"
+      "vi": "Xin hỏi, ông họ gì ạ?"
     },
     "reading": {
       "zh-Hant-TW": "Qǐng wèn, nín guì xìng?"
@@ -34,7 +34,7 @@
       "zh-Hant-TW": [
         "Míng tiān wǒ men yì qǐ qù chī fàn, hǎo ma?",
         "Nǐ yǒu méi yǒu jiě jie?",
-        "Nǐ qù bú qù zhōng guó?"
+        "Nǐ qù bú qù Zhōng guó?"
       ]
     },
     "cloze": {
@@ -52,7 +52,7 @@
       "vi": "Tôi họ Nguyễn, tên là Nguyễn Minh Việt."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ xìng ruǎn, jiào ruǎn míng yuè."
+      "zh-Hant-TW": "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè."
     },
     "note": {
       "vi": "Hãy nói họ và tên của bạn theo mẫu này."
@@ -62,7 +62,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "請問，您貴姓？",
-      "vi": "Xin hỏi, quý danh của ông là gì?"
+      "vi": "Xin hỏi, ông họ gì ạ?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Qǐng wèn, nín guì xìng?"
@@ -77,8 +77,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā měi tiān zǒu lù qù shàng bān.",
-        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
-        "Wèi, wǒ zhǎo mǎ lì."
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng.",
+        "Wèi, wǒ zhǎo Mǎ lì."
       ]
     },
     "cloze": {
@@ -120,8 +120,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ xìng ruǎn, jiào ruǎn míng yuè.",
-        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè.",
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng.",
         "Xià yǔ de shí hòu, tā dā gōng chē."
       ]
     },
@@ -164,7 +164,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng.",
         "Tā měi tiān zǒu lù qù shàng bān.",
         "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān."
       ]
@@ -208,9 +208,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng.",
         "Xià yǔ de shí hòu, tā dā gōng chē.",
-        "Wǒ xìng ruǎn, jiào ruǎn míng yuè."
+        "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè."
       ]
     },
     "cloze": {
@@ -228,7 +228,7 @@
       "vi": "Được đấy, tối nay tôi rảnh."
     },
     "reading": {
-      "zh-Hant-TW": "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng."
+      "zh-Hant-TW": "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng."
     },
     "note": {
       "vi": "Hãy nhận lời hẹn và nói khi nào bạn rảnh."
@@ -272,7 +272,7 @@
       "vi": "Alô, tôi tìm Mary."
     },
     "reading": {
-      "zh-Hant-TW": "Wèi, wǒ zhǎo mǎ lì."
+      "zh-Hant-TW": "Wèi, wǒ zhǎo Mǎ lì."
     },
     "note": {
       "vi": "Hãy gọi điện và nói bạn tìm ai."
@@ -296,9 +296,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ xìng ruǎn, jiào ruǎn míng yuè.",
+        "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè.",
         "Tā měi tiān zǒu lù qù shàng bān.",
-        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng."
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng."
       ]
     },
     "cloze": {
@@ -329,7 +329,7 @@
       "vi": "Ngày mai bạn rảnh không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Míng tiān nǐ yǒu kōng ma?"
+      "zh-Hant-TW": "Míng tiān nǐ yǒu kòng ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -341,8 +341,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Qǐng wèn, nín guì xìng?",
-        "Nǐ men dōu qù rì běn, shì ma?",
-        "Nǐ míng tiān qù běi jīng ma?"
+        "Nǐ men dōu qù Rì běn, shì ma?",
+        "Nǐ míng tiān qù Běi jīng ma?"
       ]
     },
     "cloze": {

@@ -8,11 +8,11 @@
       "vi": "David và Mary là bạn học."
     },
     "reading": {
-      "zh-Hant-TW": "Dà wèi hàn mǎ lì shì tóng xué."
+      "zh-Hant-TW": "Dà wèi hàn Mǎ lì shì tóng xué."
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Dà wèi hé mǎ lì shì tóng xué."
+        "Dà wèi hé Mǎ lì shì tóng xué."
       ]
     },
     "note": {
@@ -26,7 +26,7 @@
       "vi": "David và Mary là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Dà wèi hàn mǎ lì shì shéi?"
+      "zh-Hant-TW": "Dà wèi hàn Mǎ lì shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -38,8 +38,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Méi guān xì, wǒ men dōu shì tóng xué.",
-        "Ruǎn wén rì zài tái wān xué zhōng wén.",
-        "Bú shì, xiǎo ān shì měi guó rén."
+        "Ruǎn Wén rì zài Tái wān xué zhōng wén.",
+        "Bú shì, Xiǎo ān shì Měi guó rén."
       ]
     },
     "cloze": {
@@ -57,7 +57,7 @@
       "vi": "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan."
     },
     "reading": {
-      "zh-Hant-TW": "Ruǎn wén rì zài tái wān xué zhōng wén."
+      "zh-Hant-TW": "Ruǎn Wén rì zài Tái wān xué zhōng wén."
     },
     "note": {
       "vi": "Hãy đổi tên người và nơi học rồi nói lại."
@@ -70,7 +70,7 @@
       "vi": "Nguyễn Văn Nhật học tiếng Trung ở đâu?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Ruǎn wén rì zài nǎ lǐ xué zhōng wén?"
+      "zh-Hant-TW": "Ruǎn Wén rì zài nǎ lǐ xué zhōng wén?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -81,8 +81,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi hàn mǎ lì shì tóng xué.",
-        "Bú shì, xiǎo ān shì měi guó rén.",
+        "Dà wèi hàn Mǎ lì shì tóng xué.",
+        "Bú shì, Xiǎo ān shì Měi guó rén.",
         "Méi guān xì, wǒ men dōu shì tóng xué."
       ]
     },
@@ -101,7 +101,7 @@
       "vi": "Không phải, Tiểu An là người Mỹ."
     },
     "reading": {
-      "zh-Hant-TW": "Bú shì, xiǎo ān shì měi guó rén."
+      "zh-Hant-TW": "Bú shì, Xiǎo ān shì Měi guó rén."
     },
     "note": {
       "vi": "Hãy đính chính quốc tịch của một người bạn."
@@ -114,7 +114,7 @@
       "vi": "Tiểu An là người Anh à?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo ān shì yīng guó rén ma?"
+      "zh-Hant-TW": "Xiǎo ān shì Yīng guó rén ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -125,7 +125,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi hàn mǎ lì shì tóng xué.",
+        "Dà wèi hàn Mǎ lì shì tóng xué.",
         "Bú shì, nà shì bào zhǐ.",
         "Tā shì hù shì, yě shì wǒ mèi mei."
       ]
@@ -169,9 +169,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi hàn mǎ lì shì tóng xué.",
-        "Bú shì, xiǎo ān shì měi guó rén.",
-        "Wáng xiǎo míng yǒu yì zhī bǐ."
+        "Dà wèi hàn Mǎ lì shì tóng xué.",
+        "Bú shì, Xiǎo ān shì Měi guó rén.",
+        "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
     "cloze": {
@@ -189,7 +189,7 @@
       "vi": "Vương Tiểu Minh có một cây bút."
     },
     "reading": {
-      "zh-Hant-TW": "Wáng xiǎo míng yǒu yì zhī bǐ."
+      "zh-Hant-TW": "Wáng Xiǎo míng yǒu yì zhī bǐ."
     },
     "note": {
       "vi": "Hãy đổi tên người và số cây bút rồi nói lại."
@@ -202,7 +202,7 @@
       "vi": "Vương Tiểu Minh có gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wáng xiǎo míng yǒu shén me?"
+      "zh-Hant-TW": "Wáng Xiǎo míng yǒu shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -214,8 +214,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Bú shì, nà shì bào zhǐ.",
-        "Dà wèi hàn mǎ lì shì tóng xué.",
-        "Bú shì, xiǎo ān shì měi guó rén."
+        "Dà wèi hàn Mǎ lì shì tóng xué.",
+        "Bú shì, Xiǎo ān shì Měi guó rén."
       ]
     },
     "cloze": {
@@ -258,8 +258,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Méi guān xì, wǒ men dōu shì tóng xué.",
-        "Bú shì, xiǎo ān shì měi guó rén.",
-        "Dà wèi hàn mǎ lì shì tóng xué."
+        "Bú shì, Xiǎo ān shì Měi guó rén.",
+        "Dà wèi hàn Mǎ lì shì tóng xué."
       ]
     },
     "cloze": {
@@ -302,8 +302,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Bú shì, nà shì bào zhǐ!",
-        "Wáng xiǎo míng yǒu yì zhī bǐ!",
-        "Dà wèi hàn mǎ lì shì tóng xué!"
+        "Wáng Xiǎo míng yǒu yì zhī bǐ!",
+        "Dà wèi hàn Mǎ lì shì tóng xué!"
       ]
     },
     "cloze": {
@@ -346,8 +346,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā shì hù shì, yě shì wǒ mèi mei.",
-        "Dà wèi hàn mǎ lì shì tóng xué.",
-        "Ruǎn wén rì zài tái wān xué zhōng wén."
+        "Dà wèi hàn Mǎ lì shì tóng xué.",
+        "Ruǎn Wén rì zài Tái wān xué zhōng wén."
       ]
     },
     "cloze": {

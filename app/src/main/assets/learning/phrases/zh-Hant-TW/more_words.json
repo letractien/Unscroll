@@ -5,10 +5,10 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "那位是王小姐。",
-      "vi": "Vị kia là cô Vương."
+      "vi": "Người kia là cô Vương."
     },
     "reading": {
-      "zh-Hant-TW": "Nà wèi shì wáng xiǎo jiě."
+      "zh-Hant-TW": "Nà wèi shì Wáng xiǎo jiě."
     },
     "note": {
       "vi": "Hãy giới thiệu một người phụ nữ trẻ bằng họ của người đó."
@@ -32,7 +32,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà shì wǒ péng yǒu ā nán.",
+        "Nà shì wǒ péng yǒu Ā nán.",
         "Qián miàn shì yì tiáo lù.",
         "Jīn tiān shì xīng qí èr."
       ]
@@ -52,7 +52,7 @@
       "vi": "Đó là bạn của tôi, A Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Nà shì wǒ péng yǒu ā nán."
+      "zh-Hant-TW": "Nà shì wǒ péng yǒu Ā nán."
     },
     "note": {
       "vi": "Hãy giới thiệu một người bạn bằng tên thân mật."
@@ -77,7 +77,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà tóu yáng bú shì wǒ de.",
-        "Nà wèi shì wáng xiǎo jiě.",
+        "Nà wèi shì Wáng xiǎo jiě.",
         "Duì bù qǐ, wǒ bù zhī dào."
       ]
     },
@@ -121,7 +121,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà tóu yáng bú shì wǒ de.",
-        "Nà shì wǒ péng yǒu ā nán.",
+        "Nà shì wǒ péng yǒu Ā nán.",
         "Wǒ yǒu yí jiàn shì qíng yào wèn nǐ."
       ]
     },
@@ -166,7 +166,7 @@
       "zh-Hant-TW": [
         "Wǒ jiā méi yǒu yú.",
         "Qián miàn shì yì tiáo lù.",
-        "Nà wèi shì wáng xiǎo jiě."
+        "Nà wèi shì Wáng xiǎo jiě."
       ]
     },
     "cloze": {
@@ -208,7 +208,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà wèi shì wáng xiǎo jiě.",
+        "Nà wèi shì Wáng xiǎo jiě.",
         "Wǒ jiā yǒu yì zhāng chuáng.",
         "Jīn tiān shì xīng qí èr."
       ]
@@ -254,7 +254,7 @@
       "zh-Hant-TW": [
         "Duì bù qǐ, wǒ bù zhī dào.",
         "Wǒ jiā yǒu yì zhāng chuáng.",
-        "Nà shì wǒ péng yǒu ā nán."
+        "Nà shì wǒ péng yǒu Ā nán."
       ]
     },
     "cloze": {
@@ -297,7 +297,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Jīn tiān shì xīng qí èr.",
-        "Nà wèi shì wáng xiǎo jiě.",
+        "Nà wèi shì Wáng xiǎo jiě.",
         "Qián miàn shì yì tiáo lù."
       ]
     },
@@ -340,7 +340,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà wèi shì wáng xiǎo jiě.",
+        "Nà wèi shì Wáng xiǎo jiě.",
         "Qián miàn shì yì tiáo lù.",
         "Zhè shì dì èr kè."
       ]
@@ -384,8 +384,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà shì wǒ péng yǒu ā nán.",
-        "Nà wèi shì wáng xiǎo jiě.",
+        "Nà shì wǒ péng yǒu Ā nán.",
+        "Nà wèi shì Wáng xiǎo jiě.",
         "Duì bù qǐ, wǒ bù zhī dào."
       ]
     },
@@ -430,7 +430,7 @@
       "zh-Hant-TW": [
         "Wǒ jiā yǒu yì zhāng chuáng.",
         "Zhè shì dì èr kè.",
-        "Nà wèi shì wáng xiǎo jiě."
+        "Nà wèi shì Wáng xiǎo jiě."
       ]
     },
     "cloze": {

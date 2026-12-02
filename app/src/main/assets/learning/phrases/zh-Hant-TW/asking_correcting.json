@@ -21,7 +21,7 @@
       "vi": "Tôi là ông Nguyễn."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ shì ruǎn xiān shēng."
+      "zh-Hant-TW": "Wǒ shì Ruǎn xiān shēng."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -32,7 +32,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Bú shì, wǒ shì yuè nán rén!",
+        "Bú shì, wǒ shì Yuè nán rén!",
         "Tā bú shì yī shēng, ér shì gōng chéng shī!",
         "Nà bú shì cí diǎn, ér shì zhōng wén shū!"
       ]
@@ -77,7 +77,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ men shì bú shì tóng xué?",
-        "Tā shì bú shì ruǎn lǎo shī?",
+        "Tā shì bú shì Ruǎn lǎo shī?",
         "Nǐ shì lǎo shī ma?"
       ]
     },
@@ -96,7 +96,7 @@
       "vi": "Anh ấy có phải là thầy Nguyễn không?"
     },
     "reading": {
-      "zh-Hant-TW": "Tā shì bú shì ruǎn lǎo shī?"
+      "zh-Hant-TW": "Tā shì bú shì Ruǎn lǎo shī?"
     },
     "note": {
       "vi": "Hãy đổi thầy Nguyễn thành một người khác rồi hỏi lại."
@@ -122,7 +122,7 @@
       "zh-Hant-TW": [
         "Nǐ men shì bú shì tóng xué?",
         "Nǐ shì bú shì xué shēng?",
-        "Ruǎn wén rì shì nǎ guó rén?"
+        "Ruǎn Wén rì shì nǎ guó rén?"
       ]
     },
     "cloze": {
@@ -140,7 +140,7 @@
       "vi": "Không phải, tôi là người Việt Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Bú shì, wǒ shì yuè nán rén."
+      "zh-Hant-TW": "Bú shì, wǒ shì Yuè nán rén."
     },
     "note": {
       "vi": "Hãy trả lời câu hỏi này bằng quốc tịch thật của bạn."
@@ -153,7 +153,7 @@
       "vi": "Bạn có phải người Trung Quốc không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ shì bú shì zhōng guó rén?"
+      "zh-Hant-TW": "Nǐ shì bú shì Zhōng guó rén?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -164,7 +164,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén.",
+        "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén.",
         "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
         "Tā bú shì yī shēng, ér shì gōng chéng shī."
       ]
@@ -210,7 +210,7 @@
       "zh-Hant-TW": [
         "Tā bú shì yī shēng, ér shì gōng chéng shī.",
         "Zhè bú shì bào zhǐ, ér shì zhōng wén shū.",
-        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
+        "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
       ]
     },
     "cloze": {
@@ -254,7 +254,7 @@
       "zh-Hant-TW": [
         "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
         "Zhè bú shì bào zhǐ, ér shì zhōng wén shū.",
-        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
+        "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
       ]
     },
     "cloze": {
@@ -272,7 +272,12 @@
       "vi": "Hai chúng tôi cũng đều là người Việt Nam."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
+      "zh-Hant-TW": "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ men liǎng ge rén yě dōu shì Yuè nán rén."
+      ]
     },
     "note": {
       "vi": "Hãy dùng 兩 để nói về hai người bạn khác."
@@ -285,7 +290,7 @@
       "vi": "Họ đều là người Việt Nam, còn các bạn?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā men dōu shì yuè nán rén, nǐ men ne?"
+      "zh-Hant-TW": "Tā men dōu shì Yuè nán rén, nǐ men ne?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -296,7 +301,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Bú shì, wǒ shì yuè nán rén.",
+        "Bú shì, wǒ shì Yuè nán rén.",
         "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
         "Tā bú shì yī shēng, ér shì gōng chéng shī."
       ]
@@ -329,7 +334,7 @@
       "vi": "Hai chúng tôi đều ở trường này."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ men liǎng ge rén dōu zài zhè ge xué xiào."
+      "zh-Hant-TW": "Wǒ men liǎng gè rén dōu zài zhè gè xué xiào."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -341,8 +346,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ shì bú shì xué shēng?",
-        "Tā shì bú shì ruǎn lǎo shī?",
-        "Ruǎn wén rì shì nǎ guó rén?"
+        "Tā shì bú shì Ruǎn lǎo shī?",
+        "Ruǎn Wén rì shì nǎ guó rén?"
       ]
     },
     "cloze": {
@@ -386,7 +391,7 @@
       "zh-Hant-TW": [
         "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
         "Tā bú shì yī shēng, ér shì gōng chéng shī.",
-        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
+        "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
       ]
     },
     "cloze": {

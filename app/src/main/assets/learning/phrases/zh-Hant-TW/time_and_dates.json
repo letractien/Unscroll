@@ -25,14 +25,14 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "現在已經差十分九點了。",
+        "現在差十分就九點了。",
         "今天是五月二十號。",
         "我昨天晚上九點睡覺。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le.",
+        "Xiàn zài chā shí fēn jiù jiǔ diǎn le.",
         "Jīn tiān shì wǔ yuè èr shí hào.",
         "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
       ]
@@ -164,7 +164,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ shén me shí hòu qù zhōng guó?",
+        "Nǐ shén me shí hòu qù Zhōng guó?",
         "Nǐ yào jǐ bēi kā fēi?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
@@ -202,15 +202,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "她每天早上八點半上班。",
-        "現在是十點二十五分。",
-        "現在已經差十分九點了。"
+        "現在差十分就九點了。",
+        "現在是十點二十五分。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān.",
-        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
-        "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le."
+        "Xiàn zài chā shí fēn jiù jiǔ diǎn le.",
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn."
       ]
     },
     "cloze": {
@@ -246,15 +246,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "我昨天晚上九點睡覺。",
-        "現在已經差十分九點了。",
-        "現在是十點二十五分。"
+        "現在是十點二十五分。",
+        "現在差十分就九點了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
-        "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le.",
-        "Xiàn zài shì shí diǎn èr shí wǔ fēn."
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
+        "Xiàn zài chā shí fēn jiù jiǔ diǎn le."
       ]
     },
     "cloze": {
@@ -268,42 +268,47 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "現在已經差十分九點了。",
-      "vi": "Bây giờ đã chín giờ kém mười rồi."
+      "zh-Hant-TW": "現在差十分就九點了。",
+      "vi": "Bây giờ còn mười phút nữa là chín giờ."
     },
     "reading": {
-      "zh-Hant-TW": "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le."
+      "zh-Hant-TW": "Xiàn zài chā shí fēn jiù jiǔ diǎn le."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Xiàn zài chà shí fēn jiù jiǔ diǎn le."
+      ]
     },
     "note": {
       "vi": "Hãy dùng 差十分 để nói một giờ còn thiếu mười phút."
     },
     "grammar": {
-      "zh-Hant-TW": "現在 + 已經 + 差 + Num + 分 + Num + 點 + 了。"
+      "zh-Hant-TW": "現在 + 差 + Num + 分 + 就 + Num + 點 + 了。"
     },
     "leadIn": {
-      "zh-Hant-TW": "現在八點半了嗎？",
-      "vi": "Bây giờ tám giờ rưỡi rồi à?"
+      "zh-Hant-TW": "現在已經八點半了嗎？",
+      "vi": "Bây giờ đã tám giờ rưỡi rồi à?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiàn zài bā diǎn bàn le ma?"
+      "zh-Hant-TW": "Xiàn zài yǐ jīng bā diǎn bàn le ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
         "現在是十點二十五分。",
         "我昨天晚上九點睡覺。",
-        "她每天早上八點半上班。"
+        "今天是五月二十號。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
         "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
-        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+        "Jīn tiān shì wǔ yuè èr shí hào."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "差十分九點"
+        "差十分就九點"
       ]
     }
   },
@@ -316,7 +321,7 @@
       "vi": "Khi nào bạn đi Trung Quốc?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ shén me shí hòu qù zhōng guó?"
+      "zh-Hant-TW": "Nǐ shén me shí hòu qù Zhōng guó?"
     },
     "note": {
       "vi": "Hãy hỏi một người khi nào làm một việc bằng 什麼時候."
@@ -341,8 +346,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ men jǐ diǎn jiàn?",
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
-        "Nǐ lái běi jīng duō shǎo nián le?"
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Nǐ lái Běi jīng duō shǎo nián le?"
       ]
     },
     "cloze": {

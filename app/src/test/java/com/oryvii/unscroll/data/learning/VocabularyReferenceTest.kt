@@ -1,0 +1,67 @@
+package com.oryvii.unscroll.data.learning
+
+import com.google.gson.JsonParser
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class VocabularyReferenceTest {
+    private val reference = File("src/main/assets/learning", VocabularyReference.FILE)
+        .reader().use(VocabularyReference::parse)
+
+    @Test
+    fun listsEveryWordInEveryLessonWithCompleteCharacterDetails() {
+        val specifications = File("../tools/lessons").listFiles { file -> file.name.matches(Regex("bai_\\d+\\.json")) }
+            .orEmpty().sortedBy { it.name }
+        assertEquals(listOf(49, 63, 79, 119, 142), reference.lessons.map { it.words.size })
+        assertEquals(specifications.size, reference.lessons.size)
+        reference.lessons.zip(specifications).forEachIndexed { index, (lesson, file) ->
+            assertEquals(index + 1, lesson.number)
+            val words = file.reader().use { JsonParser.parseReader(it).asJsonObject.getAsJsonArray("vocabulary") }
+                .map { it.asJsonArray[0].asString }
+            assertEquals(file.name, words, lesson.words.map { it.text })
+            lesson.words.forEach { word ->
+                assertEquals(word.text, word.characters.joinToString("") { it.text })
+                assertEquals(word.hanViet, word.characters.joinToString(" ") { it.hanViet })
+                word.characters.forEach { part ->
+                    assertTrue(part.text, part.radical.isNotBlank() && part.radicalName.isNotBlank())
+                    assertTrue(part.text, part.structure.isNotEmpty() && part.structure.none { it.isBlank() })
+                }
+            }
+        }
+    }
+
+    @Test
+    fun allStudyCardsUseTheSameReferenceAndTaiwanMandarinPinyin() {
+        val catalog = TestCatalog.full
+        val language = checkNotNull(catalog.language(reference.language))
+        val cards = catalog.phrases.filter { !it.isSentence }
+        assertEquals(
+            reference.lessons.flatMap { it.words }.map { it.text }.toSet(),
+            cards.map { it.text(language) }.toSet()
+        )
+        cards.forEach { card ->
+            val word = checkNotNull(reference.word(card.text(language)))
+            assertEquals(card.id, card.reading(language), word.pinyin)
+        }
+    }
+
+    @Test
+    fun zeroShowsItsOwnRadicalAndBothComponents() {
+        val zero = reference.lessons[1].words.first()
+        assertEquals("linh", zero.hanViet)
+        assertEquals("líng", zero.pinyin)
+        val character = zero.characters.single()
+        assertEquals(0x96E8, character.radical.codePointAt(0))
+        assertEquals("vũ", character.radicalName)
+        assertEquals(listOf(0x96E8, 0x4EE4), character.structure.map { it.codePointBefore(it.length) })
+    }
+
+    @Test
+    fun polyphonicReadingsCanBeChosenPerWord() {
+        val sleep = reference.lessons.flatMap { it.words }.first { it.pinyin == "shuì jiào" }
+        assertEquals("thụy giáo", sleep.hanViet)
+        assertEquals("giáo", sleep.characters.last().hanViet)
+    }
+}

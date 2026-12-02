@@ -43,11 +43,12 @@ class WordCardsTest {
     }
 
     @Test
-    fun theReadingOfAWordCanBeTypedAndIsOneSyllablePerCharacter() {
+    fun theReadingOfAWordCanBeTypedAndHasTheExpectedSyllableCount() {
         (words + typing).forEach { card ->
             val reading = card.reading(chinese)!!
             assertTrue(card.id, ExerciseEngine.canTypeReading(card, chinese))
-            assertEquals(card.id, card.text(chinese).length, reading.split(' ').size)
+            val expected = TestRules.rules.withoutErhuaSuffix(card.text(chinese)).length
+            assertEquals(card.id, expected, reading.split(' ').size)
             assertTrue(card.id, PinyinAnswer.matches(reading, listOf(reading)))
         }
     }

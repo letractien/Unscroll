@@ -15,6 +15,7 @@ import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import com.oryvii.unscroll.data.learning.VocabularyReference
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +47,8 @@ data class LearningUiState(
     val phrases: List<Phrase> = emptyList(),
     val categories: List<Category> = emptyList(),
     /** The sentences the learner added, oldest first. */
-    val custom: List<CustomPhrase> = emptyList()
+    val custom: List<CustomPhrase> = emptyList(),
+    val vocabulary: VocabularyReference? = null
 )
 
 class LearningViewModel(application: Application) : AndroidViewModel(application) {
@@ -123,7 +125,10 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
                 val catalog = PhraseCatalog.load(application)
                 val settings = withContext(Dispatchers.IO) { store.read(catalog.languages) }
                 customStore = CustomPhraseStore(application, catalog.meaningLanguage)
-                _state.value = LearningUiState(catalog.languages, settings, catalog.phrases, catalog.categories, readCustom())
+                _state.value = LearningUiState(
+                    catalog.languages, settings, catalog.phrases, catalog.categories, readCustom(),
+                    VocabularyReference.load(application)
+                )
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {

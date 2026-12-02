@@ -34,7 +34,7 @@
       "zh-Hant-TW": [
         "Tā hěn bù kāi xīn.",
         "Zhè zhāng chuáng yǒu diǎn jiù.",
-        "Zhè ge rén bú tài hǎo."
+        "Zhè gè rén bú tài hǎo."
       ]
     },
     "cloze": {
@@ -121,7 +121,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng!",
-        "Zhè ge rén bú tài hǎo!",
+        "Zhè gè rén bú tài hǎo!",
         "Zhè zhāng chuáng yǒu diǎn jiù!"
       ]
     },
@@ -164,7 +164,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè ge rén bú tài hǎo.",
+        "Zhè gè rén bú tài hǎo.",
         "Zhè běn shū hěn xīn.",
         "Zhè jiàn yī fú tài piào liàng le."
       ]
@@ -272,7 +272,12 @@
       "vi": "Người này không tốt lắm."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè ge rén bú tài hǎo."
+      "zh-Hant-TW": "Zhè gè rén bú tài hǎo."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè ge rén bú tài hǎo."
+      ]
     },
     "note": {
       "vi": "Hãy dùng 不太 để nói nhẹ một điều chưa tốt."
@@ -285,7 +290,7 @@
       "vi": "Bạn thấy người này thế nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jué de zhè ge rén zěn me yàng?"
+      "zh-Hant-TW": "Nǐ jué de zhè gè rén zěn me yàng?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -341,7 +346,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè běn shū hěn xīn.",
-        "Zhè ge rén bú tài hǎo.",
+        "Zhè gè rén bú tài hǎo.",
         "Zhè zhāng chuáng yǒu diǎn jiù."
       ]
     },

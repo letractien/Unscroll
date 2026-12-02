@@ -21,7 +21,7 @@
       "vi": "Chào bạn! Mình là David."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo! Wǒ shì dà wèi."
+      "zh-Hant-TW": "Nǐ hǎo! Wǒ shì Dà wèi."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -32,7 +32,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì hěn gāo, tóu fà hěn cháng!",
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng!",
         "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu!",
         "Tā chuān hóng sè de yī fú!"
       ]
@@ -52,7 +52,7 @@
       "vi": "Tôi tên là Mary, còn bạn?"
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ jiào mǎ lì, nǐ ne?"
+      "zh-Hant-TW": "Wǒ jiào Mǎ lì, nǐ ne?"
     },
     "note": {
       "vi": "Hãy giới thiệu tên bạn rồi hỏi lại bằng 你呢."
@@ -77,7 +77,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ jīn nián jǐ suì le?",
-        "Bù hǎo yì sī, qǐng wèn nín jīn nián duō dà le?",
+        "Bù hǎo yì si, qǐng wèn nín jīn nián duō dà le?",
         "Wǒ hěn hǎo, nǐ ne?"
       ]
     },
@@ -109,7 +109,7 @@
       "vi": "Mình là Tiểu Lệ, mình là học sinh mới."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ shì xiǎo lì, wǒ shì xīn tóng xué."
+      "zh-Hant-TW": "Wǒ shì Xiǎo lì, wǒ shì xīn tóng xué."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -120,8 +120,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiào mǎ lì, nǐ ne?",
-        "Bù hǎo yì sī, qǐng wèn nín jīn nián duō dà le?",
+        "Wǒ jiào Mǎ lì, nǐ ne?",
+        "Bù hǎo yì si, qǐng wèn nín jīn nián duō dà le?",
         "Nǐ jīn tiān máng bù máng?"
       ]
     },
@@ -213,7 +213,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì hěn gāo, tóu fà hěn cháng.",
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng.",
         "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
         "Wǒ jīn nián shí suì le."
       ]
@@ -230,10 +230,10 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "她不是很高，頭髮很長。",
-      "vi": "Cô bé không cao lắm, tóc rất dài."
+      "vi": "Cô ấy không cao lắm, tóc rất dài."
     },
     "reading": {
-      "zh-Hant-TW": "Tā bú shì hěn gāo, tóu fà hěn cháng."
+      "zh-Hant-TW": "Tā bú shì hěn gāo, tóu fǎ hěn cháng."
     },
     "note": {
       "vi": "Hãy tả một người bằng 不是很 và 很."
@@ -303,7 +303,7 @@
       "zh-Hant-TW": [
         "Wǒ jīn nián shí suì le.",
         "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
-        "Tā bú shì hěn gāo, tóu fà hěn cháng."
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng."
       ]
     },
     "cloze": {
@@ -345,7 +345,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì hěn gāo, tóu fà hěn cháng!",
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng!",
         "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
         "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu!"
       ]
@@ -365,7 +365,7 @@
       "vi": "Xin lỗi, xin hỏi năm nay bác bao nhiêu tuổi rồi?"
     },
     "reading": {
-      "zh-Hant-TW": "Bù hǎo yì sī, qǐng wèn nín jīn nián duō dà le?"
+      "zh-Hant-TW": "Bù hǎo yì si, qǐng wèn nín jīn nián duō dà le?"
     },
     "note": {
       "vi": "Hãy hỏi tuổi một người lớn một cách lịch sự."
@@ -390,7 +390,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ jīn nián jǐ suì le?",
-        "Wǒ jiào mǎ lì, nǐ ne?",
+        "Wǒ jiào Mǎ lì, nǐ ne?",
         "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
       ]
     },

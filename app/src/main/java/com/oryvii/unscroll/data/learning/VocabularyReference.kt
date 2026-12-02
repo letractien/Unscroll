@@ -1,0 +1,100 @@
+package com.oryvii.unscroll.data.learning
+
+import android.content.Context
+import android.util.Log
+import com.google.gson.JsonParser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.io.Reader
+
+data class VocabularyCharacter(
+    val text: String,
+    val hanViet: String,
+    val radical: String,
+    val radicalName: String,
+    val structure: List<String>
+)
+
+data class VocabularyWord(
+    val text: String,
+    val pinyin: String,
+    val meaning: String,
+    val hanViet: String,
+    val characters: List<VocabularyCharacter>
+)
+
+data class VocabularyLesson(val number: Int, val words: List<VocabularyWord>)
+
+/** Full lesson word lists. Repeated words remain in every lesson where they appear. */
+class VocabularyReference private constructor(
+    val language: String,
+    val meaningLanguage: String,
+    val lessons: List<VocabularyLesson>
+) {
+    private val wordsByText = buildMap {
+        lessons.forEach { lesson -> lesson.words.forEach { word -> putIfAbsent(word.text, word) } }
+    }
+
+    fun word(text: String): VocabularyWord? = wordsByText[text]
+
+    companion object {
+        const val FILE = "vocabulary.json"
+        private val loadLock = Mutex()
+        private var attempted = false
+        private var cache: VocabularyReference? = null
+
+        suspend fun load(context: Context): VocabularyReference? = loadLock.withLock {
+            if (!attempted) {
+                cache = withContext(Dispatchers.IO) {
+                    try {
+                        context.assets.open("learning/$FILE").bufferedReader().use(::parse)
+                    } catch (failure: Exception) {
+                        Log.w("VocabularyReference", "Unable to read the vocabulary reference", failure)
+                        null
+                    }
+                }
+                attempted = true
+            }
+            cache
+        }
+
+        internal fun parse(reader: Reader): VocabularyReference {
+            val root = JsonParser.parseReader(reader).asJsonObject
+            val characters = root.getAsJsonObject("characters").entrySet().associate { (text, value) ->
+                val details = value.asJsonObject
+                val radical = details.get("radical").asString
+                val radicalName = details.get("radicalName").asString
+                val structure = details.getAsJsonArray("structure").map { it.asString }
+                require(radical.isNotBlank() && radicalName.isNotBlank() &&
+                    structure.isNotEmpty() && structure.none { it.isBlank() }) {
+                    "Incomplete character details for $text"
+                }
+                text to VocabularyCharacter(text, "", radical, radicalName, structure)
+            }
+            val lessons = root.getAsJsonArray("lessons").map { value ->
+                val lesson = value.asJsonObject
+                val words = lesson.getAsJsonArray("words").map { entry ->
+                    val word = entry.asJsonObject
+                    val text = word.get("text").asString
+                    val pinyin = word.get("pinyin").asString
+                    val meaning = word.get("meaning").asString
+                    val hanViet = word.get("hanViet").asString
+                    val letters = text.codePoints().toArray()
+                    val readings = hanViet.split(' ')
+                    require(letters.isNotEmpty() && pinyin.isNotBlank() && meaning.isNotBlank() &&
+                        letters.size == readings.size && readings.none { it.isBlank() }) {
+                        "Incomplete vocabulary entry for $text"
+                    }
+                    val parts = letters.mapIndexed { index, code ->
+                        characters.getValue(String(Character.toChars(code))).copy(hanViet = readings[index])
+                    }
+                    VocabularyWord(text, pinyin, meaning, hanViet, parts)
+                }
+                VocabularyLesson(lesson.get("number").asInt, words)
+            }
+            return VocabularyReference(root.get("language").asString, root.get("meaningLanguage").asString, lessons)
+        }
+    }
+}

@@ -1,0 +1,5813 @@
+{
+  "language": "zh-Hant-TW",
+  "meaningLanguage": "vi",
+  "lessons": [
+    {
+      "number": 1,
+      "words": [
+        {
+          "text": "老師",
+          "pinyin": "lǎo shī",
+          "meaning": "giáo viên",
+          "hanViet": "lão sư"
+        },
+        {
+          "text": "學生",
+          "pinyin": "xué shēng",
+          "meaning": "học sinh",
+          "hanViet": "học sinh"
+        },
+        {
+          "text": "醫生",
+          "pinyin": "yī shēng",
+          "meaning": "bác sĩ",
+          "hanViet": "y sinh"
+        },
+        {
+          "text": "越南",
+          "pinyin": "Yuè nán",
+          "meaning": "Việt Nam",
+          "hanViet": "việt nam"
+        },
+        {
+          "text": "中國",
+          "pinyin": "Zhōng guó",
+          "meaning": "Trung Quốc",
+          "hanViet": "trung quốc"
+        },
+        {
+          "text": "國",
+          "pinyin": "guó",
+          "meaning": "nước, quốc gia",
+          "hanViet": "quốc"
+        },
+        {
+          "text": "人",
+          "pinyin": "rén",
+          "meaning": "người",
+          "hanViet": "nhân"
+        },
+        {
+          "text": "書",
+          "pinyin": "shū",
+          "meaning": "sách",
+          "hanViet": "thư"
+        },
+        {
+          "text": "筆",
+          "pinyin": "bǐ",
+          "meaning": "bút",
+          "hanViet": "bút"
+        },
+        {
+          "text": "報紙",
+          "pinyin": "bào zhǐ",
+          "meaning": "báo",
+          "hanViet": "báo chỉ"
+        },
+        {
+          "text": "是",
+          "pinyin": "shì",
+          "meaning": "là",
+          "hanViet": "thị"
+        },
+        {
+          "text": "這",
+          "pinyin": "zhè",
+          "meaning": "này, đây",
+          "hanViet": "giá"
+        },
+        {
+          "text": "那",
+          "pinyin": "nà",
+          "meaning": "kia, đó",
+          "hanViet": "na"
+        },
+        {
+          "text": "阮文日",
+          "pinyin": "Ruǎn Wén rì",
+          "meaning": "Nguyễn Văn Nhật",
+          "hanViet": "nguyễn văn nhật"
+        },
+        {
+          "text": "王小明",
+          "pinyin": "Wáng Xiǎo míng",
+          "meaning": "Vương Tiểu Minh",
+          "hanViet": "vương tiểu minh"
+        },
+        {
+          "text": "大衛",
+          "pinyin": "Dà wèi",
+          "meaning": "David",
+          "hanViet": "đại vệ"
+        },
+        {
+          "text": "瑪麗",
+          "pinyin": "Mǎ lì",
+          "meaning": "Mary",
+          "hanViet": "mã lệ"
+        },
+        {
+          "text": "小安",
+          "pinyin": "Xiǎo ān",
+          "meaning": "Tiểu An",
+          "hanViet": "tiểu an"
+        },
+        {
+          "text": "臺灣",
+          "pinyin": "Tái wān",
+          "meaning": "Đài Loan",
+          "hanViet": "đài loan"
+        },
+        {
+          "text": "美國",
+          "pinyin": "Měi guó",
+          "meaning": "Mỹ",
+          "hanViet": "mỹ quốc"
+        },
+        {
+          "text": "英國",
+          "pinyin": "Yīng guó",
+          "meaning": "Anh",
+          "hanViet": "anh quốc"
+        },
+        {
+          "text": "工程師",
+          "pinyin": "gōng chéng shī",
+          "meaning": "kỹ sư",
+          "hanViet": "công trình sư"
+        },
+        {
+          "text": "護士",
+          "pinyin": "hù shì",
+          "meaning": "y tá",
+          "hanViet": "hộ sĩ"
+        },
+        {
+          "text": "不",
+          "pinyin": "bù",
+          "meaning": "không",
+          "hanViet": "bất"
+        },
+        {
+          "text": "而",
+          "pinyin": "ér",
+          "meaning": "mà (liên từ)",
+          "hanViet": "nhi"
+        },
+        {
+          "text": "嗎",
+          "pinyin": "ma",
+          "meaning": "…à? (trợ từ hỏi)",
+          "hanViet": "ma"
+        },
+        {
+          "text": "誰",
+          "pinyin": "shéi",
+          "meaning": "ai",
+          "hanViet": "thùy"
+        },
+        {
+          "text": "哪",
+          "pinyin": "nǎ",
+          "meaning": "nào",
+          "hanViet": "na"
+        },
+        {
+          "text": "什麼",
+          "pinyin": "shén me",
+          "meaning": "gì",
+          "hanViet": "thập ma"
+        },
+        {
+          "text": "中文",
+          "pinyin": "zhōng wén",
+          "meaning": "tiếng Trung",
+          "hanViet": "trung văn"
+        },
+        {
+          "text": "辭典",
+          "pinyin": "cí diǎn",
+          "meaning": "từ điển",
+          "hanViet": "từ điển"
+        },
+        {
+          "text": "也",
+          "pinyin": "yě",
+          "meaning": "cũng",
+          "hanViet": "dã"
+        },
+        {
+          "text": "都",
+          "pinyin": "dōu",
+          "meaning": "đều",
+          "hanViet": "đô"
+        },
+        {
+          "text": "同學",
+          "pinyin": "tóng xué",
+          "meaning": "bạn học",
+          "hanViet": "đồng học"
+        },
+        {
+          "text": "哥哥",
+          "pinyin": "gē ge",
+          "meaning": "anh trai",
+          "hanViet": "ca ca"
+        },
+        {
+          "text": "弟弟",
+          "pinyin": "dì di",
+          "meaning": "em trai",
+          "hanViet": "đệ đệ"
+        },
+        {
+          "text": "大家",
+          "pinyin": "dà jiā",
+          "meaning": "mọi người",
+          "hanViet": "đại gia"
+        },
+        {
+          "text": "好",
+          "pinyin": "hǎo",
+          "meaning": "tốt",
+          "hanViet": "hảo"
+        },
+        {
+          "text": "謝謝",
+          "pinyin": "xiè xie",
+          "meaning": "cảm ơn",
+          "hanViet": "tạ tạ"
+        },
+        {
+          "text": "不客氣",
+          "pinyin": "bú kè qì",
+          "meaning": "không có gì",
+          "hanViet": "bất khách khí"
+        },
+        {
+          "text": "對不起",
+          "pinyin": "duì bù qǐ",
+          "meaning": "xin lỗi",
+          "hanViet": "đối bất khởi"
+        },
+        {
+          "text": "沒關係",
+          "pinyin": "méi guān xì",
+          "meaning": "không sao",
+          "hanViet": "một quan hệ"
+        },
+        {
+          "text": "再見",
+          "pinyin": "zài jiàn",
+          "meaning": "tạm biệt",
+          "hanViet": "tái kiến"
+        },
+        {
+          "text": "和",
+          "pinyin": "hàn",
+          "meaning": "và (liên từ)",
+          "hanViet": "hòa"
+        },
+        {
+          "text": "先生",
+          "pinyin": "xiān shēng",
+          "meaning": "ông",
+          "hanViet": "tiên sinh"
+        },
+        {
+          "text": "太太",
+          "pinyin": "tài tai",
+          "meaning": "bà",
+          "hanViet": "thái thái"
+        },
+        {
+          "text": "小姐",
+          "pinyin": "xiǎo jiě",
+          "meaning": "cô",
+          "hanViet": "tiểu thư"
+        },
+        {
+          "text": "阿",
+          "pinyin": "ā",
+          "meaning": "A… (tiền tố thân mật)",
+          "hanViet": "a"
+        },
+        {
+          "text": "知道",
+          "pinyin": "zhī dào",
+          "meaning": "biết",
+          "hanViet": "tri đạo"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "words": [
+        {
+          "text": "零",
+          "pinyin": "líng",
+          "meaning": "số 0",
+          "hanViet": "linh"
+        },
+        {
+          "text": "一",
+          "pinyin": "yī",
+          "meaning": "số 1",
+          "hanViet": "nhất"
+        },
+        {
+          "text": "二",
+          "pinyin": "èr",
+          "meaning": "số 2 (đọc số, thứ tự)",
+          "hanViet": "nhị"
+        },
+        {
+          "text": "三",
+          "pinyin": "sān",
+          "meaning": "số 3",
+          "hanViet": "tam"
+        },
+        {
+          "text": "四",
+          "pinyin": "sì",
+          "meaning": "số 4",
+          "hanViet": "tứ"
+        },
+        {
+          "text": "五",
+          "pinyin": "wǔ",
+          "meaning": "số 5",
+          "hanViet": "ngũ"
+        },
+        {
+          "text": "六",
+          "pinyin": "liù",
+          "meaning": "số 6",
+          "hanViet": "lục"
+        },
+        {
+          "text": "七",
+          "pinyin": "qī",
+          "meaning": "số 7",
+          "hanViet": "thất"
+        },
+        {
+          "text": "八",
+          "pinyin": "bā",
+          "meaning": "số 8",
+          "hanViet": "bát"
+        },
+        {
+          "text": "九",
+          "pinyin": "jiǔ",
+          "meaning": "số 9",
+          "hanViet": "cửu"
+        },
+        {
+          "text": "十",
+          "pinyin": "shí",
+          "meaning": "số 10",
+          "hanViet": "thập"
+        },
+        {
+          "text": "百",
+          "pinyin": "bǎi",
+          "meaning": "trăm",
+          "hanViet": "bách"
+        },
+        {
+          "text": "千",
+          "pinyin": "qiān",
+          "meaning": "nghìn",
+          "hanViet": "thiên"
+        },
+        {
+          "text": "萬",
+          "pinyin": "wàn",
+          "meaning": "vạn",
+          "hanViet": "vạn"
+        },
+        {
+          "text": "十萬",
+          "pinyin": "shí wàn",
+          "meaning": "trăm nghìn",
+          "hanViet": "thập vạn"
+        },
+        {
+          "text": "百萬",
+          "pinyin": "bǎi wàn",
+          "meaning": "triệu",
+          "hanViet": "bách vạn"
+        },
+        {
+          "text": "千萬",
+          "pinyin": "qiān wàn",
+          "meaning": "chục triệu",
+          "hanViet": "thiên vạn"
+        },
+        {
+          "text": "億",
+          "pinyin": "yì",
+          "meaning": "trăm triệu",
+          "hanViet": "ức"
+        },
+        {
+          "text": "電話",
+          "pinyin": "diàn huà",
+          "meaning": "điện thoại",
+          "hanViet": "điện thoại"
+        },
+        {
+          "text": "號碼",
+          "pinyin": "hào mǎ",
+          "meaning": "số, dãy số nhận dạng",
+          "hanViet": "hiệu mã"
+        },
+        {
+          "text": "多少",
+          "pinyin": "duō shǎo",
+          "meaning": "bao nhiêu",
+          "hanViet": "đa thiểu"
+        },
+        {
+          "text": "生日",
+          "pinyin": "shēng rì",
+          "meaning": "sinh nhật",
+          "hanViet": "sinh nhật"
+        },
+        {
+          "text": "的",
+          "pinyin": "de",
+          "meaning": "của (trợ từ)",
+          "hanViet": "đích"
+        },
+        {
+          "text": "幾",
+          "pinyin": "jǐ",
+          "meaning": "mấy",
+          "hanViet": "kỷ"
+        },
+        {
+          "text": "年",
+          "pinyin": "nián",
+          "meaning": "năm",
+          "hanViet": "niên"
+        },
+        {
+          "text": "月",
+          "pinyin": "yuè",
+          "meaning": "tháng",
+          "hanViet": "nguyệt"
+        },
+        {
+          "text": "日",
+          "pinyin": "rì",
+          "meaning": "ngày (trong tháng)",
+          "hanViet": "nhật"
+        },
+        {
+          "text": "個",
+          "pinyin": "gè",
+          "meaning": "cái, người (lượng từ chung)",
+          "hanViet": "cá"
+        },
+        {
+          "text": "位",
+          "pinyin": "wèi",
+          "meaning": "vị (lượng từ chỉ người, kính)",
+          "hanViet": "vị"
+        },
+        {
+          "text": "隻",
+          "pinyin": "zhī",
+          "meaning": "con (lượng từ con vật nhỏ)",
+          "hanViet": "chích"
+        },
+        {
+          "text": "本",
+          "pinyin": "běn",
+          "meaning": "quyển (lượng từ sách)",
+          "hanViet": "bản"
+        },
+        {
+          "text": "張",
+          "pinyin": "zhāng",
+          "meaning": "tờ, cái (lượng từ vật phẳng)",
+          "hanViet": "trương"
+        },
+        {
+          "text": "把",
+          "pinyin": "bǎ",
+          "meaning": "cái (lượng từ vật có cán)",
+          "hanViet": "bả"
+        },
+        {
+          "text": "條",
+          "pinyin": "tiáo",
+          "meaning": "con, cái (lượng từ vật dài)",
+          "hanViet": "điều"
+        },
+        {
+          "text": "件",
+          "pinyin": "jiàn",
+          "meaning": "chiếc, việc (lượng từ áo, việc)",
+          "hanViet": "kiện"
+        },
+        {
+          "text": "狗",
+          "pinyin": "gǒu",
+          "meaning": "chó",
+          "hanViet": "cẩu"
+        },
+        {
+          "text": "貓",
+          "pinyin": "māo",
+          "meaning": "mèo",
+          "hanViet": "miêu"
+        },
+        {
+          "text": "紙",
+          "pinyin": "zhǐ",
+          "meaning": "giấy",
+          "hanViet": "chỉ"
+        },
+        {
+          "text": "桌子",
+          "pinyin": "zhuō zi",
+          "meaning": "bàn",
+          "hanViet": "trác tử"
+        },
+        {
+          "text": "椅子",
+          "pinyin": "yǐ zi",
+          "meaning": "ghế",
+          "hanViet": "ỷ tử"
+        },
+        {
+          "text": "刀",
+          "pinyin": "dāo",
+          "meaning": "dao",
+          "hanViet": "đao"
+        },
+        {
+          "text": "路",
+          "pinyin": "lù",
+          "meaning": "đường",
+          "hanViet": "lộ"
+        },
+        {
+          "text": "蛇",
+          "pinyin": "shé",
+          "meaning": "rắn",
+          "hanViet": "xà"
+        },
+        {
+          "text": "衣服",
+          "pinyin": "yī fú",
+          "meaning": "quần áo",
+          "hanViet": "y phục"
+        },
+        {
+          "text": "事情",
+          "pinyin": "shì qíng",
+          "meaning": "sự việc",
+          "hanViet": "sự tình"
+        },
+        {
+          "text": "小麗",
+          "pinyin": "Xiǎo lì",
+          "meaning": "Tiểu Lệ",
+          "hanViet": "tiểu lệ"
+        },
+        {
+          "text": "雞",
+          "pinyin": "jī",
+          "meaning": "gà",
+          "hanViet": "kê"
+        },
+        {
+          "text": "有",
+          "pinyin": "yǒu",
+          "meaning": "có",
+          "hanViet": "hữu"
+        },
+        {
+          "text": "沒有",
+          "pinyin": "méi yǒu",
+          "meaning": "không có",
+          "hanViet": "một hữu"
+        },
+        {
+          "text": "豬",
+          "pinyin": "zhū",
+          "meaning": "heo",
+          "hanViet": "trư"
+        },
+        {
+          "text": "羊",
+          "pinyin": "yáng",
+          "meaning": "dê, cừu",
+          "hanViet": "dương"
+        },
+        {
+          "text": "鴨",
+          "pinyin": "yā",
+          "meaning": "vịt",
+          "hanViet": "áp"
+        },
+        {
+          "text": "牛",
+          "pinyin": "niú",
+          "meaning": "bò",
+          "hanViet": "ngưu"
+        },
+        {
+          "text": "魚",
+          "pinyin": "yú",
+          "meaning": "cá",
+          "hanViet": "ngư"
+        },
+        {
+          "text": "頭",
+          "pinyin": "tóu",
+          "meaning": "con (lượng từ gia súc lớn)",
+          "hanViet": "đầu"
+        },
+        {
+          "text": "天",
+          "pinyin": "tiān",
+          "meaning": "ngày (khoảng thời gian)",
+          "hanViet": "thiên"
+        },
+        {
+          "text": "兩",
+          "pinyin": "liǎng",
+          "meaning": "hai (đứng trước lượng từ)",
+          "hanViet": "lưỡng"
+        },
+        {
+          "text": "今天",
+          "pinyin": "jīn tiān",
+          "meaning": "hôm nay",
+          "hanViet": "kim thiên"
+        },
+        {
+          "text": "媽媽",
+          "pinyin": "mā ma",
+          "meaning": "mẹ",
+          "hanViet": "ma ma"
+        },
+        {
+          "text": "妹妹",
+          "pinyin": "mèi mei",
+          "meaning": "em gái",
+          "hanViet": "muội muội"
+        },
+        {
+          "text": "床",
+          "pinyin": "chuáng",
+          "meaning": "giường",
+          "hanViet": "sàng"
+        },
+        {
+          "text": "河內",
+          "pinyin": "Hé nèi",
+          "meaning": "Hà Nội",
+          "hanViet": "hà nội"
+        },
+        {
+          "text": "河",
+          "pinyin": "hé",
+          "meaning": "sông",
+          "hanViet": "hà"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "words": [
+        {
+          "text": "好",
+          "pinyin": "hǎo",
+          "meaning": "tốt, hay, đẹp",
+          "hanViet": "hảo"
+        },
+        {
+          "text": "大",
+          "pinyin": "dà",
+          "meaning": "lớn",
+          "hanViet": "đại"
+        },
+        {
+          "text": "小",
+          "pinyin": "xiǎo",
+          "meaning": "nhỏ",
+          "hanViet": "tiểu"
+        },
+        {
+          "text": "新",
+          "pinyin": "xīn",
+          "meaning": "mới",
+          "hanViet": "tân"
+        },
+        {
+          "text": "舊",
+          "pinyin": "jiù",
+          "meaning": "cũ",
+          "hanViet": "cựu"
+        },
+        {
+          "text": "漂亮",
+          "pinyin": "piào liàng",
+          "meaning": "xinh đẹp",
+          "hanViet": "phiếu lượng"
+        },
+        {
+          "text": "厲害",
+          "pinyin": "lì hài",
+          "meaning": "giỏi, lợi hại",
+          "hanViet": "lệ hại"
+        },
+        {
+          "text": "認真",
+          "pinyin": "rèn zhēn",
+          "meaning": "chăm chỉ, nghiêm túc",
+          "hanViet": "nhận chân"
+        },
+        {
+          "text": "有點",
+          "pinyin": "yǒu diǎn",
+          "meaning": "hơi, một chút",
+          "hanViet": "hữu điểm"
+        },
+        {
+          "text": "很",
+          "pinyin": "hěn",
+          "meaning": "rất",
+          "hanViet": "ngận"
+        },
+        {
+          "text": "非常",
+          "pinyin": "fēi cháng",
+          "meaning": "vô cùng",
+          "hanViet": "phi thường"
+        },
+        {
+          "text": "太",
+          "pinyin": "tài",
+          "meaning": "quá",
+          "hanViet": "thái"
+        },
+        {
+          "text": "了",
+          "pinyin": "le",
+          "meaning": "rồi (trợ từ ngữ khí)",
+          "hanViet": "liễu"
+        },
+        {
+          "text": "開心",
+          "pinyin": "kāi xīn",
+          "meaning": "vui vẻ",
+          "hanViet": "khai tâm"
+        },
+        {
+          "text": "漢語",
+          "pinyin": "hàn yǔ",
+          "meaning": "tiếng Hán",
+          "hanViet": "hán ngữ"
+        },
+        {
+          "text": "難",
+          "pinyin": "nán",
+          "meaning": "khó",
+          "hanViet": "nan"
+        },
+        {
+          "text": "容易",
+          "pinyin": "róng yì",
+          "meaning": "dễ",
+          "hanViet": "dung dị"
+        },
+        {
+          "text": "高",
+          "pinyin": "gāo",
+          "meaning": "cao",
+          "hanViet": "cao"
+        },
+        {
+          "text": "臺",
+          "pinyin": "tái",
+          "meaning": "cái (lượng từ máy móc)",
+          "hanViet": "đài"
+        },
+        {
+          "text": "電視",
+          "pinyin": "diàn shì",
+          "meaning": "tivi",
+          "hanViet": "điện thị"
+        },
+        {
+          "text": "對",
+          "pinyin": "duì",
+          "meaning": "đúng",
+          "hanViet": "đối"
+        },
+        {
+          "text": "忙",
+          "pinyin": "máng",
+          "meaning": "bận",
+          "hanViet": "mang"
+        },
+        {
+          "text": "怎麼樣",
+          "pinyin": "zěn me yàng",
+          "meaning": "như thế nào",
+          "hanViet": "chẩm ma dạng"
+        },
+        {
+          "text": "什麼樣",
+          "pinyin": "shén me yàng",
+          "meaning": "loại như thế nào",
+          "hanViet": "thập ma dạng"
+        },
+        {
+          "text": "呢",
+          "pinyin": "ne",
+          "meaning": "thì sao (trợ từ)",
+          "hanViet": "ni"
+        },
+        {
+          "text": "房間",
+          "pinyin": "fáng jiān",
+          "meaning": "phòng",
+          "hanViet": "phòng gian"
+        },
+        {
+          "text": "窗戶",
+          "pinyin": "chuāng hù",
+          "meaning": "cửa sổ",
+          "hanViet": "song hộ"
+        },
+        {
+          "text": "冷氣",
+          "pinyin": "lěng qì",
+          "meaning": "máy lạnh",
+          "hanViet": "lãnh khí"
+        },
+        {
+          "text": "衣櫃",
+          "pinyin": "yī guì",
+          "meaning": "tủ quần áo",
+          "hanViet": "y quỹ"
+        },
+        {
+          "text": "但",
+          "pinyin": "dàn",
+          "meaning": "nhưng",
+          "hanViet": "đãn"
+        },
+        {
+          "text": "覺得",
+          "pinyin": "jué de",
+          "meaning": "cảm thấy",
+          "hanViet": "giác đắc"
+        },
+        {
+          "text": "客氣",
+          "pinyin": "kè qì",
+          "meaning": "khách sáo",
+          "hanViet": "khách khí"
+        },
+        {
+          "text": "聰明",
+          "pinyin": "cōng míng",
+          "meaning": "thông minh",
+          "hanViet": "thông minh"
+        },
+        {
+          "text": "越文",
+          "pinyin": "yuè wén",
+          "meaning": "tiếng Việt",
+          "hanViet": "việt văn"
+        },
+        {
+          "text": "多",
+          "pinyin": "duō",
+          "meaning": "nhiều",
+          "hanViet": "đa"
+        },
+        {
+          "text": "長",
+          "pinyin": "cháng",
+          "meaning": "dài",
+          "hanViet": "trường"
+        },
+        {
+          "text": "可愛",
+          "pinyin": "kě ài",
+          "meaning": "đáng yêu",
+          "hanViet": "khả ái"
+        },
+        {
+          "text": "阿姨",
+          "pinyin": "ā yí",
+          "meaning": "dì, cô",
+          "hanViet": "a di"
+        },
+        {
+          "text": "裡",
+          "pinyin": "lǐ",
+          "meaning": "trong, bên trong",
+          "hanViet": "lý"
+        },
+        {
+          "text": "電腦",
+          "pinyin": "diàn nǎo",
+          "meaning": "máy tính",
+          "hanViet": "điện não"
+        },
+        {
+          "text": "亮",
+          "pinyin": "liàng",
+          "meaning": "sáng",
+          "hanViet": "lượng"
+        },
+        {
+          "text": "所以",
+          "pinyin": "suǒ yǐ",
+          "meaning": "cho nên",
+          "hanViet": "sở dĩ"
+        },
+        {
+          "text": "喜歡",
+          "pinyin": "xǐ huān",
+          "meaning": "thích",
+          "hanViet": "hỷ hoan"
+        },
+        {
+          "text": "英文",
+          "pinyin": "yīng wén",
+          "meaning": "tiếng Anh",
+          "hanViet": "anh văn"
+        },
+        {
+          "text": "每",
+          "pinyin": "měi",
+          "meaning": "mỗi",
+          "hanViet": "mỗi"
+        },
+        {
+          "text": "家",
+          "pinyin": "jiā",
+          "meaning": "nhà",
+          "hanViet": "gia"
+        },
+        {
+          "text": "早上",
+          "pinyin": "zǎo shàng",
+          "meaning": "buổi sáng",
+          "hanViet": "tảo thượng"
+        },
+        {
+          "text": "早安",
+          "pinyin": "zǎo ān",
+          "meaning": "chào buổi sáng",
+          "hanViet": "tảo an"
+        },
+        {
+          "text": "下午",
+          "pinyin": "xià wǔ",
+          "meaning": "buổi chiều",
+          "hanViet": "hạ ngọ"
+        },
+        {
+          "text": "午安",
+          "pinyin": "wǔ ān",
+          "meaning": "chào buổi chiều",
+          "hanViet": "ngọ an"
+        },
+        {
+          "text": "晚上",
+          "pinyin": "wǎn shàng",
+          "meaning": "buổi tối",
+          "hanViet": "vãn thượng"
+        },
+        {
+          "text": "晚安",
+          "pinyin": "wǎn ān",
+          "meaning": "chúc ngủ ngon",
+          "hanViet": "vãn an"
+        },
+        {
+          "text": "高興",
+          "pinyin": "gāo xìng",
+          "meaning": "vui mừng",
+          "hanViet": "cao hứng"
+        },
+        {
+          "text": "認識",
+          "pinyin": "rèn shì",
+          "meaning": "quen biết",
+          "hanViet": "nhận thức"
+        },
+        {
+          "text": "好久不見",
+          "pinyin": "hǎo jiǔ bú jiàn",
+          "meaning": "lâu rồi không gặp",
+          "hanViet": "hảo cửu bất kiến"
+        },
+        {
+          "text": "叫",
+          "pinyin": "jiào",
+          "meaning": "gọi, tên là",
+          "hanViet": "khiếu"
+        },
+        {
+          "text": "名字",
+          "pinyin": "míng zi",
+          "meaning": "tên",
+          "hanViet": "danh tự"
+        },
+        {
+          "text": "口",
+          "pinyin": "kǒu",
+          "meaning": "lượng từ chỉ người trong nhà",
+          "hanViet": "khẩu"
+        },
+        {
+          "text": "不好意思",
+          "pinyin": "bù hǎo yì si",
+          "meaning": "xin lỗi, ngại quá",
+          "hanViet": "bất hảo ý tư"
+        },
+        {
+          "text": "請問",
+          "pinyin": "qǐng wèn",
+          "meaning": "xin hỏi",
+          "hanViet": "thỉnh vấn"
+        },
+        {
+          "text": "今年",
+          "pinyin": "jīn nián",
+          "meaning": "năm nay",
+          "hanViet": "kim niên"
+        },
+        {
+          "text": "多大",
+          "pinyin": "duō dà",
+          "meaning": "bao nhiêu tuổi",
+          "hanViet": "đa đại"
+        },
+        {
+          "text": "歲",
+          "pinyin": "suì",
+          "meaning": "tuổi",
+          "hanViet": "tuế"
+        },
+        {
+          "text": "朋友",
+          "pinyin": "péng yǒu",
+          "meaning": "bạn bè",
+          "hanViet": "bằng hữu"
+        },
+        {
+          "text": "真",
+          "pinyin": "zhēn",
+          "meaning": "thật là",
+          "hanViet": "chân"
+        },
+        {
+          "text": "牛奶",
+          "pinyin": "niú nǎi",
+          "meaning": "sữa bò",
+          "hanViet": "ngưu nãi"
+        },
+        {
+          "text": "喝",
+          "pinyin": "hē",
+          "meaning": "uống",
+          "hanViet": "hát"
+        },
+        {
+          "text": "別",
+          "pinyin": "bié",
+          "meaning": "đừng",
+          "hanViet": "biệt"
+        },
+        {
+          "text": "警察",
+          "pinyin": "jǐng chá",
+          "meaning": "cảnh sát",
+          "hanViet": "cảnh sát"
+        },
+        {
+          "text": "叔叔",
+          "pinyin": "shú shu",
+          "meaning": "chú",
+          "hanViet": "thúc thúc"
+        },
+        {
+          "text": "樣子",
+          "pinyin": "yàng zi",
+          "meaning": "dáng vẻ",
+          "hanViet": "dạng tử"
+        },
+        {
+          "text": "頭髮",
+          "pinyin": "tóu fǎ",
+          "meaning": "tóc",
+          "hanViet": "đầu phát"
+        },
+        {
+          "text": "眼睛",
+          "pinyin": "yǎn jīng",
+          "meaning": "mắt",
+          "hanViet": "nhãn tình"
+        },
+        {
+          "text": "鼻子",
+          "pinyin": "bí zi",
+          "meaning": "mũi",
+          "hanViet": "tỵ tử"
+        },
+        {
+          "text": "穿",
+          "pinyin": "chuān",
+          "meaning": "mặc",
+          "hanViet": "xuyên"
+        },
+        {
+          "text": "紅色",
+          "pinyin": "hóng sè",
+          "meaning": "màu đỏ",
+          "hanViet": "hồng sắc"
+        },
+        {
+          "text": "小蘭",
+          "pinyin": "Xiǎo lán",
+          "meaning": "Tiểu Lan",
+          "hanViet": "tiểu lan"
+        },
+        {
+          "text": "女兒",
+          "pinyin": "nǚ ér",
+          "meaning": "con gái",
+          "hanViet": "nữ nhi"
+        },
+        {
+          "text": "它",
+          "pinyin": "tā",
+          "meaning": "nó (vật)",
+          "hanViet": "tha"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "words": [
+        {
+          "text": "學習",
+          "pinyin": "xué xí",
+          "meaning": "học tập",
+          "hanViet": "học tập"
+        },
+        {
+          "text": "工作",
+          "pinyin": "gōng zuò",
+          "meaning": "làm việc",
+          "hanViet": "công tác"
+        },
+        {
+          "text": "睡覺",
+          "pinyin": "shuì jiào",
+          "meaning": "ngủ",
+          "hanViet": "thụy giáo"
+        },
+        {
+          "text": "吃",
+          "pinyin": "chī",
+          "meaning": "ăn",
+          "hanViet": "cật"
+        },
+        {
+          "text": "喝",
+          "pinyin": "hē",
+          "meaning": "uống",
+          "hanViet": "hát"
+        },
+        {
+          "text": "給",
+          "pinyin": "gěi",
+          "meaning": "cho, đưa",
+          "hanViet": "cấp"
+        },
+        {
+          "text": "買",
+          "pinyin": "mǎi",
+          "meaning": "mua",
+          "hanViet": "mãi"
+        },
+        {
+          "text": "賣",
+          "pinyin": "mài",
+          "meaning": "bán",
+          "hanViet": "mại"
+        },
+        {
+          "text": "教",
+          "pinyin": "jiāo",
+          "meaning": "dạy",
+          "hanViet": "giáo"
+        },
+        {
+          "text": "愛",
+          "pinyin": "ài",
+          "meaning": "yêu",
+          "hanViet": "ái"
+        },
+        {
+          "text": "來",
+          "pinyin": "lái",
+          "meaning": "đến",
+          "hanViet": "lai"
+        },
+        {
+          "text": "去",
+          "pinyin": "qù",
+          "meaning": "đi",
+          "hanViet": "khứ"
+        },
+        {
+          "text": "學校",
+          "pinyin": "xué xiào",
+          "meaning": "trường học",
+          "hanViet": "học hiệu"
+        },
+        {
+          "text": "昨天",
+          "pinyin": "zuó tiān",
+          "meaning": "hôm qua",
+          "hanViet": "tạc thiên"
+        },
+        {
+          "text": "明天",
+          "pinyin": "míng tiān",
+          "meaning": "ngày mai",
+          "hanViet": "minh thiên"
+        },
+        {
+          "text": "跟",
+          "pinyin": "gēn",
+          "meaning": "cùng, với",
+          "hanViet": "cân"
+        },
+        {
+          "text": "水",
+          "pinyin": "shuǐ",
+          "meaning": "nước",
+          "hanViet": "thủy"
+        },
+        {
+          "text": "陳",
+          "pinyin": "Chén",
+          "meaning": "Trần (họ)",
+          "hanViet": "trần"
+        },
+        {
+          "text": "唱歌",
+          "pinyin": "chàng gē",
+          "meaning": "hát",
+          "hanViet": "xướng ca"
+        },
+        {
+          "text": "跳舞",
+          "pinyin": "tiào wǔ",
+          "meaning": "nhảy múa",
+          "hanViet": "khiêu vũ"
+        },
+        {
+          "text": "做",
+          "pinyin": "zuò",
+          "meaning": "làm",
+          "hanViet": "tố"
+        },
+        {
+          "text": "作業",
+          "pinyin": "zuò yè",
+          "meaning": "bài tập",
+          "hanViet": "tác nghiệp"
+        },
+        {
+          "text": "運動",
+          "pinyin": "yùn dòng",
+          "meaning": "thể thao",
+          "hanViet": "vận động"
+        },
+        {
+          "text": "打遊戲",
+          "pinyin": "dǎ yóu xì",
+          "meaning": "chơi game",
+          "hanViet": "đả du hí"
+        },
+        {
+          "text": "聽",
+          "pinyin": "tīng",
+          "meaning": "nghe",
+          "hanViet": "thính"
+        },
+        {
+          "text": "音樂",
+          "pinyin": "yīn yuè",
+          "meaning": "âm nhạc",
+          "hanViet": "âm nhạc"
+        },
+        {
+          "text": "玩",
+          "pinyin": "wán",
+          "meaning": "chơi",
+          "hanViet": "ngoạn"
+        },
+        {
+          "text": "手機",
+          "pinyin": "shǒu jī",
+          "meaning": "điện thoại di động",
+          "hanViet": "thủ cơ"
+        },
+        {
+          "text": "飯",
+          "pinyin": "fàn",
+          "meaning": "cơm",
+          "hanViet": "phạn"
+        },
+        {
+          "text": "聊天",
+          "pinyin": "liáo tiān",
+          "meaning": "trò chuyện",
+          "hanViet": "liêu thiên"
+        },
+        {
+          "text": "小聲",
+          "pinyin": "xiǎo shēng",
+          "meaning": "nói nhỏ",
+          "hanViet": "tiểu thanh"
+        },
+        {
+          "text": "奶奶",
+          "pinyin": "nǎi nai",
+          "meaning": "bà nội",
+          "hanViet": "nãi nãi"
+        },
+        {
+          "text": "同意",
+          "pinyin": "tóng yì",
+          "meaning": "đồng ý",
+          "hanViet": "đồng ý"
+        },
+        {
+          "text": "旅行",
+          "pinyin": "lǚ xíng",
+          "meaning": "du lịch",
+          "hanViet": "lữ hành"
+        },
+        {
+          "text": "讀書",
+          "pinyin": "dú shū",
+          "meaning": "đọc sách, học",
+          "hanViet": "độc thư"
+        },
+        {
+          "text": "北京",
+          "pinyin": "Běi jīng",
+          "meaning": "Bắc Kinh",
+          "hanViet": "bắc kinh"
+        },
+        {
+          "text": "花",
+          "pinyin": "huā",
+          "meaning": "hoa",
+          "hanViet": "hoa"
+        },
+        {
+          "text": "上課",
+          "pinyin": "shàng kè",
+          "meaning": "đi học, vào tiết học",
+          "hanViet": "thượng khóa"
+        },
+        {
+          "text": "雨",
+          "pinyin": "yǔ",
+          "meaning": "mưa",
+          "hanViet": "vũ"
+        },
+        {
+          "text": "回家",
+          "pinyin": "huí jiā",
+          "meaning": "về nhà",
+          "hanViet": "hồi gia"
+        },
+        {
+          "text": "開",
+          "pinyin": "kāi",
+          "meaning": "mở",
+          "hanViet": "khai"
+        },
+        {
+          "text": "門",
+          "pinyin": "mén",
+          "meaning": "cửa",
+          "hanViet": "môn"
+        },
+        {
+          "text": "部",
+          "pinyin": "bù",
+          "meaning": "bộ, chiếc (lượng từ cho phim, máy móc)",
+          "hanViet": "bộ"
+        },
+        {
+          "text": "電影",
+          "pinyin": "diàn yǐng",
+          "meaning": "phim",
+          "hanViet": "điện ảnh"
+        },
+        {
+          "text": "常",
+          "pinyin": "cháng",
+          "meaning": "thường",
+          "hanViet": "thường"
+        },
+        {
+          "text": "開車",
+          "pinyin": "kāi chē",
+          "meaning": "lái xe",
+          "hanViet": "khai xa"
+        },
+        {
+          "text": "茶",
+          "pinyin": "chá",
+          "meaning": "trà",
+          "hanViet": "trà"
+        },
+        {
+          "text": "咖啡",
+          "pinyin": "kā fēi",
+          "meaning": "cà phê",
+          "hanViet": "ca phê"
+        },
+        {
+          "text": "酒",
+          "pinyin": "jiǔ",
+          "meaning": "rượu",
+          "hanViet": "tửu"
+        },
+        {
+          "text": "杯",
+          "pinyin": "bēi",
+          "meaning": "ly, cốc",
+          "hanViet": "bôi"
+        },
+        {
+          "text": "還是",
+          "pinyin": "hái shì",
+          "meaning": "hay là",
+          "hanViet": "hoàn thị"
+        },
+        {
+          "text": "打電話",
+          "pinyin": "dǎ diàn huà",
+          "meaning": "gọi điện thoại",
+          "hanViet": "đả điện thoại"
+        },
+        {
+          "text": "介紹",
+          "pinyin": "jiè shào",
+          "meaning": "giới thiệu",
+          "hanViet": "giới thiệu"
+        },
+        {
+          "text": "首",
+          "pinyin": "shǒu",
+          "meaning": "bài (hát)",
+          "hanViet": "thủ"
+        },
+        {
+          "text": "寫",
+          "pinyin": "xiě",
+          "meaning": "viết",
+          "hanViet": "tả"
+        },
+        {
+          "text": "漢字",
+          "pinyin": "hàn zì",
+          "meaning": "chữ Hán",
+          "hanViet": "hán tự"
+        },
+        {
+          "text": "想",
+          "pinyin": "xiǎng",
+          "meaning": "muốn, nghĩ",
+          "hanViet": "tưởng"
+        },
+        {
+          "text": "禮物",
+          "pinyin": "lǐ wù",
+          "meaning": "quà",
+          "hanViet": "lễ vật"
+        },
+        {
+          "text": "說",
+          "pinyin": "shuō",
+          "meaning": "nói",
+          "hanViet": "thuyết"
+        },
+        {
+          "text": "奶茶",
+          "pinyin": "nǎi chá",
+          "meaning": "trà sữa",
+          "hanViet": "nãi trà"
+        },
+        {
+          "text": "好喝",
+          "pinyin": "hǎo hē",
+          "meaning": "ngon (đồ uống)",
+          "hanViet": "hảo hát"
+        },
+        {
+          "text": "在",
+          "pinyin": "zài",
+          "meaning": "ở, đang",
+          "hanViet": "tại"
+        },
+        {
+          "text": "醫院",
+          "pinyin": "yī yuàn",
+          "meaning": "bệnh viện",
+          "hanViet": "y viện"
+        },
+        {
+          "text": "晚",
+          "pinyin": "wǎn",
+          "meaning": "muộn",
+          "hanViet": "vãn"
+        },
+        {
+          "text": "大學",
+          "pinyin": "dà xué",
+          "meaning": "đại học",
+          "hanViet": "đại học"
+        },
+        {
+          "text": "週末",
+          "pinyin": "zhōu mò",
+          "meaning": "cuối tuần",
+          "hanViet": "chu mạt"
+        },
+        {
+          "text": "或者",
+          "pinyin": "huò zhě",
+          "meaning": "hoặc là",
+          "hanViet": "hoặc giả"
+        },
+        {
+          "text": "雖然",
+          "pinyin": "suī rán",
+          "meaning": "tuy",
+          "hanViet": "tuy nhiên"
+        },
+        {
+          "text": "愛好",
+          "pinyin": "ài hào",
+          "meaning": "ưa thích, ham thích",
+          "hanViet": "ái hiếu"
+        },
+        {
+          "text": "不一樣",
+          "pinyin": "bù yí yàng",
+          "meaning": "không giống nhau",
+          "hanViet": "bất nhất dạng"
+        },
+        {
+          "text": "有錢",
+          "pinyin": "yǒu qián",
+          "meaning": "có tiền",
+          "hanViet": "hữu tiền"
+        },
+        {
+          "text": "房",
+          "pinyin": "fáng",
+          "meaning": "nhà, phòng",
+          "hanViet": "phòng"
+        },
+        {
+          "text": "錢",
+          "pinyin": "qián",
+          "meaning": "tiền",
+          "hanViet": "tiền"
+        },
+        {
+          "text": "老闆",
+          "pinyin": "lǎo bǎn",
+          "meaning": "ông chủ",
+          "hanViet": "lão bản"
+        },
+        {
+          "text": "工人",
+          "pinyin": "gōng rén",
+          "meaning": "công nhân",
+          "hanViet": "công nhân"
+        },
+        {
+          "text": "有事",
+          "pinyin": "yǒu shì",
+          "meaning": "có việc",
+          "hanViet": "hữu sự"
+        },
+        {
+          "text": "有空",
+          "pinyin": "yǒu kòng",
+          "meaning": "rảnh",
+          "hanViet": "hữu khống"
+        },
+        {
+          "text": "沒事",
+          "pinyin": "méi shì",
+          "meaning": "không sao",
+          "hanViet": "một sự"
+        },
+        {
+          "text": "借",
+          "pinyin": "jiè",
+          "meaning": "mượn, cho mượn",
+          "hanViet": "tá"
+        },
+        {
+          "text": "上班",
+          "pinyin": "shàng bān",
+          "meaning": "đi làm",
+          "hanViet": "thượng ban"
+        },
+        {
+          "text": "公司",
+          "pinyin": "gōng sī",
+          "meaning": "công ty",
+          "hanViet": "công ti"
+        },
+        {
+          "text": "餐廳",
+          "pinyin": "cān tīng",
+          "meaning": "nhà hàng",
+          "hanViet": "xan thính"
+        },
+        {
+          "text": "超市",
+          "pinyin": "chāo shì",
+          "meaning": "siêu thị",
+          "hanViet": "siêu thị"
+        },
+        {
+          "text": "搭",
+          "pinyin": "dā",
+          "meaning": "đi (xe)",
+          "hanViet": "đáp"
+        },
+        {
+          "text": "公車",
+          "pinyin": "gōng chē",
+          "meaning": "xe buýt",
+          "hanViet": "công xa"
+        },
+        {
+          "text": "騎車",
+          "pinyin": "qí chē",
+          "meaning": "đi xe đạp hoặc xe máy",
+          "hanViet": "kỵ xa"
+        },
+        {
+          "text": "摩托車",
+          "pinyin": "mó tuō chē",
+          "meaning": "xe máy",
+          "hanViet": "ma thác xa"
+        },
+        {
+          "text": "自行車",
+          "pinyin": "zì xíng chē",
+          "meaning": "xe đạp",
+          "hanViet": "tự hành xa"
+        },
+        {
+          "text": "走路",
+          "pinyin": "zǒu lù",
+          "meaning": "đi bộ",
+          "hanViet": "tẩu lộ"
+        },
+        {
+          "text": "哪裡",
+          "pinyin": "nǎ lǐ",
+          "meaning": "ở đâu",
+          "hanViet": "na lý"
+        },
+        {
+          "text": "遠",
+          "pinyin": "yuǎn",
+          "meaning": "xa",
+          "hanViet": "viễn"
+        },
+        {
+          "text": "汽車",
+          "pinyin": "qì chē",
+          "meaning": "xe hơi",
+          "hanViet": "khí xa"
+        },
+        {
+          "text": "怎麼",
+          "pinyin": "zěn me",
+          "meaning": "làm sao",
+          "hanViet": "chẩm ma"
+        },
+        {
+          "text": "下雨",
+          "pinyin": "xià yǔ",
+          "meaning": "trời mưa",
+          "hanViet": "hạ vũ"
+        },
+        {
+          "text": "照片",
+          "pinyin": "zhào piàn",
+          "meaning": "tấm ảnh",
+          "hanViet": "chiếu phiến"
+        },
+        {
+          "text": "好吃",
+          "pinyin": "hǎo chī",
+          "meaning": "ngon (đồ ăn)",
+          "hanViet": "hảo cật"
+        },
+        {
+          "text": "現在",
+          "pinyin": "xiàn zài",
+          "meaning": "bây giờ",
+          "hanViet": "hiện tại"
+        },
+        {
+          "text": "東西",
+          "pinyin": "dōng xi",
+          "meaning": "đồ vật",
+          "hanViet": "đông tây"
+        },
+        {
+          "text": "貴姓",
+          "pinyin": "guì xìng",
+          "meaning": "họ gì (cách hỏi lịch sự)",
+          "hanViet": "quý tính"
+        },
+        {
+          "text": "姓",
+          "pinyin": "xìng",
+          "meaning": "họ",
+          "hanViet": "tính"
+        },
+        {
+          "text": "稱呼",
+          "pinyin": "chēng hū",
+          "meaning": "xưng hô",
+          "hanViet": "xưng hô"
+        },
+        {
+          "text": "還",
+          "pinyin": "hái",
+          "meaning": "vẫn",
+          "hanViet": "hoàn"
+        },
+        {
+          "text": "喂",
+          "pinyin": "wèi",
+          "meaning": "alô",
+          "hanViet": "uy"
+        },
+        {
+          "text": "找",
+          "pinyin": "zhǎo",
+          "meaning": "tìm",
+          "hanViet": "trảo"
+        },
+        {
+          "text": "請",
+          "pinyin": "qǐng",
+          "meaning": "mời",
+          "hanViet": "thỉnh"
+        },
+        {
+          "text": "可以",
+          "pinyin": "kě yǐ",
+          "meaning": "có thể",
+          "hanViet": "khả dĩ"
+        },
+        {
+          "text": "菜",
+          "pinyin": "cài",
+          "meaning": "món ăn",
+          "hanViet": "thái"
+        },
+        {
+          "text": "接",
+          "pinyin": "jiē",
+          "meaning": "đón",
+          "hanViet": "tiếp"
+        },
+        {
+          "text": "日本",
+          "pinyin": "Rì běn",
+          "meaning": "Nhật Bản",
+          "hanViet": "nhật bản"
+        },
+        {
+          "text": "送",
+          "pinyin": "sòng",
+          "meaning": "tặng",
+          "hanViet": "tống"
+        },
+        {
+          "text": "認識",
+          "pinyin": "rèn shì",
+          "meaning": "quen biết",
+          "hanViet": "nhận thức"
+        },
+        {
+          "text": "喜歡",
+          "pinyin": "xǐ huān",
+          "meaning": "thích",
+          "hanViet": "hỷ hoan"
+        },
+        {
+          "text": "電視",
+          "pinyin": "diàn shì",
+          "meaning": "tivi",
+          "hanViet": "điện thị"
+        },
+        {
+          "text": "看",
+          "pinyin": "kàn",
+          "meaning": "xem",
+          "hanViet": "khán"
+        },
+        {
+          "text": "河內",
+          "pinyin": "Hé nèi",
+          "meaning": "Hà Nội",
+          "hanViet": "hà nội"
+        },
+        {
+          "text": "中國",
+          "pinyin": "Zhōng guó",
+          "meaning": "Trung Quốc",
+          "hanViet": "trung quốc"
+        },
+        {
+          "text": "越南",
+          "pinyin": "Yuè nán",
+          "meaning": "Việt Nam",
+          "hanViet": "việt nam"
+        },
+        {
+          "text": "今天",
+          "pinyin": "jīn tiān",
+          "meaning": "hôm nay",
+          "hanViet": "kim thiên"
+        },
+        {
+          "text": "爸爸",
+          "pinyin": "bà ba",
+          "meaning": "bố",
+          "hanViet": "ba ba"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "words": [
+        {
+          "text": "累",
+          "pinyin": "lèi",
+          "meaning": "mệt",
+          "hanViet": "lụy"
+        },
+        {
+          "text": "女兒",
+          "pinyin": "nǚ ér",
+          "meaning": "con gái",
+          "hanViet": "nữ nhi"
+        },
+        {
+          "text": "只",
+          "pinyin": "zhǐ",
+          "meaning": "chỉ",
+          "hanViet": "chỉ"
+        },
+        {
+          "text": "養",
+          "pinyin": "yǎng",
+          "meaning": "nuôi",
+          "hanViet": "dưỡng"
+        },
+        {
+          "text": "林",
+          "pinyin": "Lín",
+          "meaning": "Lâm (họ)",
+          "hanViet": "lâm"
+        },
+        {
+          "text": "日文",
+          "pinyin": "rì wén",
+          "meaning": "tiếng Nhật",
+          "hanViet": "nhật văn"
+        },
+        {
+          "text": "要",
+          "pinyin": "yào",
+          "meaning": "muốn, cần",
+          "hanViet": "yếu"
+        },
+        {
+          "text": "碗",
+          "pinyin": "wǎn",
+          "meaning": "bát",
+          "hanViet": "oản"
+        },
+        {
+          "text": "次",
+          "pinyin": "cì",
+          "meaning": "lần",
+          "hanViet": "thứ"
+        },
+        {
+          "text": "輛",
+          "pinyin": "liàng",
+          "meaning": "chiếc (xe)",
+          "hanViet": "lượng"
+        },
+        {
+          "text": "聽說",
+          "pinyin": "tīng shuō",
+          "meaning": "nghe nói",
+          "hanViet": "thính thuyết"
+        },
+        {
+          "text": "女朋友",
+          "pinyin": "nǚ péng yǒu",
+          "meaning": "bạn gái",
+          "hanViet": "nữ bằng hữu"
+        },
+        {
+          "text": "高興",
+          "pinyin": "gāo xìng",
+          "meaning": "vui mừng",
+          "hanViet": "cao hứng"
+        },
+        {
+          "text": "失望",
+          "pinyin": "shī wàng",
+          "meaning": "thất vọng",
+          "hanViet": "thất vọng"
+        },
+        {
+          "text": "商店",
+          "pinyin": "shāng diàn",
+          "meaning": "cửa hàng",
+          "hanViet": "thương điếm"
+        },
+        {
+          "text": "一起",
+          "pinyin": "yì qǐ",
+          "meaning": "cùng nhau",
+          "hanViet": "nhất khởi"
+        },
+        {
+          "text": "起床",
+          "pinyin": "qǐ chuáng",
+          "meaning": "thức dậy",
+          "hanViet": "khởi sàng"
+        },
+        {
+          "text": "洗漱",
+          "pinyin": "xǐ shù",
+          "meaning": "đánh răng rửa mặt",
+          "hanViet": "tẩy sấu"
+        },
+        {
+          "text": "早餐",
+          "pinyin": "zǎo cān",
+          "meaning": "bữa sáng",
+          "hanViet": "tảo xan"
+        },
+        {
+          "text": "午餐",
+          "pinyin": "wǔ cān",
+          "meaning": "bữa trưa",
+          "hanViet": "ngọ xan"
+        },
+        {
+          "text": "晚飯",
+          "pinyin": "wǎn fàn",
+          "meaning": "bữa tối",
+          "hanViet": "vãn phạn"
+        },
+        {
+          "text": "下班",
+          "pinyin": "xià bān",
+          "meaning": "tan làm",
+          "hanViet": "hạ ban"
+        },
+        {
+          "text": "洗澡",
+          "pinyin": "xǐ zǎo",
+          "meaning": "tắm",
+          "hanViet": "tẩy táo"
+        },
+        {
+          "text": "陪",
+          "pinyin": "péi",
+          "meaning": "cùng, bầu bạn",
+          "hanViet": "bồi"
+        },
+        {
+          "text": "法語",
+          "pinyin": "fǎ yǔ",
+          "meaning": "tiếng Pháp",
+          "hanViet": "pháp ngữ"
+        },
+        {
+          "text": "有趣",
+          "pinyin": "yǒu qù",
+          "meaning": "thú vị",
+          "hanViet": "hữu thú"
+        },
+        {
+          "text": "開始",
+          "pinyin": "kāi shǐ",
+          "meaning": "bắt đầu",
+          "hanViet": "khai thủy"
+        },
+        {
+          "text": "沒辦法",
+          "pinyin": "méi bàn fǎ",
+          "meaning": "không có cách, không làm gì được",
+          "hanViet": "một biện pháp"
+        },
+        {
+          "text": "再",
+          "pinyin": "zài",
+          "meaning": "lại, nữa",
+          "hanViet": "tái"
+        },
+        {
+          "text": "等",
+          "pinyin": "děng",
+          "meaning": "đợi",
+          "hanViet": "đẳng"
+        },
+        {
+          "text": "已經",
+          "pinyin": "yǐ jīng",
+          "meaning": "đã",
+          "hanViet": "dĩ kinh"
+        },
+        {
+          "text": "回",
+          "pinyin": "huí",
+          "meaning": "về",
+          "hanViet": "hồi"
+        },
+        {
+          "text": "秒",
+          "pinyin": "miǎo",
+          "meaning": "giây",
+          "hanViet": "miểu"
+        },
+        {
+          "text": "分",
+          "pinyin": "fēn",
+          "meaning": "phút",
+          "hanViet": "phân"
+        },
+        {
+          "text": "刻",
+          "pinyin": "kè",
+          "meaning": "khắc, mười lăm phút",
+          "hanViet": "khắc"
+        },
+        {
+          "text": "點",
+          "pinyin": "diǎn",
+          "meaning": "giờ",
+          "hanViet": "điểm"
+        },
+        {
+          "text": "差",
+          "pinyin": "chā",
+          "meaning": "thiếu, kém",
+          "hanViet": "sai"
+        },
+        {
+          "text": "半",
+          "pinyin": "bàn",
+          "meaning": "rưỡi",
+          "hanViet": "bán"
+        },
+        {
+          "text": "整",
+          "pinyin": "zhěng",
+          "meaning": "chẵn, tròn (số hoặc giờ)",
+          "hanViet": "chỉnh"
+        },
+        {
+          "text": "早上",
+          "pinyin": "zǎo shàng",
+          "meaning": "buổi sáng",
+          "hanViet": "tảo thượng"
+        },
+        {
+          "text": "上午",
+          "pinyin": "shàng wǔ",
+          "meaning": "buổi sáng, trước giữa trưa",
+          "hanViet": "thượng ngọ"
+        },
+        {
+          "text": "中午",
+          "pinyin": "zhōng wǔ",
+          "meaning": "buổi trưa",
+          "hanViet": "trung ngọ"
+        },
+        {
+          "text": "下午",
+          "pinyin": "xià wǔ",
+          "meaning": "buổi chiều",
+          "hanViet": "hạ ngọ"
+        },
+        {
+          "text": "晚上",
+          "pinyin": "wǎn shàng",
+          "meaning": "buổi tối",
+          "hanViet": "vãn thượng"
+        },
+        {
+          "text": "前天",
+          "pinyin": "qián tiān",
+          "meaning": "hôm kia",
+          "hanViet": "tiền thiên"
+        },
+        {
+          "text": "昨天",
+          "pinyin": "zuó tiān",
+          "meaning": "hôm qua",
+          "hanViet": "tạc thiên"
+        },
+        {
+          "text": "今天",
+          "pinyin": "jīn tiān",
+          "meaning": "hôm nay",
+          "hanViet": "kim thiên"
+        },
+        {
+          "text": "明天",
+          "pinyin": "míng tiān",
+          "meaning": "ngày mai",
+          "hanViet": "minh thiên"
+        },
+        {
+          "text": "後天",
+          "pinyin": "hòu tiān",
+          "meaning": "ngày kia",
+          "hanViet": "hậu thiên"
+        },
+        {
+          "text": "時候",
+          "pinyin": "shí hòu",
+          "meaning": "lúc, khi",
+          "hanViet": "thời hậu"
+        },
+        {
+          "text": "時間",
+          "pinyin": "shí jiān",
+          "meaning": "thời gian",
+          "hanViet": "thời gian"
+        },
+        {
+          "text": "小時",
+          "pinyin": "xiǎo shí",
+          "meaning": "tiếng",
+          "hanViet": "tiểu thời"
+        },
+        {
+          "text": "年",
+          "pinyin": "nián",
+          "meaning": "năm",
+          "hanViet": "niên"
+        },
+        {
+          "text": "月",
+          "pinyin": "yuè",
+          "meaning": "tháng",
+          "hanViet": "nguyệt"
+        },
+        {
+          "text": "日",
+          "pinyin": "rì",
+          "meaning": "ngày (trong tháng)",
+          "hanViet": "nhật"
+        },
+        {
+          "text": "號",
+          "pinyin": "hào",
+          "meaning": "ngày, số",
+          "hanViet": "hiệu"
+        },
+        {
+          "text": "星期",
+          "pinyin": "xīng qí",
+          "meaning": "tuần, thứ (thông dụng)",
+          "hanViet": "tinh kỳ"
+        },
+        {
+          "text": "禮拜",
+          "pinyin": "lǐ bài",
+          "meaning": "tuần, thứ (khẩu ngữ)",
+          "hanViet": "lễ bái"
+        },
+        {
+          "text": "周",
+          "pinyin": "zhōu",
+          "meaning": "tuần (cũng viết 週)",
+          "hanViet": "chu"
+        },
+        {
+          "text": "最近",
+          "pinyin": "zuì jìn",
+          "meaning": "gần đây",
+          "hanViet": "tối cận"
+        },
+        {
+          "text": "就",
+          "pinyin": "jiù",
+          "meaning": "liền, thì",
+          "hanViet": "tựu"
+        },
+        {
+          "text": "到",
+          "pinyin": "dào",
+          "meaning": "đến",
+          "hanViet": "đáo"
+        },
+        {
+          "text": "出去",
+          "pinyin": "chū qù",
+          "meaning": "đi ra ngoài",
+          "hanViet": "xuất khứ"
+        },
+        {
+          "text": "先",
+          "pinyin": "xiān",
+          "meaning": "trước",
+          "hanViet": "tiên"
+        },
+        {
+          "text": "沒問題",
+          "pinyin": "méi wèn tí",
+          "meaning": "không thành vấn đề",
+          "hanViet": "một vấn đề"
+        },
+        {
+          "text": "為什麼",
+          "pinyin": "wèi shén me",
+          "meaning": "tại sao",
+          "hanViet": "vị thập ma"
+        },
+        {
+          "text": "上",
+          "pinyin": "shàng",
+          "meaning": "trên, trước",
+          "hanViet": "thượng"
+        },
+        {
+          "text": "下",
+          "pinyin": "xià",
+          "meaning": "dưới, sau",
+          "hanViet": "hạ"
+        },
+        {
+          "text": "水果",
+          "pinyin": "shuǐ guǒ",
+          "meaning": "trái cây",
+          "hanViet": "thủy quả"
+        },
+        {
+          "text": "下課",
+          "pinyin": "xià kè",
+          "meaning": "tan học",
+          "hanViet": "hạ khóa"
+        },
+        {
+          "text": "上海",
+          "pinyin": "Shàng hǎi",
+          "meaning": "Thượng Hải",
+          "hanViet": "thượng hải"
+        },
+        {
+          "text": "這兒",
+          "pinyin": "zhèr",
+          "meaning": "ở đây (có âm cuốn lưỡi ở cuối)",
+          "hanViet": "giá nhi"
+        },
+        {
+          "text": "哎呀",
+          "pinyin": "āi ya",
+          "meaning": "ôi",
+          "hanViet": "ai nha"
+        },
+        {
+          "text": "年輕",
+          "pinyin": "nián qīng",
+          "meaning": "trẻ",
+          "hanViet": "niên khinh"
+        },
+        {
+          "text": "那裡",
+          "pinyin": "nà lǐ",
+          "meaning": "ở đó",
+          "hanViet": "na lý"
+        },
+        {
+          "text": "平安",
+          "pinyin": "píng ān",
+          "meaning": "bình an",
+          "hanViet": "bình an"
+        },
+        {
+          "text": "歲",
+          "pinyin": "suì",
+          "meaning": "tuổi",
+          "hanViet": "tuế"
+        },
+        {
+          "text": "年紀",
+          "pinyin": "nián jì",
+          "meaning": "tuổi tác",
+          "hanViet": "niên kỷ"
+        },
+        {
+          "text": "元",
+          "pinyin": "yuán",
+          "meaning": "đơn vị tiền, đồng (cách gọi chuẩn)",
+          "hanViet": "nguyên"
+        },
+        {
+          "text": "角",
+          "pinyin": "jiǎo",
+          "meaning": "hào, bằng một phần mười 元",
+          "hanViet": "giác"
+        },
+        {
+          "text": "塊",
+          "pinyin": "kuài",
+          "meaning": "đồng (cách nói khẩu ngữ của 元)",
+          "hanViet": "khối"
+        },
+        {
+          "text": "毛",
+          "pinyin": "máo",
+          "meaning": "hào (cách nói khẩu ngữ của 角)",
+          "hanViet": "mao"
+        },
+        {
+          "text": "部",
+          "pinyin": "bù",
+          "meaning": "bộ, chiếc (lượng từ cho phim, máy móc)",
+          "hanViet": "bộ"
+        },
+        {
+          "text": "手機",
+          "pinyin": "shǒu jī",
+          "meaning": "điện thoại di động",
+          "hanViet": "thủ cơ"
+        },
+        {
+          "text": "蘋果",
+          "pinyin": "píng guǒ",
+          "meaning": "táo",
+          "hanViet": "tần quả"
+        },
+        {
+          "text": "斤",
+          "pinyin": "jīn",
+          "meaning": "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)",
+          "hanViet": "cân"
+        },
+        {
+          "text": "一共",
+          "pinyin": "yí gòng",
+          "meaning": "tổng cộng, tất cả là",
+          "hanViet": "nhất cộng"
+        },
+        {
+          "text": "總共",
+          "pinyin": "zǒng gòng",
+          "meaning": "tổng cộng, gộp lại là",
+          "hanViet": "tổng cộng"
+        },
+        {
+          "text": "西瓜",
+          "pinyin": "xī guā",
+          "meaning": "dưa hấu",
+          "hanViet": "tây qua"
+        },
+        {
+          "text": "香蕉",
+          "pinyin": "xiāng jiāo",
+          "meaning": "chuối",
+          "hanViet": "hương tiêu"
+        },
+        {
+          "text": "牛肉",
+          "pinyin": "niú ròu",
+          "meaning": "thịt bò",
+          "hanViet": "ngưu nhục"
+        },
+        {
+          "text": "顆",
+          "pinyin": "kē",
+          "meaning": "hạt, viên (lượng từ cho vật nhỏ, tròn)",
+          "hanViet": "khỏa"
+        },
+        {
+          "text": "花生",
+          "pinyin": "huā shēng",
+          "meaning": "đậu phộng",
+          "hanViet": "hoa sinh"
+        },
+        {
+          "text": "貴",
+          "pinyin": "guì",
+          "meaning": "đắt",
+          "hanViet": "quý"
+        },
+        {
+          "text": "便宜",
+          "pinyin": "pián yí",
+          "meaning": "rẻ",
+          "hanViet": "tiện nghi"
+        },
+        {
+          "text": "算",
+          "pinyin": "suàn",
+          "meaning": "tính",
+          "hanViet": "toán"
+        },
+        {
+          "text": "需要",
+          "pinyin": "xū yào",
+          "meaning": "cần",
+          "hanViet": "nhu yếu"
+        },
+        {
+          "text": "不用",
+          "pinyin": "bú yòng",
+          "meaning": "không cần",
+          "hanViet": "bất dụng"
+        },
+        {
+          "text": "幾",
+          "pinyin": "jǐ",
+          "meaning": "mấy",
+          "hanViet": "kỷ"
+        },
+        {
+          "text": "多少",
+          "pinyin": "duō shǎo",
+          "meaning": "bao nhiêu",
+          "hanViet": "đa thiểu"
+        },
+        {
+          "text": "多少錢",
+          "pinyin": "duō shǎo qián",
+          "meaning": "bao nhiêu tiền",
+          "hanViet": "đa thiểu tiền"
+        },
+        {
+          "text": "什麼時候",
+          "pinyin": "shén me shí hòu",
+          "meaning": "khi nào",
+          "hanViet": "thập ma thời hậu"
+        },
+        {
+          "text": "多大年紀",
+          "pinyin": "duō dà nián jì",
+          "meaning": "bao nhiêu tuổi",
+          "hanViet": "đa đại niên kỷ"
+        },
+        {
+          "text": "杯",
+          "pinyin": "bēi",
+          "meaning": "ly",
+          "hanViet": "bôi"
+        },
+        {
+          "text": "咖啡",
+          "pinyin": "kā fēi",
+          "meaning": "cà phê",
+          "hanViet": "ca phê"
+        },
+        {
+          "text": "水",
+          "pinyin": "shuǐ",
+          "meaning": "nước",
+          "hanViet": "thủy"
+        },
+        {
+          "text": "奶奶",
+          "pinyin": "nǎi nai",
+          "meaning": "bà nội",
+          "hanViet": "nãi nãi"
+        },
+        {
+          "text": "吧",
+          "pinyin": "ba",
+          "meaning": "nhé (trợ từ)",
+          "hanViet": "ba"
+        },
+        {
+          "text": "睡覺",
+          "pinyin": "shuì jiào",
+          "meaning": "ngủ",
+          "hanViet": "thụy giáo"
+        },
+        {
+          "text": "上班",
+          "pinyin": "shàng bān",
+          "meaning": "đi làm",
+          "hanViet": "thượng ban"
+        },
+        {
+          "text": "上課",
+          "pinyin": "shàng kè",
+          "meaning": "đi học, vào tiết học",
+          "hanViet": "thượng khóa"
+        },
+        {
+          "text": "北京",
+          "pinyin": "Běi jīng",
+          "meaning": "Bắc Kinh",
+          "hanViet": "bắc kinh"
+        },
+        {
+          "text": "日本",
+          "pinyin": "Rì běn",
+          "meaning": "Nhật Bản",
+          "hanViet": "nhật bản"
+        },
+        {
+          "text": "工作",
+          "pinyin": "gōng zuò",
+          "meaning": "làm việc",
+          "hanViet": "công tác"
+        },
+        {
+          "text": "朋友",
+          "pinyin": "péng yǒu",
+          "meaning": "bạn bè",
+          "hanViet": "bằng hữu"
+        },
+        {
+          "text": "旅行",
+          "pinyin": "lǚ xíng",
+          "meaning": "du lịch",
+          "hanViet": "lữ hành"
+        },
+        {
+          "text": "辭典",
+          "pinyin": "cí diǎn",
+          "meaning": "từ điển",
+          "hanViet": "từ điển"
+        },
+        {
+          "text": "學習",
+          "pinyin": "xué xí",
+          "meaning": "học tập",
+          "hanViet": "học tập"
+        },
+        {
+          "text": "椅子",
+          "pinyin": "yǐ zi",
+          "meaning": "ghế",
+          "hanViet": "ỷ tử"
+        },
+        {
+          "text": "電視",
+          "pinyin": "diàn shì",
+          "meaning": "tivi",
+          "hanViet": "điện thị"
+        },
+        {
+          "text": "認識",
+          "pinyin": "rèn shì",
+          "meaning": "quen biết",
+          "hanViet": "nhận thức"
+        },
+        {
+          "text": "請問",
+          "pinyin": "qǐng wèn",
+          "meaning": "xin hỏi",
+          "hanViet": "thỉnh vấn"
+        },
+        {
+          "text": "生日",
+          "pinyin": "shēng rì",
+          "meaning": "sinh nhật",
+          "hanViet": "sinh nhật"
+        },
+        {
+          "text": "跟",
+          "pinyin": "gēn",
+          "meaning": "cùng, với",
+          "hanViet": "cân"
+        },
+        {
+          "text": "吃飯",
+          "pinyin": "chī fàn",
+          "meaning": "ăn cơm",
+          "hanViet": "cật phạn"
+        },
+        {
+          "text": "去",
+          "pinyin": "qù",
+          "meaning": "đi",
+          "hanViet": "khứ"
+        },
+        {
+          "text": "來",
+          "pinyin": "lái",
+          "meaning": "đến",
+          "hanViet": "lai"
+        },
+        {
+          "text": "看",
+          "pinyin": "kàn",
+          "meaning": "xem",
+          "hanViet": "khán"
+        },
+        {
+          "text": "想",
+          "pinyin": "xiǎng",
+          "meaning": "muốn",
+          "hanViet": "tưởng"
+        },
+        {
+          "text": "弟弟",
+          "pinyin": "dì di",
+          "meaning": "em trai",
+          "hanViet": "đệ đệ"
+        },
+        {
+          "text": "開心",
+          "pinyin": "kāi xīn",
+          "meaning": "vui",
+          "hanViet": "khai tâm"
+        },
+        {
+          "text": "很",
+          "pinyin": "hěn",
+          "meaning": "rất",
+          "hanViet": "ngận"
+        },
+        {
+          "text": "怎麼",
+          "pinyin": "zěn me",
+          "meaning": "thế nào",
+          "hanViet": "chẩm ma"
+        },
+        {
+          "text": "每",
+          "pinyin": "měi",
+          "meaning": "mỗi",
+          "hanViet": "mỗi"
+        },
+        {
+          "text": "每天",
+          "pinyin": "měi tiān",
+          "meaning": "mỗi ngày",
+          "hanViet": "mỗi thiên"
+        },
+        {
+          "text": "妹妹",
+          "pinyin": "mèi mei",
+          "meaning": "em gái",
+          "hanViet": "muội muội"
+        },
+        {
+          "text": "媽媽",
+          "pinyin": "mā ma",
+          "meaning": "mẹ",
+          "hanViet": "ma ma"
+        },
+        {
+          "text": "護士",
+          "pinyin": "hù shì",
+          "meaning": "y tá",
+          "hanViet": "hộ sĩ"
+        },
+        {
+          "text": "老師",
+          "pinyin": "lǎo shī",
+          "meaning": "giáo viên",
+          "hanViet": "lão sư"
+        },
+        {
+          "text": "先生",
+          "pinyin": "xiān shēng",
+          "meaning": "ông",
+          "hanViet": "tiên sinh"
+        },
+        {
+          "text": "見",
+          "pinyin": "jiàn",
+          "meaning": "gặp",
+          "hanViet": "kiến"
+        },
+        {
+          "text": "喜歡",
+          "pinyin": "xǐ huān",
+          "meaning": "thích",
+          "hanViet": "hỷ hoan"
+        }
+      ]
+    }
+  ],
+  "characters": {
+    "老": {
+      "radical": "老",
+      "radicalName": "lão",
+      "structure": [
+        "Trên 耂",
+        "Dưới 匕"
+      ]
+    },
+    "師": {
+      "radical": "巾",
+      "radicalName": "cân",
+      "structure": [
+        "Trái là phần giống 阜 lược nét 十 ở đáy.",
+        "Phải 一 ở trên 巾."
+      ]
+    },
+    "學": {
+      "radical": "子",
+      "radicalName": "tử",
+      "structure": [
+        "Trên 爻 nằm giữa hai bên của khung 臼, bên dưới có 冖.",
+        "Dưới 子."
+      ]
+    },
+    "生": {
+      "radical": "生",
+      "radicalName": "sinh",
+      "structure": [
+        "Trên 牛",
+        "Dưới 一"
+      ]
+    },
+    "醫": {
+      "radical": "酉",
+      "radicalName": "dậu",
+      "structure": [
+        "Trên 殹",
+        "Dưới 酉"
+      ]
+    },
+    "越": {
+      "radical": "走",
+      "radicalName": "tẩu",
+      "structure": [
+        "Bao từ góc dưới trái 走",
+        "Bên trong 戉"
+      ]
+    },
+    "南": {
+      "radical": "十",
+      "radicalName": "thập",
+      "structure": [
+        "Trên 十.",
+        "Dưới khung 冂 chứa hai nét chấm, phẩy và phần giống 干."
+      ]
+    },
+    "中": {
+      "radical": "丨",
+      "radicalName": "cổn",
+      "structure": [
+        "Nét sổ 丨 xuyên qua giữa khung 口."
+      ]
+    },
+    "國": {
+      "radical": "囗",
+      "radicalName": "vi",
+      "structure": [
+        "Khung bao kín 囗",
+        "Bên trong 或"
+      ]
+    },
+    "人": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Nét phẩy tỏa sang trái và nét mác tỏa sang phải."
+      ]
+    },
+    "書": {
+      "radical": "曰",
+      "radicalName": "viết",
+      "structure": [
+        "Trên 聿",
+        "Dưới 日"
+      ]
+    },
+    "筆": {
+      "radical": "竹",
+      "radicalName": "trúc",
+      "structure": [
+        "Trên đầu tre ⺮.",
+        "Dưới 聿."
+      ]
+    },
+    "報": {
+      "radical": "土",
+      "radicalName": "thổ",
+      "structure": [
+        "Trái 幸.",
+        "Phải 卩 ở trên 又."
+      ]
+    },
+    "紙": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糹",
+        "Phải 氏"
+      ]
+    },
+    "是": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trên 日.",
+        "Dưới một nét ngang và phần chân giống 止 kéo nét mác sang phải."
+      ]
+    },
+    "這": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 言"
+      ]
+    },
+    "那": {
+      "radical": "邑",
+      "radicalName": "ấp",
+      "structure": [
+        "Trái dạng nét 刀 kéo dài, có hai nét ngang.",
+        "Phải 阝, dạng bên phải của 邑."
+      ]
+    },
+    "阮": {
+      "radical": "阜",
+      "radicalName": "phụ",
+      "structure": [
+        "Trái 阝",
+        "Phải 元"
+      ]
+    },
+    "文": {
+      "radical": "文",
+      "radicalName": "văn",
+      "structure": [
+        "Trên 亠",
+        "Dưới 乂"
+      ]
+    },
+    "日": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Khung 口 có một nét ngang bên trong."
+      ]
+    },
+    "王": {
+      "radical": "玉",
+      "radicalName": "ngọc",
+      "structure": [
+        "Trên 一",
+        "Dưới 土"
+      ]
+    },
+    "小": {
+      "radical": "小",
+      "radicalName": "tiểu",
+      "structure": [
+        "Nét sổ móc ở giữa, hai nét ngắn tỏa sang trái và phải."
+      ]
+    },
+    "明": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trái 日",
+        "Phải 月"
+      ]
+    },
+    "大": {
+      "radical": "大",
+      "radicalName": "đại",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 人",
+        "Thành phần thứ hai 一"
+      ]
+    },
+    "衛": {
+      "radical": "行",
+      "radicalName": "hành",
+      "structure": [
+        "Trái 徫",
+        "Phải 亍"
+      ]
+    },
+    "瑪": {
+      "radical": "玉",
+      "radicalName": "ngọc",
+      "structure": [
+        "Trái 王",
+        "Phải 馬"
+      ]
+    },
+    "麗": {
+      "radical": "鹿",
+      "radicalName": "lộc",
+      "structure": [
+        "Trên 丽",
+        "Dưới 鹿"
+      ]
+    },
+    "安": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 女"
+      ]
+    },
+    "臺": {
+      "radical": "至",
+      "radicalName": "chí",
+      "structure": [
+        "Trên 吉",
+        "Giữa 冖",
+        "Dưới 至"
+      ]
+    },
+    "灣": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 彎"
+      ]
+    },
+    "美": {
+      "radical": "羊",
+      "radicalName": "dương",
+      "structure": [
+        "Trên phần 羊 lược nét sổ dài.",
+        "Dưới 大."
+      ]
+    },
+    "英": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹",
+        "Dưới 央"
+      ]
+    },
+    "工": {
+      "radical": "工",
+      "radicalName": "công",
+      "structure": [
+        "Nét sổ nối hai nét ngang, nét dưới dài hơn."
+      ]
+    },
+    "程": {
+      "radical": "禾",
+      "radicalName": "hòa",
+      "structure": [
+        "Trái 禾",
+        "Phải 呈"
+      ]
+    },
+    "護": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 蒦"
+      ]
+    },
+    "士": {
+      "radical": "士",
+      "radicalName": "sĩ",
+      "structure": [
+        "Hai nét ngang, nét trên dài hơn. Nét sổ nối chúng."
+      ]
+    },
+    "不": {
+      "radical": "一",
+      "radicalName": "nhất",
+      "structure": [
+        "Nét ngang ở trên. Bên dưới là nét phẩy, nét sổ và nét chấm."
+      ]
+    },
+    "而": {
+      "radical": "而",
+      "radicalName": "nhi",
+      "structure": [
+        "Trên 一 và một nét phẩy ngắn.",
+        "Dưới khung 冂 với hai nét sổ ở trong."
+      ]
+    },
+    "嗎": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 馬"
+      ]
+    },
+    "誰": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 隹"
+      ]
+    },
+    "哪": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 那"
+      ]
+    },
+    "什": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 十"
+      ]
+    },
+    "麼": {
+      "radical": "麻",
+      "radicalName": "ma",
+      "structure": [
+        "Bao từ góc trên trái 麻",
+        "Bên trong 幺"
+      ]
+    },
+    "辭": {
+      "radical": "辛",
+      "radicalName": "tân",
+      "structure": [
+        "Trái là cụm nét có 爫 phía trên và 又 bên dưới bên phải.",
+        "Phải 辛."
+      ]
+    },
+    "典": {
+      "radical": "八",
+      "radicalName": "bát",
+      "structure": [
+        "Trên là khung giống 曲, đáy khung có nét ngang dài.",
+        "Dưới hai nét tỏa giống 八."
+      ]
+    },
+    "也": {
+      "radical": "乙",
+      "radicalName": "ất",
+      "structure": [
+        "Nét ngang gập móc bên trái, nét sổ ở giữa và nét sổ cong móc ở dưới."
+      ]
+    },
+    "都": {
+      "radical": "邑",
+      "radicalName": "ấp",
+      "structure": [
+        "Trái 者",
+        "Phải 阝"
+      ]
+    },
+    "同": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Ngoài 冂.",
+        "Trong 一 ở trên 口."
+      ]
+    },
+    "哥": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trên 可",
+        "Dưới 可"
+      ]
+    },
+    "弟": {
+      "radical": "弓",
+      "radicalName": "cung",
+      "structure": [
+        "Trên 丷.",
+        "Dưới là phần giống 弓, có nét sổ và nét phẩy kéo xuống trái."
+      ]
+    },
+    "家": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 豕"
+      ]
+    },
+    "好": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 子"
+      ]
+    },
+    "謝": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 射"
+      ]
+    },
+    "客": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 各"
+      ]
+    },
+    "氣": {
+      "radical": "气",
+      "radicalName": "khí",
+      "structure": [
+        "Bao từ góc trên phải 气",
+        "Bên trong 米"
+      ]
+    },
+    "對": {
+      "radical": "寸",
+      "radicalName": "thốn",
+      "structure": [
+        "Trái phần trên 业 và phần dưới giống 羊.",
+        "Phải 寸."
+      ]
+    },
+    "起": {
+      "radical": "走",
+      "radicalName": "tẩu",
+      "structure": [
+        "Bao từ góc dưới trái 走",
+        "Bên trong 己"
+      ]
+    },
+    "沒": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵.",
+        "Phải khung mở phía dưới, có 又 ở dưới."
+      ]
+    },
+    "關": {
+      "radical": "門",
+      "radicalName": "môn",
+      "structure": [
+        "Ngoài 門.",
+        "Trong là hai 幺 phía trên các nét dọc và gập."
+      ]
+    },
+    "係": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 系"
+      ]
+    },
+    "再": {
+      "radical": "冂",
+      "radicalName": "quynh",
+      "structure": [
+        "Trên 一",
+        "Dưới 冉"
+      ]
+    },
+    "見": {
+      "radical": "見",
+      "radicalName": "kiến",
+      "structure": [
+        "Trên 目",
+        "Dưới 儿"
+      ]
+    },
+    "和": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 禾",
+        "Phải 口"
+      ]
+    },
+    "先": {
+      "radical": "儿",
+      "radicalName": "nhi",
+      "structure": [
+        "Trên là 土 có nét phẩy ở góc trên trái.",
+        "Dưới 儿."
+      ]
+    },
+    "太": {
+      "radical": "大",
+      "radicalName": "đại",
+      "structure": [
+        "Trên 大",
+        "Dưới 丶"
+      ]
+    },
+    "姐": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 且"
+      ]
+    },
+    "阿": {
+      "radical": "阜",
+      "radicalName": "phụ",
+      "structure": [
+        "Trái 阝",
+        "Phải 可"
+      ]
+    },
+    "知": {
+      "radical": "矢",
+      "radicalName": "thỉ",
+      "structure": [
+        "Trái 矢",
+        "Phải 口"
+      ]
+    },
+    "道": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 首"
+      ]
+    },
+    "零": {
+      "radical": "雨",
+      "radicalName": "vũ",
+      "structure": [
+        "Trên 雨",
+        "Dưới 令"
+      ]
+    },
+    "一": {
+      "radical": "一",
+      "radicalName": "nhất",
+      "structure": [
+        "Một nét ngang."
+      ]
+    },
+    "二": {
+      "radical": "二",
+      "radicalName": "nhị",
+      "structure": [
+        "Hai nét ngang. Nét dưới dài hơn."
+      ]
+    },
+    "三": {
+      "radical": "一",
+      "radicalName": "nhất",
+      "structure": [
+        "Ba nét ngang xếp từ trên xuống. Nét dưới cùng dài nhất."
+      ]
+    },
+    "四": {
+      "radical": "囗",
+      "radicalName": "vi",
+      "structure": [
+        "Khung bao kín 囗",
+        "Bên trong 儿"
+      ]
+    },
+    "五": {
+      "radical": "二",
+      "radicalName": "nhị",
+      "structure": [
+        "Hai nét ngang ở đáy và đỉnh, phần giữa có nét sổ và ngang gập."
+      ]
+    },
+    "六": {
+      "radical": "八",
+      "radicalName": "bát",
+      "structure": [
+        "Trên 亠.",
+        "Dưới hai nét tỏa giống 八."
+      ]
+    },
+    "七": {
+      "radical": "一",
+      "radicalName": "nhất",
+      "structure": [
+        "Một nét ngang giao với một nét sổ cong có móc."
+      ]
+    },
+    "八": {
+      "radical": "八",
+      "radicalName": "bát",
+      "structure": [
+        "Nét phẩy tỏa sang trái và nét mác tỏa sang phải. Hai nét tách nhau."
+      ]
+    },
+    "九": {
+      "radical": "乙",
+      "radicalName": "ất",
+      "structure": [
+        "Một nét phẩy giao với nét ngang gập cong móc."
+      ]
+    },
+    "十": {
+      "radical": "十",
+      "radicalName": "thập",
+      "structure": [
+        "Nét ngang 一 giao với nét sổ 丨."
+      ]
+    },
+    "百": {
+      "radical": "白",
+      "radicalName": "bạch",
+      "structure": [
+        "Trên 丆",
+        "Dưới 日"
+      ]
+    },
+    "千": {
+      "radical": "十",
+      "radicalName": "thập",
+      "structure": [
+        "Trên 丿",
+        "Dưới 十"
+      ]
+    },
+    "萬": {
+      "radical": "禸",
+      "radicalName": "nhựu",
+      "structure": [
+        "Trên 艹",
+        "Dưới 禺"
+      ]
+    },
+    "億": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 意"
+      ]
+    },
+    "電": {
+      "radical": "雨",
+      "radicalName": "vũ",
+      "structure": [
+        "Trên 雨.",
+        "Dưới 日 có nét sổ cong móc 乚 đi xuyên qua."
+      ]
+    },
+    "話": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 舌"
+      ]
+    },
+    "號": {
+      "radical": "虍",
+      "radicalName": "hô",
+      "structure": [
+        "Trái 号",
+        "Phải 虎"
+      ]
+    },
+    "碼": {
+      "radical": "石",
+      "radicalName": "thạch",
+      "structure": [
+        "Trái 石",
+        "Phải 馬"
+      ]
+    },
+    "多": {
+      "radical": "夕",
+      "radicalName": "tịch",
+      "structure": [
+        "Trên 夕",
+        "Dưới 夕"
+      ]
+    },
+    "少": {
+      "radical": "小",
+      "radicalName": "tiểu",
+      "structure": [
+        "Trên 小",
+        "Dưới 丿"
+      ]
+    },
+    "的": {
+      "radical": "白",
+      "radicalName": "bạch",
+      "structure": [
+        "Trái 白",
+        "Phải 勺"
+      ]
+    },
+    "幾": {
+      "radical": "幺",
+      "radicalName": "yêu",
+      "structure": [
+        "Trên hai cụm 幺.",
+        "Dưới phần 人 và nét xiên móc của 戈."
+      ]
+    },
+    "年": {
+      "radical": "干",
+      "radicalName": "can",
+      "structure": [
+        "Trên nét phẩy và ngang. Dưới là các nét ngang, sổ và nét ngắn bên trái."
+      ]
+    },
+    "月": {
+      "radical": "月",
+      "radicalName": "nguyệt",
+      "structure": [
+        "Hai nét bao ngoài mở ở dưới. Bên trong có hai nét ngang."
+      ]
+    },
+    "個": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 固"
+      ]
+    },
+    "位": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 立"
+      ]
+    },
+    "隻": {
+      "radical": "隹",
+      "radicalName": "chuy",
+      "structure": [
+        "Trên 隹",
+        "Dưới 又"
+      ]
+    },
+    "本": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "木 có thêm một nét ngang ngắn ở gốc."
+      ]
+    },
+    "張": {
+      "radical": "弓",
+      "radicalName": "cung",
+      "structure": [
+        "Trái 弓",
+        "Phải 長"
+      ]
+    },
+    "把": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 扌",
+        "Phải 巴"
+      ]
+    },
+    "條": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Bao từ góc trên trái 攸",
+        "Bên trong 朩"
+      ]
+    },
+    "件": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 牛"
+      ]
+    },
+    "狗": {
+      "radical": "犬",
+      "radicalName": "khuyển",
+      "structure": [
+        "Trái 犭",
+        "Phải 句"
+      ]
+    },
+    "貓": {
+      "radical": "豸",
+      "radicalName": "trãi",
+      "structure": [
+        "Trái 豸",
+        "Phải 苗"
+      ]
+    },
+    "桌": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trên ⺊ và 日 ở trên 一.",
+        "Dưới 木."
+      ]
+    },
+    "子": {
+      "radical": "子",
+      "radicalName": "tử",
+      "structure": [
+        "Nét ngang gập ở trên, sổ móc ở giữa và ngang ở dưới."
+      ]
+    },
+    "椅": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 奇"
+      ]
+    },
+    "刀": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Nét ngang gập móc bao bên trên và phải. Nét phẩy ở trái."
+      ]
+    },
+    "路": {
+      "radical": "足",
+      "radicalName": "túc",
+      "structure": [
+        "Trái dạng đứng bên trái của 足.",
+        "Phải 各."
+      ]
+    },
+    "蛇": {
+      "radical": "虫",
+      "radicalName": "trùng",
+      "structure": [
+        "Trái 虫",
+        "Phải 它"
+      ]
+    },
+    "衣": {
+      "radical": "衣",
+      "radicalName": "y",
+      "structure": [
+        "Trên 亠.",
+        "Dưới phần nét phẩy, sổ hất và mác tạo thân chữ."
+      ]
+    },
+    "服": {
+      "radical": "月",
+      "radicalName": "nguyệt",
+      "structure": [
+        "Trái 月.",
+        "Phải 卩 ở trên 又."
+      ]
+    },
+    "事": {
+      "radical": "亅",
+      "radicalName": "quyết",
+      "structure": [
+        "Trên 一, giữa 口. Dưới là cụm nét gập và ngang. Nét sổ móc đi qua giữa."
+      ]
+    },
+    "情": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trái 忄",
+        "Phải 青"
+      ]
+    },
+    "雞": {
+      "radical": "隹",
+      "radicalName": "chuy",
+      "structure": [
+        "Trái 奚",
+        "Phải 隹"
+      ]
+    },
+    "有": {
+      "radical": "月",
+      "radicalName": "nguyệt",
+      "structure": [
+        "Trên trái là nét ngang và nét phẩy.",
+        "Dưới phải 月."
+      ]
+    },
+    "豬": {
+      "radical": "豕",
+      "radicalName": "thỉ",
+      "structure": [
+        "Trái 豕",
+        "Phải 者"
+      ]
+    },
+    "羊": {
+      "radical": "羊",
+      "radicalName": "dương",
+      "structure": [
+        "Trên hai nét chấm, phẩy. Dưới ba nét ngang có nét sổ đi qua."
+      ]
+    },
+    "鴨": {
+      "radical": "鳥",
+      "radicalName": "điểu",
+      "structure": [
+        "Trái 甲",
+        "Phải 鳥"
+      ]
+    },
+    "牛": {
+      "radical": "牛",
+      "radicalName": "ngưu",
+      "structure": [
+        "Một nét phẩy ngắn, hai nét ngang và nét sổ kéo xuống giữa."
+      ]
+    },
+    "魚": {
+      "radical": "魚",
+      "radicalName": "ngư",
+      "structure": [
+        "Trên ⺈ (dạng đầu của 刀).",
+        "Giữa 田.",
+        "Dưới 灬."
+      ]
+    },
+    "頭": {
+      "radical": "頁",
+      "radicalName": "hiệt",
+      "structure": [
+        "Trái 豆",
+        "Phải 頁"
+      ]
+    },
+    "天": {
+      "radical": "大",
+      "radicalName": "đại",
+      "structure": [
+        "Trên 一",
+        "Dưới 大"
+      ]
+    },
+    "兩": {
+      "radical": "入",
+      "radicalName": "nhập",
+      "structure": [
+        "Trên 一. Nét sổ chia khung 冂 bên dưới, hai bên có dạng 入."
+      ]
+    },
+    "今": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trên 人, giữa nét chấm, dưới nét ngang gập."
+      ]
+    },
+    "媽": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 馬"
+      ]
+    },
+    "妹": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 未"
+      ]
+    },
+    "床": {
+      "radical": "广",
+      "radicalName": "nghiễm",
+      "structure": [
+        "Bao từ góc trên trái 广",
+        "Bên trong 木"
+      ]
+    },
+    "河": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 可"
+      ]
+    },
+    "內": {
+      "radical": "入",
+      "radicalName": "nhập",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 入",
+        "Thành phần thứ hai 冂"
+      ]
+    },
+    "新": {
+      "radical": "斤",
+      "radicalName": "cân",
+      "structure": [
+        "Trái 亲",
+        "Phải 斤"
+      ]
+    },
+    "舊": {
+      "radical": "臼",
+      "radicalName": "cữu",
+      "structure": [
+        "Trên 萑",
+        "Dưới 臼"
+      ]
+    },
+    "漂": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 票"
+      ]
+    },
+    "亮": {
+      "radical": "亠",
+      "radicalName": "đầu",
+      "structure": [
+        "Trên 亠",
+        "Giữa 口",
+        "Dưới 冗"
+      ]
+    },
+    "厲": {
+      "radical": "厂",
+      "radicalName": "hán",
+      "structure": [
+        "Bao từ góc trên trái 厂",
+        "Bên trong 萬"
+      ]
+    },
+    "害": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀.",
+        "Giữa ba nét ngang có một nét sổ đi qua.",
+        "Dưới 口."
+      ]
+    },
+    "認": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 忍"
+      ]
+    },
+    "真": {
+      "radical": "目",
+      "radicalName": "mục",
+      "structure": [
+        "Trên 直",
+        "Dưới 八"
+      ]
+    },
+    "點": {
+      "radical": "黑",
+      "radicalName": "hắc",
+      "structure": [
+        "Trái 黑",
+        "Phải 占"
+      ]
+    },
+    "很": {
+      "radical": "彳",
+      "radicalName": "xích",
+      "structure": [
+        "Trái 彳",
+        "Phải 艮"
+      ]
+    },
+    "非": {
+      "radical": "非",
+      "radicalName": "phi",
+      "structure": [
+        "Hai nét sổ song song. Mỗi bên có ba nét ngang chìa ra ngoài."
+      ]
+    },
+    "常": {
+      "radical": "巾",
+      "radicalName": "cân",
+      "structure": [
+        "Trên 龸",
+        "Dưới 吊"
+      ]
+    },
+    "了": {
+      "radical": "亅",
+      "radicalName": "quyết",
+      "structure": [
+        "Nét ngang gập ở trên và nét sổ móc ở giữa."
+      ]
+    },
+    "開": {
+      "radical": "門",
+      "radicalName": "môn",
+      "structure": [
+        "Khung mở phía dưới 門",
+        "Bên trong 开"
+      ]
+    },
+    "心": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trái 丶",
+        "Giữa (Bao từ góc dưới trái 乚 · Bên trong 丶)",
+        "Phải 丶"
+      ]
+    },
+    "漢": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵.",
+        "Phải là cụm có phần đầu dạng 廿, giữa 口 và chân hai nét xòe."
+      ]
+    },
+    "語": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 吾"
+      ]
+    },
+    "難": {
+      "radical": "隹",
+      "radicalName": "chuy",
+      "structure": [
+        "Trái có dạng 廿 phía trên, 口 ở giữa và hai nét xòe dưới.",
+        "Phải 隹."
+      ]
+    },
+    "容": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 谷"
+      ]
+    },
+    "易": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trên 日",
+        "Dưới 勿"
+      ]
+    },
+    "高": {
+      "radical": "高",
+      "radicalName": "cao",
+      "structure": [
+        "Trên 亠",
+        "Giữa 口",
+        "Dưới 冋"
+      ]
+    },
+    "視": {
+      "radical": "見",
+      "radicalName": "kiến",
+      "structure": [
+        "Trái 礻",
+        "Phải 見"
+      ]
+    },
+    "忙": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trái 忄",
+        "Phải 亡"
+      ]
+    },
+    "怎": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trên 乍",
+        "Dưới 心"
+      ]
+    },
+    "樣": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 羕"
+      ]
+    },
+    "呢": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 尼"
+      ]
+    },
+    "房": {
+      "radical": "戶",
+      "radicalName": "hộ",
+      "structure": [
+        "Bao từ góc trên trái 户",
+        "Bên trong 方"
+      ]
+    },
+    "間": {
+      "radical": "門",
+      "radicalName": "môn",
+      "structure": [
+        "Khung mở phía dưới 門",
+        "Bên trong 日"
+      ]
+    },
+    "窗": {
+      "radical": "穴",
+      "radicalName": "huyệt",
+      "structure": [
+        "Trên 穴",
+        "Dưới 囱"
+      ]
+    },
+    "戶": {
+      "radical": "戶",
+      "radicalName": "hộ",
+      "structure": [
+        "Nét phẩy ngắn ở trên và phần khung cửa ở dưới."
+      ]
+    },
+    "冷": {
+      "radical": "冫",
+      "radicalName": "băng",
+      "structure": [
+        "Trái 冫",
+        "Phải 令"
+      ]
+    },
+    "櫃": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 匱"
+      ]
+    },
+    "但": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 旦"
+      ]
+    },
+    "覺": {
+      "radical": "見",
+      "radicalName": "kiến",
+      "structure": [
+        "Trên 爻 nằm giữa hai bên của khung 臼, bên dưới có 冖.",
+        "Dưới 見."
+      ]
+    },
+    "得": {
+      "radical": "彳",
+      "radicalName": "xích",
+      "structure": [
+        "Trái 彳",
+        "Phải 㝵"
+      ]
+    },
+    "聰": {
+      "radical": "耳",
+      "radicalName": "nhĩ",
+      "structure": [
+        "Trái 耳",
+        "Phải 悤"
+      ]
+    },
+    "長": {
+      "radical": "長",
+      "radicalName": "trường",
+      "structure": [
+        "Trên là các nét ngang ngắn và nét sổ. Dưới là phần sổ hất, phẩy và mác."
+      ]
+    },
+    "可": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Bao từ góc trên phải 丁",
+        "Bên trong 口"
+      ]
+    },
+    "愛": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trên 爫 và 冖.",
+        "Dưới 心 rồi 夂."
+      ]
+    },
+    "姨": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 夷"
+      ]
+    },
+    "裡": {
+      "radical": "衣",
+      "radicalName": "y",
+      "structure": [
+        "Trái 衤",
+        "Phải 里"
+      ]
+    },
+    "腦": {
+      "radical": "肉",
+      "radicalName": "nhục",
+      "structure": [
+        "Trái 月 (dạng của bộ 肉).",
+        "Phải 巛 ở trên khung 囗 có 乂 bên trong."
+      ]
+    },
+    "所": {
+      "radical": "戶",
+      "radicalName": "hộ",
+      "structure": [
+        "Trái 户",
+        "Phải 斤"
+      ]
+    },
+    "以": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái là nét sổ hất và nét chấm, phải là 人."
+      ]
+    },
+    "喜": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trên 壴",
+        "Dưới 口"
+      ]
+    },
+    "歡": {
+      "radical": "欠",
+      "radicalName": "khiếm",
+      "structure": [
+        "Trái 雚",
+        "Phải 欠"
+      ]
+    },
+    "每": {
+      "radical": "毋",
+      "radicalName": "vô",
+      "structure": [
+        "Trên nét phẩy ngắn và nét ngang.",
+        "Dưới 母."
+      ]
+    },
+    "早": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trên 日",
+        "Dưới 十"
+      ]
+    },
+    "上": {
+      "radical": "一",
+      "radicalName": "nhất",
+      "structure": [
+        "Trên ⺊ (nét sổ và nét ngang ngắn).",
+        "Dưới 一 (nét ngang dài)."
+      ]
+    },
+    "下": {
+      "radical": "一",
+      "radicalName": "nhất",
+      "structure": [
+        "Trên 一 (nét ngang dài).",
+        "Dưới 卜 (nét sổ và chấm)."
+      ]
+    },
+    "午": {
+      "radical": "十",
+      "radicalName": "thập",
+      "structure": [
+        "Trên nét phẩy ngắn và nét ngang.",
+        "Dưới 十."
+      ]
+    },
+    "晚": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trái 日",
+        "Phải 免"
+      ]
+    },
+    "興": {
+      "radical": "臼",
+      "radicalName": "cữu",
+      "structure": [
+        "Trên 同 nằm giữa hai phần của 臼.",
+        "Dưới hai nét tỏa giống 八."
+      ]
+    },
+    "識": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 戠"
+      ]
+    },
+    "久": {
+      "radical": "丿",
+      "radicalName": "phiệt",
+      "structure": [
+        "Trên là nét phẩy và nét ngang gập. Nét mác kéo từ giữa sang phải."
+      ]
+    },
+    "叫": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 丩"
+      ]
+    },
+    "名": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trên 夕",
+        "Dưới 口"
+      ]
+    },
+    "字": {
+      "radical": "子",
+      "radicalName": "tử",
+      "structure": [
+        "Trên 宀",
+        "Dưới 子"
+      ]
+    },
+    "口": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Khung kín ba nét, mở lòng bên trong."
+      ]
+    },
+    "意": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trên 音",
+        "Dưới 心"
+      ]
+    },
+    "思": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trên 田",
+        "Dưới 心"
+      ]
+    },
+    "請": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 青"
+      ]
+    },
+    "問": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Khung mở phía dưới 門",
+        "Bên trong 口"
+      ]
+    },
+    "歲": {
+      "radical": "止",
+      "radicalName": "chỉ",
+      "structure": [
+        "Trên 止.",
+        "Dưới phần bao giống 戌 và các nét ngắn ở trong."
+      ]
+    },
+    "朋": {
+      "radical": "月",
+      "radicalName": "nguyệt",
+      "structure": [
+        "Trái 月",
+        "Phải 月"
+      ]
+    },
+    "友": {
+      "radical": "又",
+      "radicalName": "hựu",
+      "structure": [
+        "Trên trái là nét ngang và nét phẩy.",
+        "Dưới phải 又."
+      ]
+    },
+    "奶": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 乃"
+      ]
+    },
+    "喝": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 曷"
+      ]
+    },
+    "別": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Trái là 口 ở trên nét ngang gập móc và nét phẩy.",
+        "Phải 刂."
+      ]
+    },
+    "警": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trên 敬",
+        "Dưới 言"
+      ]
+    },
+    "察": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 祭"
+      ]
+    },
+    "叔": {
+      "radical": "又",
+      "radicalName": "hựu",
+      "structure": [
+        "Trái 尗",
+        "Phải 又"
+      ]
+    },
+    "髮": {
+      "radical": "髟",
+      "radicalName": "tiêu",
+      "structure": [
+        "Trên 髟",
+        "Dưới 犮"
+      ]
+    },
+    "眼": {
+      "radical": "目",
+      "radicalName": "mục",
+      "structure": [
+        "Trái 目",
+        "Phải 艮"
+      ]
+    },
+    "睛": {
+      "radical": "目",
+      "radicalName": "mục",
+      "structure": [
+        "Trái 目",
+        "Phải 青"
+      ]
+    },
+    "鼻": {
+      "radical": "鼻",
+      "radicalName": "tỵ",
+      "structure": [
+        "Trên 自",
+        "Dưới 畀"
+      ]
+    },
+    "穿": {
+      "radical": "穴",
+      "radicalName": "huyệt",
+      "structure": [
+        "Trên 穴",
+        "Dưới 牙"
+      ]
+    },
+    "紅": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糸",
+        "Phải 工"
+      ]
+    },
+    "色": {
+      "radical": "色",
+      "radicalName": "sắc",
+      "structure": [
+        "Trên ⺈ (dạng đầu của 刀).",
+        "Dưới 巴."
+      ]
+    },
+    "蘭": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹",
+        "Dưới 闌"
+      ]
+    },
+    "女": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Nét phẩy gập, nét phẩy và một nét ngang cắt qua."
+      ]
+    },
+    "兒": {
+      "radical": "儿",
+      "radicalName": "nhi",
+      "structure": [
+        "Trên 臼",
+        "Dưới 儿"
+      ]
+    },
+    "它": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 匕"
+      ]
+    },
+    "習": {
+      "radical": "羽",
+      "radicalName": "vũ",
+      "structure": [
+        "Trên 羽",
+        "Dưới 白"
+      ]
+    },
+    "作": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 乍"
+      ]
+    },
+    "睡": {
+      "radical": "目",
+      "radicalName": "mục",
+      "structure": [
+        "Trái 目",
+        "Phải 垂"
+      ]
+    },
+    "吃": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 乞"
+      ]
+    },
+    "給": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糸",
+        "Phải 合"
+      ]
+    },
+    "買": {
+      "radical": "貝",
+      "radicalName": "bối",
+      "structure": [
+        "Trên 罒",
+        "Dưới 貝"
+      ]
+    },
+    "賣": {
+      "radical": "貝",
+      "radicalName": "bối",
+      "structure": [
+        "Trên 士",
+        "Dưới 買"
+      ]
+    },
+    "教": {
+      "radical": "攴",
+      "radicalName": "phộc",
+      "structure": [
+        "Trái 孝",
+        "Phải 攵"
+      ]
+    },
+    "來": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 十",
+        "Thành phần thứ hai (Trên 从 · Dưới 人)"
+      ]
+    },
+    "去": {
+      "radical": "厶",
+      "radicalName": "tư",
+      "structure": [
+        "Trên 土",
+        "Dưới 厶"
+      ]
+    },
+    "校": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 交"
+      ]
+    },
+    "昨": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trái 日",
+        "Phải 乍"
+      ]
+    },
+    "跟": {
+      "radical": "足",
+      "radicalName": "túc",
+      "structure": [
+        "Trái dạng đứng bên trái của 足.",
+        "Phải 艮."
+      ]
+    },
+    "水": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Giữa nét sổ móc. Trái nét ngang gập. Phải nét phẩy và nét mác."
+      ]
+    },
+    "陳": {
+      "radical": "阜",
+      "radicalName": "phụ",
+      "structure": [
+        "Trái 阝",
+        "Phải 東"
+      ]
+    },
+    "唱": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 昌"
+      ]
+    },
+    "歌": {
+      "radical": "欠",
+      "radicalName": "khiếm",
+      "structure": [
+        "Trái 哥",
+        "Phải 欠"
+      ]
+    },
+    "跳": {
+      "radical": "足",
+      "radicalName": "túc",
+      "structure": [
+        "Trái dạng đứng bên trái của 足.",
+        "Phải 兆."
+      ]
+    },
+    "舞": {
+      "radical": "舛",
+      "radicalName": "suyễn",
+      "structure": [
+        "Trên nét phẩy ngắn và ngang.",
+        "Giữa là cụm nét sổ song song.",
+        "Dưới 舛."
+      ]
+    },
+    "做": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 故"
+      ]
+    },
+    "業": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trên 业. Dưới cụm nét có dạng 羊 và hai nét tỏa sang bên."
+      ]
+    },
+    "運": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 軍"
+      ]
+    },
+    "動": {
+      "radical": "力",
+      "radicalName": "lực",
+      "structure": [
+        "Trái 重",
+        "Phải 力"
+      ]
+    },
+    "打": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 扌",
+        "Phải 丁"
+      ]
+    },
+    "遊": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 斿"
+      ]
+    },
+    "戲": {
+      "radical": "戈",
+      "radicalName": "qua",
+      "structure": [
+        "Trái 䖒",
+        "Phải 戈"
+      ]
+    },
+    "聽": {
+      "radical": "耳",
+      "radicalName": "nhĩ",
+      "structure": [
+        "Trái 耳 ở trên 壬.",
+        "Phải lần lượt 十, 罒, 一 và 心."
+      ]
+    },
+    "音": {
+      "radical": "音",
+      "radicalName": "âm",
+      "structure": [
+        "Trên 立",
+        "Dưới 日"
+      ]
+    },
+    "樂": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trên 白 nằm giữa hai 幺.",
+        "Dưới 木."
+      ]
+    },
+    "玩": {
+      "radical": "玉",
+      "radicalName": "ngọc",
+      "structure": [
+        "Trái 王",
+        "Phải 元"
+      ]
+    },
+    "手": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Một nét phẩy ngang, hai nét ngang và một nét sổ móc."
+      ]
+    },
+    "機": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 幾"
+      ]
+    },
+    "飯": {
+      "radical": "食",
+      "radicalName": "thực",
+      "structure": [
+        "Trái 飠",
+        "Phải 反"
+      ]
+    },
+    "聊": {
+      "radical": "耳",
+      "radicalName": "nhĩ",
+      "structure": [
+        "Trái 耳",
+        "Phải 卯"
+      ]
+    },
+    "聲": {
+      "radical": "耳",
+      "radicalName": "nhĩ",
+      "structure": [
+        "Trên 殸",
+        "Dưới 耳"
+      ]
+    },
+    "旅": {
+      "radical": "方",
+      "radicalName": "phương",
+      "structure": [
+        "Trái 方.",
+        "Phải nét phẩy ngắn và ngang ở trên, phần gấu chữ 衣 ở dưới."
+      ]
+    },
+    "行": {
+      "radical": "行",
+      "radicalName": "hành",
+      "structure": [
+        "Trái 彳",
+        "Phải 亍"
+      ]
+    },
+    "讀": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 賣"
+      ]
+    },
+    "北": {
+      "radical": "匕",
+      "radicalName": "chủy",
+      "structure": [
+        "Trái 丬",
+        "Phải 匕"
+      ]
+    },
+    "京": {
+      "radical": "亠",
+      "radicalName": "đầu",
+      "structure": [
+        "Trên 亠",
+        "Giữa 口",
+        "Dưới 小"
+      ]
+    },
+    "花": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹",
+        "Dưới 化"
+      ]
+    },
+    "課": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 果"
+      ]
+    },
+    "雨": {
+      "radical": "雨",
+      "radicalName": "vũ",
+      "structure": [
+        "Trên 一.",
+        "Dưới khung 冂, có nét sổ giữa và bốn chấm hai bên."
+      ]
+    },
+    "回": {
+      "radical": "囗",
+      "radicalName": "vi",
+      "structure": [
+        "Khung bao kín 囗",
+        "Bên trong 口"
+      ]
+    },
+    "門": {
+      "radical": "門",
+      "radicalName": "môn",
+      "structure": [
+        "Hai cánh trái và phải tạo thành khung mở phía dưới, mỗi cánh có hai khoang."
+      ]
+    },
+    "部": {
+      "radical": "邑",
+      "radicalName": "ấp",
+      "structure": [
+        "Trái 咅",
+        "Phải 阝"
+      ]
+    },
+    "影": {
+      "radical": "彡",
+      "radicalName": "sam",
+      "structure": [
+        "Trái 景",
+        "Phải 彡"
+      ]
+    },
+    "車": {
+      "radical": "車",
+      "radicalName": "xa",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 十",
+        "Thành phần thứ hai 旦"
+      ]
+    },
+    "茶": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹.",
+        "Giữa 人.",
+        "Dưới cụm nét giống 木, tách hai nét bên."
+      ]
+    },
+    "咖": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 加"
+      ]
+    },
+    "啡": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 非"
+      ]
+    },
+    "酒": {
+      "radical": "酉",
+      "radicalName": "dậu",
+      "structure": [
+        "Trái 氵",
+        "Phải 酉"
+      ]
+    },
+    "杯": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 不"
+      ]
+    },
+    "還": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 睘"
+      ]
+    },
+    "介": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trên 人",
+        "Dưới (Trái 丿 · Phải 丨)"
+      ]
+    },
+    "紹": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糸",
+        "Phải 召"
+      ]
+    },
+    "首": {
+      "radical": "首",
+      "radicalName": "thủ",
+      "structure": [
+        "Trên 䒑",
+        "Dưới 自"
+      ]
+    },
+    "寫": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 舄"
+      ]
+    },
+    "想": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trên 相",
+        "Dưới 心"
+      ]
+    },
+    "禮": {
+      "radical": "示",
+      "radicalName": "thị",
+      "structure": [
+        "Trái 示",
+        "Phải 豊"
+      ]
+    },
+    "物": {
+      "radical": "牛",
+      "radicalName": "ngưu",
+      "structure": [
+        "Trái 牛",
+        "Phải 勿"
+      ]
+    },
+    "說": {
+      "radical": "言",
+      "radicalName": "ngôn",
+      "structure": [
+        "Trái 言",
+        "Phải 兑"
+      ]
+    },
+    "在": {
+      "radical": "土",
+      "radicalName": "thổ",
+      "structure": [
+        "Góc trên trái có nét ngang và nét phẩy, giữa là nét sổ.",
+        "Dưới phải 土."
+      ]
+    },
+    "院": {
+      "radical": "阜",
+      "radicalName": "phụ",
+      "structure": [
+        "Trái 阝",
+        "Phải 完"
+      ]
+    },
+    "週": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 周"
+      ]
+    },
+    "末": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Dạng 木 có thêm nét ngang dài ở trên cùng."
+      ]
+    },
+    "或": {
+      "radical": "戈",
+      "radicalName": "qua",
+      "structure": [
+        "Ngoài 戈 ở trên và bên phải.",
+        "Trong 口 với 一 bên dưới."
+      ]
+    },
+    "者": {
+      "radical": "老",
+      "radicalName": "lão",
+      "structure": [
+        "Trên 耂",
+        "Dưới 日"
+      ]
+    },
+    "雖": {
+      "radical": "隹",
+      "radicalName": "chuy",
+      "structure": [
+        "Trái 虽",
+        "Phải 隹"
+      ]
+    },
+    "然": {
+      "radical": "火",
+      "radicalName": "hỏa",
+      "structure": [
+        "Trên trái phần dạng 夕 có hai chấm, trên phải 犬.",
+        "Dưới 灬."
+      ]
+    },
+    "錢": {
+      "radical": "金",
+      "radicalName": "kim",
+      "structure": [
+        "Trái 金",
+        "Phải 戔"
+      ]
+    },
+    "闆": {
+      "radical": "門",
+      "radicalName": "môn",
+      "structure": [
+        "Khung mở phía dưới 門",
+        "Bên trong 品"
+      ]
+    },
+    "空": {
+      "radical": "穴",
+      "radicalName": "huyệt",
+      "structure": [
+        "Trên 穴",
+        "Dưới 工"
+      ]
+    },
+    "借": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 昔"
+      ]
+    },
+    "班": {
+      "radical": "玉",
+      "radicalName": "ngọc",
+      "structure": [
+        "Trái và phải là 王. Ở giữa có một nét chấm và một nét phẩy."
+      ]
+    },
+    "公": {
+      "radical": "八",
+      "radicalName": "bát",
+      "structure": [
+        "Trên 八",
+        "Dưới 厶"
+      ]
+    },
+    "司": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Ngoài là nét ngang gập móc mở về trái.",
+        "Trong là 一 ở trên 口."
+      ]
+    },
+    "餐": {
+      "radical": "食",
+      "radicalName": "thực",
+      "structure": [
+        "Trên là 歹 và 又, có nét sổ ở góc trên trái.",
+        "Dưới 食."
+      ]
+    },
+    "廳": {
+      "radical": "广",
+      "radicalName": "nghiễm",
+      "structure": [
+        "Bao từ góc trên trái 广",
+        "Bên trong 聽"
+      ]
+    },
+    "超": {
+      "radical": "走",
+      "radicalName": "tẩu",
+      "structure": [
+        "Bao từ góc dưới trái 走",
+        "Bên trong 召"
+      ]
+    },
+    "市": {
+      "radical": "巾",
+      "radicalName": "cân",
+      "structure": [
+        "Trên 亠",
+        "Dưới 巾"
+      ]
+    },
+    "搭": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 扌",
+        "Phải 荅"
+      ]
+    },
+    "騎": {
+      "radical": "馬",
+      "radicalName": "mã",
+      "structure": [
+        "Trái 馬",
+        "Phải 奇"
+      ]
+    },
+    "摩": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Bao từ góc trên trái 麻",
+        "Bên trong 手"
+      ]
+    },
+    "托": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 扌",
+        "Phải 乇"
+      ]
+    },
+    "自": {
+      "radical": "自",
+      "radicalName": "tự",
+      "structure": [
+        "Trên 丿",
+        "Dưới 目"
+      ]
+    },
+    "走": {
+      "radical": "走",
+      "radicalName": "tẩu",
+      "structure": [
+        "Trên 土",
+        "Dưới 龰"
+      ]
+    },
+    "遠": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 袁"
+      ]
+    },
+    "汽": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 气"
+      ]
+    },
+    "照": {
+      "radical": "火",
+      "radicalName": "hỏa",
+      "structure": [
+        "Trên 昭",
+        "Dưới 灬"
+      ]
+    },
+    "片": {
+      "radical": "片",
+      "radicalName": "phiến",
+      "structure": [
+        "Trái nét phẩy dài, phải là cụm nét sổ, nét ngang và nét ngang gập."
+      ]
+    },
+    "現": {
+      "radical": "玉",
+      "radicalName": "ngọc",
+      "structure": [
+        "Trái 王",
+        "Phải 見"
+      ]
+    },
+    "東": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 十",
+        "Thành phần thứ hai (Trên 日 · Dưới 人)"
+      ]
+    },
+    "西": {
+      "radical": "襾",
+      "radicalName": "á",
+      "structure": [
+        "Trên 一. Bên dưới là khung 囗 chứa hai nét cong ngắn."
+      ]
+    },
+    "貴": {
+      "radical": "貝",
+      "radicalName": "bối",
+      "structure": [
+        "Trên 中 và 一.",
+        "Dưới 貝."
+      ]
+    },
+    "姓": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 生"
+      ]
+    },
+    "稱": {
+      "radical": "禾",
+      "radicalName": "hòa",
+      "structure": [
+        "Trái 禾",
+        "Phải 爯"
+      ]
+    },
+    "呼": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 乎"
+      ]
+    },
+    "喂": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 畏"
+      ]
+    },
+    "找": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 扌",
+        "Phải 戈"
+      ]
+    },
+    "菜": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹",
+        "Dưới 采"
+      ]
+    },
+    "接": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 扌",
+        "Phải 妾"
+      ]
+    },
+    "送": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 关"
+      ]
+    },
+    "看": {
+      "radical": "目",
+      "radicalName": "mục",
+      "structure": [
+        "Trên 龵",
+        "Dưới 目"
+      ]
+    },
+    "爸": {
+      "radical": "父",
+      "radicalName": "phụ",
+      "structure": [
+        "Trên 父",
+        "Dưới 巴"
+      ]
+    },
+    "累": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trên 田",
+        "Dưới 糸"
+      ]
+    },
+    "只": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trên 口",
+        "Dưới 八"
+      ]
+    },
+    "養": {
+      "radical": "食",
+      "radicalName": "thực",
+      "structure": [
+        "Trên 䒑",
+        "Giữa 夫",
+        "Dưới 良"
+      ]
+    },
+    "林": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Trái 木",
+        "Phải 木"
+      ]
+    },
+    "要": {
+      "radical": "襾",
+      "radicalName": "á",
+      "structure": [
+        "Trên 覀",
+        "Dưới 女"
+      ]
+    },
+    "碗": {
+      "radical": "石",
+      "radicalName": "thạch",
+      "structure": [
+        "Trái 石",
+        "Phải 宛"
+      ]
+    },
+    "次": {
+      "radical": "欠",
+      "radicalName": "khiếm",
+      "structure": [
+        "Trái 二",
+        "Phải 欠"
+      ]
+    },
+    "輛": {
+      "radical": "車",
+      "radicalName": "xa",
+      "structure": [
+        "Trái 車",
+        "Phải 兩"
+      ]
+    },
+    "失": {
+      "radical": "大",
+      "radicalName": "đại",
+      "structure": [
+        "Nét phẩy ngắn và hai nét ngang ở trên. Hai nét tỏa xuống giống 人."
+      ]
+    },
+    "望": {
+      "radical": "月",
+      "radicalName": "nguyệt",
+      "structure": [
+        "Trên (Trái 亡 · Phải 月)",
+        "Dưới 王"
+      ]
+    },
+    "商": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trên 亠",
+        "Giữa 丷",
+        "Dưới 冏"
+      ]
+    },
+    "店": {
+      "radical": "广",
+      "radicalName": "nghiễm",
+      "structure": [
+        "Bao từ góc trên trái 广",
+        "Bên trong 占"
+      ]
+    },
+    "洗": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 先"
+      ]
+    },
+    "漱": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 欶"
+      ]
+    },
+    "澡": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 喿"
+      ]
+    },
+    "陪": {
+      "radical": "阜",
+      "radicalName": "phụ",
+      "structure": [
+        "Trái 阝",
+        "Phải 咅"
+      ]
+    },
+    "法": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 去"
+      ]
+    },
+    "趣": {
+      "radical": "走",
+      "radicalName": "tẩu",
+      "structure": [
+        "Bao từ góc dưới trái 走",
+        "Bên trong 取"
+      ]
+    },
+    "始": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 台"
+      ]
+    },
+    "辦": {
+      "radical": "辛",
+      "radicalName": "tân",
+      "structure": [
+        "Khung bao kín 辡",
+        "Bên trong 力"
+      ]
+    },
+    "等": {
+      "radical": "竹",
+      "radicalName": "trúc",
+      "structure": [
+        "Trên đầu tre ⺮.",
+        "Dưới 寺."
+      ]
+    },
+    "已": {
+      "radical": "己",
+      "radicalName": "kỷ",
+      "structure": [
+        "Nét ngang gập bao phía trên, phần thân là nét sổ cong móc. Đầu nét sổ chạm nét ngang giữa."
+      ]
+    },
+    "經": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糸",
+        "Phải 巠"
+      ]
+    },
+    "秒": {
+      "radical": "禾",
+      "radicalName": "hòa",
+      "structure": [
+        "Trái 禾",
+        "Phải 少"
+      ]
+    },
+    "分": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Trên 八",
+        "Dưới 刀"
+      ]
+    },
+    "刻": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Trái 亥",
+        "Phải 刂"
+      ]
+    },
+    "差": {
+      "radical": "工",
+      "radicalName": "công",
+      "structure": [
+        "Bao từ góc trên trái 羊",
+        "Bên trong 工"
+      ]
+    },
+    "半": {
+      "radical": "十",
+      "radicalName": "thập",
+      "structure": [
+        "Trên hai nét chấm và phẩy. Bên dưới hai nét ngang có một nét sổ đi qua giữa."
+      ]
+    },
+    "整": {
+      "radical": "攴",
+      "radicalName": "phộc",
+      "structure": [
+        "Trên 敕",
+        "Dưới 正"
+      ]
+    },
+    "前": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Trên 䒑",
+        "Dưới 刖"
+      ]
+    },
+    "後": {
+      "radical": "彳",
+      "radicalName": "xích",
+      "structure": [
+        "Trái 彳",
+        "Phải (Trên 幺 · Dưới 夊)"
+      ]
+    },
+    "時": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trái 日",
+        "Phải 寺"
+      ]
+    },
+    "候": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻, tiếp đến nét sổ 丨.",
+        "Phải có nét ngang gập ở trên và 矢 ở dưới."
+      ]
+    },
+    "星": {
+      "radical": "日",
+      "radicalName": "nhật",
+      "structure": [
+        "Trên 日",
+        "Dưới 生"
+      ]
+    },
+    "期": {
+      "radical": "月",
+      "radicalName": "nguyệt",
+      "structure": [
+        "Trái 其",
+        "Phải 月"
+      ]
+    },
+    "拜": {
+      "radical": "手",
+      "radicalName": "thủ",
+      "structure": [
+        "Trái 龵",
+        "Phải (Trên 一 · Dưới 丰)"
+      ]
+    },
+    "周": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Ngoài 冂.",
+        "Trong 土 ở trên 口."
+      ]
+    },
+    "最": {
+      "radical": "冂",
+      "radicalName": "quynh",
+      "structure": [
+        "Trên 日",
+        "Dưới 取"
+      ]
+    },
+    "近": {
+      "radical": "辵",
+      "radicalName": "sước",
+      "structure": [
+        "Bao từ góc dưới trái 辶",
+        "Bên trong 斤"
+      ]
+    },
+    "就": {
+      "radical": "尢",
+      "radicalName": "uông",
+      "structure": [
+        "Trái 京",
+        "Phải 尤"
+      ]
+    },
+    "到": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Trái 至",
+        "Phải 刂"
+      ]
+    },
+    "出": {
+      "radical": "凵",
+      "radicalName": "khảm",
+      "structure": [
+        "Trên 屮",
+        "Dưới 凵"
+      ]
+    },
+    "題": {
+      "radical": "頁",
+      "radicalName": "hiệt",
+      "structure": [
+        "Bao từ góc dưới trái 是",
+        "Bên trong 頁"
+      ]
+    },
+    "為": {
+      "radical": "火",
+      "radicalName": "hỏa",
+      "structure": [
+        "Trên nét chấm và nét phẩy.",
+        "Giữa các nét gập.",
+        "Dưới 灬."
+      ]
+    },
+    "果": {
+      "radical": "木",
+      "radicalName": "mộc",
+      "structure": [
+        "Phần trên giống 田. Nét sổ kéo xuống và hai nét tỏa ra tạo phần thân cây."
+      ]
+    },
+    "海": {
+      "radical": "水",
+      "radicalName": "thủy",
+      "structure": [
+        "Trái 氵",
+        "Phải 每"
+      ]
+    },
+    "哎": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 艾"
+      ]
+    },
+    "呀": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 牙"
+      ]
+    },
+    "輕": {
+      "radical": "車",
+      "radicalName": "xa",
+      "structure": [
+        "Trái 車",
+        "Phải 巠"
+      ]
+    },
+    "平": {
+      "radical": "干",
+      "radicalName": "can",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 丅",
+        "Thành phần thứ hai 䒑"
+      ]
+    },
+    "紀": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糸",
+        "Phải 己"
+      ]
+    },
+    "元": {
+      "radical": "儿",
+      "radicalName": "nhi",
+      "structure": [
+        "Trên 二",
+        "Dưới 儿"
+      ]
+    },
+    "角": {
+      "radical": "角",
+      "radicalName": "giác",
+      "structure": [
+        "Trên ⺈ (dạng đầu của 刀).",
+        "Dưới 用."
+      ]
+    },
+    "塊": {
+      "radical": "土",
+      "radicalName": "thổ",
+      "structure": [
+        "Trái 土",
+        "Phải 鬼"
+      ]
+    },
+    "毛": {
+      "radical": "毛",
+      "radicalName": "mao",
+      "structure": [
+        "Thành phần thứ nhất chồng nét 乇",
+        "Thành phần thứ hai 一"
+      ]
+    },
+    "蘋": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹",
+        "Dưới 頻"
+      ]
+    },
+    "斤": {
+      "radical": "斤",
+      "radicalName": "cân",
+      "structure": [
+        "Trên hai nét phẩy, bên dưới nét ngang và nét sổ thẳng."
+      ]
+    },
+    "共": {
+      "radical": "八",
+      "radicalName": "bát",
+      "structure": [
+        "Trên 龷 (hai nét ngang và hai nét sổ).",
+        "Dưới hai nét tỏa giống 八."
+      ]
+    },
+    "總": {
+      "radical": "糸",
+      "radicalName": "mịch",
+      "structure": [
+        "Trái 糸",
+        "Phải 悤"
+      ]
+    },
+    "瓜": {
+      "radical": "瓜",
+      "radicalName": "qua",
+      "structure": [
+        "Hai nét phẩy ở trên trái. Bên trong 厶. Cuối là nét mác bên phải."
+      ]
+    },
+    "香": {
+      "radical": "香",
+      "radicalName": "hương",
+      "structure": [
+        "Trên 禾",
+        "Dưới 日"
+      ]
+    },
+    "蕉": {
+      "radical": "艸",
+      "radicalName": "thảo",
+      "structure": [
+        "Trên 艹",
+        "Dưới 焦"
+      ]
+    },
+    "肉": {
+      "radical": "肉",
+      "radicalName": "nhục",
+      "structure": [
+        "Khung mở phía dưới 内",
+        "Bên trong 人"
+      ]
+    },
+    "顆": {
+      "radical": "頁",
+      "radicalName": "hiệt",
+      "structure": [
+        "Trái 果",
+        "Phải 頁"
+      ]
+    },
+    "便": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 更"
+      ]
+    },
+    "宜": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 且"
+      ]
+    },
+    "算": {
+      "radical": "竹",
+      "radicalName": "trúc",
+      "structure": [
+        "Trên đầu tre ⺮.",
+        "Giữa 目.",
+        "Dưới 廾."
+      ]
+    },
+    "需": {
+      "radical": "雨",
+      "radicalName": "vũ",
+      "structure": [
+        "Trên 雨",
+        "Dưới 而"
+      ]
+    },
+    "用": {
+      "radical": "用",
+      "radicalName": "dụng",
+      "structure": [
+        "Khung mở phía dưới, hai nét ngang và một nét sổ ở giữa."
+      ]
+    },
+    "吧": {
+      "radical": "口",
+      "radicalName": "khẩu",
+      "structure": [
+        "Trái 口",
+        "Phải 巴"
+      ]
+    }
+  }
+}

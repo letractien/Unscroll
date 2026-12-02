@@ -33,7 +33,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ de shēng rì shì liù yuè bā rì.",
-        "Zhè ge hào mǎ shì sān yī wǔ.",
+        "Zhè gè hào mǎ shì sān yī wǔ.",
         "Mā ma de shēng rì shì qī yuè jiǔ rì."
       ]
     },
@@ -197,7 +197,7 @@
       "vi": "Tháng sau mình đón sinh nhật."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xià ge yuè wǒ guò shēng rì."
+      "zh-Hant-TW": "Xià gè yuè wǒ guò shēng rì."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -254,7 +254,7 @@
       "zh-Hant-TW": [
         "Nǐ de shēng rì shì jǐ yuè jǐ rì?",
         "Nǐ de diàn huà hào mǎ shì duō shǎo?",
-        "Zhè ge hào mǎ shì duō shǎo?"
+        "Zhè gè hào mǎ shì duō shǎo?"
       ]
     },
     "cloze": {
@@ -272,7 +272,12 @@
       "vi": "Số này là 315."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè ge hào mǎ shì sān yī wǔ."
+      "zh-Hant-TW": "Zhè gè hào mǎ shì sān yī wǔ."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè ge hào mǎ shì sān yī wǔ."
+      ]
     },
     "note": {
       "vi": "Hãy tự nghĩ một số có ba chữ số rồi đọc từng số."
@@ -285,19 +290,19 @@
       "vi": "Số này là số mấy?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè ge hào mǎ shì duō shǎo?"
+      "zh-Hant-TW": "Zhè gè hào mǎ shì duō shǎo?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "一年有三百六十五天。",
         "今天是五月二日。",
+        "平年有三百六十五天。",
         "我的生日是六月八日。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Yì nián yǒu sān bǎi liù shí wǔ tiān.",
         "Jīn tiān shì wǔ yuè èr rì.",
+        "Píng nián yǒu sān bǎi liù shí wǔ tiān.",
         "Wǒ de shēng rì shì liù yuè bā rì."
       ]
     },
@@ -312,11 +317,11 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "一年有三百六十五天。",
-      "vi": "Một năm có 365 ngày."
+      "zh-Hant-TW": "平年有三百六十五天。",
+      "vi": "Một năm không nhuận có 365 ngày."
     },
     "reading": {
-      "zh-Hant-TW": "Yì nián yǒu sān bǎi liù shí wǔ tiān."
+      "zh-Hant-TW": "Píng nián yǒu sān bǎi liù shí wǔ tiān."
     },
     "note": {
       "vi": "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại."
@@ -325,24 +330,24 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "一年有多少天？",
-      "vi": "Một năm có bao nhiêu ngày?"
+      "zh-Hant-TW": "平年有多少天？",
+      "vi": "Một năm không nhuận có bao nhiêu ngày?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Yì nián yǒu duō shǎo tiān?"
+      "zh-Hant-TW": "Píng nián yǒu duō shǎo tiān?"
     },
     "distractors": {
       "zh-Hant-TW": [
         "二零二六年有三百六十五天。",
-        "這個號碼是三一五。",
-        "我的生日是六月八日。"
+        "我的生日是六月八日。",
+        "這個號碼是三一五。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Èr líng èr liù nián yǒu sān bǎi liù shí wǔ tiān.",
-        "Zhè ge hào mǎ shì sān yī wǔ.",
-        "Wǒ de shēng rì shì liù yuè bā rì."
+        "Wǒ de shēng rì shì liù yuè bā rì.",
+        "Zhè gè hào mǎ shì sān yī wǔ."
       ]
     },
     "cloze": {
@@ -377,14 +382,14 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "一年有三百六十五天。",
+        "平年有三百六十五天。",
         "我的電話號碼是零九一二、三四五、六七八。",
         "今天是五月二日。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Yì nián yǒu sān bǎi liù shí wǔ tiān.",
+        "Píng nián yǒu sān bǎi liù shí wǔ tiān.",
         "Wǒ de diàn huà hào mǎ shì líng jiǔ yī èr, sān sì wǔ, liù qī bā.",
         "Jīn tiān shì wǔ yuè èr rì."
       ]

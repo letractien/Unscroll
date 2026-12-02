@@ -89,7 +89,7 @@
     ],
     [
       "一起",
-      "yīqǐ",
+      "yì qǐ",
       "cùng nhau"
     ],
     [
@@ -150,7 +150,7 @@
     [
       "沒辦法",
       "méi bànfǎ",
-      "không có cách"
+      "không có cách, không làm gì được"
     ],
     [
       "再",
@@ -194,8 +194,8 @@
     ],
     [
       "差",
-      "chà",
-      "kém, thiếu"
+      "chā",
+      "thiếu, kém"
     ],
     [
       "半",
@@ -205,17 +205,17 @@
     [
       "整",
       "zhěng",
-      "chẵn"
+      "chẵn, tròn (số hoặc giờ)"
     ],
     [
       "早上",
-      "zǎoshang",
+      "zǎo shàng",
       "buổi sáng"
     ],
     [
       "上午",
       "shàngwǔ",
-      "buổi sáng"
+      "buổi sáng, trước giữa trưa"
     ],
     [
       "中午",
@@ -229,7 +229,7 @@
     ],
     [
       "晚上",
-      "wǎnshang",
+      "wǎn shàng",
       "buổi tối"
     ],
     [
@@ -294,7 +294,7 @@
     ],
     [
       "星期",
-      "xīngqī",
+      "xīng qí",
       "tuần, thứ (thông dụng)"
     ],
     [
@@ -305,7 +305,7 @@
     [
       "周",
       "zhōu",
-      "tuần (viết)"
+      "tuần (cũng viết 週)"
     ],
     [
       "最近",
@@ -370,11 +370,11 @@
     [
       "這兒",
       "zhèr",
-      "ở đây"
+      "ở đây (có âm cuốn lưỡi ở cuối)"
     ],
     [
       "哎呀",
-      "āiyā",
+      "āi ya",
       "ôi"
     ],
     [
@@ -405,27 +405,27 @@
     [
       "元",
       "yuán",
-      "đồng (viết)"
+      "đơn vị tiền, đồng (cách gọi chuẩn)"
     ],
     [
       "角",
       "jiǎo",
-      "hào (viết)"
+      "hào, bằng một phần mười 元"
     ],
     [
       "塊",
       "kuài",
-      "đồng (nói)"
+      "đồng (cách nói khẩu ngữ của 元)"
     ],
     [
       "毛",
       "máo",
-      "hào (nói)"
+      "hào (cách nói khẩu ngữ của 角)"
     ],
     [
       "部",
       "bù",
-      "bộ"
+      "bộ, chiếc (lượng từ cho phim, máy móc)"
     ],
     [
       "手機",
@@ -440,17 +440,17 @@
     [
       "斤",
       "jīn",
-      "cân"
+      "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)"
     ],
     [
       "一共",
-      "yīgòng",
-      "tổng cộng (nói)"
+      "yí gòng",
+      "tổng cộng, tất cả là"
     ],
     [
       "總共",
       "zǒnggòng",
-      "tổng cộng (viết)"
+      "tổng cộng, gộp lại là"
     ],
     [
       "西瓜",
@@ -470,7 +470,7 @@
     [
       "顆",
       "kē",
-      "quả, hạt"
+      "hạt, viên (lượng từ cho vật nhỏ, tròn)"
     ],
     [
       "花生",
@@ -484,7 +484,7 @@
     ],
     [
       "便宜",
-      "piányi",
+      "pián yí",
       "rẻ"
     ],
     [
@@ -509,12 +509,12 @@
     ],
     [
       "多少",
-      "duōshao",
+      "duō shǎo",
       "bao nhiêu"
     ],
     [
       "多少錢",
-      "duōshao qián",
+      "duō shǎo qián",
       "bao nhiêu tiền"
     ],
     [
@@ -565,7 +565,7 @@
     [
       "上課",
       "shàngkè",
-      "đi học"
+      "đi học, vào tiết học"
     ],
     [
       "北京",
@@ -584,7 +584,7 @@
     ],
     [
       "朋友",
-      "péngyou",
+      "péng yǒu",
       "bạn bè"
     ],
     [
@@ -614,7 +614,7 @@
     ],
     [
       "認識",
-      "rènshi",
+      "rèn shì",
       "quen biết"
     ],
     [
@@ -699,7 +699,7 @@
     ],
     [
       "護士",
-      "hùshi",
+      "hù shì",
       "y tá"
     ],
     [
@@ -709,7 +709,7 @@
     ],
     [
       "先生",
-      "xiānsheng",
+      "xiān shēng",
       "ông"
     ],
     [
@@ -719,7 +719,7 @@
     ],
     [
       "喜歡",
-      "xǐhuan",
+      "xǐ huān",
       "thích"
     ]
   ],

@@ -38,7 +38,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "I lend him a book.",
+      "en-US": "I'll lend him a book.",
       "vi": "Tôi cho anh ấy mượn một quyển sách."
     },
     "note": {
@@ -72,7 +72,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "I give her a Chinese book.",
+      "en-US": "I'll give her a Chinese book.",
       "vi": "Tôi tặng cô ấy một quyển sách tiếng Trung."
     },
     "note": {
@@ -125,7 +125,7 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "He goes to Hanoi to see Mr. Wang.",
+      "en-US": "He will go to Hanoi to see Mr. Wang.",
       "vi": "Anh ấy đi Hà Nội thăm ông Vương."
     },
     "note": {
@@ -140,17 +140,17 @@
     },
     "distractors": {
       "en-US": [
-        "He goes to Hanoi see Mr. Wang.",
-        "He go to Hanoi to see Mr. Wang.",
-        "He goes to Hanoi to sees Mr. Wang."
+        "He will go to Hanoi see Mr. Wang.",
+        "He will goes to Hanoi to see Mr. Wang.",
+        "He will go to Hanoi to sees Mr. Wang."
       ]
     },
     "cloze": {
       "en-US": [
-        "goes to Hanoi to see",
-        "goes to Hanoi see",
         "go to Hanoi to see",
-        "goes to Hanoi to sees"
+        "go to Hanoi see",
+        "goes to Hanoi to see",
+        "go to Hanoi to sees"
       ]
     }
   },

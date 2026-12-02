@@ -32,7 +32,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ nǎi nǎi yǐ jīng bā shí suì le.",
+        "Wǒ nǎi nai yǐ jīng bā shí suì le.",
         "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
         "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."
       ]
@@ -52,7 +52,7 @@
       "vi": "Bà nội tôi đã tám mươi tuổi rồi."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ nǎi nǎi yǐ jīng bā shí suì le."
+      "zh-Hant-TW": "Wǒ nǎi nai yǐ jīng bā shí suì le."
     },
     "note": {
       "vi": "Hãy nói tuổi của người lớn tuổi trong nhà bằng 已經."
@@ -65,7 +65,7 @@
       "vi": "Bà nội bạn năm nay bao nhiêu tuổi rồi?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ nǎi nǎi jīn nián duō dà nián jì le?"
+      "zh-Hant-TW": "Nǐ nǎi nai jīn nián duō dà nián jì le?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -96,7 +96,7 @@
       "vi": "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?"
     },
     "reading": {
-      "zh-Hant-TW": "Qǐng wèn, lín xiān shēng duō dà nián jì le?"
+      "zh-Hant-TW": "Qǐng wèn, Lín xiān shēng duō dà nián jì le?"
     },
     "note": {
       "vi": "Hãy hỏi tuổi một người lớn tuổi bằng 多大年紀."
@@ -106,10 +106,10 @@
     },
     "leadIn": {
       "zh-Hant-TW": "那位先生是林先生。",
-      "vi": "Vị ông kia là ông Lâm."
+      "vi": "Người đàn ông kia là ông Lâm."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà wèi xiān shēng shì lín xiān shēng."
+      "zh-Hant-TW": "Nà wèi xiān shēng shì Lín xiān shēng."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -121,8 +121,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè tái diàn shì duō shǎo qián?",
-        "Nǐ lái běi jīng duō shǎo nián le?",
-        "Qǐng wèn, zhè ge duō shǎo?"
+        "Nǐ lái Běi jīng duō shǎo nián le?",
+        "Qǐng wèn, zhè gè duō shǎo?"
       ]
     },
     "cloze": {
@@ -164,8 +164,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Qǐng wèn, lín xiān shēng duō dà nián jì le?",
-        "Nǐ lái běi jīng duō shǎo nián le?",
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Nǐ lái Běi jīng duō shǎo nián le?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
@@ -181,7 +181,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "這臺電視八百九十九元。",
-      "vi": "Cái tivi này giá tám trăm chín mươi chín đồng."
+      "vi": "Cái tivi này giá 899 đô la Đài Loan."
     },
     "reading": {
       "zh-Hant-TW": "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán."
@@ -210,7 +210,7 @@
       "zh-Hant-TW": [
         "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán.",
         "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán.",
-        "Wǒ nǎi nǎi yǐ jīng bā shí suì le."
+        "Wǒ nǎi nai yǐ jīng bā shí suì le."
       ]
     },
     "cloze": {
@@ -225,7 +225,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "蘋果一斤五十塊。",
-      "vi": "Táo giá năm mươi tệ Đài Loan một cân Đài."
+      "vi": "Táo giá năm mươi đô la Đài Loan một cân Đài."
     },
     "reading": {
       "zh-Hant-TW": "Píng guǒ yì jīn wǔ shí kuài."
@@ -269,7 +269,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "這兩本辭典一共一千兩百塊。",
-      "vi": "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm tệ Đài Loan."
+      "vi": "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm đô la Đài Loan."
     },
     "reading": {
       "zh-Hant-TW": "Zhè liǎng běn cí diǎn yí gòng yì qiān liǎng bǎi kuài."
@@ -313,7 +313,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "那把椅子不貴，三十九元。",
-      "vi": "Cái ghế kia không đắt, ba mươi chín đồng."
+      "vi": "Cái ghế kia không đắt, 39 đô la Đài Loan."
     },
     "reading": {
       "zh-Hant-TW": "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán."
@@ -357,7 +357,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "蘋果和西瓜總共十五元。",
-      "vi": "Táo và dưa hấu tổng cộng mười lăm đồng."
+      "vi": "Táo và dưa hấu tổng cộng 15 đô la Đài Loan."
     },
     "reading": {
       "zh-Hant-TW": "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."

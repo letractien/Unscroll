@@ -47,12 +47,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,7 +72,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.data.learning.VocabularyWord
 import com.oryvii.unscroll.ui.components.localizedText
+import com.oryvii.unscroll.ui.learning.VocabularyDetailsDialog
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import kotlinx.coroutines.delay
 
@@ -152,9 +157,24 @@ data class ExerciseUi(
     val previousTurnMeaning: String? = null,
     /** Whether the translation is shown before the answer; it is always shown after it. */
     val meaningShown: Boolean = true,
-    /** False where the translation cannot be hidden (it is needed to have one right answer) or is not shown anyway. */
-    val meaningSwitchable: Boolean = false
-)
+    /** Whether the translation can stay hidden once the options are visible. */
+    val meaningSwitchable: Boolean = false,
+    val vocabulary: VocabularyWord? = null
+) {
+    val hasPreviousTurnReading: Boolean
+        get() = previousTurnText != null && !previousTurnReading.isNullOrBlank()
+
+    val canToggleReading: Boolean
+        get() = step !is ExerciseStep.Result && readingName != null &&
+            (optionReadings.isNotEmpty() || hasPreviousTurnReading)
+
+    val canToggleMeaning: Boolean
+        get() = when (step) {
+            is ExerciseStep.Recall -> mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE
+            is ExerciseStep.Choosing -> meaningSwitchable
+            is ExerciseStep.Result -> false
+        }
+}
 
 /**
  * Question card of the block screen. First the meaning and a grammar hint with a few seconds to try to say the
@@ -182,6 +202,17 @@ fun ExerciseCard(
     modifier: Modifier = Modifier
 ) {
     val step = exercise.step
+    var showVocabulary by rememberSaveable(exercise.fullSentence, step is ExerciseStep.Result) { mutableStateOf(false) }
+    val word = exercise.vocabulary
+    if (word != null && showVocabulary && step is ExerciseStep.Result) {
+        VocabularyDetailsDialog(
+            word = word,
+            languageTag = exercise.studyLanguageTag,
+            playing = speakingKey == PhraseSpeaker.keyOf(word.text, exercise.studyLanguageTag),
+            onDismiss = { showVocabulary = false },
+            onListen = { onListenOption(word.text) }
+        )
+    }
     val translated = exercise.meaningShown || step is ExerciseStep.Result
     Card(
         modifier = modifier
@@ -235,24 +266,8 @@ fun ExerciseCard(
                                 capLeftMs = exercise.bonusCapLeftMs
                             )
                         }
-                        // Not after the answer: the translation is shown then anyway.
-                        if (step !is ExerciseStep.Result && exercise.meaningSwitchable) {
-                            ToggleChip(
-                                label = stringResource(R.string.exercise_toggle_meaning),
-                                checked = exercise.meaningShown,
-                                onChange = onMeaningToggle
-                            )
-                        }
-                        // The switch is for a language with a reading system, while choosing: it shows the reading under the
-                        // options and under the partner's line, so it is there whenever either has one.
-                        val hasReadingToShow = exercise.optionReadings.isNotEmpty() ||
-                            (exercise.previousTurnText != null && !exercise.previousTurnReading.isNullOrBlank())
-                        if (step is ExerciseStep.Choosing && hasReadingToShow && exercise.readingName != null) {
-                            ToggleChip(
-                                label = exercise.readingName.replaceFirstChar { it.uppercase() },
-                                checked = exercise.readingShown,
-                                onChange = onReadingToggle
-                            )
+                        if (step is ExerciseStep.Choosing) {
+                            ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
                         }
                     }
                 }
@@ -504,23 +519,32 @@ fun ExerciseCard(
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
             when (step) {
-                is ExerciseStep.Recall -> Button(
-                    onClick = onRevealChoices,
-                    enabled = exercise.mode != ExerciseMode.LISTEN || exercise.audioPlayed,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                        .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
-                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
+                is ExerciseStep.Recall -> Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    Text(
-                        text = stringResource(
-                            if (exercise.mode == ExerciseMode.LISTEN) R.string.exercise_listen_choices else R.string.exercise_reveal_choices
-                        ),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
-                    )
+                    if (exercise.canToggleMeaning || exercise.canToggleReading) {
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                        ) {
+                            ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
+                        }
+                    }
+                    Button(
+                        onClick = onRevealChoices,
+                        enabled = exercise.mode != ExerciseMode.LISTEN || exercise.audioPlayed,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
+                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (exercise.mode == ExerciseMode.LISTEN) R.string.exercise_listen_choices else R.string.exercise_reveal_choices
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
                 is ExerciseStep.Choosing -> Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -575,6 +599,11 @@ fun ExerciseCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
+                    if (word != null) {
+                        TextButton(onClick = { showVocabulary = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.vocabulary_details))
+                        }
+                    }
                     if (step.balanceMs > 0L && blockedAppName != null) {
                         ExerciseUseBonusButton(appName = blockedAppName, balanceMs = step.balanceMs, onClick = onUseBonus)
                     }
@@ -685,6 +714,21 @@ private fun AnswerInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck:
         keyboardActions = KeyboardActions(onDone = { onCheck() }),
         modifier = Modifier.fillMaxWidth()
     )
+}
+
+@Composable
+private fun ExerciseHintToggles(
+    exercise: ExerciseUi,
+    onMeaningToggle: (Boolean) -> Unit,
+    onReadingToggle: (Boolean) -> Unit
+) {
+    if (exercise.canToggleMeaning) {
+        ToggleChip(stringResource(R.string.exercise_toggle_meaning), exercise.meaningShown, onMeaningToggle)
+    }
+    val readingName = exercise.readingName
+    if (exercise.canToggleReading && readingName != null) {
+        ToggleChip(readingName.replaceFirstChar { it.uppercase() }, exercise.readingShown, onReadingToggle)
+    }
 }
 
 @Composable

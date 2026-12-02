@@ -59,7 +59,7 @@
       "zh-Hant-TW": [
         "lèi",
         "yǎng",
-        "lín"
+        "Lín"
       ]
     }
   },
@@ -90,7 +90,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "zhǐ",
-        "lín",
+        "Lín",
         "lèi"
       ]
     }
@@ -104,7 +104,7 @@
       "vi": "Lâm (họ)"
     },
     "reading": {
-      "zh-Hant-TW": "lín"
+      "zh-Hant-TW": "Lín"
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -186,7 +186,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "wǎn",
-        "lín",
+        "Lín",
         "cì"
       ]
     }
@@ -805,7 +805,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "沒辦法",
-      "vi": "không có cách"
+      "vi": "không có cách, không làm gì được"
     },
     "reading": {
       "zh-Hant-TW": "méi bàn fǎ"
@@ -1082,7 +1082,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "kè",
-        "chà",
+        "chā",
         "fēn"
       ]
     }
@@ -1093,10 +1093,15 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "差",
-      "vi": "kém, thiếu"
+      "vi": "thiếu, kém"
     },
     "reading": {
-      "zh-Hant-TW": "chà"
+      "zh-Hant-TW": "chā"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "chà"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -1145,7 +1150,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "chà",
+        "chā",
         "zhěng",
         "diǎn"
       ]
@@ -1157,7 +1162,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "整",
-      "vi": "chẵn"
+      "vi": "chẵn, tròn (số hoặc giờ)"
     },
     "reading": {
       "zh-Hant-TW": "zhěng"
@@ -1178,7 +1183,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "bàn",
-        "chà",
+        "chā",
         "diǎn"
       ]
     }
@@ -1189,7 +1194,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "上午",
-      "vi": "buổi sáng"
+      "vi": "buổi sáng, trước giữa trưa"
     },
     "reading": {
       "zh-Hant-TW": "shàng wǔ"
@@ -1509,7 +1514,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "周",
-      "vi": "tuần (viết)"
+      "vi": "tuần (cũng viết 週)"
     },
     "reading": {
       "zh-Hant-TW": "zhōu"
@@ -1850,8 +1855,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "xià kè",
-        "shàng hǎi",
-        "zhè ér"
+        "Shàng hǎi",
+        "zhèr"
       ]
     }
   },
@@ -1882,8 +1887,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "shuǐ guǒ",
-        "shàng hǎi",
-        "zhè ér"
+        "Shàng hǎi",
+        "zhèr"
       ]
     }
   },
@@ -1896,7 +1901,7 @@
       "vi": "Thượng Hải"
     },
     "reading": {
-      "zh-Hant-TW": "shàng hǎi"
+      "zh-Hant-TW": "Shàng hǎi"
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -1914,7 +1919,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "xià kè",
-        "zhè ér",
+        "zhèr",
         "shuǐ guǒ"
       ]
     }
@@ -1925,10 +1930,10 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "這兒",
-      "vi": "ở đây"
+      "vi": "ở đây (có âm cuốn lưỡi ở cuối)"
     },
     "reading": {
-      "zh-Hant-TW": "zhè ér"
+      "zh-Hant-TW": "zhèr"
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -1945,7 +1950,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "shàng hǎi",
+        "Shàng hǎi",
         "āi ya",
         "xià kè"
       ]
@@ -1977,9 +1982,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "zhè ér",
+        "zhèr",
         "nián qīng",
-        "shàng hǎi"
+        "Shàng hǎi"
       ]
     }
   },
@@ -2011,7 +2016,7 @@
       "zh-Hant-TW": [
         "āi ya",
         "nà lǐ",
-        "zhè ér"
+        "zhèr"
       ]
     }
   },
@@ -2117,7 +2122,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "元",
-      "vi": "đồng (viết)"
+      "vi": "đơn vị tiền, đồng (cách gọi chuẩn)"
     },
     "reading": {
       "zh-Hant-TW": "yuán"
@@ -2149,7 +2154,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "角",
-      "vi": "hào (viết)"
+      "vi": "hào, bằng một phần mười 元"
     },
     "reading": {
       "zh-Hant-TW": "jiǎo"
@@ -2181,7 +2186,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "塊",
-      "vi": "đồng (nói)"
+      "vi": "đồng (cách nói khẩu ngữ của 元)"
     },
     "reading": {
       "zh-Hant-TW": "kuài"
@@ -2213,7 +2218,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "毛",
-      "vi": "hào (nói)"
+      "vi": "hào (cách nói khẩu ngữ của 角)"
     },
     "reading": {
       "zh-Hant-TW": "máo"
@@ -2277,7 +2282,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "斤",
-      "vi": "cân"
+      "vi": "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)"
     },
     "reading": {
       "zh-Hant-TW": "jīn"
@@ -2309,7 +2314,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "一共",
-      "vi": "tổng cộng (nói)"
+      "vi": "tổng cộng, tất cả là"
     },
     "reading": {
       "zh-Hant-TW": "yí gòng"
@@ -2341,7 +2346,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "總共",
-      "vi": "tổng cộng (viết)"
+      "vi": "tổng cộng, gộp lại là"
     },
     "reading": {
       "zh-Hant-TW": "zǒng gòng"
@@ -2469,7 +2474,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "顆",
-      "vi": "quả, hạt"
+      "vi": "hạt, viên (lượng từ cho vật nhỏ, tròn)"
     },
     "reading": {
       "zh-Hant-TW": "kē"
@@ -2746,7 +2751,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "duō dà nián jì",
-        "bù hǎo yì sī",
+        "bù hǎo yì si",
         "hǎo jiǔ bú jiàn"
       ]
     }
@@ -2778,7 +2783,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "shén me shí hòu",
-        "bù hǎo yì sī",
+        "bù hǎo yì si",
         "hǎo jiǔ bú jiàn"
       ]
     }

@@ -8,7 +8,12 @@
       "vi": "Bạn có mấy người bạn Trung Quốc?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ yǒu jǐ ge zhōng guó péng yǒu?"
+      "zh-Hant-TW": "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ yǒu jǐ ge Zhōng guó péng yǒu?"
+      ]
     },
     "note": {
       "vi": "Hãy hỏi một người bạn có mấy người bạn nước ngoài."
@@ -32,7 +37,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ lái běi jīng duō shǎo nián le?",
+        "Nǐ lái Běi jīng duō shǎo nián le?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?",
         "Nǐ yào jǐ bēi kā fēi?"
       ]
@@ -52,7 +57,12 @@
       "vi": "Tôi chỉ quen một người."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ zhǐ rèn shì yí ge."
+      "zh-Hant-TW": "Wǒ zhǐ rèn shì yí gè."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ zhǐ rèn shì yí ge."
+      ]
     },
     "note": {
       "vi": "Hãy trả lời một câu hỏi số lượng bằng 只."
@@ -65,7 +75,7 @@
       "vi": "Bạn quen mấy người bạn Nhật?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ rèn shì jǐ ge rì běn péng yǒu?"
+      "zh-Hant-TW": "Nǐ rèn shì jǐ gè Rì běn péng yǒu?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -78,7 +88,7 @@
       "zh-Hant-TW": [
         "Zhè jǐ tiān wǒ hěn lèi.",
         "Méi yǒu duō shǎo rén rèn shì tā.",
-        "Tā rèn shì shí jǐ ge zhōng guó péng yǒu."
+        "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu."
       ]
     },
     "cloze": {
@@ -121,8 +131,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ yì tiān hē jǐ bēi shuǐ?",
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
-        "Nǐ lái běi jīng duō shǎo nián le?"
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Nǐ lái Běi jīng duō shǎo nián le?"
       ]
     },
     "cloze": {
@@ -140,7 +150,7 @@
       "vi": "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
     },
     "reading": {
-      "zh-Hant-TW": "Nǐ lái běi jīng duō shǎo nián le?"
+      "zh-Hant-TW": "Nǐ lái Běi jīng duō shǎo nián le?"
     },
     "note": {
       "vi": "Hãy hỏi một người ở một nơi đã bao lâu."
@@ -153,7 +163,7 @@
       "vi": "Mình học tiếng Trung ở Bắc Kinh."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ zài běi jīng xué zhōng wén."
+      "zh-Hant-TW": "Wǒ zài Běi jīng xué zhōng wén."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -164,8 +174,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
-        "Qǐng wèn, zhè ge duō shǎo?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Qǐng wèn, zhè gè duō shǎo?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
@@ -208,9 +218,9 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ zhǐ rèn shì yí ge.",
+        "Wǒ zhǐ rèn shì yí gè.",
         "Méi yǒu duō shǎo rén rèn shì tā.",
-        "Tā rèn shì shí jǐ ge zhōng guó péng yǒu."
+        "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu."
       ]
     },
     "cloze": {
@@ -225,13 +235,18 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "他認識十幾個中國朋友。",
-      "vi": "Anh ấy quen hơn mười người bạn Trung Quốc."
+      "vi": "Anh ấy quen mười mấy người bạn Trung Quốc."
     },
     "reading": {
-      "zh-Hant-TW": "Tā rèn shì shí jǐ ge zhōng guó péng yǒu."
+      "zh-Hant-TW": "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā rèn shì shí jǐ ge Zhōng guó péng yǒu."
+      ]
     },
     "note": {
-      "vi": "Hãy dùng 十幾 để nói một số lượng hơn mười."
+      "vi": "Hãy dùng 十幾 để nói một số lượng từ mười một đến mười chín."
     },
     "grammar": {
       "zh-Hant-TW": "S + V + 十幾 + M + N。"
@@ -241,7 +256,7 @@
       "vi": "Anh ấy có bạn Trung Quốc không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā yǒu zhōng guó péng yǒu ma?"
+      "zh-Hant-TW": "Tā yǒu Zhōng guó péng yǒu ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -253,7 +268,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Méi yǒu duō shǎo rén rèn shì tā.",
-        "Wǒ zhǐ rèn shì yí ge.",
+        "Wǒ zhǐ rèn shì yí gè.",
         "Zhè jǐ tiān wǒ hěn lèi."
       ]
     },
@@ -272,7 +287,12 @@
       "vi": "Xin hỏi, cái này bao nhiêu?"
     },
     "reading": {
-      "zh-Hant-TW": "Qǐng wèn, zhè ge duō shǎo?"
+      "zh-Hant-TW": "Qǐng wèn, zhè gè duō shǎo?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, zhè ge duō shǎo?"
+      ]
     },
     "note": {
       "vi": "Hãy hỏi giá một món đồ đang cầm trên tay."
@@ -296,8 +316,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ lái běi jīng duō shǎo nián le?",
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ lái Běi jīng duō shǎo nián le?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
@@ -340,8 +360,8 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā rèn shì shí jǐ ge zhōng guó péng yǒu.",
-        "Wǒ zhǐ rèn shì yí ge.",
+        "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu.",
+        "Wǒ zhǐ rèn shì yí gè.",
         "Zhè jǐ tiān wǒ hěn lèi."
       ]
     },
@@ -385,8 +405,8 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ yào jǐ bēi kā fēi?",
-        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
-        "Nǐ lái běi jīng duō shǎo nián le?"
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Nǐ lái Běi jīng duō shǎo nián le?"
       ]
     },
     "cloze": {

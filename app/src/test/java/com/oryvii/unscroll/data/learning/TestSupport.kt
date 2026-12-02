@@ -27,6 +27,7 @@ internal class ContentRules(
     val neutralCharacters: Set<Char>,
     /** Words whose later syllables are neutral. */
     val neutralWords: List<String>,
+    val erhuaWords: List<String>,
     /** Connectors that must not carry the bank, by language code (Chinese ones; the Latin ones are in the test). */
     val connectors: Map<String, List<String>>,
     /** Structure label -> words one of which the sentence must contain, by language tag (cross-checks the labels). */
@@ -34,6 +35,9 @@ internal class ContentRules(
     val negation: Sandhi,
     val one: OneSandhi
 ) {
+    fun withoutErhuaSuffix(text: String): String =
+        erhuaWords.fold(text) { result, word -> result.replace(word, word.dropLast(1)) }
+
     class Sandhi(val character: Char, val beforeFourthTone: String, val elsewhere: String)
 
     class OneSandhi(
@@ -61,6 +65,7 @@ internal object TestRules {
             chinesePunctuation = root.string("chinesePunctuation").toSet(),
             neutralCharacters = root.string("neutralToneCharacters").toSet(),
             neutralWords = root.getAsJsonArray("neutralToneWords").map { it.asString },
+            erhuaWords = sandhi.getAsJsonArray("erhuaWords").map { it.asString },
             structureMarkers = root.getAsJsonObject("structureMarkers").entrySet().associate { (tag, labels) ->
                 tag to labels.asJsonObject.entrySet().associate { (label, words) -> label to words.asJsonArray.map { it.asString } }
             },

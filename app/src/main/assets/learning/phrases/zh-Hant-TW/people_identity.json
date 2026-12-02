@@ -208,7 +208,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng xiǎo míng shì wǒ tóng xué.",
+        "Wáng Xiǎo míng shì wǒ tóng xué.",
         "Tā bú shì yī shēng.",
         "Tā shì wǒ gē ge."
       ]
@@ -228,7 +228,7 @@
       "vi": "Vương Tiểu Minh là bạn học của tôi."
     },
     "reading": {
-      "zh-Hant-TW": "Wáng xiǎo míng shì wǒ tóng xué."
+      "zh-Hant-TW": "Wáng Xiǎo míng shì wǒ tóng xué."
     },
     "note": {
       "vi": "Hãy dùng tên một người thật và nói quan hệ của họ với bạn."
@@ -241,7 +241,7 @@
       "vi": "Vương Tiểu Minh là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wáng xiǎo míng shì shéi?"
+      "zh-Hant-TW": "Wáng Xiǎo míng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -285,7 +285,7 @@
       "vi": "Chàng trai kia là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà ge nán shēng shì shéi?"
+      "zh-Hant-TW": "Nà gè nán shēng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -329,7 +329,7 @@
       "vi": "Cô gái kia là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà ge nǚ shēng shì shéi?"
+      "zh-Hant-TW": "Nà gè nǚ shēng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
