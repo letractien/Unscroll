@@ -92,7 +92,8 @@ object PhraseCatalog {
         category: Category,
         manifest: Manifest
     ): List<Phrase> {
-        val byLanguage = manifest.languages.associateWith { language ->
+        val covered = manifest.languages.filter { category.covers(it.tag) }
+        val byLanguage = covered.associateWith { language ->
             val path = "phrases/${language.tag}/${category.id}.json"
             val singleManifest = Manifest(
                 meaningLanguage = manifest.meaningLanguage,
@@ -107,17 +108,18 @@ object PhraseCatalog {
             require(list.isNotEmpty()) { "$path: has no phrases" }
             list
         }
-        val primaryList = byLanguage.getValue(manifest.languages.first())
+        val primaryList = byLanguage.getValue(covered.first())
         val expectedIds = primaryList.map { it.id }
         byLanguage.forEach { (lang, list) ->
             require(list.map { it.id } == expectedIds) {
-                "phrases/${lang.tag}/${category.id}.json ids do not match ${manifest.languages.first().tag}"
+                "phrases/${lang.tag}/${category.id}.json ids do not match ${covered.first().tag}"
             }
         }
         return primaryList.indices.map { idx ->
             val base = primaryList[idx]
             val texts = LinkedHashMap<String, String>()
             val readings = LinkedHashMap<String, String>()
+            val readingAlternatives = LinkedHashMap<String, List<String>>()
             val grammars = LinkedHashMap<String, String>()
             val overrides = LinkedHashMap<String, Level>()
             val distractors = LinkedHashMap<String, List<String>>()
@@ -125,10 +127,11 @@ object PhraseCatalog {
             val leadIns = LinkedHashMap<String, String>()
             val leadInReadings = LinkedHashMap<String, String>()
             val clozes = LinkedHashMap<String, List<String>>()
-            manifest.languages.forEach { lang ->
+            covered.forEach { lang ->
                 val p = byLanguage.getValue(lang)[idx]
                 texts[lang.tag] = p.text(lang)
                 p.reading(lang)?.let { readings[lang.tag] = it }
+                p.alternativeReadings(lang).takeIf { it.isNotEmpty() }?.let { readingAlternatives[lang.tag] = it }
                 grammars[lang.tag] = p.grammar(lang)
                 if (p.level(lang) != base.level) overrides[lang.tag] = p.level(lang)
                 val d = p.distractors(lang)
@@ -158,7 +161,8 @@ object PhraseCatalog {
                 distractorReadings = distractorReadings,
                 leadIns = leadIns,
                 leadInReadings = leadInReadings,
-                clozes = clozes
+                clozes = clozes,
+                readingAlternatives = readingAlternatives
             )
         }
     }
@@ -218,6 +222,11 @@ object PhraseCatalog {
             }
         }
         val poolIds = allPools.mapTo(HashSet()) { it.id }
+        allCategories.forEach { category ->
+            category.languages?.forEach { tag ->
+                require(allLanguages.any { it.tag == tag }) { "$MANIFEST: category '${category.id}' names unknown language '$tag'" }
+            }
+        }
         allCategories.forEach { require(it.poolId in poolIds) { "$MANIFEST: category '${it.id}' uses unknown pool '${it.poolId}'" } }
 
         val byLevel = (levelPools ?: missing("levelPools")).mapKeys { (name, _) ->
@@ -290,6 +299,8 @@ object PhraseCatalog {
         var prefix: String? = null
         var pool: String? = null
         var titles: Map<String, String>? = null
+        var kind = CategoryKind.SENTENCE
+        var languages: Set<String>? = null
         reader.beginObject()
         val seen = HashSet<String>()
         while (reader.hasNext()) {
@@ -298,6 +309,12 @@ object PhraseCatalog {
                 "idPrefix" -> prefix = reader.strictString()
                 "pool" -> pool = reader.strictString()
                 "title" -> titles = readStringMap(reader, MANIFEST)
+                "kind" -> {
+                    val name = reader.strictString()
+                    kind = CategoryKind.entries.firstOrNull { it.name.lowercase() == name }
+                        ?: throw IllegalArgumentException("$MANIFEST: category has unknown kind '$name'")
+                }
+                "languages" -> languages = readArray(reader) { reader.strictString() }.toSet()
                 else -> throw IllegalArgumentException("$MANIFEST: unknown category field '$field'")
             }
         }
@@ -309,7 +326,8 @@ object PhraseCatalog {
             "$MANIFEST: category '$id' needs a title in '${Category.FALLBACK_UI_LANGUAGE}'"
         }
         titles.forEach { (language, title) -> require(language.isNotBlank() && title.isNotBlank()) { "$MANIFEST: blank title in category '$id'" } }
-        return Category(id, prefix, pool, titles)
+        require(languages == null || languages.isNotEmpty()) { "$MANIFEST: category '$id' has an empty 'languages'" }
+        return Category(id, prefix, pool, titles, kind, languages)
     }
 
     // --- phrases ----------------------------------------------------------------------------
@@ -320,6 +338,7 @@ object PhraseCatalog {
         var frequency: Int? = null
         var text: Map<String, String>? = null
         var reading: Map<String, String>? = null
+        var readingAlternatives: Map<String, List<String>>? = null
         var note: Map<String, String>? = null
         var grammar: Map<String, String>? = null
         var levelNames: Map<String, String>? = null
@@ -342,6 +361,7 @@ object PhraseCatalog {
                 "frequency" -> frequency = reader.strictInt()
                 "text" -> text = readStringMap(reader, path)
                 "reading" -> reading = readStringMap(reader, path)
+                "readingAlternatives" -> readingAlternatives = readStringListMap(reader, path)
                 "note" -> note = readStringMap(reader, path)
                 "grammar" -> grammar = readStringMap(reader, path)
                 "levels" -> levelNames = readStringMap(reader, path)
@@ -361,6 +381,12 @@ object PhraseCatalog {
         val readings = reading.orEmpty()
         require(readings.keys == manifest.readingTags) {
             "$path: $id has readings for ${readings.keys}, expected exactly ${manifest.readingTags}"
+        }
+        val alternatives = readingAlternatives.orEmpty()
+        alternatives.forEach { (tag, list) ->
+            require(tag in readings && list.isNotEmpty() && list.distinct().size == list.size &&
+                list.none { it.isBlank() || it == readings[tag] }
+            ) { "$path: $id has invalid alternative readings for '$tag'" }
         }
         val notes = note ?: throw IllegalArgumentException("$path: $id has no 'note'")
         require(notes.keys == setOf(manifest.meaningLanguage)) { "$path: $id needs exactly one note, in '${manifest.meaningLanguage}'" }
@@ -399,8 +425,10 @@ object PhraseCatalog {
         val clozes = cloze.orEmpty()
         clozes.forEach { (tag, list) ->
             require(tag in manifest.languageTags) { "$path: $id has a cloze for '$tag', which is not a study language" }
-            require(list.size == ExerciseEngine.OPTION_COUNT && list.all { it.isNotBlank() } && list.toSet().size == list.size) {
-                "$path: $id needs ${ExerciseEngine.OPTION_COUNT} different cloze words for '$tag'"
+            require((list.size == 1 || list.size == ExerciseEngine.OPTION_COUNT) &&
+                list.all { it.isNotBlank() } && list.toSet().size == list.size
+            ) {
+                "$path: $id needs one cloze answer or ${ExerciseEngine.OPTION_COUNT} different cloze choices for '$tag'"
             }
             require(ExerciseEngine.blankRange(texts.getValue(tag), list.first()) != null) {
                 "$path: $id cloze answer for '$tag' is not in the sentence"
@@ -408,7 +436,10 @@ object PhraseCatalog {
         }
 
         val poolId = manifest.levelPools[level] ?: category.poolId
-        return Phrase(id, category, level, frequency, poolId, texts, readings, notes, grammars, manifest.meaningLanguage, overrides, wrong, wrongReadings, leadIns, leadInReadings, clozes)
+        return Phrase(
+            id, category, level, frequency, poolId, texts, readings, notes, grammars, manifest.meaningLanguage,
+            overrides, wrong, wrongReadings, leadIns, leadInReadings, clozes, readingAlternatives = alternatives
+        )
     }
 
     // --- helpers ----------------------------------------------------------------------------

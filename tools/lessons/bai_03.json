@@ -1,0 +1,591 @@
+{
+  "pdf": "[PT] Bài 2 BT.pdf",
+  "title": "Bài 2: Câu hình dung từ vị ngữ (第二課：形容詞謂語句)",
+  "teaches": [
+    "le_completed"
+  ],
+  "categories": [
+    "adjective_degree",
+    "adjective_questions",
+    "room_and_things",
+    "meeting_people",
+    "clothes_and_preferences"
+  ],
+  "vocabulary": [
+    [
+      "好",
+      "hǎo",
+      "tốt, hay, đẹp"
+    ],
+    [
+      "大",
+      "dà",
+      "lớn"
+    ],
+    [
+      "小",
+      "xiǎo",
+      "nhỏ"
+    ],
+    [
+      "新",
+      "xīn",
+      "mới"
+    ],
+    [
+      "舊",
+      "jiù",
+      "cũ"
+    ],
+    [
+      "漂亮",
+      "piàoliang",
+      "xinh đẹp"
+    ],
+    [
+      "厲害",
+      "lìhai",
+      "giỏi, lợi hại"
+    ],
+    [
+      "認真",
+      "rènzhēn",
+      "chăm chỉ, nghiêm túc"
+    ],
+    [
+      "有點",
+      "yǒu diǎn",
+      "hơi, một chút"
+    ],
+    [
+      "很",
+      "hěn",
+      "rất"
+    ],
+    [
+      "非常",
+      "fēicháng",
+      "vô cùng"
+    ],
+    [
+      "太",
+      "tài",
+      "quá"
+    ],
+    [
+      "了",
+      "le",
+      "rồi (trợ từ ngữ khí)"
+    ],
+    [
+      "開心",
+      "kāixīn",
+      "vui vẻ"
+    ],
+    [
+      "漢語",
+      "hànyǔ",
+      "tiếng Hán"
+    ],
+    [
+      "難",
+      "nán",
+      "khó"
+    ],
+    [
+      "容易",
+      "róngyì",
+      "dễ"
+    ],
+    [
+      "高",
+      "gāo",
+      "cao"
+    ],
+    [
+      "臺",
+      "tái",
+      "cái (lượng từ máy móc)"
+    ],
+    [
+      "電視",
+      "diànshì",
+      "tivi"
+    ],
+    [
+      "對",
+      "duì",
+      "đúng"
+    ],
+    [
+      "忙",
+      "máng",
+      "bận"
+    ],
+    [
+      "怎麼樣",
+      "zěnmeyàng",
+      "như thế nào"
+    ],
+    [
+      "什麼樣",
+      "shénmeyàng",
+      "loại như thế nào"
+    ],
+    [
+      "呢",
+      "ne",
+      "thì sao (trợ từ)"
+    ],
+    [
+      "房間",
+      "fángjiān",
+      "phòng"
+    ],
+    [
+      "窗戶",
+      "chuānghu",
+      "cửa sổ"
+    ],
+    [
+      "冷氣",
+      "lěngqì",
+      "máy lạnh"
+    ],
+    [
+      "衣櫃",
+      "yīguì",
+      "tủ quần áo"
+    ],
+    [
+      "但",
+      "dàn",
+      "nhưng"
+    ],
+    [
+      "覺得",
+      "juéde",
+      "cảm thấy"
+    ],
+    [
+      "客氣",
+      "kèqi",
+      "khách sáo"
+    ],
+    [
+      "聰明",
+      "cōngmíng",
+      "thông minh"
+    ],
+    [
+      "越文",
+      "yuèwén",
+      "tiếng Việt"
+    ],
+    [
+      "多",
+      "duō",
+      "nhiều"
+    ],
+    [
+      "長",
+      "cháng",
+      "dài"
+    ],
+    [
+      "可愛",
+      "kě'ài",
+      "đáng yêu"
+    ],
+    [
+      "阿姨",
+      "āyí",
+      "dì, cô"
+    ],
+    [
+      "裡",
+      "lǐ",
+      "trong, bên trong"
+    ],
+    [
+      "電腦",
+      "diànnǎo",
+      "máy tính"
+    ],
+    [
+      "亮",
+      "liàng",
+      "sáng"
+    ],
+    [
+      "所以",
+      "suǒyǐ",
+      "cho nên"
+    ],
+    [
+      "喜歡",
+      "xǐhuan",
+      "thích"
+    ],
+    [
+      "英文",
+      "yīngwén",
+      "tiếng Anh"
+    ],
+    [
+      "每",
+      "měi",
+      "mỗi"
+    ],
+    [
+      "家",
+      "jiā",
+      "nhà"
+    ],
+    [
+      "早上",
+      "zǎoshang",
+      "buổi sáng"
+    ],
+    [
+      "早安",
+      "zǎoān",
+      "chào buổi sáng"
+    ],
+    [
+      "下午",
+      "xiàwǔ",
+      "buổi chiều"
+    ],
+    [
+      "午安",
+      "wǔān",
+      "chào buổi chiều"
+    ],
+    [
+      "晚上",
+      "wǎnshang",
+      "buổi tối"
+    ],
+    [
+      "晚安",
+      "wǎnān",
+      "chúc ngủ ngon"
+    ],
+    [
+      "高興",
+      "gāoxìng",
+      "vui mừng"
+    ],
+    [
+      "認識",
+      "rènshi",
+      "quen biết"
+    ],
+    [
+      "好久不見",
+      "hǎojiǔ bùjiàn",
+      "lâu rồi không gặp"
+    ],
+    [
+      "叫",
+      "jiào",
+      "gọi, tên là"
+    ],
+    [
+      "名字",
+      "míngzi",
+      "tên"
+    ],
+    [
+      "口",
+      "kǒu",
+      "lượng từ chỉ người trong nhà"
+    ],
+    [
+      "不好意思",
+      "bù hǎoyìsi",
+      "xin lỗi, ngại quá"
+    ],
+    [
+      "請問",
+      "qǐngwèn",
+      "xin hỏi"
+    ],
+    [
+      "今年",
+      "jīnnián",
+      "năm nay"
+    ],
+    [
+      "多大",
+      "duō dà",
+      "bao nhiêu tuổi"
+    ],
+    [
+      "歲",
+      "suì",
+      "tuổi"
+    ],
+    [
+      "朋友",
+      "péngyou",
+      "bạn bè"
+    ],
+    [
+      "真",
+      "zhēn",
+      "thật là"
+    ],
+    [
+      "牛奶",
+      "niúnǎi",
+      "sữa bò"
+    ],
+    [
+      "喝",
+      "hē",
+      "uống"
+    ],
+    [
+      "別",
+      "bié",
+      "đừng"
+    ],
+    [
+      "警察",
+      "jǐngchá",
+      "cảnh sát"
+    ],
+    [
+      "叔叔",
+      "shūshu",
+      "chú"
+    ],
+    [
+      "樣子",
+      "yàngzi",
+      "dáng vẻ"
+    ],
+    [
+      "頭髮",
+      "tóufa",
+      "tóc"
+    ],
+    [
+      "眼睛",
+      "yǎnjing",
+      "mắt"
+    ],
+    [
+      "鼻子",
+      "bízi",
+      "mũi"
+    ],
+    [
+      "穿",
+      "chuān",
+      "mặc"
+    ],
+    [
+      "紅色",
+      "hóngsè",
+      "màu đỏ"
+    ],
+    [
+      "小蘭",
+      "xiǎo lán",
+      "Tiểu Lan"
+    ],
+    [
+      "女兒",
+      "nǚ'ér",
+      "con gái"
+    ],
+    [
+      "它",
+      "tā",
+      "nó (vật)"
+    ]
+  ],
+  "cardOnlyVocabulary": [
+    "下午",
+    "不好意思",
+    "亮",
+    "什麼樣",
+    "別",
+    "午安",
+    "厲害",
+    "叔叔",
+    "口",
+    "叫",
+    "可愛",
+    "名字",
+    "喜歡",
+    "喝",
+    "多",
+    "女兒",
+    "好",
+    "好久不見",
+    "它",
+    "客氣",
+    "家",
+    "容易",
+    "對",
+    "小蘭",
+    "所以",
+    "早上",
+    "早安",
+    "晚上",
+    "晚安",
+    "朋友",
+    "樣子",
+    "每",
+    "漢語",
+    "牛奶",
+    "真",
+    "眼睛",
+    "冷氣",
+    "穿",
+    "窗戶",
+    "紅色",
+    "聰明",
+    "臺",
+    "英文",
+    "衣櫃",
+    "裡",
+    "認真",
+    "請問",
+    "警察",
+    "越文",
+    "開心",
+    "阿姨",
+    "電腦",
+    "電視",
+    "頭髮",
+    "高",
+    "高興",
+    "鼻子"
+  ],
+  "excludedVocabulary": [],
+  "grammar": [
+    {
+      "id": "hen_adj",
+      "name": "S + 很/非常 + Adj",
+      "pattern": "(很|非常)[一-鿿]"
+    },
+    {
+      "id": "tai_le",
+      "name": "太 + Adj + 了",
+      "pattern": "太.{1,3}了"
+    },
+    {
+      "id": "youdianr",
+      "name": "有點 + Adj",
+      "pattern": "有點"
+    },
+    {
+      "id": "bu_adj",
+      "name": "Phủ định: 不 / 不太 / 很不",
+      "pattern": "不太|很不|不是很|不大|不難"
+    },
+    {
+      "id": "adj_ma",
+      "name": "Câu hỏi 嗎 và A不A",
+      "pattern": "(漂亮|忙|難)不|[好新舊]嗎|漂亮嗎"
+    },
+    {
+      "id": "zenmeyang",
+      "name": "怎麼樣, 什麼樣, 呢",
+      "pattern": "怎麼樣|什麼樣|你呢"
+    }
+  ],
+  "situations": [
+    {
+      "id": "describe",
+      "name": "Tả người và vật",
+      "source": "BÀI KHÓA 1, Luyện tập",
+      "items": [
+        "adj_001",
+        "adj_002",
+        "adj_003",
+        "adj_004",
+        "adj_005",
+        "adj_006",
+        "adj_007",
+        "adj_008",
+        "adj_009"
+      ]
+    },
+    {
+      "id": "ask_adj",
+      "name": "Hỏi thăm và hỏi tính chất",
+      "source": "Nghi vấn 3 cách",
+      "items": [
+        "adjq_001",
+        "adjq_002",
+        "adjq_003",
+        "adjq_004",
+        "adjq_005",
+        "adjq_006",
+        "adjq_007",
+        "adjq_008",
+        "adjq_009"
+      ]
+    },
+    {
+      "id": "room",
+      "name": "Căn phòng, đồ đạc, quần áo",
+      "source": "會話 1-4, 讀一讀",
+      "items": [
+        "room_001",
+        "room_002",
+        "room_003",
+        "room_004",
+        "room_005",
+        "room_006",
+        "room_007",
+        "room_008",
+        "room_009"
+      ]
+    },
+    {
+      "id": "meeting",
+      "name": "Làm quen, tuổi, gia đình, dáng vẻ",
+      "source": "會話 5-7, Một số lối nói thông dụng",
+      "items": [
+        "meet_001",
+        "meet_002",
+        "meet_003",
+        "meet_004",
+        "meet_005",
+        "meet_006",
+        "meet_007",
+        "meet_008",
+        "meet_009"
+      ]
+    },
+    {
+      "id": "clothes",
+      "name": "Thử đồ và nhận xét",
+      "items": [
+        "b03e_001",
+        "b03e_002",
+        "b03e_003",
+        "b03e_004",
+        "b03e_005",
+        "b03e_006",
+        "b03e_007",
+        "b03e_008",
+        "b03e_009"
+      ]
+    }
+  ],
+  "cardOnlyReason": "Học bằng thẻ từ: câu luyện chỉ phủ ngữ pháp và tình huống của bài, không đủ chỗ cho mọi từ trong bảng 生詞.",
+  "supportVocabulary": [
+    "其實",
+    "好睡",
+    "一雙鞋",
+    "好看"
+  ]
+}

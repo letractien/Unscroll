@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那本是王小姐。",
-        "那位是小姐王。",
-        "那位有王小姐。"
+        "那是我朋友阿南。",
+        "前面是一條路。",
+        "今天是星期二。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà běn shì wáng xiǎo jiě.",
-        "Nà wèi shì xiǎo jiě wáng.",
-        "Nà wèi yǒu wáng xiǎo jiě."
+        "Nà shì wǒ péng yǒu ā nán.",
+        "Qián miàn shì yì tiáo lù.",
+        "Jīn tiān shì xīng qí èr."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "王小姐",
-        "小姐王",
-        "王姐小",
-        "姐王小"
+        "王小姐"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那有我朋友阿南。",
-        "那是朋友我阿南。",
-        "那是我朋友南阿。"
+        "那頭羊不是我的。",
+        "那位是王小姐。",
+        "對不起，我不知道。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà yǒu wǒ péng yǒu ā nán.",
-        "Nà shì péng yǒu wǒ ā nán.",
-        "Nà shì wǒ péng yǒu nán ā."
+        "Nà tóu yáng bú shì wǒ de.",
+        "Nà wèi shì wáng xiǎo jiě.",
+        "Duì bù qǐ, wǒ bù zhī dào."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "我朋友阿南",
-        "朋友我阿南",
-        "我朋友南阿",
-        "我阿朋友南"
+        "我朋友阿南"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "對不起，我知道不。",
-        "對不起，我知不道。",
-        "對不起，不我知道。"
+        "那頭羊不是我的。",
+        "那是我朋友阿南。",
+        "我有一件事情要問你。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Duì bù qǐ, wǒ zhī dào bù.",
-        "Duì bù qǐ, wǒ zhī bú dào.",
-        "Duì bù qǐ, bù wǒ zhī dào."
+        "Nà tóu yáng bú shì wǒ de.",
+        "Nà shì wǒ péng yǒu ā nán.",
+        "Wǒ yǒu yí jiàn shì qíng yào wèn nǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "不知道",
-        "知道不",
-        "知不道",
-        "道不知"
+        "不知道"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有一本床。",
-        "我家有一把床。",
-        "我家是一張床。"
+        "我家沒有魚。",
+        "前面是一條路。",
+        "那位是王小姐。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu yì běn chuáng.",
-        "Wǒ jiā yǒu yì bǎ chuáng.",
-        "Wǒ jiā shì yì zhāng chuáng."
+        "Wǒ jiā méi yǒu yú.",
+        "Qián miàn shì yì tiáo lù.",
+        "Nà wèi shì wáng xiǎo jiě."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一張床",
-        "一本床",
-        "一把床",
-        "一床張"
+        "一張床"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "前面是一本路。",
-        "前面是一張路。",
-        "前面是一路條。"
+        "那位是王小姐。",
+        "我家有一張床。",
+        "今天是星期二。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Qián miàn shì yì běn lù.",
-        "Qián miàn shì yì zhāng lù.",
-        "Qián miàn shì yí lù tiáo."
+        "Nà wèi shì wáng xiǎo jiě.",
+        "Wǒ jiā yǒu yì zhāng chuáng.",
+        "Jīn tiān shì xīng qí èr."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一條路",
-        "一本路",
-        "一張路",
-        "一路條"
+        "一條路"
       ]
     }
   },
@@ -260,24 +245,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一本事情要問你。",
-        "我有一事情件要問你。",
-        "我有一件事情問要你。"
+        "對不起，我不知道。",
+        "我家有一張床。",
+        "那是我朋友阿南。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì běn shì qíng yào wèn nǐ.",
-        "Wǒ yǒu yí shì qíng jiàn yào wèn nǐ.",
-        "Wǒ yǒu yí jiàn shì qíng wèn yào nǐ."
+        "Duì bù qǐ, wǒ bù zhī dào.",
+        "Wǒ jiā yǒu yì zhāng chuáng.",
+        "Nà shì wǒ péng yǒu ā nán."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一件事情",
-        "一本事情",
-        "一事情件",
-        "件一事情"
+        "一件事情"
       ]
     }
   },
@@ -307,24 +289,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這是第兩課。",
-        "這是二第課。",
-        "這是第二本課。"
+        "今天是星期二。",
+        "那位是王小姐。",
+        "前面是一條路。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè shì dì liǎng kè.",
-        "Zhè shì èr dì kè.",
-        "Zhè shì dì èr běn kè."
+        "Jīn tiān shì xīng qí èr.",
+        "Nà wèi shì wáng xiǎo jiě.",
+        "Qián miàn shì yì tiáo lù."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "第二課",
-        "第兩課",
-        "二第課",
-        "第課二"
+        "第二課"
       ]
     }
   },
@@ -354,24 +333,109 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "今天是星期兩。",
-        "今天是二星期。",
-        "今天是星期第二。"
+        "那位是王小姐。",
+        "前面是一條路。",
+        "這是第二課。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Jīn tiān shì xīng qí liǎng.",
-        "Jīn tiān shì èr xīng qí.",
-        "Jīn tiān shì xīng qí dì èr."
+        "Nà wèi shì wáng xiǎo jiě.",
+        "Qián miàn shì yì tiáo lù.",
+        "Zhè shì dì èr kè."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "星期二",
-        "星期兩",
-        "二星期",
-        "期星二"
+        "星期二"
+      ]
+    }
+  },
+  {
+    "id": "word_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那頭羊不是我的。",
+      "vi": "Con dê kia không phải của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà tóu yáng bú shì wǒ de."
+    },
+    "note": {
+      "vi": "Hãy nói một con vật không phải của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + Num+M + N + 不是 + S + 的。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那頭羊是你的嗎？",
+      "vi": "Con dê kia là của bạn à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà tóu yáng shì nǐ de ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是我朋友阿南。",
+        "那位是王小姐。",
+        "對不起，我不知道。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì wǒ péng yǒu ā nán.",
+        "Nà wèi shì wáng xiǎo jiě.",
+        "Duì bù qǐ, wǒ bù zhī dào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不是我的"
+      ]
+    }
+  },
+  {
+    "id": "word_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我家沒有魚。",
+      "vi": "Nhà tôi không nuôi cá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā méi yǒu yú."
+    },
+    "note": {
+      "vi": "Hãy dùng 沒有 để nói nhà bạn không nuôi con vật nào."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 家 + 沒有 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我家有一條蛇。你家有魚嗎？",
+      "vi": "Nhà tôi nuôi một con rắn. Nhà bạn có nuôi cá không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu yì tiáo shé. Nǐ jiā yǒu yú ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我家有一張床。",
+        "這是第二課。",
+        "那位是王小姐。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu yì zhāng chuáng.",
+        "Zhè shì dì èr kè.",
+        "Nà wèi shì wáng xiǎo jiě."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒有魚"
       ]
     }
   }

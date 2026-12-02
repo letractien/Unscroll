@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你是越南人。",
-        "我是越南國。",
-        "我有越南人。"
+        "他是中國人。",
+        "她是臺灣人。",
+        "大衛是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ shì yuè nán rén.",
-        "Wǒ shì yuè nán guó.",
-        "Wǒ yǒu yuè nán rén."
+        "Tā shì zhōng guó rén.",
+        "Tā shì tái wān rén.",
+        "Dà wèi shì měi guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "越南人",
-        "越南國",
-        "越南話",
-        "越人南"
+        "越南人"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他是中國話。",
-        "她是中國人。",
-        "他有中國人。"
+        "他們都是中國人。",
+        "我是越南人。",
+        "她是臺灣人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì zhōng guó huà.",
-        "Tā shì zhōng guó rén.",
-        "Tā yǒu zhōng guó rén."
+        "Tā men dōu shì zhōng guó rén.",
+        "Wǒ shì yuè nán rén.",
+        "Tā shì tái wān rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是中國人",
-        "是中國話",
-        "有中國人",
-        "中國人是"
+        "是中國人"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他是臺灣人。",
-        "她是臺灣話。",
-        "她有臺灣人。"
+        "我是越南人。",
+        "他是中國人。",
+        "大衛是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì tái wān rén.",
-        "Tā shì tái wān huà.",
-        "Tā yǒu tái wān rén."
+        "Wǒ shì yuè nán rén.",
+        "Tā shì zhōng guó rén.",
+        "Dà wèi shì měi guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "臺灣人",
-        "臺灣話",
-        "臺灣國",
-        "人臺灣"
+        "臺灣人"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "大衛是美國話。",
-        "大衛有美國人。",
-        "大衛人是美國。"
+        "瑪麗是英國人。",
+        "他是中國人。",
+        "他們都是中國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi shì měi guó huà.",
-        "Dà wèi yǒu měi guó rén.",
-        "Dà wèi rén shì měi guó."
+        "Mǎ lì shì yīng guó rén.",
+        "Tā shì zhōng guó rén.",
+        "Tā men dōu shì zhōng guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是美國人",
-        "是美國話",
-        "有美國人",
-        "人是美國"
+        "是美國人"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "瑪麗是英國話。",
-        "瑪麗有英國人。",
-        "瑪麗人是英國。"
+        "大衛是美國人。",
+        "他是中國人。",
+        "他們都是中國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Mǎ lì shì yīng guó huà.",
-        "Mǎ lì yǒu yīng guó rén.",
-        "Mǎ lì rén shì yīng guó."
+        "Dà wèi shì měi guó rén.",
+        "Tā shì zhōng guó rén.",
+        "Tā men dōu shì zhōng guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "英國人",
-        "英國話",
-        "英人國",
-        "人英國"
+        "英國人"
       ]
     }
   },
@@ -260,24 +245,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "阮文日是哪人國？",
-        "阮文日哪國是人？",
-        "阮文日是哪國人嗎？"
+        "他是不是阮老師？",
+        "你們是不是同學？",
+        "這是哪本書？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ruǎn wén rì shì nǎ rén guó?",
-        "Ruǎn wén rì nǎ guó shì rén?",
-        "Ruǎn wén rì shì nǎ guó rén ma?"
+        "Tā shì bú shì ruǎn lǎo shī?",
+        "Nǐ men shì bú shì tóng xué?",
+        "Zhè shì nǎ běn shū?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是哪國人",
-        "是哪人國",
-        "哪國是人",
-        "是國哪人"
+        "是哪國人"
       ]
     }
   },
@@ -307,24 +289,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王老師是也越南人。",
-        "也王老師是越南人。",
-        "王老師也有越南人。"
+        "我是越南人。",
+        "他們都是中國人。",
+        "大衛是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng lǎo shī shì yě yuè nán rén.",
-        "Yě wáng lǎo shī shì yuè nán rén.",
-        "Wáng lǎo shī yě yǒu yuè nán rén."
+        "Wǒ shì yuè nán rén.",
+        "Tā men dōu shì zhōng guó rén.",
+        "Dà wèi shì měi guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "也是越南人",
-        "是也越南人",
-        "也有越南人",
-        "也是越南話"
+        "也是越南人"
       ]
     }
   },
@@ -354,24 +333,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他們是都中國人。",
-        "他都是中國人。",
-        "他們都有中國人。"
+        "他是中國人。",
+        "大衛是美國人。",
+        "瑪麗是英國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā men shì dōu zhōng guó rén.",
-        "Tā dōu shì zhōng guó rén.",
-        "Tā men dōu yǒu zhōng guó rén."
+        "Tā shì zhōng guó rén.",
+        "Dà wèi shì měi guó rén.",
+        "Mǎ lì shì yīng guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "都是中國人",
-        "是都中國人",
-        "都有中國人",
-        "都是中國話"
+        "都是中國人"
       ]
     }
   }

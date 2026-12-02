@@ -64,6 +64,26 @@ class PhraseRepositoryTest {
     }
 
     @Test
+    fun firstSessionAlternatesVocabularyAndSentencesWithSeparateDailyQuota() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val repo = PhraseRepository(dao, { full }, { LearningSettings(true, setOf(chinese.tag)) }, Random(7), { now })
+        val shown = List(12) {
+            val phrase = checkNotNull(repo.next()).phrase
+            repo.rate(phrase.id, chinese.tag, true)
+            now++
+            phrase
+        }
+        assertEquals(CategoryKind.WORD, shown[0].category.kind)
+        assertEquals(CategoryKind.SENTENCE, shown[1].category.kind)
+        assertEquals(CategoryKind.TYPING, shown[2].category.kind)
+        assertEquals(shown[0].text(chinese), shown[2].text(chinese))
+        assertTrue(shown.filterIndexed { index, _ -> index % 2 == 1 }.all { it.isSentence })
+        assertEquals(5, shown.filter { it.isSentence }.distinctBy { it.id }.size)
+        assertEquals(6, shown.filter { !it.isSentence }.distinctBy { it.id }.size)
+    }
+
+    @Test
     fun reopeningWithinAMinuteKeepsThePhraseWithoutNewWrites() = runBlocking {
         val repo = repository()
         val firstShown = repo.next()!!
@@ -155,7 +175,7 @@ class PhraseRepositoryTest {
         val shown = repo.next()!!
         val rated = repo.rate(shown.phrase.id, first.tag, remembered = true)!!
         assertEquals(1, rated.reviewStage)
-        assertEquals(now + 3 * 24 * 60 * 60 * 1000L, rated.nextReviewAt)
+        assertEquals(now + 24 * 60 * 60 * 1000L, rated.nextReviewAt)
         now += 5_000
         assertNotEquals(shown.phrase, repo.next()!!.phrase)
     }
@@ -201,7 +221,7 @@ class PhraseRepositoryTest {
             // An unanswered sentence stays due and would take every later turn.
             repository.rate(shown.phrase.id, shown.language.tag, true)
             PhraseRepository.forgetRecent()
-            now += 3 * 60 * 60 * 1000L // past the repeat cooldown, still the same day's quota of new sentences
+            now += 1000L
         }
         assertTrue(shownCategories.all { it in withLessons.startWith })
         assertEquals(withLessons.startWith.first(), shownCategories.first())

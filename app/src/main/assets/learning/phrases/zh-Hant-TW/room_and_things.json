@@ -1,0 +1,398 @@
+[
+  {
+    "id": "room_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這個房間很漂亮，窗戶很大。",
+      "vi": "Căn phòng này rất đẹp, cửa sổ rất to."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà."
+    },
+    "note": {
+      "vi": "Hãy tả phòng của bạn bằng hai vế, mỗi vế có 很."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很 + Adj， + S + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得這個房間怎麼樣？",
+      "vi": "Bạn thấy căn phòng này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhè ge fáng jiān zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視好大，可是太舊了。",
+        "我有兩隻貓，它們都很可愛。",
+        "我的電腦很新，但冷氣有點舊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le.",
+        "Wǒ yǒu liǎng zhī māo, tā men dōu hěn kě ài.",
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "窗戶很大"
+      ]
+    }
+  },
+  {
+    "id": "room_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我覺得這張床太舊了。",
+      "vi": "Tôi thấy cái giường này cũ quá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jué de zhè zhāng chuáng tài jiù le."
+    },
+    "note": {
+      "vi": "Hãy nói bạn thấy một đồ vật thế nào bằng 覺得."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 覺得 + S + 太 + Adj + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "房間裡有一張床。",
+      "vi": "Trong phòng có một cái giường."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Fáng jiān lǐ yǒu yì zhāng chuáng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "床有點舊，但很好睡。",
+        "這臺電視好大，可是太舊了。",
+        "這件太小了，那件太長了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Chuáng yǒu diǎn jiù, dàn hěn hǎo shuì.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le.",
+        "Zhè jiàn tài xiǎo le, nà jiàn tài cháng le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這張床太舊了"
+      ]
+    }
+  },
+  {
+    "id": "room_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "床有點舊，但很好睡。",
+      "vi": "Giường hơi cũ, nhưng nằm ngủ rất thoải mái."
+    },
+    "reading": {
+      "zh-Hant-TW": "Chuáng yǒu diǎn jiù, dàn hěn hǎo shuì."
+    },
+    "note": {
+      "vi": "Hãy nêu một điểm chưa vừa ý rồi thêm một điểm tốt với 但."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 有點 + Adj， + 但 + 很好 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這張床不太新。",
+      "vi": "Cái giường này không mới lắm."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè zhāng chuáng bú tài xīn."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我覺得這張床太舊了。",
+        "我的電腦很新，但冷氣有點舊。",
+        "有，衣櫃非常大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
+        "Yǒu, yī guì fēi cháng dà."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "很好睡"
+      ]
+    }
+  },
+  {
+    "id": "room_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "有，衣櫃非常大。",
+      "vi": "Có, tủ quần áo vô cùng to."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yǒu, yī guì fēi cháng dà."
+    },
+    "note": {
+      "vi": "Hãy trả lời có và tả đồ đạc trong phòng bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "有， + N + 非常 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這個房間有衣櫃嗎？",
+      "vi": "Phòng này có tủ quần áo không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè ge fáng jiān yǒu yī guì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "床有點舊，但很好睡。",
+        "我覺得這張床太舊了。",
+        "人太多，醫生都太忙了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Chuáng yǒu diǎn jiù, dàn hěn hǎo shuì.",
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Rén tài duō, yī shēng dōu tài máng le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "衣櫃非常大"
+      ]
+    }
+  },
+  {
+    "id": "room_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我的電腦很新，但冷氣有點舊。",
+      "vi": "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù."
+    },
+    "note": {
+      "vi": "Hãy so sánh hai đồ đạc của bạn bằng 但."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 很 + Adj， + 但 + N + 有點 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你的電腦和冷氣怎麼樣？",
+      "vi": "Máy tính và máy lạnh của bạn thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ de diàn nǎo hàn lěng qì zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我有兩隻貓，它們都很可愛。",
+        "床有點舊，但很好睡。",
+        "這臺電視好大，可是太舊了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu liǎng zhī māo, tā men dōu hěn kě ài.",
+        "Chuáng yǒu diǎn jiù, dàn hěn hǎo shuì.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "冷氣有點舊"
+      ]
+    }
+  },
+  {
+    "id": "room_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這臺電視好大，可是太舊了。",
+      "vi": "Cái tivi này to quá, nhưng cũ quá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
+    },
+    "note": {
+      "vi": "Hãy nói một ưu điểm và một khuyết điểm của đồ dùng bạn có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 好 + Adj， + 可是 + 太 + Adj + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得這臺電視怎麼樣？",
+      "vi": "Bạn thấy cái tivi này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhè tái diàn shì zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這個房間很漂亮，窗戶很大。",
+        "這件太小了，那件太長了。",
+        "我覺得這張床太舊了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà.",
+        "Zhè jiàn tài xiǎo le, nà jiàn tài cháng le.",
+        "Wǒ jué de zhè zhāng chuáng tài jiù le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "太舊了"
+      ]
+    }
+  },
+  {
+    "id": "room_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這件太小了，那件太長了。",
+      "vi": "Cái này nhỏ quá, cái kia dài quá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn tài xiǎo le, nà jiàn tài cháng le."
+    },
+    "note": {
+      "vi": "Hãy chê hai món đồ bằng hai lần 太 và 了."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + 太 + Adj + 了， + 那 + M + 太 + Adj + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這件衣服怎麼樣？那件呢？",
+      "vi": "Cái áo này thế nào? Cái kia thì sao?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú zěn me yàng? Nà jiàn ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視好大，可是太舊了。",
+        "我覺得這張床太舊了。",
+        "人太多，醫生都太忙了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le.",
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Rén tài duō, yī shēng dōu tài máng le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "那件太長了"
+      ]
+    }
+  },
+  {
+    "id": "room_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "人太多，醫生都太忙了。",
+      "vi": "Đông người quá, các bác sĩ đều bận quá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Rén tài duō, yī shēng dōu tài máng le."
+    },
+    "note": {
+      "vi": "Hãy dùng 太 để nói về một nơi đông người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 太 + 多， + N + 都 + 太 + Adj + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那醫生呢？",
+      "vi": "Còn các bác sĩ thì sao?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà yī shēng ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我覺得這張床太舊了。",
+        "這件太小了，那件太長了。",
+        "這臺電視好大，可是太舊了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Zhè jiàn tài xiǎo le, nà jiàn tài cháng le.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "醫生都太忙了"
+      ]
+    }
+  },
+  {
+    "id": "room_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我有兩隻貓，它們都很可愛。",
+      "vi": "Tôi có hai con mèo, chúng đều rất dễ thương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yǒu liǎng zhī māo, tā men dōu hěn kě ài."
+    },
+    "note": {
+      "vi": "Hãy khen vật nuôi của bạn bằng 都 và 很."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N， + 它們 + 都 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有什麼？",
+      "vi": "Nhà bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我的電腦很新，但冷氣有點舊。",
+        "這個房間很漂亮，窗戶很大。",
+        "這臺電視好大，可是太舊了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
+        "Zhè ge fáng jiān hěn piào liàng, chuāng hù hěn dà.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "它們都很可愛"
+      ]
+    }
+  }
+]

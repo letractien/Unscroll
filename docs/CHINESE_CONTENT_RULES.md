@@ -19,7 +19,7 @@ Trong `bai_NN.json`:
 * `grammar`: mỗi điểm ngữ pháp của PDF, kèm `pattern` (biểu thức nhận ra câu dùng điểm đó).
 * `situations`: mỗi hội thoại hoặc hoạt động của PDF, kèm id các câu luyện nó.
 * `teaches`: id trong `laterStructures` mà từ bài này được phép dùng.
-* `legacy`: chỉ dành cho bài 1 và 2 soạn trước khi có rule. Bài mới **không** đặt cờ này.
+* `supportVocabulary`: cụm bổ trợ ngoài bảng 生詞, dùng trong câu và câu dẫn.
 
 ## 2. Rule
 
@@ -31,11 +31,11 @@ Trong `bai_NN.json`:
 * Mỗi điểm ngữ pháp của PDF có ít nhất **3 câu để học**: nên có khẳng định, phủ định và câu hỏi khi cấu trúc cho phép.
 * Không dùng cấu trúc của bài sau (`了`, `把` xử trí, `被`, `過`, `著`, `比`, `因為/所以`, `如果`).
 * Lượng từ đúng theo bảng `measureWords`. Danh từ mới thì thêm vào bảng, tra từ điển Bộ Giáo dục Đài Loan.
-* Đáp án sai không được dùng một lượng từ khác cũng đúng.
+* Khi các phương án chỉ khác lượng từ, loại phương án có lượng từ cũng đúng cho cùng danh từ.
 
 ### 2. Từ mới
 * Mỗi từ trong bảng 生詞 xuất hiện trong ít nhất **1 câu để học** và **2 câu** của bài (tính cả câu dẫn).
-* Câu, câu dẫn và đáp án sai chỉ dùng chữ đã học ở bài này hoặc bài trước, cộng các từ chức năng trong `shared.json`. Cần thêm từ ngoài PDF thì thêm vào `vocabulary` của bài để người học thấy nó là từ mới.
+* Câu, câu dẫn và lựa chọn dùng chữ thuộc bài này hoặc bài trước, cộng từ chức năng trong `shared.json`. Ghi cụm bổ trợ ngoài bảng từ vào `supportVocabulary` của bài.
 
 ### 3. Tình huống
 * Mỗi hội thoại, bài khóa, hoạt động của PDF là một tình huống với ít nhất **3 câu**.
@@ -45,32 +45,42 @@ Trong `bai_NN.json`:
 ### Ngôn ngữ Đài Loan
 * Phồn thể theo cách dùng Đài Loan, kể cả khi PDF viết khác: `辭典` (không `詞典`), `沒關係`, `號`, `豬`, `河內`.
 * Tra [重編國語辭典](https://dict.revised.moe.edu.tw/) khi nghi ngờ. Ghi rõ phần nào chưa tra.
-* Pinyin có dấu thanh, mỗi chữ một âm tiết. `一` và `不` ghi theo biến điệu; âm đọc theo Đài Loan (`和` hàn, `期` qí).
+* Pinyin có dấu thanh, mỗi chữ một âm tiết. 一 và 不 ghi theo biến điệu, có ngoại lệ khi đọc từng chữ số và thứ trong tuần. Liên từ 和 hiển thị hàn và chấp nhận cả hé.
 * Đã chọn giữ theo PDF: `姐姐`, `護士`.
 
 ### Câu hỏi trên màn hình khóa
 * Mỗi câu có một câu dẫn riêng, và câu đó **đáp lại** câu dẫn. Câu dẫn là lời người đối diện, không phải mệnh lệnh làm bài.
-* Đúng **một** đáp án, **kể cả khi tắt dịch nghĩa**: 3 đáp án sai phải sai ngữ pháp, sai người hoặc lạc đề, không phải một câu trả lời khác cũng đúng.
-* Chỗ điền là một cụm có nghĩa (cụm danh từ, động từ + tân ngữ, mệnh đề), không cắt giữa từ; 3 cụm sai là bản lỗi của chính cụm đó.
+* Cho tiếng Hoa mẫu, hiện nghĩa tiếng Việt làm gợi ý. Ba lựa chọn còn lại là câu tự nhiên của cùng bài, khác ý và phù hợp về loại câu. Loại các cách nói tương đương với đáp án.
+* Chỗ điền tiếng Hoa được gõ bằng chữ phồn thể. Chọn một cụm có nghĩa hoàn chỉnh như cụm danh từ, động từ và tân ngữ, hoặc mệnh đề. Giữ nguyên ranh giới từ.
 * Nghĩa tiếng Việt và câu tiếng Anh nói đúng cùng một ý, không thêm không bớt; tiếng Anh tự nhiên, không dịch sát kiểu Trung.
 * Mỗi câu có một nhiệm vụ chuyển đổi bằng tiếng Việt.
 
 ### Không được đổi
 * `id` của câu đã phát hành không đổi, không dùng lại: tiến độ học lưu theo `id`.
+* Ngoại lệ một lần (2026-12-02, theo yêu cầu chủ dự án): các id bị bỏ trống do xóa câu đã được đánh số lại liên tục; bảng cũ → mới nằm ở `docs/id_renumbering_2026-12.json`. Tiến độ học lưu theo id nên tiến độ của 16 câu đó lệch sang câu khác nếu không xóa dữ liệu học.
 * Nhóm mới đặt tiền tố riêng theo bài, ví dụ `b03a`, `b03b`.
 
 ## 3. Quy trình thêm một bài
 
 1. Đọc PDF: `python tools/extract_pdf.py "<file>.pdf"`. Mở xem cả các trang hình (hoạt động, bài tập): chữ trong hình không được trích ra.
 2. Viết `tools/lessons/bai_NN.json` **trước khi** soạn câu: từ vựng, ngữ pháp, tình huống.
-3. Soạn câu trong `tools/generate_beginner_curriculum.mjs`; câu dẫn, đáp án sai, chỗ điền trong `tools/curriculum_questions.mjs`; chữ mới thêm vào `tools/pinyin.mjs`; từ ghép mới thêm vào `WORDS` của script sinh.
+3. Soạn câu trong `tools/generate_beginner_curriculum.mjs`; câu dẫn và cụm điền trong `tools/curriculum_questions.mjs`; chữ mới thêm vào `tools/pinyin.mjs`; từ ghép mới thêm vào `WORDS` của script sinh.
 4. Thêm id các câu vào `situations`.
-5. Chạy `node tools/generate_beginner_curriculum.mjs`. Script tự chạy bộ kiểm tra và **báo lỗi** nếu bài mới chưa đạt.
-6. Đọc từng câu của mỗi nhóm mới: `node tools/check_lessons.mjs --print <id nhóm>`. Thay từng đáp án sai vào để chắc nó sai.
-7. Chạy `./gradlew :app:testDebugUnitTest`.
+5. Chạy `node tools/generate_beginner_curriculum.mjs`. Script chạy bộ kiểm tra và trả mã lỗi nếu bài nào chưa đạt.
+6. Đọc từng câu của mỗi nhóm mới: `node tools/check_lessons.mjs --print <id nhóm>`. Đọc bốn lựa chọn với nghĩa tiếng Việt để loại các cách diễn đạt tương đương.
+7. Tạo lại gói âm thanh nếu câu hoặc pinyin thay đổi. Sau đó chạy `./gradlew :app:testDebugUnitTest`.
 8. Cập nhật số câu trong `LEARNING_CONTENT.md` và `TRADITIONAL_CHINESE_CURRICULUM.md`.
 
 Lưu ý khi test: không quá 7% câu có cùng một liên từ (`所以`, `但是`, `因為`, `如果`); bài dạy liên từ phải chú ý giới hạn này.
+
+## 3b. Thẻ từ (tự sinh)
+
+Mọi từ trong `vocabulary` của `bai_NN.json` tự thành **thẻ từ** khi chạy `node tools/generate_beginner_curriculum.mjs`, không cần soạn tay: nhóm `words_lessonN` (thấy nghĩa, chọn chữ) và `typing_lessonN` (gõ pinyin). Ứng dụng xen kẽ thẻ từ và câu. Thẻ pinyin của mỗi từ mở sau lần làm đúng thẻ nhận diện tương ứng. Hạn mức ngày chỉ tính câu (xem `WordPractice.kt`). Khi thêm bài mới:
+
+* Từ nào có hai nghĩa dễ nhầm (二/兩, 日/天) thì thêm nghĩa phân biệt vào `MEANING` và cặp đó vào `TWINS` trong script sinh.
+* Từ chỉ đứng cạnh từ cùng loại: thêm từ mới vào nhóm của nó trong `CLASSES`.
+* Nghĩa của hai từ cùng bài không được trùng nhau (có test).
+* Từ nào không có đủ chỗ trong câu thì ghi vào `cardOnlyVocabulary` của bài (kèm `cardOnlyReason`): chỉ học bằng thẻ, bộ kiểm tra không đòi câu cho từ đó.
 
 ## 4. Mức độ bảo đảm
 
@@ -80,6 +90,6 @@ Lưu ý khi test: không quá 7% câu có cùng một liên từ (`所以`, `但
 
 Bộ kiểm tra có tự thử: `node tools/check_lessons.mjs --selftest`.
 
-## 5. Hiện trạng bài 1 và 2
+## 5. Phân bổ bài
 
-Soạn trước khi có rule nên chỉ được **báo cáo**, chưa chặn. Chạy `node tools/check_lessons.mjs` để xem danh sách. App **trộn** các nhóm câu, ưu tiên nhóm học ít nhất (chủ dự án chọn giữ như vậy ngày 2026-12-01). Nên "1–2 tuần" là lượng câu mới mà một bài thêm vào, không phải một đợt học riêng của bài đó.
+Cả năm bài dùng chung bộ kiểm tra và đều phải đạt. App ưu tiên nhóm có ít câu đã gặp hơn, nên các nhóm được xen kẽ trong ngày. Xem [bảng phân bổ](TRADITIONAL_CHINESE_CURRICULUM.md).

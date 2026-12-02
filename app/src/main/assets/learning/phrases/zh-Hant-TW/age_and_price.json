@@ -1,0 +1,403 @@
+[
+  {
+    "id": "cost_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我弟弟今年十六歲了。",
+      "vi": "Em trai tôi năm nay mười sáu tuổi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ dì di jīn nián shí liù suì le."
+    },
+    "note": {
+      "vi": "Hãy nói tuổi của một người thân."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今年 + Num + 歲 + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你弟弟多大了？",
+      "vi": "Em trai bạn bao nhiêu tuổi rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ dì di duō dà le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我奶奶已經八十歲了。",
+        "這臺電視八百九十九元。",
+        "蘋果和西瓜總共十五元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ nǎi nǎi yǐ jīng bā shí suì le.",
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十六歲了"
+      ]
+    }
+  },
+  {
+    "id": "cost_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我奶奶已經八十歲了。",
+      "vi": "Bà nội tôi đã tám mươi tuổi rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ nǎi nǎi yǐ jīng bā shí suì le."
+    },
+    "note": {
+      "vi": "Hãy nói tuổi của người lớn tuổi trong nhà bằng 已經."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 已經 + Num + 歲 + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你奶奶今年多大年紀了？",
+      "vi": "Bà nội bạn năm nay bao nhiêu tuổi rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ nǎi nǎi jīn nián duō dà nián jì le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我弟弟今年十六歲了。",
+        "這臺電視八百九十九元。",
+        "蘋果和西瓜總共十五元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ dì di jīn nián shí liù suì le.",
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "已經八十歲了"
+      ]
+    }
+  },
+  {
+    "id": "cost_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "請問，林先生多大年紀了？",
+      "vi": "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, lín xiān shēng duō dà nián jì le?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tuổi một người lớn tuổi bằng 多大年紀."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問， + N + 多大年紀 + 了？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那位先生是林先生。",
+      "vi": "Vị ông kia là ông Lâm."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà wèi xiān shēng shì lín xiān shēng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視多少錢？",
+        "你來北京多少年了？",
+        "請問，這個多少？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì duō shǎo qián?",
+        "Nǐ lái běi jīng duō shǎo nián le?",
+        "Qǐng wèn, zhè ge duō shǎo?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "多大年紀了"
+      ]
+    }
+  },
+  {
+    "id": "cost_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這臺電視多少錢？",
+      "vi": "Cái tivi này giá bao nhiêu?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè tái diàn shì duō shǎo qián?"
+    },
+    "note": {
+      "vi": "Hãy hỏi giá một đồ điện bạn muốn mua."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 臺 + N + 多少錢？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我想買一臺電視。",
+      "vi": "Mình muốn mua một cái tivi."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ xiǎng mǎi yì tái diàn shì."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，林先生多大年紀了？",
+        "你來北京多少年了？",
+        "你一天喝幾杯水？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, lín xiān shēng duō dà nián jì le?",
+        "Nǐ lái běi jīng duō shǎo nián le?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "多少錢"
+      ]
+    }
+  },
+  {
+    "id": "cost_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這臺電視八百九十九元。",
+      "vi": "Cái tivi này giá tám trăm chín mươi chín đồng."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán."
+    },
+    "note": {
+      "vi": "Hãy đọc một giá tiền có ba chữ số."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 臺 + N + Num + 元。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這臺電視多少錢？",
+      "vi": "Cái tivi này giá bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè tái diàn shì duō shǎo qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那把椅子不貴，三十九元。",
+        "蘋果和西瓜總共十五元。",
+        "我奶奶已經八十歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán.",
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán.",
+        "Wǒ nǎi nǎi yǐ jīng bā shí suì le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "八百九十九元"
+      ]
+    }
+  },
+  {
+    "id": "cost_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "蘋果一斤五十塊。",
+      "vi": "Táo giá năm mươi tệ Đài Loan một cân Đài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Píng guǒ yì jīn wǔ shí kuài."
+    },
+    "note": {
+      "vi": "Hãy nói giá một cân Đài, tương đương 600 g."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 一斤 + Num + 塊。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "蘋果怎麼賣？",
+      "vi": "Táo bán thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Píng guǒ zěn me mài?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "蘋果和西瓜總共十五元。",
+        "蘋果一斤八十塊。",
+        "我弟弟今年十六歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán.",
+        "Píng guǒ yì jīn bā shí kuài.",
+        "Wǒ dì di jīn nián shí liù suì le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一斤五十塊"
+      ]
+    }
+  },
+  {
+    "id": "cost_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這兩本辭典一共一千兩百塊。",
+      "vi": "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm tệ Đài Loan."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè liǎng běn cí diǎn yí gòng yì qiān liǎng bǎi kuài."
+    },
+    "note": {
+      "vi": "Hãy nói tổng giá của hai món bằng 一共."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + Num+M + N + 一共 + Num + 塊。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這兩本辭典多少錢？",
+      "vi": "Hai quyển từ điển này giá bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè liǎng běn cí diǎn duō shǎo qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視八百九十九元。",
+        "那把椅子不貴，三十九元。",
+        "蘋果和西瓜總共十五元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán.",
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一共一千兩百塊"
+      ]
+    }
+  },
+  {
+    "id": "cost_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那把椅子不貴，三十九元。",
+      "vi": "Cái ghế kia không đắt, ba mươi chín đồng."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán."
+    },
+    "note": {
+      "vi": "Hãy nói một món đồ không đắt và giá của nó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + 把 + N + 不貴， + Num + 元。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那把椅子多少錢？",
+      "vi": "Cái ghế kia giá bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà bǎ yǐ zi duō shǎo qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視八百九十九元。",
+        "蘋果和西瓜總共十五元。",
+        "我弟弟今年十六歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán.",
+        "Wǒ dì di jīn nián shí liù suì le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不貴，三十九元"
+      ]
+    }
+  },
+  {
+    "id": "cost_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "蘋果和西瓜總共十五元。",
+      "vi": "Táo và dưa hấu tổng cộng mười lăm đồng."
+    },
+    "reading": {
+      "zh-Hant-TW": "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Píng guǒ hé xī guā zǒng gòng shí wǔ yuán."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nói tổng tiền của hai món bằng 總共."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 和 + N + 總共 + Num + 元。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "蘋果和西瓜多少錢？",
+      "vi": "Táo và dưa hấu giá bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Píng guǒ hàn xī guā duō shǎo qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視八百九十九元。",
+        "蘋果一斤五十塊。",
+        "那把椅子不貴，三十九元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Píng guǒ yì jīn wǔ shí kuài.",
+        "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "總共十五元"
+      ]
+    }
+  }
+]

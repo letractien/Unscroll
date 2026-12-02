@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一張書。",
-        "我是一本書。",
-        "我一本有書。"
+        "他有兩本辭典。",
+        "她有三支筆。",
+        "小明有五本中文書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì zhāng shū.",
-        "Wǒ shì yì běn shū.",
-        "Wǒ yì běn yǒu shū."
+        "Tā yǒu liǎng běn cí diǎn.",
+        "Tā yǒu sān zhī bǐ.",
+        "Xiǎo míng yǒu wǔ běn zhōng wén shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一本書",
-        "一張書",
-        "本一書",
-        "一書本"
+        "一本書"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他有二本辭典。",
-        "他有兩張辭典。",
-        "他是兩本辭典。"
+        "我有一本書。",
+        "小安有六隻貓。",
+        "妹妹有八隻狗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā yǒu èr běn cí diǎn.",
-        "Tā yǒu liǎng zhāng cí diǎn.",
-        "Tā shì liǎng běn cí diǎn."
+        "Wǒ yǒu yì běn shū.",
+        "Xiǎo ān yǒu liù zhī māo.",
+        "Mèi mei yǒu bā zhī gǒu."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "兩本辭典",
-        "二本辭典",
-        "兩張辭典",
-        "兩辭典本"
+        "兩本辭典"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她有三本筆。",
-        "她有三張筆。",
-        "她是三支筆。"
+        "我有一本書。",
+        "他有兩本辭典。",
+        "小安有六隻貓。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā yǒu sān běn bǐ.",
-        "Tā yǒu sān zhāng bǐ.",
-        "Tā shì sān zhī bǐ."
+        "Wǒ yǒu yì běn shū.",
+        "Tā yǒu liǎng běn cí diǎn.",
+        "Xiǎo ān yǒu liù zhī māo."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "三支筆",
-        "三本筆",
-        "三張筆",
-        "支三筆"
+        "三支筆"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王老師有四本紙。",
-        "王老師有四支紙。",
-        "王老師是四張紙。"
+        "老師有九把椅子。",
+        "王老師有十個學生。",
+        "媽媽有七件衣服。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng lǎo shī yǒu sì běn zhǐ.",
-        "Wáng lǎo shī yǒu sì zhī zhǐ.",
-        "Wáng lǎo shī shì sì zhāng zhǐ."
+        "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
+        "Wáng lǎo shī yǒu shí ge xué shēng.",
+        "Mā ma yǒu qī jiàn yī fú."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "有四張紙",
-        "有四本紙",
-        "是四張紙",
-        "有張四紙"
+        "有四張紙"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小明有五張中文書。",
-        "小明有五本書中文。",
-        "小明是五本中文書。"
+        "王老師有十個學生。",
+        "我有一本書。",
+        "他有兩本辭典。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo míng yǒu wǔ zhāng zhōng wén shū.",
-        "Xiǎo míng yǒu wǔ běn shū zhōng wén.",
-        "Xiǎo míng shì wǔ běn zhōng wén shū."
+        "Wáng lǎo shī yǒu shí ge xué shēng.",
+        "Wǒ yǒu yì běn shū.",
+        "Tā yǒu liǎng běn cí diǎn."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "五本中文書",
-        "五張中文書",
-        "五本書中文",
-        "中文五書本"
+        "五本中文書"
       ]
     }
   },
@@ -260,24 +245,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小安有六本貓。",
-        "小安有六張貓。",
-        "小安是六隻貓。"
+        "妹妹有八隻狗。",
+        "他有兩本辭典。",
+        "我有一本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo ān yǒu liù běn māo.",
-        "Xiǎo ān yǒu liù zhāng māo.",
-        "Xiǎo ān shì liù zhī māo."
+        "Mèi mei yǒu bā zhī gǒu.",
+        "Tā yǒu liǎng běn cí diǎn.",
+        "Wǒ yǒu yì běn shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "有六隻貓",
-        "有六本貓",
-        "是六隻貓",
-        "有隻六貓"
+        "有六隻貓"
       ]
     }
   },
@@ -307,24 +289,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "媽媽有七本衣服。",
-        "媽媽有七隻衣服。",
-        "媽媽是七件衣服。"
+        "王老師有四張紙。",
+        "老師有九把椅子。",
+        "他有兩本辭典。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Mā ma yǒu qī běn yī fú.",
-        "Mā ma yǒu qī zhī yī fú.",
-        "Mā ma shì qī jiàn yī fú."
+        "Wáng lǎo shī yǒu sì zhāng zhǐ.",
+        "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
+        "Tā yǒu liǎng běn cí diǎn."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "七件衣服",
-        "七本衣服",
-        "七隻衣服",
-        "件七衣服"
+        "七件衣服"
       ]
     }
   },
@@ -354,24 +333,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "妹妹有八本狗。",
-        "妹妹有八張狗。",
-        "妹妹是八隻狗。"
+        "小安有六隻貓。",
+        "他有兩本辭典。",
+        "我有一本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Mèi mei yǒu bā běn gǒu.",
-        "Mèi mei yǒu bā zhāng gǒu.",
-        "Mèi mei shì bā zhī gǒu."
+        "Xiǎo ān yǒu liù zhī māo.",
+        "Tā yǒu liǎng běn cí diǎn.",
+        "Wǒ yǒu yì běn shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "有八隻狗",
-        "有八本狗",
-        "是八隻狗",
-        "有八狗隻"
+        "有八隻狗"
       ]
     }
   },
@@ -401,24 +377,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "老師有九本椅子。",
-        "老師有九隻椅子。",
-        "老師是九把椅子。"
+        "王老師有四張紙。",
+        "王老師有十個學生。",
+        "媽媽有七件衣服。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Lǎo shī yǒu jiǔ běn yǐ zi.",
-        "Lǎo shī yǒu jiǔ zhī yǐ zi.",
-        "Lǎo shī shì jiǔ bǎ yǐ zi."
+        "Wáng lǎo shī yǒu sì zhāng zhǐ.",
+        "Wáng lǎo shī yǒu shí ge xué shēng.",
+        "Mā ma yǒu qī jiàn yī fú."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "九把椅子",
-        "九本椅子",
-        "九隻椅子",
-        "把九椅子"
+        "九把椅子"
       ]
     }
   },
@@ -448,24 +421,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王老師有十本學生。",
-        "王老師有十張學生。",
-        "王老師是十個學生。"
+        "王老師有四張紙。",
+        "老師有九把椅子。",
+        "小明有五本中文書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng lǎo shī yǒu shí běn xué shēng.",
-        "Wáng lǎo shī yǒu shí zhāng xué shēng.",
-        "Wáng lǎo shī shì shí ge xué shēng."
+        "Wáng lǎo shī yǒu sì zhāng zhǐ.",
+        "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
+        "Xiǎo míng yǒu wǔ běn zhōng wén shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "十個學生",
-        "十本學生",
-        "十張學生",
-        "個十學生"
+        "十個學生"
       ]
     }
   }

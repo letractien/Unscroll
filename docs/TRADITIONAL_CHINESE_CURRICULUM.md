@@ -1,48 +1,28 @@
 # Bộ nhập môn tiếng Trung phồn thể
 
-Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và `[PT] 1.1 Số từ lượng từ BT.pdf`. Bộ cũ gồm nhiều câu dài và chủ đề ngoài phạm vi hai bài đã được loại khỏi manifest; ứng dụng nạp 72 mục A1 ngắn trong 8 bài, cộng 20 câu dài hơn trong 2 bài (9, 10) và 26 câu phủ phần còn lại của hai PDF trong 3 bài (11-13), cộng 32 câu từ vựng trong 4 nhóm (14-17): tổng 147 câu.
+Các nhóm câu bám theo năm PDF. Bài 2 có nhiều mẫu số cần luyện, gồm cách đọc năm và số điện thoại, số có 零, cách nói gọn, số lớn và lượng từ theo danh từ.
 
-## Lộ trình
+| Bài | PDF và chủ điểm | Câu | Nhóm | Mục từ trong PDF |
+| --- | --- | ---: | ---: | ---: |
+| 1 | 1 Mở đầu · Câu thể từ vị ngữ | 57 | 7 | 49 |
+| 2 | 1.1 Số từ lượng từ BT · Số từ và lượng từ | 70 | 7 | 63 |
+| 3 | Bài 2 BT · Câu tính từ | 45 | 5 | 79 |
+| 4 | Bài 3 BT · Câu động từ | 45 | 5 | 119 |
+| 5 | Bài 3.1 BT · Hỏi số lượng, ngày giờ, tuổi và giá | 45 | 5 | 142 |
+| **Tổng** | | **262** | **29** | **452** |
 
-1. Phản xạ tức thì: chào, cảm ơn, xin lỗi, tạm biệt.
-2. Người và thân phận: học sinh, giáo viên, bác sĩ, y tá, kỹ sư và gia đình.
-3. Quốc gia và con người: Việt Nam, Trung Quốc, Đài Loan, Mỹ, Anh; dùng `也` và `都`.
-4. Đồ vật và câu hỏi: sách, từ điển, báo, bút; dùng `這`, `那`, `誰`, `哪`, `什麼`.
-5. Đếm đồ vật: số 1–10 và các lượng từ đi với người, sách, giấy, động vật, quần áo.
-6. Ngày và điện thoại: ngày sinh, ngày tháng, năm, số điện thoại và số lớn.
-7. Lượng từ trong đời sống: `位`, `個`, `本`, `張`, `把`, `件`, `條`.
-8. Có và không có: `有`, `沒有`, vật nuôi và gia súc.
-9. Câu mở rộng: cụm danh từ dài với `的`, số + lượng từ + danh từ, `和`.
-10. Câu ghép ý: hai vế với `也`, `可是`, `很`, `不是…是…`.
-11. Hỏi lại và đính chính: `您好`, `是不是`, `不是…而是…`, `兩個人`.
-12. Số lớn: `零` giữa số, `一十`, cách nói gọn, `兩百`, `千`, `萬`, `億`.
-13. Từ bổ sung: `小姐`, `阿`, `知道`, `床`, `路`, `事情`, `第`, `星期`.
-14. Xưng hô và người thân (bài 1): `先生`, `太太`, `小姐`, `阿`, `和`, `知道`, `大家`, `弟弟`.
-15. Tên người và nơi chốn (bài 1): tên riêng, quốc gia, `筆`, `報紙`, `護士`, lời đáp lễ.
-16. Động vật và thiên nhiên (bài 1.1): `雞`, `鴨`, `牛`, `豬`, `羊`, `魚`, `蛇`, `河`, `路`, `床`.
-17. Đồ vật, nơi chốn và số lớn (bài 1.1): `河內`, `刀`, `事情`, `十萬`, `億`, `前面`.
+Bài 2 gộp việc luyện sở hữu và vật nuôi vào các nhóm có cùng chủ điểm. Bài 3 thêm tình huống thử đồ. Bài 4 thêm tặng quà, gọi điện và sinh hoạt. Bài 5 thêm hẹn gặp, nói khoảng thời gian và mua hàng. Mỗi bài phải có 35–70 câu và 4–7 nhóm. Mỗi nhóm có 8–10 câu.
 
 ## Một lượt học
 
-1. **Phản xạ:** chỉ thấy tình huống/câu dẫn và nghĩa tiếng Việt. Người học phải nghĩ rồi nói trọn câu tiếng Trung trước.
-2. **Kiểm tra:** sau khi bấm “đã nói”, bốn lựa chọn mới xuất hiện. Pinyin có thể được ẩn dần khi câu đã nhớ.
-3. **Vận dụng:** sau khi trả lời, ứng dụng đưa một yêu cầu đổi người, số, đồ vật hoặc trạng thái để người học tự tạo câu mới.
-4. **Khó dần:** khi đã nhớ được 10 câu, các lần ôn sau luân phiên điền từ, nhìn chữ chọn nghĩa, ghép câu, gõ pinyin và nghe; đáp sai được hỏi lại ngay, rồi quay lại theo lịch ôn cách quãng (xem LEARNING_CONTENT.md mục 11).
+- Thẻ từ xen kẽ với câu ngay từ buổi đầu. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin. Sau khi khử trùng lặp có 392 từ với 784 thẻ. Mức 5 câu mới mỗi ngày chỉ tính câu hội thoại.
+- Khi chọn câu tiếng Hoa, người học dựa vào nghĩa tiếng Việt và câu dẫn. Cả bốn lựa chọn đều là câu có thể dùng được. Khi gõ chữ, gợi ý yêu cầu cách diễn đạt đã học và hiện câu mẫu sau khi kiểm tra.
+- Một câu được xác nhận sau lần trả lời đúng thứ hai, ở lần ôn đến hạn ít nhất một ngày sau lần đúng đầu. Sau đó app luân phiên gõ chữ phồn thể, gõ cụm bị khuyết, xếp chữ, gõ pinyin, đọc hiểu và nghe. Khi trả lời sai, câu quay về dạng dễ.
+- Pinyin nhận dấu thanh hoặc số thanh. Thanh nhẹ chấp nhận số 0, số 5 hoặc dạng không dấu. Liên từ 和 hiển thị hàn và chấp nhận cả hé.
+- Âm thanh tổng hợp giọng Đài Loan của nội dung mẫu phát ngoại tuyến. Bài nghe có lựa chọn chuyển sang đọc hiểu.
 
-Quy trình và rule bắt buộc khi thêm bài mới: [CHINESE_CONTENT_RULES.md](CHINESE_CONTENT_RULES.md).
+## Biên soạn
 
-## Quy tắc biên soạn
+Câu, bản dịch và nhiệm vụ vận dụng nằm trong `tools/generate_beginner_curriculum.mjs`. Câu dẫn và cụm điền nằm trong `tools/curriculum_questions.mjs`. Pinyin sinh từ `tools/pinyin.mjs`. Tiến độ lưu theo ID câu. Câu đã bỏ có ID để trống hoặc nhóm đã dừng dùng, và ID đó không được cấp cho câu khác.
 
-- Mỗi câu chỉ mang một ý chính, tối đa 18 đơn vị học.
-- Từ vựng và tình huống bám hai PDF; chỉ dùng thêm đại từ/hư từ tối thiểu để tạo câu hoàn chỉnh.
-- Chữ viết là phồn thể Đài Loan, kèm pinyin có dấu thanh và nghĩa tiếng Việt.
-- Khi cách dùng Đài Loan khác tài liệu PDF thì theo Đài Loan: viết `辭典` (PDF viết `詞典`, cùng âm cí diǎn), `沒關係`, `豬`.
-- `和` ghi hàn: từ điển Bộ Giáo dục ghi liên từ đọc ㄏㄜˊ (hé, như PDF) và ㄏㄢˋ là âm nói (語音).
-- Hỏi số lớn hơn mười dùng `多少`, không dùng `幾`. `件` đếm từng chiếc áo, không phải "bộ".
-- Giữ theo PDF dù có cách khác: `姐姐` (cũng viết `姊姊`), `護士` (tên chính thức nay là `護理師`).
-- Gợi ý công thức chỉ giữ khung rất ngắn như `S + 是 + N` hoặc `S + 有 + N`.
-- Mỗi mục có một nhiệm vụ chuyển đổi để người học không chỉ nhận diện đáp án.
-
-## Cập nhật nội dung
-
-Câu và nghĩa khai báo trong `tools/generate_beginner_curriculum.mjs`; câu dẫn, đáp án sai và cụm cần điền (cụm có nghĩa, không cắt giữa từ) trong `tools/curriculum_questions.mjs` (pinyin của chúng sinh tự động từ `tools/pinyin.mjs`). Đáp án sai không được là một câu đáp hợp lệ cho câu dẫn. Chạy script từ thư mục gốc dự án để sinh lại manifest và các file JSON cho `en-US` và `zh-Hant-TW`. Sau đó chạy `./gradlew :app:testDebugUnitTest` để kiểm tra schema, chữ phồn thể, pinyin, độ dài và luồng bài học.
+Lượt rà soát áp dụng cách dùng tiếng Hoa ở Đài Loan, chẳng hạn 公車, 週末, 冷氣 và 有點. Một số từ trong bảng 生詞 chỉ học bằng thẻ và được ghi trong `cardOnlyVocabulary`. Xem [quy tắc nội dung](CHINESE_CONTENT_RULES.md) và [cách tạo âm thanh](LEARNING_CONTENT.md#7-speech).

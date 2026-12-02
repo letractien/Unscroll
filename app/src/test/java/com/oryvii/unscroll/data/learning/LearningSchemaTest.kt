@@ -48,10 +48,11 @@ class LearningSchemaTest {
 
     @Test
     fun manifestCategoriesAndPhraseFilesMatchOneToOnePerLanguage() {
-        val expectedCategories = TestCatalog.catalog.categories.map { it.id }.toSet()
-        val expectedLanguages = TestCatalog.catalog.languages.map { it.tag }.toSet()
+        val expectedLanguages = TestCatalog.full.languages.map { it.tag }.toSet()
         assertEquals(expectedLanguages, languageDirs.map { it.name }.toSet())
         languageDirs.forEach { dir ->
+            // A category that names its languages (the word cards) has a file only for those.
+            val expectedCategories = TestCatalog.full.categories.filter { it.covers(dir.name) }.map { it.id }.toSet()
             val files = dir.listFiles { file -> file.extension == "json" }!!.map { it.nameWithoutExtension }.toSet()
             assertEquals(dir.name, expectedCategories, files)
         }

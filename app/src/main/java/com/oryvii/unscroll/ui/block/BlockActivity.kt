@@ -48,6 +48,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.SpeakResult
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
@@ -104,7 +105,7 @@ class BlockActivity : ComponentActivity() {
                     // Soft keyboard presses do not reach onUserInteraction: typing must restart the auto close too.
                     onType = { text ->
                         interactions.value++
-                        viewModel.typeReading(text)
+                        viewModel.typeAnswer(text)
                     },
                     onNextQuestion = viewModel::nextQuestion,
                     isLoading = isLoading,
@@ -164,14 +165,23 @@ class BlockActivity : ComponentActivity() {
     }
 
     private fun speakText(text: String, language: StudyLanguage) {
-        when (speaker.toggle(text, language)) {
-            SpeakResult.SPOKEN -> Unit
+        val listening = viewModel.exercise.value?.takeIf { it.mode == ExerciseMode.LISTEN && it.fullSentence == text }
+        fun useReading() {
+            val current = viewModel.exercise.value
+            if (listening != null && current?.fullSentence == listening.fullSentence) viewModel.revealListenText()
+        }
+        when (speaker.toggle(text, language, ::useReading)) {
+            SpeakResult.SPOKEN -> if (listening != null) viewModel.listenPlayed()
             SpeakResult.ENGINE_STARTING ->
                 Toast.makeText(this, R.string.phrase_voice_not_ready, Toast.LENGTH_SHORT).show()
-            SpeakResult.ENGINE_UNAVAILABLE ->
-                Toast.makeText(this, R.string.phrase_voice_unavailable, Toast.LENGTH_LONG).show()
-            SpeakResult.VOICE_MISSING ->
-                Toast.makeText(this, getString(R.string.phrase_voice_missing, language.name), Toast.LENGTH_LONG).show()
+            SpeakResult.ENGINE_UNAVAILABLE -> {
+                if (listening != null) useReading()
+                else Toast.makeText(this, R.string.phrase_voice_unavailable, Toast.LENGTH_LONG).show()
+            }
+            SpeakResult.VOICE_MISSING -> {
+                if (listening != null) useReading()
+                else Toast.makeText(this, getString(R.string.phrase_voice_missing, language.name), Toast.LENGTH_LONG).show()
+            }
         }
     }
 

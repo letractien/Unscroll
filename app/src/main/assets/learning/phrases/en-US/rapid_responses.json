@@ -19,7 +19,7 @@
     },
     "distractors": {
       "en-US": [
-        "Sorry to you, teacher!",
+        "Hello you to, teacher!",
         "Hello to your, teacher!",
         "Hello at you, teacher!"
       ]
@@ -27,9 +27,9 @@
     "cloze": {
       "en-US": [
         "Hello to you",
-        "Goodbye to you",
-        "Sorry to you",
-        "Hello to your"
+        "Hello you to",
+        "Hello to your",
+        "Hello at you"
       ]
     }
   },
@@ -53,17 +53,17 @@
     },
     "distractors": {
       "en-US": [
-        "Goodbye to you, classmate!",
-        "Sorry to you, classmate!",
+        "Hello you to, classmate!",
+        "Hello at you, classmate!",
         "Hello to your, classmate!"
       ]
     },
     "cloze": {
       "en-US": [
         "Hello to you",
-        "Goodbye to you",
-        "Sorry to you",
-        "Hello to your"
+        "Hello you to",
+        "Hello to your",
+        "Hello at you"
       ]
     }
   },
@@ -87,9 +87,9 @@
     },
     "distractors": {
       "en-US": [
-        "Goodbye, teacher and classmates!",
-        "Sorry, teacher and classmates!",
-        "Hello, teacher classmates and!"
+        "Hello, teacher classmates and!",
+        "Hello, teacher and classmate's!",
+        "Hello, and teacher classmates!"
       ]
     },
     "cloze": {
@@ -121,9 +121,9 @@
     },
     "distractors": {
       "en-US": [
-        "Teacher, I am very sorry!",
-        "Teacher, you are very welcome!",
-        "Teacher, thank you very many!"
+        "Teacher, thank you very many!",
+        "Teacher, thank very you much!",
+        "Teacher, thanks you very much!"
       ]
     },
     "cloze": {
@@ -155,8 +155,8 @@
     },
     "distractors": {
       "en-US": [
-        "Classmate, I am very sorry!",
         "Classmate, you is very welcome!",
+        "Classmate, you are welcome very!",
         "Classmate, you are very welcoming!"
       ]
     },
@@ -189,9 +189,9 @@
     },
     "distractors": {
       "en-US": [
-        "Teacher, thank you very much!",
-        "Teacher, you are very welcome!",
-        "Teacher, I is very sorry!"
+        "Teacher, I is very sorry!",
+        "Teacher, I am very sorrow!",
+        "Teacher, I very am sorry!"
       ]
     },
     "cloze": {
@@ -223,17 +223,17 @@
     },
     "distractors": {
       "en-US": [
-        "Classmate, that is quite welcome!",
         "Classmate, that are quite alright!",
-        "Classmate, that is quite sorry!"
+        "Classmate, that is alright quite!",
+        "Classmate, that quite is alright!"
       ]
     },
     "cloze": {
       "en-US": [
         "that is quite alright",
         "that are quite alright",
-        "that is quite welcome",
-        "that is quite sorry"
+        "that quite is alright",
+        "that is alright quite"
       ]
     }
   },
@@ -257,7 +257,7 @@
     },
     "distractors": {
       "en-US": [
-        "Hello to your, teacher!",
+        "Goodbye you to, teacher!",
         "Goodbye to your, teacher!",
         "Goodbye at you, teacher!"
       ]
@@ -265,9 +265,9 @@
     "cloze": {
       "en-US": [
         "Goodbye to you",
-        "Hello to you",
-        "Sorry to you",
-        "Goodbye to your"
+        "Goodbye you to",
+        "Goodbye to your",
+        "Goodbye at you"
       ]
     }
   }

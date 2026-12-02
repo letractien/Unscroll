@@ -1,0 +1,308 @@
+[
+  {
+    "id": "verb_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "The teacher teaches Chinese.",
+      "vi": "Thầy giáo dạy tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy đổi người và môn học rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + V + O."
+    },
+    "leadIn": {
+      "en-US": "What does your teacher teach?",
+      "vi": "Thầy cô của các bạn dạy gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "The teacher Chinese teaches.",
+        "The teacher teach Chinese.",
+        "The teacher teaches Chinese it."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "teaches Chinese",
+        "Chinese teaches",
+        "teach Chinese",
+        "teaches Chineses"
+      ]
+    }
+  },
+  {
+    "id": "verb_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "We are studying Chinese.",
+      "vi": "Chúng tôi học tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy nói bạn và bạn bè đang học môn gì."
+    },
+    "grammar": {
+      "en-US": "S + V + O."
+    },
+    "leadIn": {
+      "en-US": "What do you do at school?",
+      "vi": "Các bạn làm gì ở trường?"
+    },
+    "distractors": {
+      "en-US": [
+        "We Chinese are studying.",
+        "We are studies Chinese.",
+        "We is studying Chinese."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "are studying Chinese",
+        "are studying Chineses",
+        "is studying Chinese",
+        "are studies Chinese"
+      ]
+    }
+  },
+  {
+    "id": "verb_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I love Vietnam very much.",
+      "vi": "Tôi yêu Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy thay Việt Nam bằng nơi bạn yêu thích."
+    },
+    "grammar": {
+      "en-US": "S + love + O + very + much."
+    },
+    "leadIn": {
+      "en-US": "Do you like Vietnam?",
+      "vi": "Bạn có thích Việt Nam không?"
+    },
+    "distractors": {
+      "en-US": [
+        "I Vietnam love very much.",
+        "I loves Vietnam very much.",
+        "I love to Vietnam very much."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "love Vietnam very much",
+        "Vietnam love very much",
+        "loves Vietnam very much",
+        "love to Vietnam very much"
+      ]
+    }
+  },
+  {
+    "id": "verb_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Dad does not like dogs.",
+      "vi": "Bố không thích chó."
+    },
+    "note": {
+      "vi": "Hãy phủ định bằng 不 với một người thân và một con vật khác."
+    },
+    "grammar": {
+      "en-US": "S + do + not + V + O."
+    },
+    "leadIn": {
+      "en-US": "Does your dad like dogs?",
+      "vi": "Bố bạn có thích chó không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Dad not like dogs.",
+        "Dad does not likes dogs.",
+        "Dad do not like dogs."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "does not like dogs",
+        "not like dogs",
+        "does not likes dogs",
+        "do not like dogs"
+      ]
+    }
+  },
+  {
+    "id": "verb_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiaolan does not have class today.",
+      "vi": "Hôm nay Tiểu Lan không đi học."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay ai không đi học."
+    },
+    "grammar": {
+      "en-US": "S + do + not + V + today."
+    },
+    "leadIn": {
+      "en-US": "Is Xiaolan coming to school today?",
+      "vi": "Hôm nay Tiểu Lan có đến trường không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiaolan not have class today.",
+        "Xiaolan does not has class today.",
+        "Xiaolan do not have class today."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "does not have class",
+        "not have class",
+        "does not has class",
+        "do not have class"
+      ]
+    }
+  },
+  {
+    "id": "verb_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He did not go to school.",
+      "vi": "Anh ấy đã không đến trường."
+    },
+    "note": {
+      "vi": "Hãy dùng 沒 để kể một việc đã không xảy ra."
+    },
+    "grammar": {
+      "en-US": "S + did + not + V + O."
+    },
+    "leadIn": {
+      "en-US": "Did he go to school today?",
+      "vi": "Hôm nay anh ấy có đến trường không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He not went to school.",
+        "He did not went to school.",
+        "He does not went to school."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "did not go",
+        "not went",
+        "did not went",
+        "does not went"
+      ]
+    }
+  },
+  {
+    "id": "verb_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I did not sleep yesterday.",
+      "vi": "Hôm qua tôi đã không ngủ."
+    },
+    "note": {
+      "vi": "Hãy kể một việc hôm qua bạn đã không làm."
+    },
+    "grammar": {
+      "en-US": "S + did + not + V + Time."
+    },
+    "leadIn": {
+      "en-US": "Did you sleep well yesterday?",
+      "vi": "Hôm qua bạn ngủ ngon không?"
+    },
+    "distractors": {
+      "en-US": [
+        "I not sleep yesterday.",
+        "I did not slept yesterday.",
+        "I do not sleep yesterday."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "did not sleep",
+        "not sleep",
+        "did not slept",
+        "do not sleep"
+      ]
+    }
+  },
+  {
+    "id": "verb_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiaoming watches TV, and Xiaowang studies.",
+      "vi": "Tiểu Minh xem tivi, Tiểu Vương học bài."
+    },
+    "note": {
+      "vi": "Hãy nói hai người đang làm hai việc khác nhau."
+    },
+    "grammar": {
+      "en-US": "S + V + O, + and + S + V."
+    },
+    "leadIn": {
+      "en-US": "What are Xiaoming and Xiaowang doing?",
+      "vi": "Tiểu Minh và Tiểu Vương làm gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiaoming TV watches, and Xiaowang studies.",
+        "Xiaoming watches TV, and Xiaowang study.",
+        "Xiaoming watch TV, and Xiaowang studies."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Xiaowang studies",
+        "Xiaowang study",
+        "studies Xiaowang",
+        "Xiaowang studying"
+      ]
+    }
+  },
+  {
+    "id": "verb_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Older sister buys clothes, and younger sister goes to school.",
+      "vi": "Chị mua quần áo, em gái đi học."
+    },
+    "note": {
+      "vi": "Hãy nói hai chị em làm hai việc khác nhau."
+    },
+    "grammar": {
+      "en-US": "S + V + O, + and + S + V + O."
+    },
+    "leadIn": {
+      "en-US": "What do the sisters do?",
+      "vi": "Chị và em gái làm gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Older sister buys clothes, and younger sister go to school.",
+        "Older sister buys clothes, and younger sister goes school to.",
+        "Older sister buy clothes, and younger sister goes to school."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "goes to school",
+        "go to school",
+        "goes school to",
+        "goes at school"
+      ]
+    }
+  }
+]

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "qty_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你有幾個中國朋友？",
+      "vi": "Bạn có mấy người bạn Trung Quốc?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ yǒu jǐ ge zhōng guó péng yǒu?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có mấy người bạn nước ngoài."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + 幾 + M + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我有很多朋友。",
+      "vi": "Mình có rất nhiều bạn."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yǒu hěn duō péng yǒu."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你來北京多少年了？",
+        "你一天喝幾杯水？",
+        "你要幾杯咖啡？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ lái běi jīng duō shǎo nián le?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?",
+        "Nǐ yào jǐ bēi kā fēi?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "幾個中國朋友"
+      ]
+    }
+  },
+  {
+    "id": "qty_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我只認識一個。",
+      "vi": "Tôi chỉ quen một người."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zhǐ rèn shì yí ge."
+    },
+    "note": {
+      "vi": "Hãy trả lời một câu hỏi số lượng bằng 只."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 只 + V + Num+M。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你認識幾個日本朋友？",
+      "vi": "Bạn quen mấy người bạn Nhật?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ rèn shì jǐ ge rì běn péng yǒu?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這幾天我很累。",
+        "沒有多少人認識他。",
+        "他認識十幾個中國朋友。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jǐ tiān wǒ hěn lèi.",
+        "Méi yǒu duō shǎo rén rèn shì tā.",
+        "Tā rèn shì shí jǐ ge zhōng guó péng yǒu."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "只認識一個"
+      ]
+    }
+  },
+  {
+    "id": "qty_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你要幾杯咖啡？",
+      "vi": "Bạn muốn mấy ly cà phê?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ yào jǐ bēi kā fēi?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người muốn mấy ly đồ uống."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 要 + 幾 + 杯 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我想喝咖啡。",
+      "vi": "Mình muốn uống cà phê."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ xiǎng hē kā fēi."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你一天喝幾杯水？",
+        "你有幾個中國朋友？",
+        "你來北京多少年了？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ yì tiān hē jǐ bēi shuǐ?",
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ lái běi jīng duō shǎo nián le?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "幾杯咖啡"
+      ]
+    }
+  },
+  {
+    "id": "qty_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你來北京多少年了？",
+      "vi": "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ lái běi jīng duō shǎo nián le?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người ở một nơi đã bao lâu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 來 + Place + 多少 + 年 + 了？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我在北京學中文。",
+      "vi": "Mình học tiếng Trung ở Bắc Kinh."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ zài běi jīng xué zhōng wén."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你有幾個中國朋友？",
+        "請問，這個多少？",
+        "你一天喝幾杯水？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Qǐng wèn, zhè ge duō shǎo?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "多少年"
+      ]
+    }
+  },
+  {
+    "id": "qty_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這幾天我很累。",
+      "vi": "Mấy ngày nay tôi rất mệt."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jǐ tiān wǒ hěn lèi."
+    },
+    "note": {
+      "vi": "Hãy dùng 這幾天 để nói về mấy ngày gần đây."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 幾 + N + S + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你怎麼了？",
+      "vi": "Bạn làm sao thế?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zěn me le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我只認識一個。",
+        "沒有多少人認識他。",
+        "他認識十幾個中國朋友。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zhǐ rèn shì yí ge.",
+        "Méi yǒu duō shǎo rén rèn shì tā.",
+        "Tā rèn shì shí jǐ ge zhōng guó péng yǒu."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這幾天"
+      ]
+    }
+  },
+  {
+    "id": "qty_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他認識十幾個中國朋友。",
+      "vi": "Anh ấy quen hơn mười người bạn Trung Quốc."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā rèn shì shí jǐ ge zhōng guó péng yǒu."
+    },
+    "note": {
+      "vi": "Hãy dùng 十幾 để nói một số lượng hơn mười."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + V + 十幾 + M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他有中國朋友嗎？",
+      "vi": "Anh ấy có bạn Trung Quốc không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā yǒu zhōng guó péng yǒu ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "沒有多少人認識他。",
+        "我只認識一個。",
+        "這幾天我很累。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Méi yǒu duō shǎo rén rèn shì tā.",
+        "Wǒ zhǐ rèn shì yí ge.",
+        "Zhè jǐ tiān wǒ hěn lèi."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十幾個中國朋友"
+      ]
+    }
+  },
+  {
+    "id": "qty_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請問，這個多少？",
+      "vi": "Xin hỏi, cái này bao nhiêu?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, zhè ge duō shǎo?"
+    },
+    "note": {
+      "vi": "Hãy hỏi giá một món đồ đang cầm trên tay."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問， + 這個 + 多少？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好，要買什麼？",
+      "vi": "Chào bạn, bạn muốn mua gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo, yào mǎi shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你來北京多少年了？",
+        "你有幾個中國朋友？",
+        "你一天喝幾杯水？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ lái běi jīng duō shǎo nián le?",
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這個多少"
+      ]
+    }
+  },
+  {
+    "id": "qty_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "沒有多少人認識他。",
+      "vi": "Không có bao nhiêu người biết anh ấy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Méi yǒu duō shǎo rén rèn shì tā."
+    },
+    "note": {
+      "vi": "Hãy dùng 沒有多少 để nói là có rất ít."
+    },
+    "grammar": {
+      "zh-Hant-TW": "沒有 + 多少 + N + V + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "很多人認識他嗎？",
+      "vi": "Có nhiều người biết anh ấy không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Hěn duō rén rèn shì tā ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他認識十幾個中國朋友。",
+        "我只認識一個。",
+        "這幾天我很累。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā rèn shì shí jǐ ge zhōng guó péng yǒu.",
+        "Wǒ zhǐ rèn shì yí ge.",
+        "Zhè jǐ tiān wǒ hěn lèi."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒有多少人"
+      ]
+    }
+  },
+  {
+    "id": "qty_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你一天喝幾杯水？",
+      "vi": "Một ngày bạn uống mấy ly nước?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ yì tiān hē jǐ bēi shuǐ?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người uống bao nhiêu ly nước mỗi ngày."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 一天 + V + 幾 + 杯 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我每天喝很多水。",
+      "vi": "Ngày nào mình cũng uống rất nhiều nước."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ měi tiān hē hěn duō shuǐ."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你要幾杯咖啡？",
+        "你有幾個中國朋友？",
+        "你來北京多少年了？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ yào jǐ bēi kā fēi?",
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ lái běi jīng duō shǎo nián le?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "喝幾杯水"
+      ]
+    }
+  }
+]

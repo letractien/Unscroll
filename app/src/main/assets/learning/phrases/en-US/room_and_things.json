@@ -1,0 +1,278 @@
+[
+  {
+    "id": "room_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This room is very pretty, and the window is very big.",
+      "vi": "Căn phòng này rất đẹp, cửa sổ rất to."
+    },
+    "note": {
+      "vi": "Hãy tả phòng của bạn bằng hai vế, mỗi vế có 很."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj, + and + S + be + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "What do you think of this room?",
+      "vi": "Bạn thấy căn phòng này thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "This room is very pretty, and the window very is big.",
+        "This room is very pretty, and the window is big very.",
+        "This room is very pretty, and the windows is very big."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "the window is very big",
+        "the window very is big",
+        "the window is big very",
+        "the windows is very big"
+      ]
+    }
+  },
+  {
+    "id": "room_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I think this bed is too old.",
+      "vi": "Tôi thấy cái giường này cũ quá."
+    },
+    "note": {
+      "vi": "Hãy nói bạn thấy một đồ vật thế nào bằng 覺得."
+    },
+    "grammar": {
+      "en-US": "S + think + S + be + too + Adj."
+    },
+    "leadIn": {
+      "en-US": "The room has a bed.",
+      "vi": "Trong phòng có một cái giường."
+    },
+    "distractors": {
+      "en-US": [
+        "I think this bed are too old.",
+        "I think this bed is old too.",
+        "I thinks this bed is too old."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this bed is too old",
+        "this bed are too old",
+        "this bed is old too",
+        "this beds is too old"
+      ]
+    }
+  },
+  {
+    "id": "room_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "The bed is a little old, but it's comfortable to sleep in.",
+      "vi": "Giường hơi cũ, nhưng nằm ngủ rất thoải mái."
+    },
+    "note": {
+      "vi": "Hãy nêu một điểm chưa vừa ý rồi thêm một điểm tốt với 但."
+    },
+    "grammar": {
+      "en-US": "The + N + be + a + little + Adj, + but + it + be + Adj + to + V + in."
+    },
+    "leadIn": {
+      "en-US": "This bed isn't very new.",
+      "vi": "Cái giường này không mới lắm."
+    }
+  },
+  {
+    "id": "room_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Yes, the closet is very big.",
+      "vi": "Có, tủ quần áo vô cùng to."
+    },
+    "note": {
+      "vi": "Hãy trả lời có và tả đồ đạc trong phòng bạn."
+    },
+    "grammar": {
+      "en-US": "Yes, + the + N + be + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "Does this room have a closet?",
+      "vi": "Phòng này có tủ quần áo không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Yes, the closet are very big.",
+        "Yes, the closet is big very.",
+        "Yes, the closets is very big."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "the closet is very big",
+        "the closet are very big",
+        "the closet is big very",
+        "the closets is very big"
+      ]
+    }
+  },
+  {
+    "id": "room_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My computer is very new, but the air conditioner is a little old.",
+      "vi": "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ."
+    },
+    "note": {
+      "vi": "Hãy so sánh hai đồ đạc của bạn bằng 但."
+    },
+    "grammar": {
+      "en-US": "N + be + very + Adj, + but + N + be + a little + Adj."
+    },
+    "leadIn": {
+      "en-US": "How are your computer and air conditioner?",
+      "vi": "Máy tính và máy lạnh của bạn thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "My computer is very new, but the air conditioner is old a little.",
+        "My computer is very new, but the air conditioner have a little old.",
+        "My computer is very new, but the air conditioners is a little old."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is a little old",
+        "is old a little",
+        "have a little old",
+        "are a little old"
+      ]
+    }
+  },
+  {
+    "id": "room_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This TV is very big, but too old.",
+      "vi": "Cái tivi này to quá, nhưng cũ quá."
+    },
+    "note": {
+      "vi": "Hãy nói một ưu điểm và một khuyết điểm của đồ dùng bạn có."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj, + but + too + Adj."
+    },
+    "leadIn": {
+      "en-US": "What do you think of this TV?",
+      "vi": "Bạn thấy cái tivi này thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "This TV is very big, but old too.",
+        "This TV are very big, but too old.",
+        "This TV is very big, but too olds."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "too old",
+        "old too",
+        "too olds",
+        "to old"
+      ]
+    }
+  },
+  {
+    "id": "room_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This one is too small, and that one is too long.",
+      "vi": "Cái này nhỏ quá, cái kia dài quá."
+    },
+    "note": {
+      "vi": "Hãy chê hai món đồ bằng hai lần 太 và 了."
+    },
+    "grammar": {
+      "en-US": "This + one + be + too + Adj, + and + that + one + be + too + Adj."
+    },
+    "leadIn": {
+      "en-US": "How is this piece of clothing? And that one?",
+      "vi": "Cái áo này thế nào? Cái kia thì sao?"
+    },
+    "distractors": {
+      "en-US": [
+        "This one is too small, and that one are too long.",
+        "This one is too small, and that one is long too.",
+        "This one is too small, and that ones is too long."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "that one is too long",
+        "that one are too long",
+        "that one is long too",
+        "that ones is too long"
+      ]
+    }
+  },
+  {
+    "id": "room_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There are too many people and the doctors are all too busy.",
+      "vi": "Đông người quá, các bác sĩ đều bận quá."
+    },
+    "note": {
+      "vi": "Hãy dùng 太 để nói về một nơi đông người."
+    },
+    "grammar": {
+      "en-US": "There + be + too + many + N + and + the + N + be + all + too + Adj."
+    },
+    "leadIn": {
+      "en-US": "What about the doctors?",
+      "vi": "Còn các bác sĩ thì sao?"
+    }
+  },
+  {
+    "id": "room_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have two cats, and they are all very cute.",
+      "vi": "Tôi có hai con mèo, chúng đều rất dễ thương."
+    },
+    "note": {
+      "vi": "Hãy khen vật nuôi của bạn bằng 都 và 很."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N, + and + they + be + all + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "What does your home have?",
+      "vi": "Nhà bạn có gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "I have two cats, and they is all very cute.",
+        "I have two cats, and they are very all cute.",
+        "I have two cats, and they are all cute very."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "they are all very cute",
+        "they is all very cute",
+        "they are very all cute",
+        "they are all cute very"
+      ]
+    }
+  }
+]

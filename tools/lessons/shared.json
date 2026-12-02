@@ -9,12 +9,16 @@
     "min": 8,
     "max": 10
   },
+  "lessonGroups": {
+    "min": 4,
+    "max": 7
+  },
   "grammarMinItems": 3,
   "situationMinItems": 3,
   "wordMinSentences": 2,
   "functionWords": {
     "我 你 他 她 們 您": "pronouns the vocabulary tables leave out",
-    "的 嗎 呢 很 在 請": "particles and function words needed for a complete sentence"
+    "的 嗎 呢 吧 很 在 請": "particles and function words needed for a complete sentence"
   },
   "measureWords": {
     "書": [

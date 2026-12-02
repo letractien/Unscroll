@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王先生有我的老師。",
-        "王先生是老師我的。",
-        "王先生是的我老師。"
+        "我和弟弟都是學生。",
+        "王太太不是老師，是醫生。",
+        "太太，這是您的書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng xiān shēng yǒu wǒ de lǎo shī.",
-        "Wáng xiān shēng shì lǎo shī wǒ de.",
-        "Wáng xiān shēng shì de wǒ lǎo shī."
+        "Wǒ hàn dì di dōu shì xué shēng.",
+        "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
+        "Tài tai, zhè shì nín de shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "我的老師",
-        "老師我的",
-        "我老師的",
-        "的我老師"
+        "我的老師"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王太太不老師，是醫生。",
-        "王太太不是老師，醫生是。",
-        "王太太不是老師，有醫生。"
+        "王先生是我的老師。",
+        "對不起，我不知道他是誰。",
+        "知道，大家都知道王老師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng tài tai bù lǎo shī, shì yī shēng.",
-        "Wáng tài tai bú shì lǎo shī, yī shēng shì.",
-        "Wáng tài tai bú shì lǎo shī, yǒu yī shēng."
+        "Wáng xiān shēng shì wǒ de lǎo shī.",
+        "Duì bù qǐ, wǒ bù zhī dào tā shì shéi.",
+        "Zhī dào, dà jiā dōu zhī dào wáng lǎo shī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是醫生",
-        "醫生是",
-        "有醫生",
-        "生醫是"
+        "是醫生"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小姐，你臺灣是人嗎？",
-        "小姐，你是嗎臺灣人？",
-        "小姐，你有臺灣人嗎？"
+        "阮文日是哪國人？",
+        "你們是不是同學？",
+        "你是老師嗎？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo jiě, nǐ tái wān shì rén ma?",
-        "Xiǎo jiě, nǐ shì ma tái wān rén?",
-        "Xiǎo jiě, nǐ yǒu tái wān rén ma?"
+        "Ruǎn wén rì shì nǎ guó rén?",
+        "Nǐ men shì bú shì tóng xué?",
+        "Nǐ shì lǎo shī ma?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "你是臺灣人嗎",
-        "你臺灣是人嗎",
-        "你有臺灣人嗎",
-        "你是嗎臺灣人"
+        "你是臺灣人嗎"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "阿南有我弟弟。",
-        "阿南是弟弟我。",
-        "阿南我是弟弟。"
+        "我和弟弟都是學生。",
+        "王先生是我的老師。",
+        "太太，這是您的書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ā nán yǒu wǒ dì di.",
-        "Ā nán shì dì di wǒ.",
-        "Ā nán wǒ shì dì di."
+        "Wǒ hàn dì di dōu shì xué shēng.",
+        "Wáng xiān shēng shì wǒ de lǎo shī.",
+        "Tài tai, zhè shì nín de shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "我弟弟",
-        "弟弟我",
-        "有我弟弟",
-        "我弟的弟"
+        "我弟弟"
       ]
     }
   },
@@ -197,6 +185,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Wǒ hàn dì di dōu shì xué shēng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ hé dì di dōu shì xué shēng."
+      ]
     },
     "note": {
       "vi": "Hãy dùng 和 nối bạn với một người thân rồi nói lại."
@@ -213,24 +206,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我和弟弟是都學生。",
-        "我和弟弟都有學生。",
-        "我弟弟和都是學生。"
+        "王先生是我的老師。",
+        "阿南是我弟弟。",
+        "太太，這是您的書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ hàn dì di shì dōu xué shēng.",
-        "Wǒ hàn dì di dōu yǒu xué shēng.",
-        "Wǒ dì di hàn dōu shì xué shēng."
+        "Wáng xiān shēng shì wǒ de lǎo shī.",
+        "Ā nán shì wǒ dì di.",
+        "Tài tai, zhè shì nín de shū."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "我和弟弟",
-        "弟弟和我",
-        "我弟弟和",
-        "和我弟弟"
+        "我和弟弟"
       ]
     }
   },
@@ -260,24 +250,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "對不起，我知道不他是誰。",
-        "對不起，我不知道是他誰。",
-        "對不起，我不是知道他誰。"
+        "王太太不是老師，是醫生。",
+        "知道，大家都知道王老師。",
+        "王先生是我的老師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Duì bù qǐ, wǒ zhī dào bù tā shì shéi.",
-        "Duì bù qǐ, wǒ bù zhī dào shì tā shéi.",
-        "Duì bù qǐ, wǒ bú shì zhī dào tā shéi."
+        "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
+        "Zhī dào, dà jiā dōu zhī dào wáng lǎo shī.",
+        "Wáng xiān shēng shì wǒ de lǎo shī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "不知道他是誰",
-        "知道不他是誰",
-        "不知道是他誰",
-        "不他知道是誰"
+        "不知道他是誰"
       ]
     }
   },
@@ -307,24 +294,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "知道，大家知道都王老師。",
-        "知道，都大家知道王老師。",
-        "知道，大家都知道老師王。"
+        "對不起，我不知道他是誰。",
+        "王太太不是老師，是醫生。",
+        "王先生是我的老師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhī dào, dà jiā zhī dào dōu wáng lǎo shī.",
-        "Zhī dào, dōu dà jiā zhī dào wáng lǎo shī.",
-        "Zhī dào, dà jiā dōu zhī dào lǎo shī wáng."
+        "Duì bù qǐ, wǒ bù zhī dào tā shì shéi.",
+        "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
+        "Wáng xiān shēng shì wǒ de lǎo shī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "大家都知道",
-        "大家知道都",
-        "都大家知道",
-        "大都家知道"
+        "大家都知道"
       ]
     }
   },
@@ -354,24 +338,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "太太，這是您書的。",
-        "太太，這有您的書。",
-        "太太，這是的您書。"
+        "王先生是我的老師。",
+        "我和弟弟都是學生。",
+        "王太太不是老師，是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tài tai, zhè shì nín shū de.",
-        "Tài tai, zhè yǒu nín de shū.",
-        "Tài tai, zhè shì de nín shū."
+        "Wáng xiān shēng shì wǒ de lǎo shī.",
+        "Wǒ hàn dì di dōu shì xué shēng.",
+        "Wáng tài tai bú shì lǎo shī, shì yī shēng."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "這是您的書",
-        "這有您的書",
-        "這是您書的",
-        "是這您的書"
+        "這是您的書"
       ]
     }
   }

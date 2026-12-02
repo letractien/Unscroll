@@ -19,7 +19,7 @@
     },
     "distractors": {
       "en-US": [
-        "Goodbye to you, Mr Ruan!",
+        "Hello you to, Mr Ruan!",
         "Hello to your, Mr Ruan!",
         "Hello at you, Mr Ruan!"
       ]
@@ -27,7 +27,7 @@
     "cloze": {
       "en-US": [
         "Hello to you",
-        "Goodbye to you",
+        "Hello you to",
         "Hello to your",
         "Hello at you"
       ]
@@ -269,6 +269,25 @@
         "classmates two",
         "a two classmates"
       ]
+    }
+  },
+  {
+    "id": "ask_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This is not a newspaper but a Chinese book.",
+      "vi": "Đây không phải báo mà là sách tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy đính chính tên một đồ vật với 不是 và 而是."
+    },
+    "grammar": {
+      "en-US": "This + be + not + N + but + N."
+    },
+    "leadIn": {
+      "en-US": "Is this a newspaper?",
+      "vi": "Đây có phải là báo không?"
     }
   }
 ]

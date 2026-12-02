@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "阮先生，再見！",
-        "先生阮，您好！",
-        "阮先生，好您！"
+        "不是，我是越南人！",
+        "他不是醫生，而是工程師！",
+        "那不是辭典，而是中文書！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ruǎn xiān shēng, zài jiàn!",
-        "Xiān shēng ruǎn, nín hǎo!",
-        "Ruǎn xiān shēng, hǎo nín!"
+        "Bú shì, wǒ shì yuè nán rén!",
+        "Tā bú shì yī shēng, ér shì gōng chéng shī!",
+        "Nà bú shì cí diǎn, ér shì zhōng wén shū!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "您好",
-        "再見",
-        "好您",
-        "您好們"
+        "您好"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你是不是學生嗎？",
-        "你不是是學生？",
-        "你是不學生是？"
+        "你們是不是同學？",
+        "他是不是阮老師？",
+        "你是老師嗎？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ shì bú shì xué shēng ma?",
-        "Nǐ bú shì shì xué shēng?",
-        "Nǐ shì bù xué shēng shì?"
+        "Nǐ men shì bú shì tóng xué?",
+        "Tā shì bú shì ruǎn lǎo shī?",
+        "Nǐ shì lǎo shī ma?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是不是學生",
-        "是不學生是",
-        "不是是學生",
-        "是是不學生"
+        "是不是學生"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他是不是阮老師嗎？",
-        "他不是是阮老師？",
-        "他是不阮老師是？"
+        "你們是不是同學？",
+        "你是不是學生？",
+        "阮文日是哪國人？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì bú shì ruǎn lǎo shī ma?",
-        "Tā bú shì shì ruǎn lǎo shī?",
-        "Tā shì bù ruǎn lǎo shī shì?"
+        "Nǐ men shì bú shì tóng xué?",
+        "Nǐ shì bú shì xué shēng?",
+        "Ruǎn wén rì shì nǎ guó rén?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是不是阮老師",
-        "是不阮老師是",
-        "不是是阮老師",
-        "是是不阮老師"
+        "是不是阮老師"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "沒有，我是越南人。",
-        "不是，我有越南人。",
-        "不是，我是越南話。"
+        "我們兩個人也都是越南人。",
+        "那不是辭典，而是中文書。",
+        "他不是醫生，而是工程師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Méi yǒu, wǒ shì yuè nán rén.",
-        "Bú shì, wǒ yǒu yuè nán rén.",
-        "Bú shì, wǒ shì yuè nán huà."
+        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén.",
+        "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
+        "Tā bú shì yī shēng, ér shì gōng chéng shī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "我是越南人",
-        "我有越南人",
-        "我是越南話",
-        "我越南是人"
+        "我是越南人"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那不是辭典，而中文書是。",
-        "那是不辭典，而是中文書。",
-        "那不是辭典，而有中文書。"
+        "他不是醫生，而是工程師。",
+        "這不是報紙，而是中文書。",
+        "我們兩個人也都是越南人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà bú shì cí diǎn, ér zhōng wén shū shì.",
-        "Nà shì bù cí diǎn, ér shì zhōng wén shū.",
-        "Nà bú shì cí diǎn, ér yǒu zhōng wén shū."
+        "Tā bú shì yī shēng, ér shì gōng chéng shī.",
+        "Zhè bú shì bào zhǐ, ér shì zhōng wén shū.",
+        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "而是中文書",
-        "而中文書是",
-        "而有中文書",
-        "而是書中文"
+        "而是中文書"
       ]
     }
   },
@@ -260,24 +245,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他不是醫生，而有工程師。",
-        "他是不醫生，而是工程師。",
-        "他不是醫生，而工程師是。"
+        "那不是辭典，而是中文書。",
+        "這不是報紙，而是中文書。",
+        "我們兩個人也都是越南人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì yī shēng, ér yǒu gōng chéng shī.",
-        "Tā shì bù yī shēng, ér shì gōng chéng shī.",
-        "Tā bú shì yī shēng, ér gōng chéng shī shì."
+        "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
+        "Zhè bú shì bào zhǐ, ér shì zhōng wén shū.",
+        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "而是工程師",
-        "而有工程師",
-        "而工程師是",
-        "是而工程師"
+        "而是工程師"
       ]
     }
   },
@@ -307,24 +289,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們二個人也都是越南人。",
-        "我們兩個人都也是越南人。",
-        "我們兩本人也都是越南人。"
+        "不是，我是越南人。",
+        "那不是辭典，而是中文書。",
+        "他不是醫生，而是工程師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men èr ge rén yě dōu shì yuè nán rén.",
-        "Wǒ men liǎng ge rén dōu yě shì yuè nán rén.",
-        "Wǒ men liǎng běn rén yě dōu shì yuè nán rén."
+        "Bú shì, wǒ shì yuè nán rén.",
+        "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
+        "Tā bú shì yī shēng, ér shì gōng chéng shī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "兩個人",
-        "二個人",
-        "兩本人",
-        "兩人個"
+        "兩個人"
       ]
     }
   },
@@ -354,24 +333,65 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你們是不是同學嗎？",
-        "你們不是是同學？",
-        "你們是不同學是？"
+        "你是不是學生？",
+        "他是不是阮老師？",
+        "阮文日是哪國人？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ men shì bú shì tóng xué ma?",
-        "Nǐ men bú shì shì tóng xué?",
-        "Nǐ men shì bù tóng xué shì?"
+        "Nǐ shì bú shì xué shēng?",
+        "Tā shì bú shì ruǎn lǎo shī?",
+        "Ruǎn wén rì shì nǎ guó rén?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是不是同學",
-        "是不同學是",
-        "不是是同學",
-        "是是不同學"
+        "是不是同學"
+      ]
+    }
+  },
+  {
+    "id": "ask_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這不是報紙，而是中文書。",
+      "vi": "Đây không phải báo mà là sách tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè bú shì bào zhǐ, ér shì zhōng wén shū."
+    },
+    "note": {
+      "vi": "Hãy đính chính tên một đồ vật với 不是 và 而是."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 不是 + N， + 而是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是報紙嗎？",
+      "vi": "Đây có phải là báo không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì bào zhǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那不是辭典，而是中文書。",
+        "他不是醫生，而是工程師。",
+        "我們兩個人也都是越南人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
+        "Tā bú shì yī shēng, ér shì gōng chéng shī.",
+        "Wǒ men liǎng ge rén yě dōu shì yuè nán rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "而是中文書"
       ]
     }
   }

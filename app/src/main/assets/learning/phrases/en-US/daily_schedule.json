@@ -1,0 +1,244 @@
+[
+  {
+    "id": "sched_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Tomorrow at noon, do you want to eat with us?",
+      "vi": "Trưa mai bạn có muốn ăn cơm cùng chúng tôi không?"
+    },
+    "note": {
+      "vi": "Hãy mời một người cùng ăn bằng 一起."
+    },
+    "grammar": {
+      "en-US": "Time, + do + S + want + to + V + with + O?"
+    },
+    "leadIn": {
+      "en-US": "Are you free tomorrow at noon?",
+      "vi": "Trưa mai bạn rảnh không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Tomorrow at noon, do you want eat with us?",
+        "Tomorrow at noon, you do want to eat with us?",
+        "Tomorrow at noon, do you want to eat us with?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "eat with us",
+        "eat us with",
+        "eats with us",
+        "eat with we"
+      ]
+    }
+  },
+  {
+    "id": "sched_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My younger sister and I go to class together every morning.",
+      "vi": "Sáng nào tôi và em gái cũng cùng nhau đi học."
+    },
+    "note": {
+      "vi": "Hãy nói bạn và một người thân làm gì cùng nhau mỗi ngày."
+    },
+    "grammar": {
+      "en-US": "S + and + N + V + together + every + morning."
+    },
+    "leadIn": {
+      "en-US": "Do you go to class with your younger sister every day?",
+      "vi": "Ngày nào bạn cũng đi học cùng em gái à?"
+    },
+    "distractors": {
+      "en-US": [
+        "My younger sister and I goes to class together every morning.",
+        "My younger sister and I go class to together every morning.",
+        "My younger sister and I go to together class every morning."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "go to class together",
+        "goes to class together",
+        "go class to together",
+        "go to together class"
+      ]
+    }
+  },
+  {
+    "id": "sched_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mr. Lin is busy: he went to Shanghai yesterday and goes to Beijing today.",
+      "vi": "Ông Lâm rất bận, hôm qua đi Thượng Hải, hôm nay đi Bắc Kinh."
+    },
+    "note": {
+      "vi": "Hãy kể một người hôm qua và hôm nay đi đâu."
+    },
+    "grammar": {
+      "en-US": "S + be + busy, + went + Place + yesterday, + goes + Place + today."
+    },
+    "leadIn": {
+      "en-US": "How is Mr. Lin?",
+      "vi": "Ông Lâm thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mr. Lin is busy: he went Shanghai to yesterday and goes to Beijing today.",
+        "Mr. Lin is busy: he go to Shanghai yesterday and goes to Beijing today.",
+        "Mr. Lin is busy: he went to Shanghai yesterdays and goes to Beijing today."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "went to Shanghai yesterday",
+        "went Shanghai to yesterday",
+        "go to Shanghai yesterday",
+        "went to Shanghai yesterdays"
+      ]
+    }
+  },
+  {
+    "id": "sched_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mom works at the hospital in the morning and teaches Chinese in the evening.",
+      "vi": "Buổi sáng mẹ làm ở bệnh viện, buổi tối dạy tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy kể hai hoạt động của một người vào hai buổi khác nhau."
+    },
+    "grammar": {
+      "en-US": "S + works + at + the + Place + in + Time + and + teaches + O + in + Time."
+    },
+    "leadIn": {
+      "en-US": "What does your mom do during the day?",
+      "vi": "Một ngày mẹ bạn làm những việc gì?"
+    }
+  },
+  {
+    "id": "sched_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiaohua studies in the morning and works in the afternoon.",
+      "vi": "Tiểu Hoa buổi sáng học, buổi chiều làm việc."
+    },
+    "note": {
+      "vi": "Hãy kể một ngày của bạn theo từng buổi."
+    },
+    "grammar": {
+      "en-US": "S + V + in + the + morning + and + V + in + the + afternoon."
+    },
+    "leadIn": {
+      "en-US": "What does Xiaohua do in the morning and the afternoon?",
+      "vi": "Tiểu Hoa buổi sáng và buổi chiều làm gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiaohua studies in the morning and work in the afternoon.",
+        "Xiaohua studies in the morning and works the afternoon in.",
+        "Xiaohua study in the morning and works in the afternoon."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "works in the afternoon",
+        "work in the afternoon",
+        "works the afternoon in",
+        "works on the afternoon"
+      ]
+    }
+  },
+  {
+    "id": "sched_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "See you at eight tomorrow night!",
+      "vi": "Hẹn tám giờ tối mai gặp!"
+    },
+    "note": {
+      "vi": "Hãy hẹn gặp một người vào một giờ cụ thể."
+    },
+    "grammar": {
+      "en-US": "See + you + at + Num + Time!"
+    },
+    "leadIn": {
+      "en-US": "What time shall we meet tomorrow?",
+      "vi": "Ngày mai mấy giờ chúng ta gặp?"
+    },
+    "distractors": {
+      "en-US": [
+        "See you at tomorrow night eight!",
+        "See you eight at tomorrow night!",
+        "Sees you at eight tomorrow night!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "at eight tomorrow night",
+        "eight at tomorrow night",
+        "at tomorrow night eight",
+        "at eights tomorrow night"
+      ]
+    }
+  },
+  {
+    "id": "sched_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My birthday is on October 21st.",
+      "vi": "Sinh nhật tôi là ngày hai mươi mốt tháng mười."
+    },
+    "note": {
+      "vi": "Hãy nói sinh nhật của bạn bằng tháng và số."
+    },
+    "grammar": {
+      "en-US": "My + birthday + be + on + N + Num."
+    },
+    "leadIn": {
+      "en-US": "When is your birthday?",
+      "vi": "Khi nào là sinh nhật bạn?"
+    },
+    "distractors": {
+      "en-US": [
+        "My birthday are on October 21st.",
+        "Birthday my is on October 21st.",
+        "My birthday is on October 21sts."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "on October 21st",
+        "at October 21st",
+        "on October 21sts",
+        "October on 21st"
+      ]
+    }
+  },
+  {
+    "id": "sched_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'm happy every minute I'm with you.",
+      "vi": "Ở bên bạn, từng phút từng giây tôi đều thấy vui."
+    },
+    "note": {
+      "vi": "Hãy nói bạn thấy thế nào khi ở bên một người bằng 每分每秒."
+    },
+    "grammar": {
+      "en-US": "S + be + Adj + every + minute + S + be + with + O."
+    },
+    "leadIn": {
+      "en-US": "Do you like being with me?",
+      "vi": "Bạn có thích ở bên tôi không?"
+    }
+  }
+]

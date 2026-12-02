@@ -1,0 +1,278 @@
+[
+  {
+    "id": "cost_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My younger brother is sixteen this year.",
+      "vi": "Em trai tôi năm nay mười sáu tuổi."
+    },
+    "note": {
+      "vi": "Hãy nói tuổi của một người thân."
+    },
+    "grammar": {
+      "en-US": "S + be + Num + this + year."
+    },
+    "leadIn": {
+      "en-US": "How old is your younger brother?",
+      "vi": "Em trai bạn bao nhiêu tuổi rồi?"
+    },
+    "distractors": {
+      "en-US": [
+        "My younger brother are sixteen this year.",
+        "My younger brother is sixteens this year.",
+        "My younger brother has sixteen this year."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is sixteen",
+        "are sixteen",
+        "is sixteens",
+        "has sixteen"
+      ]
+    }
+  },
+  {
+    "id": "cost_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My grandmother is already eighty.",
+      "vi": "Bà nội tôi đã tám mươi tuổi rồi."
+    },
+    "note": {
+      "vi": "Hãy nói tuổi của người lớn tuổi trong nhà bằng 已經."
+    },
+    "grammar": {
+      "en-US": "S + be + already + Num."
+    },
+    "leadIn": {
+      "en-US": "How old is your grandmother this year?",
+      "vi": "Bà nội bạn năm nay bao nhiêu tuổi rồi?"
+    },
+    "distractors": {
+      "en-US": [
+        "My grandmother are already eighty.",
+        "My grandmother is already eighties.",
+        "My grandmother already is eighty."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is already eighty",
+        "are already eighty",
+        "is already eighties",
+        "already is eighty"
+      ]
+    }
+  },
+  {
+    "id": "cost_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Excuse me, how old is Mr. Lin?",
+      "vi": "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tuổi một người lớn tuổi bằng 多大年紀."
+    },
+    "grammar": {
+      "en-US": "Excuse + me, + how + old + be + N?"
+    },
+    "leadIn": {
+      "en-US": "That man is Mr. Lin.",
+      "vi": "Vị ông kia là ông Lâm."
+    },
+    "distractors": {
+      "en-US": [
+        "Excuse me, how old Mr. Lin is?",
+        "Excuse me, how is old Mr. Lin?",
+        "Excuse me, how old are Mr. Lin?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "how old is Mr. Lin",
+        "how old Mr. Lin is",
+        "how is old Mr. Lin",
+        "how old are Mr. Lin"
+      ]
+    }
+  },
+  {
+    "id": "cost_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "How much is this TV?",
+      "vi": "Cái tivi này giá bao nhiêu?"
+    },
+    "note": {
+      "vi": "Hãy hỏi giá một đồ điện bạn muốn mua."
+    },
+    "grammar": {
+      "en-US": "How + much + be + this + N?"
+    },
+    "leadIn": {
+      "en-US": "I want to buy a TV.",
+      "vi": "Mình muốn mua một cái tivi."
+    },
+    "distractors": {
+      "en-US": [
+        "How much this TV is?",
+        "How many is this TV?",
+        "How much are this TV?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this TV",
+        "TV this",
+        "these TV",
+        "this TVs"
+      ]
+    }
+  },
+  {
+    "id": "cost_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This TV costs eight hundred ninety-nine yuan.",
+      "vi": "Cái tivi này giá tám trăm chín mươi chín đồng."
+    },
+    "note": {
+      "vi": "Hãy đọc một giá tiền có ba chữ số."
+    },
+    "grammar": {
+      "en-US": "This + N + cost + Num + yuan."
+    },
+    "leadIn": {
+      "en-US": "How much is this TV?",
+      "vi": "Cái tivi này giá bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "This TV cost eight hundred ninety-nine yuan.",
+        "This TV costs eight hundred ninety-nine yuans.",
+        "This TV costs yuan eight hundred ninety-nine."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "costs eight hundred ninety-nine yuan",
+        "cost eight hundred ninety-nine yuan",
+        "costs eight hundred ninety-nine yuans",
+        "costs yuan eight hundred ninety-nine"
+      ]
+    }
+  },
+  {
+    "id": "cost_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Apples cost fifty Taiwan dollars per Taiwanese catty.",
+      "vi": "Táo giá năm mươi tệ Đài Loan một cân Đài."
+    },
+    "note": {
+      "vi": "Hãy nói giá một cân Đài, tương đương 600 g."
+    },
+    "grammar": {
+      "en-US": "N + cost + Num + Taiwan + dollars + per + M."
+    },
+    "leadIn": {
+      "en-US": "How much are the apples?",
+      "vi": "Táo bán thế nào?"
+    }
+  },
+  {
+    "id": "cost_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "These two dictionaries cost twelve hundred Taiwan dollars in total.",
+      "vi": "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm tệ Đài Loan."
+    },
+    "note": {
+      "vi": "Hãy nói tổng giá của hai món bằng 一共."
+    },
+    "grammar": {
+      "en-US": "These + Num + N + cost + Num + Taiwan + dollars + in + total."
+    },
+    "leadIn": {
+      "en-US": "How much do these two dictionaries cost?",
+      "vi": "Hai quyển từ điển này giá bao nhiêu?"
+    }
+  },
+  {
+    "id": "cost_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That chair is not expensive, thirty-nine yuan.",
+      "vi": "Cái ghế kia không đắt, ba mươi chín đồng."
+    },
+    "note": {
+      "vi": "Hãy nói một món đồ không đắt và giá của nó."
+    },
+    "grammar": {
+      "en-US": "That + N + be + not + expensive, + Num + yuan."
+    },
+    "leadIn": {
+      "en-US": "How much is that chair?",
+      "vi": "Cái ghế kia giá bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "That chair not is expensive, thirty-nine yuan.",
+        "That chair is not expensive, yuan thirty-nine.",
+        "That chairs is not expensive, thirty-nine yuan."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is not expensive",
+        "not is expensive",
+        "is not expensives",
+        "is expensive not"
+      ]
+    }
+  },
+  {
+    "id": "cost_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The apples and watermelon cost fifteen yuan in total.",
+      "vi": "Táo và dưa hấu tổng cộng mười lăm đồng."
+    },
+    "note": {
+      "vi": "Hãy nói tổng tiền của hai món bằng 總共."
+    },
+    "grammar": {
+      "en-US": "N + and + N + cost + Num + yuan + in + total."
+    },
+    "leadIn": {
+      "en-US": "How much are the apples and watermelon?",
+      "vi": "Táo và dưa hấu giá bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "The apples and watermelon costs fifteen yuan in total.",
+        "The apples and watermelon cost fifteen yuan total in.",
+        "The apples and watermelon cost fifteens yuan in total."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "fifteen yuan in total",
+        "fifteen yuan total in",
+        "fifteens yuan in total",
+        "yuan fifteen in total"
+      ]
+    }
+  }
+]

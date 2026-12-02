@@ -163,11 +163,16 @@ Your usage data stays on your device and is never shared.</string>
     <string name="exercise_prompt_cloze">Fill the blank</string>
     <string name="exercise_prompt_meaning">What does it mean?</string>
     <string name="exercise_prompt_arrange">Build the sentence</string>
-    <string name="exercise_prompt_pinyin">Type how it is read</string>
-    <string name="exercise_reading_input_hint">No tone marks needed</string>
+    <string name="exercise_prompt_pinyin">Type pinyin with tones</string>
+    <string name="exercise_reading_input_hint">Tone marks or numbers, e.g. nǐ or ni3</string>
+    <string name="exercise_prompt_han">Type the traditional Chinese wording</string>
+    <string name="exercise_prompt_han_cloze">Type the missing Chinese characters</string>
+    <string name="exercise_han_input_hint">Traditional Chinese</string>
     <string name="exercise_toggle_meaning">Meaning</string>
     <string name="exercise_reveal_choices">I said it · show choices</string>
     <string name="exercise_listen_prompt">Listen</string>
+    <string name="exercise_listen_synthesized">Synthesized audio</string>
+    <string name="exercise_listen_choices">Show choices</string>
     <string name="exercise_show_text">Text</string>
     <string name="exercise_dialogue_recap">Recap</string>
     <string name="exercise_grammar_label">Grammar</string>
@@ -191,7 +196,7 @@ Your usage data stays on your device and is never shared.</string>
     <string name="learning_today_new">New</string>
     <string name="learning_today_review">Review</string>
     <string name="learning_library_header">Library</string>
-    <string name="learning_daily_amount_title">Daily target</string>
+    <string name="learning_daily_amount_title">New sentences per day</string>
     <string name="learning_show_reading_title">Show %1$s</string>
     <string name="learning_show_reading_hint">Show under sentences</string>
     <string name="exercise_listen_option">Listen to this sentence</string>

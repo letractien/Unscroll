@@ -79,14 +79,20 @@ class PhraseRepository(
         val rows = rowsByLanguage.getValue(language).associateBy { it.phraseId }
         // Each language studies its own track (its levels), one group a week; the card shows that language only.
         val own = config.of(language.tag)
-        val track = data.studyTrack(language, own.source)
-        val group = FocusPlan.groupOfTheWeek(FocusPlan.groupsOf(data.categories, track), now)
+        val (sentences, vocabulary) = data.studyTrack(language, own.source).partition { it.isSentence }
+        val words = WordPractice.cards(vocabulary, language, rows)
+        val wordTurn = words.isNotEmpty() && (sentences.isEmpty() || WordPractice.wordTurn(words, sentences, rows))
+        val track = if (wordTurn) words else sentences
+        val group = FocusPlan.groupOfTheWeek(
+            FocusPlan.groupsOf(data.categories.filter { it.kind == CategoryKind.SENTENCE }, track), now
+        )
         val phrase = withContext(Dispatchers.Default) {
             PhraseSelector(data.poolWeights, random).pick(
                 track, rows, now, dayStart, language.levels, group?.id,
+                inOrder = wordTurn,
                 complexityOf = if (language.simplestFirst) { p -> ExerciseEngine.units(p.text(language)).size } else null,
                 levelOf = { it.level(language) },
-                dailyNew = own.dailyNew,
+                dailyNew = if (wordTurn) Int.MAX_VALUE else own.dailyNew,
                 lessonOrder = if (own.source == LearningSource.SAMPLES) language.startWith else emptyList(),
                 grammarOf = { it.grammar(language) }
             )
@@ -97,13 +103,6 @@ class PhraseRepository(
         val shown = ShownPhrase(phrase, language, updated, emptyList())
         lastShown = Recent(shown, now)
         shown
-    }
-
-    /** Sentences of [language] remembered at least once; the harder question forms open from a few of them on. */
-    suspend fun rememberedCount(language: String): Int {
-        val data = catalog()
-        // Rows of sentences that were removed from the content do not count.
-        return dao.getAll(language).count { it.reviewStage >= 1 && data.phrase(it.phraseId) != null }
     }
 
     suspend fun progress(phraseId: String, language: String): PhraseProgress? = dao.get(phraseId, language)

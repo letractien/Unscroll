@@ -1,0 +1,2498 @@
+[
+  {
+    "id": "vocabc_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "大",
+      "vi": "lớn"
+    },
+    "reading": {
+      "zh-Hant-TW": "dà"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "河",
+        "小",
+        "新"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hé",
+        "xiǎo",
+        "xīn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小",
+      "vi": "nhỏ"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiǎo"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大",
+        "新",
+        "河"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dà",
+        "xīn",
+        "hé"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "新",
+      "vi": "mới"
+    },
+    "reading": {
+      "zh-Hant-TW": "xīn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小",
+        "舊",
+        "大"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiǎo",
+        "jiù",
+        "dà"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "舊",
+      "vi": "cũ"
+    },
+    "reading": {
+      "zh-Hant-TW": "jiù"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "新",
+        "小",
+        "大"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xīn",
+        "xiǎo",
+        "dà"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "漂亮",
+      "vi": "xinh đẹp"
+    },
+    "reading": {
+      "zh-Hant-TW": "piào liàng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "厲害",
+        "認真",
+        "有點"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lì hài",
+        "rèn zhēn",
+        "yǒu diǎn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "厲害",
+      "vi": "giỏi, lợi hại"
+    },
+    "reading": {
+      "zh-Hant-TW": "lì hài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "漂亮",
+        "認真",
+        "有點"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "piào liàng",
+        "rèn zhēn",
+        "yǒu diǎn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "認真",
+      "vi": "chăm chỉ, nghiêm túc"
+    },
+    "reading": {
+      "zh-Hant-TW": "rèn zhēn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "厲害",
+        "有點",
+        "漂亮"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lì hài",
+        "yǒu diǎn",
+        "piào liàng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "有點",
+      "vi": "hơi, một chút"
+    },
+    "reading": {
+      "zh-Hant-TW": "yǒu diǎn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "認真",
+        "厲害",
+        "非常"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "rèn zhēn",
+        "lì hài",
+        "fēi cháng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "很",
+      "vi": "rất"
+    },
+    "reading": {
+      "zh-Hant-TW": "hěn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "太",
+        "了",
+        "舊"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tài",
+        "le",
+        "jiù"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "非常",
+      "vi": "vô cùng"
+    },
+    "reading": {
+      "zh-Hant-TW": "fēi cháng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "有點",
+        "認真",
+        "開心"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yǒu diǎn",
+        "rèn zhēn",
+        "kāi xīn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "太",
+      "vi": "quá"
+    },
+    "reading": {
+      "zh-Hant-TW": "tài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "了",
+        "很",
+        "難"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "le",
+        "hěn",
+        "nán"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "了",
+      "vi": "rồi (trợ từ ngữ khí)"
+    },
+    "reading": {
+      "zh-Hant-TW": "le"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "太",
+        "很",
+        "難"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tài",
+        "hěn",
+        "nán"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "開心",
+      "vi": "vui vẻ"
+    },
+    "reading": {
+      "zh-Hant-TW": "kāi xīn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "漢語",
+        "非常",
+        "容易"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hàn yǔ",
+        "fēi cháng",
+        "róng yì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "漢語",
+      "vi": "tiếng Hán"
+    },
+    "reading": {
+      "zh-Hant-TW": "hàn yǔ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "開心",
+        "容易",
+        "非常"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kāi xīn",
+        "róng yì",
+        "fēi cháng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "難",
+      "vi": "khó"
+    },
+    "reading": {
+      "zh-Hant-TW": "nán"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "高",
+        "了",
+        "臺"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gāo",
+        "le",
+        "tái"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "容易",
+      "vi": "dễ"
+    },
+    "reading": {
+      "zh-Hant-TW": "róng yì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "漢語",
+        "開心",
+        "電視"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hàn yǔ",
+        "kāi xīn",
+        "diàn shì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "高",
+      "vi": "cao"
+    },
+    "reading": {
+      "zh-Hant-TW": "gāo"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "臺",
+        "難",
+        "對"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tái",
+        "nán",
+        "duì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "臺",
+      "vi": "cái (lượng từ máy móc)"
+    },
+    "reading": {
+      "zh-Hant-TW": "tái"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "高",
+        "對",
+        "難"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gāo",
+        "duì",
+        "nán"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_019",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "電視",
+      "vi": "tivi"
+    },
+    "reading": {
+      "zh-Hant-TW": "diàn shì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "容易",
+        "漢語",
+        "開心"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "róng yì",
+        "hàn yǔ",
+        "kāi xīn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_020",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "對",
+      "vi": "đúng"
+    },
+    "reading": {
+      "zh-Hant-TW": "duì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "忙",
+        "臺",
+        "高"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "máng",
+        "tái",
+        "gāo"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_021",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "忙",
+      "vi": "bận"
+    },
+    "reading": {
+      "zh-Hant-TW": "máng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "對",
+        "臺",
+        "呢"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "duì",
+        "tái",
+        "ne"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_022",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "怎麼樣",
+      "vi": "như thế nào"
+    },
+    "reading": {
+      "zh-Hant-TW": "zěn me yàng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "什麼樣",
+        "打遊戲",
+        "沒關係"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shén me yàng",
+        "dǎ yóu xì",
+        "méi guān xì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_023",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "什麼樣",
+      "vi": "loại như thế nào"
+    },
+    "reading": {
+      "zh-Hant-TW": "shén me yàng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "怎麼樣",
+        "打遊戲",
+        "沒關係"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zěn me yàng",
+        "dǎ yóu xì",
+        "méi guān xì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_024",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "呢",
+      "vi": "thì sao (trợ từ)"
+    },
+    "reading": {
+      "zh-Hant-TW": "ne"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "忙",
+        "對",
+        "但"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "máng",
+        "duì",
+        "dàn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_025",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "房間",
+      "vi": "phòng"
+    },
+    "reading": {
+      "zh-Hant-TW": "fáng jiān"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "窗戶",
+        "冷氣",
+        "衣櫃"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "chuāng hù",
+        "lěng qì",
+        "yī guì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_026",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "窗戶",
+      "vi": "cửa sổ"
+    },
+    "reading": {
+      "zh-Hant-TW": "chuāng hù"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "房間",
+        "冷氣",
+        "衣櫃"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "fáng jiān",
+        "lěng qì",
+        "yī guì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_027",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "冷氣",
+      "vi": "máy lạnh"
+    },
+    "reading": {
+      "zh-Hant-TW": "lěng qì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "窗戶",
+        "衣櫃",
+        "房間"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "chuāng hù",
+        "yī guì",
+        "fáng jiān"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_028",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "衣櫃",
+      "vi": "tủ quần áo"
+    },
+    "reading": {
+      "zh-Hant-TW": "yī guì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "冷氣",
+        "窗戶",
+        "覺得"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lěng qì",
+        "chuāng hù",
+        "jué de"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_029",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "但",
+      "vi": "nhưng"
+    },
+    "reading": {
+      "zh-Hant-TW": "dàn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "呢",
+        "多",
+        "長"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ne",
+        "duō",
+        "cháng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_030",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "覺得",
+      "vi": "cảm thấy"
+    },
+    "reading": {
+      "zh-Hant-TW": "jué de"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "客氣",
+        "衣櫃",
+        "聰明"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kè qì",
+        "yī guì",
+        "cōng míng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_031",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "客氣",
+      "vi": "khách sáo"
+    },
+    "reading": {
+      "zh-Hant-TW": "kè qì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "覺得",
+        "聰明",
+        "越文"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jué de",
+        "cōng míng",
+        "yuè wén"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_032",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "聰明",
+      "vi": "thông minh"
+    },
+    "reading": {
+      "zh-Hant-TW": "cōng míng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "客氣",
+        "越文",
+        "覺得"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kè qì",
+        "yuè wén",
+        "jué de"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_033",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "越文",
+      "vi": "tiếng Việt"
+    },
+    "reading": {
+      "zh-Hant-TW": "yuè wén"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "聰明",
+        "客氣",
+        "覺得"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "cōng míng",
+        "kè qì",
+        "jué de"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_034",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "多",
+      "vi": "nhiều"
+    },
+    "reading": {
+      "zh-Hant-TW": "duō"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "長",
+        "裡",
+        "但"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "cháng",
+        "lǐ",
+        "dàn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_035",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "長",
+      "vi": "dài"
+    },
+    "reading": {
+      "zh-Hant-TW": "cháng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "多",
+        "裡",
+        "亮"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "duō",
+        "lǐ",
+        "liàng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_036",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "可愛",
+      "vi": "đáng yêu"
+    },
+    "reading": {
+      "zh-Hant-TW": "kě ài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿姨",
+        "越文",
+        "電腦"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ā yí",
+        "yuè wén",
+        "diàn nǎo"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_037",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阿姨",
+      "vi": "dì, cô"
+    },
+    "reading": {
+      "zh-Hant-TW": "ā yí"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "可愛",
+        "電腦",
+        "越文"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kě ài",
+        "diàn nǎo",
+        "yuè wén"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_038",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "裡",
+      "vi": "trong, bên trong"
+    },
+    "reading": {
+      "zh-Hant-TW": "lǐ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "亮",
+        "長",
+        "多"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "liàng",
+        "cháng",
+        "duō"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_039",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "電腦",
+      "vi": "máy tính"
+    },
+    "reading": {
+      "zh-Hant-TW": "diàn nǎo"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿姨",
+        "所以",
+        "可愛"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ā yí",
+        "suǒ yǐ",
+        "kě ài"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_040",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "亮",
+      "vi": "sáng"
+    },
+    "reading": {
+      "zh-Hant-TW": "liàng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "裡",
+        "每",
+        "長"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lǐ",
+        "měi",
+        "cháng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_041",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "所以",
+      "vi": "cho nên"
+    },
+    "reading": {
+      "zh-Hant-TW": "suǒ yǐ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "喜歡",
+        "電腦",
+        "英文"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xǐ huān",
+        "diàn nǎo",
+        "yīng wén"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_042",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "喜歡",
+      "vi": "thích"
+    },
+    "reading": {
+      "zh-Hant-TW": "xǐ huān"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "所以",
+        "英文",
+        "電腦"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "suǒ yǐ",
+        "yīng wén",
+        "diàn nǎo"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_043",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "英文",
+      "vi": "tiếng Anh"
+    },
+    "reading": {
+      "zh-Hant-TW": "yīng wén"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "喜歡",
+        "所以",
+        "早上"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xǐ huān",
+        "suǒ yǐ",
+        "zǎo shàng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_044",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "每",
+      "vi": "mỗi"
+    },
+    "reading": {
+      "zh-Hant-TW": "měi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "家",
+        "亮",
+        "裡"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiā",
+        "liàng",
+        "lǐ"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_045",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "家",
+      "vi": "nhà"
+    },
+    "reading": {
+      "zh-Hant-TW": "jiā"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "每",
+        "亮",
+        "裡"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "měi",
+        "liàng",
+        "lǐ"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_046",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "早上",
+      "vi": "buổi sáng"
+    },
+    "reading": {
+      "zh-Hant-TW": "zǎo shàng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "早安",
+        "下午",
+        "英文"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zǎo ān",
+        "xià wǔ",
+        "yīng wén"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_047",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "早安",
+      "vi": "chào buổi sáng"
+    },
+    "reading": {
+      "zh-Hant-TW": "zǎo ān"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "早上",
+        "下午",
+        "午安"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zǎo shàng",
+        "xià wǔ",
+        "wǔ ān"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_048",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "下午",
+      "vi": "buổi chiều"
+    },
+    "reading": {
+      "zh-Hant-TW": "xià wǔ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "早安",
+        "午安",
+        "早上"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zǎo ān",
+        "wǔ ān",
+        "zǎo shàng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_049",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "午安",
+      "vi": "chào buổi chiều"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǔ ān"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "下午",
+        "晚上",
+        "早安"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xià wǔ",
+        "wǎn shàng",
+        "zǎo ān"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_050",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "晚上",
+      "vi": "buổi tối"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǎn shàng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "午安",
+        "晚安",
+        "下午"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǔ ān",
+        "wǎn ān",
+        "xià wǔ"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_051",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "晚安",
+      "vi": "chúc ngủ ngon"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǎn ān"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "晚上",
+        "高興",
+        "午安"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǎn shàng",
+        "gāo xìng",
+        "wǔ ān"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_052",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "高興",
+      "vi": "vui mừng"
+    },
+    "reading": {
+      "zh-Hant-TW": "gāo xìng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "晚安",
+        "認識",
+        "晚上"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǎn ān",
+        "rèn shì",
+        "wǎn shàng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_053",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "認識",
+      "vi": "quen biết"
+    },
+    "reading": {
+      "zh-Hant-TW": "rèn shì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "高興",
+        "晚安",
+        "晚上"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gāo xìng",
+        "wǎn ān",
+        "wǎn shàng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_054",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "好久不見",
+      "vi": "lâu rồi không gặp"
+    },
+    "reading": {
+      "zh-Hant-TW": "hǎo jiǔ bú jiàn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不好意思",
+        "什麼時候",
+        "多大年紀"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù hǎo yì sī",
+        "shén me shí hòu",
+        "duō dà nián jì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_055",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "叫",
+      "vi": "gọi, tên là"
+    },
+    "reading": {
+      "zh-Hant-TW": "jiào"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "口",
+        "歲",
+        "真"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kǒu",
+        "suì",
+        "zhēn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_056",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "名字",
+      "vi": "tên"
+    },
+    "reading": {
+      "zh-Hant-TW": "míng zi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "認識",
+        "請問",
+        "高興"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "rèn shì",
+        "qǐng wèn",
+        "gāo xìng"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_057",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "口",
+      "vi": "lượng từ chỉ người trong nhà"
+    },
+    "reading": {
+      "zh-Hant-TW": "kǒu"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "叫",
+        "歲",
+        "真"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiào",
+        "suì",
+        "zhēn"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_058",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不好意思",
+      "vi": "xin lỗi, ngại quá"
+    },
+    "reading": {
+      "zh-Hant-TW": "bù hǎo yì sī"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "好久不見",
+        "什麼時候",
+        "多大年紀"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hǎo jiǔ bú jiàn",
+        "shén me shí hòu",
+        "duō dà nián jì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_059",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請問",
+      "vi": "xin hỏi"
+    },
+    "reading": {
+      "zh-Hant-TW": "qǐng wèn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今年",
+        "多大",
+        "名字"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jīn nián",
+        "duō dà",
+        "míng zi"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_060",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今年",
+      "vi": "năm nay"
+    },
+    "reading": {
+      "zh-Hant-TW": "jīn nián"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問",
+        "多大",
+        "朋友"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "qǐng wèn",
+        "duō dà",
+        "péng yǒu"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_061",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "多大",
+      "vi": "bao nhiêu tuổi"
+    },
+    "reading": {
+      "zh-Hant-TW": "duō dà"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今年",
+        "請問",
+        "朋友"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jīn nián",
+        "qǐng wèn",
+        "péng yǒu"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_062",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "歲",
+      "vi": "tuổi"
+    },
+    "reading": {
+      "zh-Hant-TW": "suì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "真",
+        "喝",
+        "口"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhēn",
+        "hē",
+        "kǒu"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_063",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "朋友",
+      "vi": "bạn bè"
+    },
+    "reading": {
+      "zh-Hant-TW": "péng yǒu"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "多大",
+        "牛奶",
+        "今年"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "duō dà",
+        "niú nǎi",
+        "jīn nián"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_064",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "真",
+      "vi": "thật là"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhēn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "歲",
+        "喝",
+        "別"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "suì",
+        "hē",
+        "bié"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_065",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "牛奶",
+      "vi": "sữa bò"
+    },
+    "reading": {
+      "zh-Hant-TW": "niú nǎi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "朋友",
+        "警察",
+        "多大"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "péng yǒu",
+        "jǐng chá",
+        "duō dà"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_066",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "喝",
+      "vi": "uống"
+    },
+    "reading": {
+      "zh-Hant-TW": "hē"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "別",
+        "真",
+        "歲"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bié",
+        "zhēn",
+        "suì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_067",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "別",
+      "vi": "đừng"
+    },
+    "reading": {
+      "zh-Hant-TW": "bié"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "喝",
+        "真",
+        "歲"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hē",
+        "zhēn",
+        "suì"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_068",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "警察",
+      "vi": "cảnh sát"
+    },
+    "reading": {
+      "zh-Hant-TW": "jǐng chá"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "叔叔",
+        "樣子",
+        "牛奶"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shū shū",
+        "yàng zi",
+        "niú nǎi"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_069",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "叔叔",
+      "vi": "chú"
+    },
+    "reading": {
+      "zh-Hant-TW": "shū shū"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "警察",
+        "樣子",
+        "頭髮"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jǐng chá",
+        "yàng zi",
+        "tóu fà"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_070",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "樣子",
+      "vi": "dáng vẻ"
+    },
+    "reading": {
+      "zh-Hant-TW": "yàng zi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "叔叔",
+        "頭髮",
+        "警察"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shū shū",
+        "tóu fà",
+        "jǐng chá"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_071",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "頭髮",
+      "vi": "tóc"
+    },
+    "reading": {
+      "zh-Hant-TW": "tóu fà"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "樣子",
+        "眼睛",
+        "叔叔"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yàng zi",
+        "yǎn jīng",
+        "shū shū"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_072",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "眼睛",
+      "vi": "mắt"
+    },
+    "reading": {
+      "zh-Hant-TW": "yǎn jīng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "頭髮",
+        "鼻子",
+        "樣子"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tóu fà",
+        "bí zi",
+        "yàng zi"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_073",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "鼻子",
+      "vi": "mũi"
+    },
+    "reading": {
+      "zh-Hant-TW": "bí zi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "眼睛",
+        "頭髮",
+        "紅色"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yǎn jīng",
+        "tóu fà",
+        "hóng sè"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_074",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "穿",
+      "vi": "mặc"
+    },
+    "reading": {
+      "zh-Hant-TW": "chuān"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "它",
+        "別",
+        "喝"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tā",
+        "bié",
+        "hē"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_075",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "紅色",
+      "vi": "màu đỏ"
+    },
+    "reading": {
+      "zh-Hant-TW": "hóng sè"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小蘭",
+        "鼻子",
+        "女兒"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiǎo lán",
+        "bí zi",
+        "nǚ ér"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_076",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小蘭",
+      "vi": "Tiểu Lan"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiǎo lán"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "紅色",
+        "女兒",
+        "鼻子"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hóng sè",
+        "nǚ ér",
+        "bí zi"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_077",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "女兒",
+      "vi": "con gái"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǚ ér"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小蘭",
+        "紅色",
+        "學習"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiǎo lán",
+        "hóng sè",
+        "xué xí"
+      ]
+    }
+  },
+  {
+    "id": "vocabc_078",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "它",
+      "vi": "nó (vật)"
+    },
+    "reading": {
+      "zh-Hant-TW": "tā"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "穿",
+        "吃",
+        "給"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "chuān",
+        "chī",
+        "gěi"
+      ]
+    }
+  }
+]

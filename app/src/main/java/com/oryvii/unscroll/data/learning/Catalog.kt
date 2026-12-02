@@ -15,6 +15,10 @@ class Catalog(
 
     fun phrase(id: String): Phrase? = phrasesById[id]
 
+    /** The same catalog without the word cards; the sentence rules (and their tests) are about these. */
+    fun sentencesOnly(): Catalog =
+        Catalog(meaningLanguage, languages, pools, categories.filter { it.kind == CategoryKind.SENTENCE }, phrases.filter { it.isSentence })
+
     fun language(tag: String): StudyLanguage? = languages.firstOrNull { it.tag == tag }
 
     /** This catalog with the learner's own sentences (and the category that holds them) added. */

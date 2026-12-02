@@ -1,0 +1,308 @@
+[
+  {
+    "id": "adjq_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Is this piece of clothing pretty?",
+      "vi": "Chiếc áo này có đẹp không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về một món đồ khác bằng 嗎."
+    },
+    "grammar": {
+      "en-US": "Be + S + Adj?"
+    },
+    "leadIn": {
+      "en-US": "This piece of clothing is mine.",
+      "vi": "Cái áo này là của mình."
+    },
+    "distractors": {
+      "en-US": [
+        "Is these piece of clothing pretty?",
+        "Is this pieces of clothing pretty?",
+        "Is this piece clothing of pretty?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this piece of clothing",
+        "these piece of clothing",
+        "this pieces of clothing",
+        "this piece clothing of"
+      ]
+    }
+  },
+  {
+    "id": "adjq_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Long time no see, how are you?",
+      "vi": "Lâu quá không gặp, bạn khỏe không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi thăm một người bạn lâu ngày mới gặp."
+    },
+    "grammar": {
+      "en-US": "Long time no see, + how + be + S?"
+    },
+    "leadIn": {
+      "en-US": "Hello!",
+      "vi": "Chào bạn!"
+    },
+    "distractors": {
+      "en-US": [
+        "Long time no see, how you are?",
+        "Long time no see, how are be you?",
+        "Long time no see, how you be?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "how are you",
+        "how you are",
+        "how are be you",
+        "how you be"
+      ]
+    }
+  },
+  {
+    "id": "adjq_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Is this piece of clothing good-looking?",
+      "vi": "Cái áo này đẹp hay không đẹp?"
+    },
+    "note": {
+      "vi": "Hãy hỏi lại bằng cách lặp tính từ có 不 ở giữa."
+    },
+    "grammar": {
+      "en-US": "Be + S + Adj?"
+    },
+    "leadIn": {
+      "en-US": "I have a new piece of clothing.",
+      "vi": "Mình có một cái áo mới."
+    },
+    "distractors": {
+      "en-US": [
+        "Is this piece of clothings good-looking?",
+        "Do this piece of clothing good-looking?",
+        "Is good-looking this piece of clothing?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this piece of clothing",
+        "this piece of clothings",
+        "this pieces of clothing",
+        "piece this of clothing"
+      ]
+    }
+  },
+  {
+    "id": "adjq_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Are you busy today?",
+      "vi": "Hôm nay bạn có bận không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có bận không bằng dạng 不."
+    },
+    "grammar": {
+      "en-US": "Be + S + Adj?"
+    },
+    "leadIn": {
+      "en-US": "I have something to do today.",
+      "vi": "Hôm nay mình có chút việc."
+    },
+    "distractors": {
+      "en-US": [
+        "Are busy you today?",
+        "Is you busy today?",
+        "Do you busy today?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "you busy today",
+        "busy you today",
+        "you busys today",
+        "you are busy today"
+      ]
+    }
+  },
+  {
+    "id": "adjq_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How is Classmate Ruan?",
+      "vi": "Bạn Nguyễn thế nào?"
+    },
+    "note": {
+      "vi": "Hãy dùng 怎麼樣 để hỏi về một người bạn."
+    },
+    "grammar": {
+      "en-US": "How + be + S?"
+    },
+    "leadIn": {
+      "en-US": "Do you know Classmate Ruan?",
+      "vi": "Bạn có biết bạn Nguyễn không?"
+    },
+    "distractors": {
+      "en-US": [
+        "How is Ruan Classmate?",
+        "How are Classmate Ruan?",
+        "How do Classmate Ruan?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Classmate Ruan",
+        "Ruan Classmate",
+        "Classmates Ruan",
+        "Classmate Ruans"
+      ]
+    }
+  },
+  {
+    "id": "adjq_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How is this piece of clothing?",
+      "vi": "Chiếc áo này thế nào?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về một món đồ bạn định mua."
+    },
+    "grammar": {
+      "en-US": "How + be + S?"
+    },
+    "leadIn": {
+      "en-US": "This piece of clothing is new.",
+      "vi": "Cái áo này là đồ mới."
+    },
+    "distractors": {
+      "en-US": [
+        "How this piece of clothing is?",
+        "How are this piece of clothing?",
+        "How is this pieces of clothing?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this piece of clothing",
+        "this pieces of clothing",
+        "these piece of clothing",
+        "this piece clothing of"
+      ]
+    }
+  },
+  {
+    "id": "adjq_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I am very well, and you?",
+      "vi": "Tôi rất khỏe, còn bạn?"
+    },
+    "note": {
+      "vi": "Hãy dùng 呢 để hỏi lại người đối diện."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj, + and + you?"
+    },
+    "leadIn": {
+      "en-US": "How are you?",
+      "vi": "Bạn khỏe không?"
+    },
+    "distractors": {
+      "en-US": [
+        "I am very well, and you are?",
+        "I very am well, and you?",
+        "I am very well, you and?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "and you",
+        "and you are",
+        "you and",
+        "and are you"
+      ]
+    }
+  },
+  {
+    "id": "adjq_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "What kind of book is this?",
+      "vi": "Đây là loại sách thế nào?"
+    },
+    "note": {
+      "vi": "Hãy dùng 什麼樣 để hỏi về loại của một đồ vật."
+    },
+    "grammar": {
+      "en-US": "What + kind + of + N + be + this?"
+    },
+    "leadIn": {
+      "en-US": "I have a book.",
+      "vi": "Mình có một quyển sách."
+    },
+    "distractors": {
+      "en-US": [
+        "What kind book of is this?",
+        "What kind of is this book?",
+        "What of kind book is this?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "What kind of book",
+        "What kind book of",
+        "What of kind book",
+        "What kinds of book"
+      ]
+    }
+  },
+  {
+    "id": "adjq_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Is learning Chinese difficult?",
+      "vi": "Học tiếng Trung có khó không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về một môn học bạn đang học."
+    },
+    "grammar": {
+      "en-US": "Be + S + Adj?"
+    },
+    "leadIn": {
+      "en-US": "I am studying Chinese.",
+      "vi": "Mình đang học tiếng Trung."
+    },
+    "distractors": {
+      "en-US": [
+        "Is learning Chinese difficults?",
+        "Is difficult learning Chinese?",
+        "Is learning Chinese difficulty?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "learning Chinese difficult",
+        "learning Chinese difficults",
+        "difficult learning Chinese",
+        "learning Chinese difficulty"
+      ]
+    }
+  }
+]

@@ -39,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.Category
+import com.oryvii.unscroll.data.learning.CategoryKind
 import com.oryvii.unscroll.data.learning.FocusPlan
 import com.oryvii.unscroll.data.learning.LearningSource
 import com.oryvii.unscroll.data.learning.Phrase
@@ -145,8 +146,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val languageToday = remember(today, selectedLanguage) {
             today.filter { it.language.tag == selectedLanguage.tag }
         }
-        val languageNewCount = remember(languageToday) { languageToday.count { it.isNewToday } }
-        val languageReviewCount = remember(languageToday, languageNewCount) { languageToday.size - languageNewCount }
+        val languageNewCount = remember(languageToday) { languageToday.count { it.phrase.isSentence && it.isNewToday } }
+        val languageReviewCount = remember(languageToday) { languageToday.count { it.phrase.isSentence && !it.isNewToday } }
 
         val languageSaved = remember(saved, selectedLanguage) {
             saved.filter { it.language.tag == selectedLanguage.tag }
@@ -177,7 +178,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         }
         val trackCategories = remember(ui.categories, ui.phrases, selectedLanguage) {
             // The same groups the sentence picker rotates through, so the card names the group that is really in use.
-            FocusPlan.groupsOf(ui.categories, ui.phrases.filter { it.inTrackOf(selectedLanguage) })
+            FocusPlan.groupsOf(ui.categories.filter { it.kind == CategoryKind.SENTENCE }, ui.phrases.filter { it.inTrackOf(selectedLanguage) })
         }
         val listState = rememberLazyListState()
         var libraryLimit by rememberSaveable(selectedLanguage.tag, categoryFilter, libraryExpanded) {

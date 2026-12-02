@@ -1,0 +1,398 @@
+[
+  {
+    "id": "verb_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "老師教中文。",
+      "vi": "Thầy giáo dạy tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī jiāo zhōng wén."
+    },
+    "note": {
+      "vi": "Hãy đổi người và môn học rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 教 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們的老師教什麼？",
+      "vi": "Thầy cô của các bạn dạy gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men de lǎo shī jiāo shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們學習中文。",
+        "他沒去學校。",
+        "我愛越南。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xí zhōng wén.",
+        "Tā méi qù xué xiào.",
+        "Wǒ ài yuè nán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "教中文"
+      ]
+    }
+  },
+  {
+    "id": "verb_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我們學習中文。",
+      "vi": "Chúng tôi học tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men xué xí zhōng wén."
+    },
+    "note": {
+      "vi": "Hãy nói bạn và bạn bè đang học môn gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 學習 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們在學校做什麼？",
+      "vi": "Các bạn làm gì ở trường?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men zài xué xiào zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師教中文。",
+        "昨天我沒睡覺。",
+        "爸爸不喜歡狗。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī jiāo zhōng wén.",
+        "Zuó tiān wǒ méi shuì jiào.",
+        "Bà ba bù xǐ huān gǒu."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "學習中文"
+      ]
+    }
+  },
+  {
+    "id": "verb_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我愛越南。",
+      "vi": "Tôi yêu Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ ài yuè nán."
+    },
+    "note": {
+      "vi": "Hãy thay Việt Nam bằng nơi bạn yêu thích."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 愛 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你喜歡越南嗎？",
+      "vi": "Bạn có thích Việt Nam không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ xǐ huān yuè nán ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師教中文。",
+        "我們學習中文。",
+        "他沒去學校。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī jiāo zhōng wén.",
+        "Wǒ men xué xí zhōng wén.",
+        "Tā méi qù xué xiào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "愛越南"
+      ]
+    }
+  },
+  {
+    "id": "verb_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "爸爸不喜歡狗。",
+      "vi": "Bố không thích chó."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bà ba bù xǐ huān gǒu."
+    },
+    "note": {
+      "vi": "Hãy phủ định bằng 不 với một người thân và một con vật khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不 + V + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你爸爸喜歡狗嗎？",
+      "vi": "Bố bạn có thích chó không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ bà ba xǐ huān gǒu ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們學習中文。",
+        "小蘭今天不上課。",
+        "昨天我沒睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xí zhōng wén.",
+        "Xiǎo lán jīn tiān bú shàng kè.",
+        "Zuó tiān wǒ méi shuì jiào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不喜歡狗"
+      ]
+    }
+  },
+  {
+    "id": "verb_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小蘭今天不上課。",
+      "vi": "Hôm nay Tiểu Lan không đi học."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo lán jīn tiān bú shàng kè."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay ai không đi học."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今天 + 不 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小蘭今天來學校嗎？",
+      "vi": "Hôm nay Tiểu Lan có đến trường không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo lán jīn tiān lái xué xiào ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "爸爸不喜歡狗。",
+        "昨天我沒睡覺。",
+        "我們學習中文。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Bà ba bù xǐ huān gǒu.",
+        "Zuó tiān wǒ méi shuì jiào.",
+        "Wǒ men xué xí zhōng wén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不上課"
+      ]
+    }
+  },
+  {
+    "id": "verb_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他沒去學校。",
+      "vi": "Anh ấy đã không đến trường."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā méi qù xué xiào."
+    },
+    "note": {
+      "vi": "Hãy dùng 沒 để kể một việc đã không xảy ra."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 沒 + V + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他今天去學校了嗎？",
+      "vi": "Hôm nay anh ấy có đến trường không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā jīn tiān qù xué xiào le ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師教中文。",
+        "我們學習中文。",
+        "昨天我沒睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǎo shī jiāo zhōng wén.",
+        "Wǒ men xué xí zhōng wén.",
+        "Zuó tiān wǒ méi shuì jiào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒去學校"
+      ]
+    }
+  },
+  {
+    "id": "verb_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "昨天我沒睡覺。",
+      "vi": "Hôm qua tôi đã không ngủ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zuó tiān wǒ méi shuì jiào."
+    },
+    "note": {
+      "vi": "Hãy kể một việc hôm qua bạn đã không làm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + S + 沒 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你昨天睡得好嗎？",
+      "vi": "Hôm qua bạn ngủ ngon không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zuó tiān shuì de hǎo ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們學習中文。",
+        "爸爸不喜歡狗。",
+        "小蘭今天不上課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xí zhōng wén.",
+        "Bà ba bù xǐ huān gǒu.",
+        "Xiǎo lán jīn tiān bú shàng kè."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒睡覺"
+      ]
+    }
+  },
+  {
+    "id": "verb_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小明看電視，小王讀書。",
+      "vi": "Tiểu Minh xem tivi, Tiểu Vương học bài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo míng kàn diàn shì, xiǎo wáng dú shū."
+    },
+    "note": {
+      "vi": "Hãy nói hai người đang làm hai việc khác nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 看 + O， + S + 讀書。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小明和小王做什麼？",
+      "vi": "Tiểu Minh và Tiểu Vương làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo míng hàn xiǎo wáng zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小蘭今天不上課。",
+        "姐姐買衣服，妹妹去學校。",
+        "我們學習中文。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo lán jīn tiān bú shàng kè.",
+        "Jiě jie mǎi yī fú, mèi mei qù xué xiào.",
+        "Wǒ men xué xí zhōng wén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "小王讀書"
+      ]
+    }
+  },
+  {
+    "id": "verb_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "姐姐買衣服，妹妹去學校。",
+      "vi": "Chị mua quần áo, em gái đi học."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jiě jie mǎi yī fú, mèi mei qù xué xiào."
+    },
+    "note": {
+      "vi": "Hãy nói hai chị em làm hai việc khác nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 買 + O， + S + 去 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "姐姐和妹妹做什麼？",
+      "vi": "Chị và em gái làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jiě jie hàn mèi mei zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小明看電視，小王讀書。",
+        "他沒去學校。",
+        "我們學習中文。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo míng kàn diàn shì, xiǎo wáng dú shū.",
+        "Tā méi qù xué xiào.",
+        "Wǒ men xué xí zhōng wén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "妹妹去學校"
+      ]
+    }
+  }
+]

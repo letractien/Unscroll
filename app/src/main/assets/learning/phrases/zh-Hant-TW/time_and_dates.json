@@ -1,0 +1,398 @@
+[
+  {
+    "id": "time_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "現在是十點二十五分。",
+      "vi": "Bây giờ là mười giờ hai mươi lăm phút."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiàn zài shì shí diǎn èr shí wǔ fēn."
+    },
+    "note": {
+      "vi": "Hãy đọc giờ hiện tại theo mẫu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "現在 + 是 + Num + 點 + Num + 分。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "現在幾點了？",
+      "vi": "Bây giờ mấy giờ rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiàn zài jǐ diǎn le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "現在已經差十分九點了。",
+        "今天是五月二十號。",
+        "我昨天晚上九點睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le.",
+        "Jīn tiān shì wǔ yuè èr shí hào.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十點二十五分"
+      ]
+    }
+  },
+  {
+    "id": "time_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "今天是五月二十號。",
+      "vi": "Hôm nay là ngày hai mươi tháng năm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān shì wǔ yuè èr shí hào."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay là ngày mấy bằng 號."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 是 + Num + 月 + Num + 號。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天幾月幾號？",
+      "vi": "Hôm nay ngày mấy tháng mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān jǐ yuè jǐ hào?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "現在是十點二十五分。",
+        "明天是星期五。",
+        "我昨天晚上九點睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
+        "Míng tiān shì xīng qí wǔ.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "五月二十號"
+      ]
+    }
+  },
+  {
+    "id": "time_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "明天是星期五。",
+      "vi": "Ngày mai là thứ Sáu."
+    },
+    "reading": {
+      "zh-Hant-TW": "Míng tiān shì xīng qí wǔ."
+    },
+    "note": {
+      "vi": "Hãy nói ngày mai là thứ mấy."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 是 + 星期 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天星期幾？",
+      "vi": "Ngày mai là thứ mấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān xīng qí jǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "後天是星期六。",
+        "今天是五月二十號。",
+        "現在是十點二十五分。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Hòu tiān shì xīng qí liù.",
+        "Jīn tiān shì wǔ yuè èr shí hào.",
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "星期五"
+      ]
+    }
+  },
+  {
+    "id": "time_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我們幾點見？",
+      "vi": "Mấy giờ chúng ta gặp nhau?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men jǐ diǎn jiàn?"
+    },
+    "note": {
+      "vi": "Hãy hẹn giờ gặp một người bạn bằng 幾點."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 幾點 + V？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們明天一起吃飯吧。",
+      "vi": "Ngày mai chúng ta cùng ăn cơm nhé."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men míng tiān yì qǐ chī fàn ba."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你什麼時候去中國？",
+        "你要幾杯咖啡？",
+        "你一天喝幾杯水？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ shén me shí hòu qù zhōng guó?",
+        "Nǐ yào jǐ bēi kā fēi?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "幾點見"
+      ]
+    }
+  },
+  {
+    "id": "time_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我昨天晚上九點睡覺。",
+      "vi": "Tối qua chín giờ tôi đi ngủ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
+    },
+    "note": {
+      "vi": "Hãy nói tối qua bạn ngủ lúc mấy giờ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Time + Num + 點 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你昨天幾點睡覺？",
+      "vi": "Hôm qua bạn mấy giờ đi ngủ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zuó tiān jǐ diǎn shuì jiào?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她每天早上八點半上班。",
+        "現在是十點二十五分。",
+        "現在已經差十分九點了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān.",
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
+        "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "晚上九點睡覺"
+      ]
+    }
+  },
+  {
+    "id": "time_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她每天早上八點半上班。",
+      "vi": "Mỗi sáng tám giờ rưỡi cô ấy đi làm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+    },
+    "note": {
+      "vi": "Hãy nói bạn bắt đầu làm việc hoặc học lúc mấy giờ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 每天 + 早上 + Num + 點半 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她幾點上班？",
+      "vi": "Cô ấy mấy giờ đi làm?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā jǐ diǎn shàng bān?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我昨天晚上九點睡覺。",
+        "現在已經差十分九點了。",
+        "現在是十點二十五分。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
+        "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le.",
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "早上八點半上班"
+      ]
+    }
+  },
+  {
+    "id": "time_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "現在已經差十分九點了。",
+      "vi": "Bây giờ đã chín giờ kém mười rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiàn zài yǐ jīng chà shí fēn jiǔ diǎn le."
+    },
+    "note": {
+      "vi": "Hãy dùng 差十分 để nói một giờ còn thiếu mười phút."
+    },
+    "grammar": {
+      "zh-Hant-TW": "現在 + 已經 + 差 + Num + 分 + Num + 點 + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "現在八點半了嗎？",
+      "vi": "Bây giờ tám giờ rưỡi rồi à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiàn zài bā diǎn bàn le ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "現在是十點二十五分。",
+        "我昨天晚上九點睡覺。",
+        "她每天早上八點半上班。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
+        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "差十分九點"
+      ]
+    }
+  },
+  {
+    "id": "time_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你什麼時候去中國？",
+      "vi": "Khi nào bạn đi Trung Quốc?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ shén me shí hòu qù zhōng guó?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người khi nào làm một việc bằng 什麼時候."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 什麼時候 + V + O？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我想去旅行。",
+      "vi": "Mình muốn đi du lịch."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ xiǎng qù lǚ xíng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們幾點見？",
+        "你有幾個中國朋友？",
+        "你來北京多少年了？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men jǐ diǎn jiàn?",
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ lái běi jīng duō shǎo nián le?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "什麼時候"
+      ]
+    }
+  },
+  {
+    "id": "time_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "後天是星期六。",
+      "vi": "Ngày kia là thứ Bảy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Hòu tiān shì xīng qí liù."
+    },
+    "note": {
+      "vi": "Hãy nói ngày kia là thứ mấy."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 是 + 星期 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天是星期五，後天呢？",
+      "vi": "Ngày mai là thứ Sáu, còn ngày kia?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān shì xīng qí wǔ, hòu tiān ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "明天是星期五。",
+        "今天是五月二十號。",
+        "現在是十點二十五分。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Míng tiān shì xīng qí wǔ.",
+        "Jīn tiān shì wǔ yuè èr shí hào.",
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "星期六"
+      ]
+    }
+  }
+]

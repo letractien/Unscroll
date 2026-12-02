@@ -25,10 +25,16 @@ enum class ExerciseMode {
     MEANING,
     /** Build the sentence from word tiles; the first tile is already in place. */
     ARRANGE,
-    /** See the characters and type their reading, tone marks not needed. */
+    /** See the characters and type their reading with tones. */
     PINYIN,
+    /** Produce the traditional characters from the meaning. */
+    HAN,
+    /** Produce the missing traditional characters from the meaning and the rest of the sentence. */
+    HAN_CLOZE,
     /** Listen to the spoken sentence and pick its meaning. */
-    LISTEN
+    LISTEN;
+
+    val usesTextInput: Boolean get() = this == PINYIN || this == HAN || this == HAN_CLOZE
 }
 
 /** A fill-in-the-blank question written with the sentence. */
@@ -78,28 +84,40 @@ object ExerciseEngine {
     /** Seconds the learner has to try to say the sentence before the choices can be shown (retrieval before recognition). */
     const val RECALL_SECONDS = 1
 
-    /** The harder question forms open once this many sentences of the language have been remembered. */
-    const val ADVANCED_UNLOCK_COUNT = 10
-
     /** The longest Han sentence whose reading is typed in full. */
     const val MAX_TYPED_HAN = 8
     private const val MAX_ARRANGE_WORDS = 10
     private const val MAX_EXTRA_TILES = 2
 
     /**
-     * The question forms to try, best first; the last one is always [ExerciseMode.CHOOSE]. A new or just missed
-     * sentence is always chosen. A remembered one takes turns through the harder forms by how often it was seen,
-     * once [unlocked]; from stage 3 on the forms that need production (tiles, typing) come in.
+     * Production follows a successful spaced confirmation of this item. Once confirmed, the item alternates
+     * through the available formats. Recognition is always available as a fallback.
      */
-    fun modesFor(reviewStage: Int, seenCount: Int, unlocked: Boolean): List<ExerciseMode> {
-        if (!unlocked || reviewStage <= 0) return listOf(ExerciseMode.CHOOSE)
-        val ladder = if (reviewStage <= 2) {
-            listOf(ExerciseMode.CLOZE, ExerciseMode.MEANING, ExerciseMode.ARRANGE)
-        } else {
-            listOf(ExerciseMode.ARRANGE, ExerciseMode.PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.CLOZE)
+    fun modesFor(reviewStage: Int, seenCount: Int, chinese: Boolean): List<ExerciseMode> {
+        if (reviewStage < ReviewSchedule.CONFIRMED_STAGE) return listOf(ExerciseMode.CHOOSE)
+        val ladder = when {
+            chinese && reviewStage == ReviewSchedule.CONFIRMED_STAGE ->
+                listOf(ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.ARRANGE, ExerciseMode.PINYIN, ExerciseMode.LISTEN)
+            chinese ->
+                listOf(ExerciseMode.HAN, ExerciseMode.PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.HAN_CLOZE, ExerciseMode.ARRANGE)
+            else -> listOf(ExerciseMode.ARRANGE, ExerciseMode.CLOZE, ExerciseMode.MEANING, ExerciseMode.LISTEN)
         }
         val first = Math.floorMod(seenCount, ladder.size)
         return ladder.drop(first) + ladder.take(first) + ExerciseMode.CHOOSE
+    }
+
+    /**
+     * The question forms of a word card, best first; the last one is always [ExerciseMode.CHOOSE]. A new word is picked from
+     * four words by its meaning; once remembered, it also comes the other way round (read the word, pick the meaning). A
+     * [CategoryKind.TYPING] card always asks for the reading.
+     */
+    fun wordModesFor(kind: CategoryKind, reviewStage: Int, seenCount: Int): List<ExerciseMode> = when {
+        kind == CategoryKind.TYPING -> listOf(ExerciseMode.PINYIN, ExerciseMode.CHOOSE)
+        reviewStage <= 0 -> listOf(ExerciseMode.CHOOSE)
+        reviewStage >= ReviewSchedule.CONFIRMED_STAGE && seenCount % 2 == 0 ->
+            listOf(ExerciseMode.HAN, ExerciseMode.MEANING, ExerciseMode.CHOOSE)
+        seenCount % 2 == 0 -> listOf(ExerciseMode.MEANING, ExerciseMode.CHOOSE)
+        else -> listOf(ExerciseMode.CHOOSE)
     }
 
     fun rungFor(stage: Int, firstSession: Boolean): Rung = when {
@@ -230,12 +248,12 @@ object ExerciseEngine {
     }
 
     /**
-     * The fill-in-the-blank question written with the sentence, or null when it has none. The wrong words are
-     * authored with it, never taken from other sentences, so exactly one choice is right.
+     * The fill-in-the-blank question written with the sentence, or null when it has none.
+     * A single entry is a typed blank; four include authored options.
      */
     fun cloze(target: Phrase, language: StudyLanguage, random: Random): ClozeQuestion? {
         val words = target.cloze(language)
-        if (words.size != OPTION_COUNT) return null
+        if (words.size != 1 && words.size != OPTION_COUNT) return null
         val sentence = target.text(language)
         val range = blankRange(sentence, words.first()) ?: return null
         val masked = sentence.substring(0, range.first) + "____" + sentence.substring(range.last + 1)
@@ -270,16 +288,24 @@ object ExerciseEngine {
         return ArrangeQuestion(all.first(), (rest + extras).shuffled(random), rest)
     }
 
-    /** A reading as it may be typed: letters only, without tone marks, spaces or punctuation (v stands for u-umlaut). */
-    fun typedReading(text: String): String =
-        Normalizer.normalize(text, Normalizer.Form.NFD)
-            .lowercase()
-            .filter { it in 'a'..'z' }
-            .replace('v', 'u')
+    fun matchesHan(input: String, expected: String): Boolean {
+        fun written(text: String) = Normalizer.normalize(text, Normalizer.Form.NFC)
+            .filterNot { it.isWhitespace() || Character.getType(it) in punctuationTypes }
+        return written(input) == written(expected)
+    }
+
+    private val punctuationTypes = setOf(
+        Character.CONNECTOR_PUNCTUATION.toInt(), Character.DASH_PUNCTUATION.toInt(),
+        Character.START_PUNCTUATION.toInt(), Character.END_PUNCTUATION.toInt(),
+        Character.INITIAL_QUOTE_PUNCTUATION.toInt(), Character.FINAL_QUOTE_PUNCTUATION.toInt(),
+        Character.OTHER_PUNCTUATION.toInt()
+    )
 
     /** Whether the learner can be asked to type the reading of [target]. */
     fun canTypeReading(target: Phrase, language: StudyLanguage): Boolean =
         !target.reading(language).isNullOrBlank() && units(target.text(language)).size <= MAX_TYPED_HAN
+
+    fun canTypeHan(text: String): Boolean = hasHan(text) && units(text).size <= 12
 
     private fun key(units: List<String>) = units.joinToString("\u0001")
 

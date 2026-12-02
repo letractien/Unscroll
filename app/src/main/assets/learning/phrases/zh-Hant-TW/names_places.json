@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Dà wèi hàn mǎ lì shì tóng xué."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Dà wèi hé mǎ lì shì tóng xué."
+      ]
+    },
     "note": {
       "vi": "Hãy nối hai tên người bằng 和 rồi nói họ là ai của nhau."
     },
@@ -25,24 +30,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "大衛和瑪麗是學同。",
-        "大衛和瑪麗有同學。",
-        "大衛瑪麗和是同學。"
+        "沒關係，我們都是同學。",
+        "阮文日在臺灣學中文。",
+        "不是，小安是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi hàn mǎ lì shì xué tóng.",
-        "Dà wèi hàn mǎ lì yǒu tóng xué.",
-        "Dà wèi mǎ lì hàn shì tóng xué."
+        "Méi guān xì, wǒ men dōu shì tóng xué.",
+        "Ruǎn wén rì zài tái wān xué zhōng wén.",
+        "Bú shì, xiǎo ān shì měi guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "大衛和瑪麗",
-        "大衛瑪麗和",
-        "和大衛瑪麗",
-        "大和衛瑪麗"
+        "大衛和瑪麗"
       ]
     }
   },
@@ -72,24 +74,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "阮文日臺灣在學中文。",
-        "阮文日在臺灣中文學。",
-        "阮文日是臺灣學中文。"
+        "大衛和瑪麗是同學。",
+        "不是，小安是美國人。",
+        "沒關係，我們都是同學。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ruǎn wén rì tái wān zài xué zhōng wén.",
-        "Ruǎn wén rì zài tái wān zhōng wén xué.",
-        "Ruǎn wén rì shì tái wān xué zhōng wén."
+        "Dà wèi hàn mǎ lì shì tóng xué.",
+        "Bú shì, xiǎo ān shì měi guó rén.",
+        "Méi guān xì, wǒ men dōu shì tóng xué."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "在臺灣",
-        "臺灣在",
-        "是臺灣",
-        "在灣臺"
+        "在臺灣"
       ]
     }
   },
@@ -119,24 +118,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "不是，小安是人美國。",
-        "不是，小安有美國人。",
-        "不是，小安美國是人。"
+        "大衛和瑪麗是同學。",
+        "不是，那是報紙。",
+        "她是護士，也是我妹妹。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Bú shì, xiǎo ān shì rén měi guó.",
-        "Bú shì, xiǎo ān yǒu měi guó rén.",
-        "Bú shì, xiǎo ān měi guó shì rén."
+        "Dà wèi hàn mǎ lì shì tóng xué.",
+        "Bú shì, nà shì bào zhǐ.",
+        "Tā shì hù shì, yě shì wǒ mèi mei."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "小安是美國人",
-        "小安有美國人",
-        "小安美國是人",
-        "小是安美國人"
+        "小安是美國人"
       ]
     }
   },
@@ -166,24 +162,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "不是，那是紙報。",
-        "不是，那有報紙。",
-        "不是，那報紙是。"
+        "大衛和瑪麗是同學。",
+        "不是，小安是美國人。",
+        "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Bú shì, nà shì zhǐ bào.",
-        "Bú shì, nà yǒu bào zhǐ.",
-        "Bú shì, nà bào zhǐ shì."
+        "Dà wèi hàn mǎ lì shì tóng xué.",
+        "Bú shì, xiǎo ān shì měi guó rén.",
+        "Wáng xiǎo míng yǒu yì zhī bǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "那是報紙",
-        "那是紙報",
-        "那有報紙",
-        "是那報紙"
+        "那是報紙"
       ]
     }
   },
@@ -213,24 +206,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王小明有一本筆。",
-        "王小明是一支筆。",
-        "王小明有支一筆。"
+        "不是，那是報紙。",
+        "大衛和瑪麗是同學。",
+        "不是，小安是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng xiǎo míng yǒu yì běn bǐ.",
-        "Wáng xiǎo míng shì yì zhī bǐ.",
-        "Wáng xiǎo míng yǒu zhī yì bǐ."
+        "Bú shì, nà shì bào zhǐ.",
+        "Dà wèi hàn mǎ lì shì tóng xué.",
+        "Bú shì, xiǎo ān shì měi guó rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一支筆",
-        "一本筆",
-        "一條筆",
-        "一筆支"
+        "一支筆"
       ]
     }
   },
@@ -260,24 +250,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她是護士，是也我妹妹。",
-        "她是護士，也有我妹妹。",
-        "她護士是，也是我妹妹。"
+        "沒關係，我們都是同學。",
+        "不是，小安是美國人。",
+        "大衛和瑪麗是同學。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì hù shì, shì yě wǒ mèi mei.",
-        "Tā shì hù shì, yě yǒu wǒ mèi mei.",
-        "Tā hù shì shì, yě shì wǒ mèi mei."
+        "Méi guān xì, wǒ men dōu shì tóng xué.",
+        "Bú shì, xiǎo ān shì měi guó rén.",
+        "Dà wèi hàn mǎ lì shì tóng xué."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "也是我妹妹",
-        "是也我妹妹",
-        "也有我妹妹",
-        "也我是妹妹"
+        "也是我妹妹"
       ]
     }
   },
@@ -307,24 +294,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "客氣不，再見！",
-        "不客氣，見再！",
-        "不客氣，再謝！"
+        "不是，那是報紙！",
+        "王小明有一支筆！",
+        "大衛和瑪麗是同學！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Kè qì bù, zài jiàn!",
-        "Bú kè qì, jiàn zài!",
-        "Bú kè qì, zài xiè!"
+        "Bú shì, nà shì bào zhǐ!",
+        "Wáng xiǎo míng yǒu yì zhī bǐ!",
+        "Dà wèi hàn mǎ lì shì tóng xué!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "不客氣",
-        "客氣不",
-        "不氣客",
-        "不客謝"
+        "不客氣"
       ]
     }
   },
@@ -354,24 +338,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "沒關係，我們是都同學。",
-        "沒關係，我們都有同學。",
-        "沒關係，都我們是同學。"
+        "她是護士，也是我妹妹。",
+        "大衛和瑪麗是同學。",
+        "阮文日在臺灣學中文。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Méi guān xì, wǒ men shì dōu tóng xué.",
-        "Méi guān xì, wǒ men dōu yǒu tóng xué.",
-        "Méi guān xì, dōu wǒ men shì tóng xué."
+        "Tā shì hù shì, yě shì wǒ mèi mei.",
+        "Dà wèi hàn mǎ lì shì tóng xué.",
+        "Ruǎn wén rì zài tái wān xué zhōng wén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "我們都是同學",
-        "我們是都同學",
-        "我們都有同學",
-        "都我們是同學"
+        "我們都是同學"
       ]
     }
   }

@@ -105,7 +105,7 @@ The Kotlin code only knows closed standards: the CEFR scale and the language-ind
 5. Saved sentences are twice as likely to be picked among the sentences due for review.
 6. Progress rows of sentences that no longer exist are ignored, so they cannot distort the daily target or the language balance.
 
-`ReviewSchedule`: the first view schedules a review after 1 day; the first *Got it* (at any time) moves the sentence to 3 days, then 7 → 14 → 30, then 60 (mastered), but **only** when the sentence is due or this is its first rating; tapping it on extra practice that shows up early changes nothing, so the spacing cannot be skipped in an afternoon. *Review again* resets the sentence and brings it back after 4 hours. A sentence that is merely shown (the block screen closed by itself after 30 seconds without a touch) records a view and uses up the daily target but leaves its schedule alone: a due sentence stays due, and is offered again after the 2-hour cool-down, until it is rated.
+The first correct answer schedules confirmation one day later. A second correct answer at or after that due time confirms the item and opens the harder sentence formats. Subsequent gaps are 3, 7, 14 and 30 days, then 60 days for maintenance. Early extra practice leaves the due date and stage in place. A miss resets the item and schedules it four hours later. Showing a card by itself records the view and leaves its due date in place.
 
 `PhraseRepository` ties it together:
 
@@ -117,14 +117,23 @@ The Kotlin code only knows closed standards: the CEFR scale and the language-ind
 
 ## 6. Screens and settings
 
-* **Block screen** (`BlockActivity` + `BlockViewModel`): the card fills the screen and shows **one multiple-choice question** whenever Language learning is on (section 11): the meaning in Vietnamese on top, four sentences in the study language to choose from, *I don't know* and *Check* on one row; the *Close* button stays below it. After the answer the card shows the verdict, the right sentence as before (level and category, *Save*, one block per study language with its reading and a play / pause button, the meaning, the usage note and when it will come back) and *Next question*. There is no title, heart icon or "limit reached" line while the card shows. The screen closes itself after **30 seconds without a touch** (any touch restarts the count, and it is paused while a sentence is read aloud). The sentence is chosen by `BlockViewModel.prepareBeforeLaunch` just before the activity starts, and the question is built a moment later (the screen fades in when it is ready). When the feature is off or no sentence is available the plain "Time's up" screen shows instead. A failure in this part never breaks blocking: the card just does not appear (if only the question fails, the sentence card is shown).
+* **Block screen** (`BlockActivity` + `BlockViewModel`): the card fills the screen and shows **one exercise** whenever Language learning is on (section 11): the meaning in Vietnamese on top, four sentences in the study language to choose from, *I don't know* and *Check* on one row; the *Close* button stays below it. After the answer the card shows the verdict, the right sentence as before (level and category, *Save*, one block per study language with its reading and a play / pause button, the meaning, the usage note and when it will come back) and *Next question*. There is no title, heart icon or "limit reached" line while the card shows. The screen closes itself after **30 seconds without a touch** (any touch restarts the count, and it is paused while a sentence is read aloud). The sentence is chosen by `BlockViewModel.prepareBeforeLaunch` just before the activity starts, and the question is built a moment later (the screen fades in when it is ready). When the feature is off or no sentence is available the plain "Time's up" screen shows instead. A failure in this part never breaks blocking: the card just does not appear (if only the question fails, the sentence card is shown).
 * **Language learning** (dashboard card → `LearningScreen`): feature on/off, the languages from the manifest (at least one stays selected), then collapsible sections for today's sentences, the saved sentences and a library of every sentence filterable by category (each with a play / pause button; today's sentences can be saved). Settings are in the `learning` SharedPreferences file, as BCP 47 tags.
 * The same screen has the card **Bonus time from learning**: a switch and the choice of ratio, 5:1 or 10:1 (section 11).
 * Texts are tagged with their language so devices not set to that language still draw the right glyph forms.
 
 ## 7. Speech
 
-`PhraseSpeaker` wraps Android `TextToSpeech`. The engine starts when the card (or the first play button) needs it and is released as soon as the screen is stopped (the block screen is `singleInstance` and stays alive after Home), then restarted when the screen is shown again. The button next to a sentence is a **play / pause** toggle: while it reads, the button pauses; pressing it again continues from the word where it stopped, not from the beginning (`TextToSpeech` has no pause, so the speaker follows the engine's word positions, `onRangeStart`, and speaks the rest of the sentence; an engine that reports no positions resumes from the start). Starting another sentence replaces the current one. Play always answers: it speaks, or shows a message when the engine is still starting, when the device has no text-to-speech engine at all, or when it has no voice for the language (a Traditional Chinese voice is often not installed and has to be added in *Settings → Text-to-speech*). Android only reports whether a voice exists for the language, not for the region: a device with only a Mainland Chinese voice will speak the Taiwan text with Mainland readings of a few words. `AndroidManifest.xml` declares the `TTS_SERVICE` query, without which Android 11+ hides every speech engine from the app.
+Built-in Taiwanese Mandarin lines, partner turns and words use bundled offline speech. Playback takes a byte range from `learning/speech/zh-TW/course.mp3` using `index.json`. The clips are synthesized using the Xinran voice from [PrimeTTS v2.1](https://huggingface.co/Luigi/PrimeTTS), released under Apache 2.0.
+
+Other text uses Android text-to-speech. Traditional Chinese requires a locally installed Taiwan voice for this fallback. The listening exercise unlocks its choices after playback starts. The learner can switch to reading, and playback failure switches the current question to reading as well.
+
+To refresh the clips after changing text or pinyin, download the pinned model and symbol table. Python needs `numpy`, `onnxruntime` and `pypinyin==0.55.0`. Put `ffmpeg` on the path.
+
+```sh
+hf download Luigi/PrimeTTS v21_mbistft_16k/primetts_v21_3voice.onnx scripts/symbol_table.json --revision 7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d --local-dir /path/to/PrimeTTS
+python tools/generate_taiwan_audio.py /path/to/PrimeTTS
+```
 
 ## 8. Storage, migration and backup
 
@@ -136,7 +145,7 @@ The Kotlin code only knows closed standards: the CEFR scale and the language-ind
 
 `PhraseContentTest` validates the real files: sentence completeness, no pattern symbols, unique ids and sentences, trimmed NFC text, Traditional-only characters, **one pinyin syllable per Han character**, missing tone marks, the 不/一 convention, and that every study language has a rule set. `PhraseCatalogTest` checks the strict parser on placeholder fixtures. `LearningSchemaTest` checks the schemas. `NoVocabularyInCodeTest` enforces section 4. `PhraseSelectorTest`, `ReviewScheduleTest`, `LearningSettingsTest` and `PhraseRepositoryTest` cover the algorithm.
 
-These tests check **form, not truth**. They cannot tell whether a tone mark is the right one, whether a polyphonic character has the right reading, or whether a sentence is idiomatic in Taiwan. **A native Mandarin speaker should review `zh-Hant-TW` and the pinyin before release**, and a native English speaker the English. The current content was written by AI and then criticised in two rounds by two independent AI reviewers (one for Taiwan Mandarin and pinyin, one for American English and the Vietnamese meanings) until both approved; no human native speaker has reviewed it.
+Automated tests cover the content format and question behavior. The content review checks the partner turns, Vietnamese and English meanings, and Taiwan Mandarin vocabulary and pinyin against the lesson text and pronunciation references.
 
 ## 10. How to add things
 
@@ -147,28 +156,20 @@ These tests check **form, not truth**. They cannot tell whether a tone mark is t
 
 ## 11. Questions and bonus time
 
-**How the question follows the learning principles** (rebuilt 2026-11-30): (1) *Reverse learning*: the card shows a Vietnamese cue and a short conversational lead-in. (2) *Production before recognition*: no choices are visible at first; the learner must think and say the whole answer, then explicitly tap to reveal choices. (3) *Retrieval practice*: the checked answer drives the spaced review schedule. Later reviews use listening and an automatically generated cloze rather than only repeating multiple choice. (4) *Application*: after checking, every item shows a Vietnamese transfer prompt asking the learner to change the person, number, object or polarity and say a new sentence. (5) *Few but used a lot*: the current bank is 118 A1 items in thirteen lessons derived from the two supplied PDFs. A miss is asked again immediately and then returns through spaced review.
+The first recognition exercise reveals its choices after the learner has a chance to recall the answer. A correct answer schedules a spaced confirmation. A wrong answer offers one immediate retry without a second rating or bonus, then returns to the easiest format at the next scheduled review.
 
-**The question.** `BlockViewModel` builds it from the shown sentence. Opening the block screen again within the 60-second reuse window gives the same sentence and keeps its question. The answer is recorded as a rating: right means *remembered*, wrong or *I don't know* means *review again* (section 5). After a miss, *Next question* asks the same sentence once more (that second try changes no rating and earns no bonus).
-
-**Question forms** (`ExerciseEngine.modesFor`, no speaking or microphone):
-
-| Form | Shown | The learner |
+| Form | Prompt | Response |
 |---|---|---|
-| `CHOOSE` | lead-in, meaning | picks the sentence among its own wrong options |
-| `CLOZE` | lead-in, meaning, sentence with a blank | picks the missing chunk (noun phrase, verb + object, clause) |
-| `MEANING` | the sentence, no reading | picks what it means (quick recognition) |
-| `ARRANGE` | lead-in, meaning, first tile | builds the sentence from tiles, some of which do not belong |
-| `PINYIN` | the sentence, no reading (at most 8 Han characters) | types the reading; tone marks and spaces are ignored, `v` = `ü` |
-| `LISTEN` | audio | picks the meaning |
+| `CHOOSE` | Meaning and optional partner turn | Select the sentence matching the meaning. Built-in Chinese choices are natural sentences from the same lesson. |
+| `HAN_CLOZE` | Meaning and sentence with a blank | Type the missing phrase in traditional characters. |
+| `HAN` | Meaning | Type the sample wording in traditional characters. |
+| `CLOZE` | Meaning and sentence with a blank | Choose the missing phrase when choices are authored. |
+| `MEANING` | Written text | Choose its meaning. |
+| `ARRANGE` | Meaning and the first tile | Build the sentence from the tiles. |
+| `PINYIN` | Characters | Type pinyin with tone marks or numbers (1–4, 0 or 5 for neutral tone). Ü can be typed as v or u:. |
+| `LISTEN` | Audio | Play the clip and choose the meaning. |
 
-A new or just missed sentence is always `CHOOSE`. The other forms open once **10 sentences of the language** are at review stage 1 or higher (`ADVANCED_UNLOCK_COUNT`). Stages 1-2 take turns through `CLOZE`, `MEANING`, `ARRANGE`; from stage 3 on through `ARRANGE`, `PINYIN`, `MEANING`, `LISTEN`, `CLOZE`, by the number of times the sentence was seen. A form that does not fit a sentence is skipped.
-
-**The blank is a unit of meaning.** `cloze` is a chunk and three broken forms of it (wrong order, measure word or verb form), never a character cut out of a word. `checkChunk` in the generator rejects a chunk that is one character or word, the whole sentence, not exactly once in the sentence, or that starts or ends inside a word of its `WORDS` list (add new words there).
-
-**Translation switch** (*Meaning* chip, kept per language as `showMeaning_<tag>`, on by default). Off, a `CHOOSE` or `CLOZE` question shows the lead-in only in the study language, and instead of the meaning only the structure: the sentence formula, or the sentence with its blank. The translation returns with the result. `ARRANGE` is skipped while it is off, because tiles can often be put in two orders. A sentence without its own lead-in and wrong options (a custom one) has no chip and always shows its meaning. So every wrong option must be wrong **without** the translation.
-
-**One right answer.** Each built-in sentence has its own `leadIn` (the line it replies to), three `distractors` and a `cloze` list (the blanked chunk, then three wrong chunks). A wrong option must **not be a possible reply to the lead-in**: it is ungrammatical, talks about the wrong person or answers a different kind of line. Never write another number, date, owner or country as a wrong option, and never take wrong options from other sentences of a lesson. `ARRANGE` gives the first tile, so a sentence that can be turned around still has one answer. The tests check the form of these fields, not their truth: read every row when editing.
+A new or missed sentence uses `CHOOSE`. After the second spaced success the available formats rotate per item. The built-in Chinese recognition exercises always show the meaning because multiple natural replies can fit a partner turn. English keeps its Meaning switch for authored choices. The generator validates the boundaries of each authored cloze.
 
 **Bonus time** (off by default; switch and ratio on the Language learning screen, stored in `learning.xml` by `BonusSettingsStore`). With it on, a right answer adds time to the app that was blocked:
 
@@ -183,7 +184,7 @@ A new or just missed sentence is always `CHOOSE`. The other forms open once **10
 
 **Per language.** The card under the language tabs sets only the language of the selected tab: *Sentences per day*, *Which sentences* (and the own sentences listed and added there) and *Bonus time* (switch and seconds per answer). The feature switch, the language switches, the bonus cap and the bonus bank are shared. A language without its own value yet keeps what an older build stored for all.
 
-**Little, every day.** The Language learning screen has **Sentences per day** (3, 5, 8, 10, 15, 20, 25 or 30; 5 by default): this many *new* sentences a day in each language, plus as many reviews (`LearningSettings.dailyNew`, passed to `PhraseSelector.pick`). Once the day's amount is reached the break screen only repeats sentences already seen, so a day never brings more new material, and the same sentences come back often (the review schedule of section 5).
+**Little, every day.** The Language learning screen has **Sentences per day** (3, 5, 8, 10, 15, 20, 25 or 30; 5 by default): this many *new* sentences a day in each language, plus as many reviews (`LearningSettings.dailyNew`, passed to `PhraseSelector.pick`). After reaching the sentence target the sentence turns use review items. Vocabulary turns have separate pacing and continue alongside them.
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).
 
@@ -205,6 +206,8 @@ The sentences are kept by `CustomPhraseStore` in the app's private file `learnin
 
 ## 13. Compact track and generated practice
 
-The built-in track contains 147 A1 items in 17 categories,, 8–10 each. It stays close to the vocabulary of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
+The built-in track contains 262 A1 items in 29 sentence categories. The lesson checker enforces 35–70 sentences and 4–7 groups per lesson, with 8–10 sentences per group. Each Chinese item has a typed blank and a transfer prompt.
 
-Every built-in item has hand-written wrong sentences and a hand-written blank (section 11). Custom sentences have neither: their choices come from other sentences and they are never asked as `CLOZE`.
+## Word cards
+
+The generator creates two cards per distinct vocabulary entry, 784 cards for 392 words. Recognition introduces a word through its meaning. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. Vocabulary and dialogue turns alternate and only sentence turns count toward the daily sentence target.

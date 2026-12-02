@@ -1,0 +1,442 @@
+[
+  {
+    "id": "b04e_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我想送她一件禮物。",
+      "vi": "Tôi muốn tặng cô ấy một món quà."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xiǎng sòng tā yí jiàn lǐ wù."
+    },
+    "note": {
+      "vi": "Hãy nói bạn muốn tặng quà cho ai, dùng 送."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 想 + 送 + O + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "瑪麗明天生日，你有什麼想法？",
+      "vi": "Ngày mai là sinh nhật Mary, bạn có ý gì không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Mǎ lì míng tiān shēng rì, nǐ yǒu shén me xiǎng fǎ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我送她一件新衣服。",
+        "我給她買一杯奶茶。",
+        "我想打電話給老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ sòng tā yí jiàn xīn yī fú.",
+        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
+        "Wǒ xiǎng dǎ diàn huà gěi lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "送她一件禮物"
+      ]
+    }
+  },
+  {
+    "id": "b04e_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我送她一件新衣服。",
+      "vi": "Tôi tặng cô ấy một chiếc áo mới."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ sòng tā yí jiàn xīn yī fú."
+    },
+    "note": {
+      "vi": "Hãy đổi món quà trong câu có hai tân ngữ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 送 + O + Num+M + Adj + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你送她什麼禮物？",
+      "vi": "Bạn tặng cô ấy món quà gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ sòng tā shén me lǐ wù?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我想送她一件禮物。",
+        "我給她買一杯奶茶。",
+        "我明天去書店買書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
+        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
+        "Wǒ míng tiān qù shū diàn mǎi shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一件新衣服"
+      ]
+    }
+  },
+  {
+    "id": "b04e_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我給她買一杯奶茶。",
+      "vi": "Tôi mua cho cô ấy một ly trà sữa."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ gěi tā mǎi yì bēi nǎi chá."
+    },
+    "note": {
+      "vi": "Hãy nói bạn mua gì cho một người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 給 + O + 買 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你要給瑪麗買什麼？",
+      "vi": "Bạn định mua gì cho Mary?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yào gěi mǎ lì mǎi shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我想送她一件禮物。",
+        "我送她一件新衣服。",
+        "我明天去書店買書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
+        "Wǒ sòng tā yí jiàn xīn yī fú.",
+        "Wǒ míng tiān qù shū diàn mǎi shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一杯奶茶"
+      ]
+    }
+  },
+  {
+    "id": "b04e_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "她不喝奶茶。",
+      "vi": "Cô ấy không uống trà sữa."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā bù hē nǎi chá."
+    },
+    "note": {
+      "vi": "Hãy dùng 不 để nói về một thói quen."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不 + 喝 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "瑪麗喝不喝奶茶？",
+      "vi": "Mary có uống trà sữa không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Mǎ lì hē bù hē nǎi chá?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我給她買一杯奶茶。",
+        "我在家做飯。",
+        "我想送她一件禮物。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
+        "Wǒ zài jiā zuò fàn.",
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不喝奶茶"
+      ]
+    }
+  },
+  {
+    "id": "b04e_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我在家做飯。",
+      "vi": "Tôi nấu ăn ở nhà."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zài jiā zuò fàn."
+    },
+    "note": {
+      "vi": "Hãy nói bạn làm một việc ở đâu bằng 在."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 在 + Place + 做飯。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你在哪裡做飯？",
+      "vi": "Bạn nấu ăn ở đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zài nǎ lǐ zuò fàn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她不喝奶茶。",
+        "他每天很晚回家。",
+        "我想送她一件禮物。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā bù hē nǎi chá.",
+        "Tā měi tiān hěn wǎn huí jiā.",
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "在家做飯"
+      ]
+    }
+  },
+  {
+    "id": "b04e_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他每天很晚回家。",
+      "vi": "Ngày nào anh ấy cũng về nhà rất muộn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā měi tiān hěn wǎn huí jiā."
+    },
+    "note": {
+      "vi": "Hãy nói giờ về nhà thường ngày của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 每天 + 很 + 晚 + 回家。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他每天什麼時候回家？",
+      "vi": "Ngày nào anh ấy về nhà lúc nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā měi tiān shén me shí hòu huí jiā?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我明天去書店買書。",
+        "我想送她一件禮物。",
+        "我送她一件新衣服。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ míng tiān qù shū diàn mǎi shū.",
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
+        "Wǒ sòng tā yí jiàn xīn yī fú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "很晚回家"
+      ]
+    }
+  },
+  {
+    "id": "b04e_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我明天去書店買書。",
+      "vi": "Ngày mai tôi đi nhà sách mua sách."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ míng tiān qù shū diàn mǎi shū."
+    },
+    "note": {
+      "vi": "Hãy dùng 去 và 買 để nói bạn đi đâu mua đồ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Time + 去 + Place + 買 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你明天去哪裡買書？",
+      "vi": "Ngày mai bạn đi đâu mua sách?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ míng tiān qù nǎ lǐ mǎi shū?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我給她買一杯奶茶。",
+        "我想送她一件禮物。",
+        "我送她一件新衣服。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
+        "Wǒ sòng tā yí jiàn xīn yī fú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "去書店買書"
+      ]
+    }
+  },
+  {
+    "id": "b04e_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我想打電話給老師。",
+      "vi": "Tôi muốn gọi điện cho thầy cô."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xiǎng dǎ diàn huà gěi lǎo shī."
+    },
+    "note": {
+      "vi": "Hãy đổi người bạn muốn gọi."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 想 + 打電話 + 給 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你想打電話給誰？",
+      "vi": "Bạn muốn gọi điện cho ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ xiǎng dǎ diàn huà gěi shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我想送她一件禮物。",
+        "我給她買一杯奶茶。",
+        "我送她一件新衣服。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
+        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
+        "Wǒ sòng tā yí jiàn xīn yī fú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "打電話給老師"
+      ]
+    }
+  },
+  {
+    "id": "b04e_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她現在在學校上課。",
+      "vi": "Bây giờ cô ấy đang học ở trường."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā xiàn zài zài xué xiào shàng kè."
+    },
+    "note": {
+      "vi": "Hãy dùng 在 để nói người đó đang ở đâu và làm gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 現在 + 在 + Place + 上課。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "瑪麗現在在哪裡？",
+      "vi": "Bây giờ Mary ở đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Mǎ lì xiàn zài zài nǎ lǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我想送她一件禮物。",
+        "我送她一件新衣服。",
+        "我給她買一杯奶茶。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
+        "Wǒ sòng tā yí jiàn xīn yī fú.",
+        "Wǒ gěi tā mǎi yì bēi nǎi chá."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "在學校上課"
+      ]
+    }
+  },
+  {
+    "id": "b04e_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你想喝咖啡還是奶茶？",
+      "vi": "Bạn muốn uống cà phê hay trà sữa?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ xiǎng hē kā fēi hái shì nǎi chá?"
+    },
+    "note": {
+      "vi": "Hãy đổi hai lựa chọn và đặt câu hỏi bằng 還是."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 想 + 喝 + N + 還是 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我想喝點東西。",
+      "vi": "Tôi muốn uống chút gì đó."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ xiǎng hē diǎn dōng xi."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你喝茶還是咖啡？",
+        "你們都去日本，是嗎？",
+        "你喜歡不喜歡這部電影？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ hē chá hái shì kā fēi?",
+        "Nǐ men dōu qù rì běn, shì ma?",
+        "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "咖啡還是奶茶"
+      ]
+    }
+  }
+]

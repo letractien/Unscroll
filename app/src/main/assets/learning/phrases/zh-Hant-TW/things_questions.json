@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這嗎是中文書。",
-        "這是書中文。",
-        "這中文是書。"
+        "那是中文辭典。",
+        "這不是報紙。",
+        "那是王老師的筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè ma shì zhōng wén shū.",
-        "Zhè shì shū zhōng wén.",
-        "Zhè zhōng wén shì shū."
+        "Nà shì zhōng wén cí diǎn.",
+        "Zhè bú shì bào zhǐ.",
+        "Nà shì wáng lǎo shī de bǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "中文書",
-        "書中文",
-        "中書文",
-        "文中書"
+        "中文書"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那嗎是中文辭典。",
-        "那是辭典中文。",
-        "那中文是辭典。"
+        "這是中文書。",
+        "那是王老師的筆。",
+        "這不是報紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà ma shì zhōng wén cí diǎn.",
-        "Nà shì cí diǎn zhōng wén.",
-        "Nà zhōng wén shì cí diǎn."
+        "Zhè shì zhōng wén shū.",
+        "Nà shì wáng lǎo shī de bǐ.",
+        "Zhè bú shì bào zhǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "中文辭典",
-        "辭典中文",
-        "中辭文典",
-        "中文典辭"
+        "中文辭典"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這是不報紙。",
-        "這沒是報紙。",
-        "這不有報紙。"
+        "這是中文書。",
+        "那是中文辭典。",
+        "那是王老師的筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè shì bú bào zhǐ.",
-        "Zhè méi shì bào zhǐ.",
-        "Zhè bù yǒu bào zhǐ."
+        "Zhè shì zhōng wén shū.",
+        "Nà shì zhōng wén cí diǎn.",
+        "Nà shì wáng lǎo shī de bǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "不是報紙",
-        "是不報紙",
-        "沒是報紙",
-        "不有報紙"
+        "不是報紙"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那是王老師筆的。",
-        "那是的王老師筆。",
-        "那有王老師的筆。"
+        "那是中文辭典。",
+        "這是中文書。",
+        "這不是報紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà shì wáng lǎo shī bǐ de.",
-        "Nà shì de wáng lǎo shī bǐ.",
-        "Nà yǒu wáng lǎo shī de bǐ."
+        "Nà shì zhōng wén cí diǎn.",
+        "Zhè shì zhōng wén shū.",
+        "Zhè bú shì bào zhǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "王老師的筆",
-        "王老師筆的",
-        "的王老師筆",
-        "筆的王老師"
+        "王老師的筆"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這是誰書的？",
-        "這是的誰書？",
-        "這是誰的書嗎？"
+        "這是哪本書？",
+        "這是書嗎？",
+        "那是什麼？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè shì shéi shū de?",
-        "Zhè shì de shéi shū?",
-        "Zhè shì shéi de shū ma?"
+        "Zhè shì nǎ běn shū?",
+        "Zhè shì shū ma?",
+        "Nà shì shén me?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "誰的書",
-        "誰書的",
-        "的誰書",
-        "書誰的"
+        "誰的書"
       ]
     }
   },
@@ -260,24 +245,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那是什麼嗎？",
-        "那什麼是的？",
-        "那有是什麼？"
+        "這是書嗎？",
+        "這是誰的書？",
+        "這是哪本書？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà shì shén me ma?",
-        "Nà shén me shì de?",
-        "Nà yǒu shì shén me?"
+        "Zhè shì shū ma?",
+        "Zhè shì shéi de shū?",
+        "Zhè shì nǎ běn shū?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是什麼",
-        "什麼是的",
-        "是什麼嗎",
-        "嗎是什麼"
+        "是什麼"
       ]
     }
   },
@@ -307,24 +289,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這是哪書本？",
-        "這是本哪書？",
-        "這是哪本書嗎？"
+        "這是誰的書？",
+        "這是書嗎？",
+        "那是什麼？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè shì nǎ shū běn?",
-        "Zhè shì běn nǎ shū?",
-        "Zhè shì nǎ běn shū ma?"
+        "Zhè shì shéi de shū?",
+        "Zhè shì shū ma?",
+        "Nà shì shén me?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "哪本書",
-        "哪書本",
-        "本哪書",
-        "哪張書"
+        "哪本書"
       ]
     }
   },
@@ -354,24 +333,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這嗎是書？",
-        "這是嗎書？",
-        "這是書什麼？"
+        "這是誰的書？",
+        "這是哪本書？",
+        "那是什麼？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè ma shì shū?",
-        "Zhè shì ma shū?",
-        "Zhè shì shū shén me?"
+        "Zhè shì shéi de shū?",
+        "Zhè shì nǎ běn shū?",
+        "Nà shì shén me?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是書嗎",
-        "嗎是書",
-        "是嗎書",
-        "是書什麼"
+        "是書嗎"
       ]
     }
   }

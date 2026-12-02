@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "spella_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "老師",
+      "vi": "giáo viên"
+    },
+    "reading": {
+      "zh-Hant-TW": "lǎo shī"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "學生",
+        "醫生",
+        "人"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xué shēng",
+        "yī shēng",
+        "rén"
+      ]
+    }
+  },
+  {
+    "id": "spella_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "學生",
+      "vi": "học sinh"
+    },
+    "reading": {
+      "zh-Hant-TW": "xué shēng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "老師",
+        "醫生",
+        "人"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lǎo shī",
+        "yī shēng",
+        "rén"
+      ]
+    }
+  },
+  {
+    "id": "spella_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "醫生",
+      "vi": "bác sĩ"
+    },
+    "reading": {
+      "zh-Hant-TW": "yī shēng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "學生",
+        "老師",
+        "人"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xué shēng",
+        "lǎo shī",
+        "rén"
+      ]
+    }
+  },
+  {
+    "id": "spella_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "越南",
+      "vi": "Việt Nam"
+    },
+    "reading": {
+      "zh-Hant-TW": "Yuè nán"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "中國",
+        "阮文日",
+        "王小明"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhōng guó",
+        "Ruǎn wén rì",
+        "Wáng xiǎo míng"
+      ]
+    }
+  },
+  {
+    "id": "spella_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "中國",
+      "vi": "Trung Quốc"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhōng guó"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "越南",
+        "阮文日",
+        "王小明"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yuè nán",
+        "Ruǎn wén rì",
+        "Wáng xiǎo míng"
+      ]
+    }
+  },
+  {
+    "id": "spella_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "國",
+      "vi": "nước, quốc gia"
+    },
+    "reading": {
+      "zh-Hant-TW": "guó"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "中文",
+        "大家",
+        "謝謝"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhōng wén",
+        "dà jiā",
+        "xiè xie"
+      ]
+    }
+  },
+  {
+    "id": "spella_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "人",
+      "vi": "người"
+    },
+    "reading": {
+      "zh-Hant-TW": "rén"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "醫生",
+        "學生",
+        "老師"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yī shēng",
+        "xué shēng",
+        "lǎo shī"
+      ]
+    }
+  },
+  {
+    "id": "spella_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "書",
+      "vi": "sách"
+    },
+    "reading": {
+      "zh-Hant-TW": "shū"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "筆",
+        "報紙",
+        "辭典"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bǐ",
+        "bào zhǐ",
+        "cí diǎn"
+      ]
+    }
+  },
+  {
+    "id": "spella_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "筆",
+      "vi": "bút"
+    },
+    "reading": {
+      "zh-Hant-TW": "bǐ"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "書",
+        "報紙",
+        "辭典"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shū",
+        "bào zhǐ",
+        "cí diǎn"
+      ]
+    }
+  },
+  {
+    "id": "spella_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "報紙",
+      "vi": "báo"
+    },
+    "reading": {
+      "zh-Hant-TW": "bào zhǐ"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "筆",
+        "書",
+        "辭典"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bǐ",
+        "shū",
+        "cí diǎn"
+      ]
+    }
+  },
+  {
+    "id": "spella_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "是",
+      "vi": "là"
+    },
+    "reading": {
+      "zh-Hant-TW": "shì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這",
+        "那",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhè",
+        "nà",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "spella_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這",
+      "vi": "này, đây"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhè"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "是",
+        "那",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shì",
+        "nà",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "spella_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那",
+      "vi": "kia, đó"
+    },
+    "reading": {
+      "zh-Hant-TW": "nà"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這",
+        "是",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhè",
+        "shì",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "spella_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阮文日",
+      "vi": "Nguyễn Văn Nhật"
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn wén rì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王小明",
+        "大衛",
+        "瑪麗"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiǎo míng",
+        "Dà wèi",
+        "Mǎ lì"
+      ]
+    }
+  },
+  {
+    "id": "spella_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王小明",
+      "vi": "Vương Tiểu Minh"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng xiǎo míng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮文日",
+        "大衛",
+        "瑪麗"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn wén rì",
+        "Dà wèi",
+        "Mǎ lì"
+      ]
+    }
+  },
+  {
+    "id": "spella_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "大衛",
+      "vi": "David"
+    },
+    "reading": {
+      "zh-Hant-TW": "Dà wèi"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王小明",
+        "瑪麗",
+        "阮文日"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiǎo míng",
+        "Mǎ lì",
+        "Ruǎn wén rì"
+      ]
+    }
+  },
+  {
+    "id": "spella_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "瑪麗",
+      "vi": "Mary"
+    },
+    "reading": {
+      "zh-Hant-TW": "Mǎ lì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大衛",
+        "小安",
+        "王小明"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Dà wèi",
+        "Xiǎo ān",
+        "Wáng xiǎo míng"
+      ]
+    }
+  },
+  {
+    "id": "spella_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小安",
+      "vi": "Tiểu An"
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo ān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "瑪麗",
+        "臺灣",
+        "大衛"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mǎ lì",
+        "Tái wān",
+        "Dà wèi"
+      ]
+    }
+  },
+  {
+    "id": "spella_019",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "臺灣",
+      "vi": "Đài Loan"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tái wān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小安",
+        "美國",
+        "瑪麗"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo ān",
+        "Měi guó",
+        "Mǎ lì"
+      ]
+    }
+  },
+  {
+    "id": "spella_020",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "美國",
+      "vi": "Mỹ"
+    },
+    "reading": {
+      "zh-Hant-TW": "Měi guó"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "臺灣",
+        "英國",
+        "小安"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tái wān",
+        "Yīng guó",
+        "Xiǎo ān"
+      ]
+    }
+  },
+  {
+    "id": "spella_021",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "英國",
+      "vi": "Anh"
+    },
+    "reading": {
+      "zh-Hant-TW": "Yīng guó"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "美國",
+        "臺灣",
+        "小安"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Měi guó",
+        "Tái wān",
+        "Xiǎo ān"
+      ]
+    }
+  },
+  {
+    "id": "spella_022",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "工程師",
+      "vi": "kỹ sư"
+    },
+    "reading": {
+      "zh-Hant-TW": "gōng chéng shī"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "護士",
+        "同學",
+        "哥哥"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hù shì",
+        "tóng xué",
+        "gē ge"
+      ]
+    }
+  },
+  {
+    "id": "spella_023",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "護士",
+      "vi": "y tá"
+    },
+    "reading": {
+      "zh-Hant-TW": "hù shì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "工程師",
+        "同學",
+        "哥哥"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gōng chéng shī",
+        "tóng xué",
+        "gē ge"
+      ]
+    }
+  },
+  {
+    "id": "spella_024",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不",
+      "vi": "không"
+    },
+    "reading": {
+      "zh-Hant-TW": "bù"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "而",
+        "嗎",
+        "誰"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ér",
+        "ma",
+        "shéi"
+      ]
+    }
+  },
+  {
+    "id": "spella_025",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "而",
+      "vi": "mà (liên từ)"
+    },
+    "reading": {
+      "zh-Hant-TW": "ér"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不",
+        "嗎",
+        "誰"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù",
+        "ma",
+        "shéi"
+      ]
+    }
+  },
+  {
+    "id": "spella_026",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "嗎",
+      "vi": "…à? (trợ từ hỏi)"
+    },
+    "reading": {
+      "zh-Hant-TW": "ma"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "而",
+        "誰",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ér",
+        "shéi",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "spella_027",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "誰",
+      "vi": "ai"
+    },
+    "reading": {
+      "zh-Hant-TW": "shéi"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "嗎",
+        "哪",
+        "而"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ma",
+        "nǎ",
+        "ér"
+      ]
+    }
+  },
+  {
+    "id": "spella_028",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "哪",
+      "vi": "nào"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǎ"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "誰",
+        "什麼",
+        "嗎"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shéi",
+        "shén me",
+        "ma"
+      ]
+    }
+  },
+  {
+    "id": "spella_029",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "什麼",
+      "vi": "gì"
+    },
+    "reading": {
+      "zh-Hant-TW": "shén me"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "哪",
+        "誰",
+        "嗎"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "nǎ",
+        "shéi",
+        "ma"
+      ]
+    }
+  },
+  {
+    "id": "spella_030",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "中文",
+      "vi": "tiếng Trung"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhōng wén"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大家",
+        "謝謝",
+        "不客氣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dà jiā",
+        "xiè xie",
+        "bú kè qì"
+      ]
+    }
+  },
+  {
+    "id": "spella_031",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "辭典",
+      "vi": "từ điển"
+    },
+    "reading": {
+      "zh-Hant-TW": "cí diǎn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "報紙",
+        "筆",
+        "書"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bào zhǐ",
+        "bǐ",
+        "shū"
+      ]
+    }
+  },
+  {
+    "id": "spella_032",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "也",
+      "vi": "cũng"
+    },
+    "reading": {
+      "zh-Hant-TW": "yě"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "都",
+        "什麼",
+        "哪"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dōu",
+        "shén me",
+        "nǎ"
+      ]
+    }
+  },
+  {
+    "id": "spella_033",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "都",
+      "vi": "đều"
+    },
+    "reading": {
+      "zh-Hant-TW": "dōu"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "也",
+        "什麼",
+        "哪"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yě",
+        "shén me",
+        "nǎ"
+      ]
+    }
+  },
+  {
+    "id": "spella_034",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "同學",
+      "vi": "bạn học"
+    },
+    "reading": {
+      "zh-Hant-TW": "tóng xué"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "哥哥",
+        "弟弟",
+        "護士"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gē ge",
+        "dì di",
+        "hù shì"
+      ]
+    }
+  },
+  {
+    "id": "spella_035",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "哥哥",
+      "vi": "anh trai"
+    },
+    "reading": {
+      "zh-Hant-TW": "gē ge"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "同學",
+        "弟弟",
+        "先生"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tóng xué",
+        "dì di",
+        "xiān shēng"
+      ]
+    }
+  },
+  {
+    "id": "spella_036",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "弟弟",
+      "vi": "em trai"
+    },
+    "reading": {
+      "zh-Hant-TW": "dì di"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "哥哥",
+        "同學",
+        "先生"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gē ge",
+        "tóng xué",
+        "xiān shēng"
+      ]
+    }
+  },
+  {
+    "id": "spella_037",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "大家",
+      "vi": "mọi người"
+    },
+    "reading": {
+      "zh-Hant-TW": "dà jiā"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "謝謝",
+        "不客氣",
+        "對不起"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiè xie",
+        "bú kè qì",
+        "duì bù qǐ"
+      ]
+    }
+  },
+  {
+    "id": "spella_038",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "好",
+      "vi": "tốt"
+    },
+    "reading": {
+      "zh-Hant-TW": "hǎo"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "都",
+        "也",
+        "和"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dōu",
+        "yě",
+        "hàn"
+      ]
+    }
+  },
+  {
+    "id": "spella_039",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "謝謝",
+      "vi": "cảm ơn"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiè xie"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不客氣",
+        "大家",
+        "對不起"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bú kè qì",
+        "dà jiā",
+        "duì bù qǐ"
+      ]
+    }
+  },
+  {
+    "id": "spella_040",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不客氣",
+      "vi": "không có gì"
+    },
+    "reading": {
+      "zh-Hant-TW": "bú kè qì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "謝謝",
+        "對不起",
+        "沒關係"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiè xie",
+        "duì bù qǐ",
+        "méi guān xì"
+      ]
+    }
+  },
+  {
+    "id": "spella_041",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "對不起",
+      "vi": "xin lỗi"
+    },
+    "reading": {
+      "zh-Hant-TW": "duì bù qǐ"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不客氣",
+        "沒關係",
+        "謝謝"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bú kè qì",
+        "méi guān xì",
+        "xiè xie"
+      ]
+    }
+  },
+  {
+    "id": "spella_042",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "沒關係",
+      "vi": "không sao"
+    },
+    "reading": {
+      "zh-Hant-TW": "méi guān xì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "對不起",
+        "再見",
+        "不客氣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "duì bù qǐ",
+        "zài jiàn",
+        "bú kè qì"
+      ]
+    }
+  },
+  {
+    "id": "spella_043",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "再見",
+      "vi": "tạm biệt"
+    },
+    "reading": {
+      "zh-Hant-TW": "zài jiàn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "沒關係",
+        "對不起",
+        "不客氣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "méi guān xì",
+        "duì bù qǐ",
+        "bú kè qì"
+      ]
+    }
+  },
+  {
+    "id": "spella_044",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "和",
+      "vi": "và (liên từ)"
+    },
+    "reading": {
+      "zh-Hant-TW": "hàn"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "hé"
+      ]
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿",
+        "好",
+        "都"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ā",
+        "hǎo",
+        "dōu"
+      ]
+    }
+  },
+  {
+    "id": "spella_045",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "先生",
+      "vi": "ông"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiān shēng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "太太",
+        "小姐",
+        "弟弟"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tài tai",
+        "xiǎo jiě",
+        "dì di"
+      ]
+    }
+  },
+  {
+    "id": "spella_046",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "太太",
+      "vi": "bà"
+    },
+    "reading": {
+      "zh-Hant-TW": "tài tai"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "先生",
+        "小姐",
+        "弟弟"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiān shēng",
+        "xiǎo jiě",
+        "dì di"
+      ]
+    }
+  },
+  {
+    "id": "spella_047",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小姐",
+      "vi": "cô"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiǎo jiě"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "太太",
+        "先生",
+        "弟弟"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tài tai",
+        "xiān shēng",
+        "dì di"
+      ]
+    }
+  },
+  {
+    "id": "spella_048",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阿",
+      "vi": "A… (tiền tố thân mật)"
+    },
+    "reading": {
+      "zh-Hant-TW": "ā"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "和",
+        "好",
+        "都"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hàn",
+        "hǎo",
+        "dōu"
+      ]
+    }
+  },
+  {
+    "id": "spella_049",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "知道",
+      "vi": "biết"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhī dào"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "再見",
+        "沒關係",
+        "對不起"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zài jiàn",
+        "méi guān xì",
+        "duì bù qǐ"
+      ]
+    }
+  }
+]

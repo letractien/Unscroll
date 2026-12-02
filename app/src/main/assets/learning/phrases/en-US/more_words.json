@@ -270,5 +270,43 @@
         "be Tuesday"
       ]
     }
+  },
+  {
+    "id": "word_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That goat is not mine.",
+      "vi": "Con dê kia không phải của tôi."
+    },
+    "note": {
+      "vi": "Hãy nói một con vật không phải của bạn."
+    },
+    "grammar": {
+      "en-US": "That + N + be + not + mine."
+    },
+    "leadIn": {
+      "en-US": "Is that goat yours?",
+      "vi": "Con dê kia là của bạn à?"
+    }
+  },
+  {
+    "id": "word_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "We do not keep fish at home.",
+      "vi": "Nhà tôi không nuôi cá."
+    },
+    "note": {
+      "vi": "Hãy dùng 沒有 để nói nhà bạn không nuôi con vật nào."
+    },
+    "grammar": {
+      "en-US": "S + do + not + keep + N + at + home."
+    },
+    "leadIn": {
+      "en-US": "I have a pet snake. Do you keep fish at home?",
+      "vi": "Nhà tôi nuôi một con rắn. Nhà bạn có nuôi cá không?"
+    }
   }
 ]

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "verbp_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他有錢，我沒錢。",
+      "vi": "Anh ấy có tiền, tôi không có tiền."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā yǒu qián, wǒ méi qián."
+    },
+    "note": {
+      "vi": "Hãy so sánh một thứ mình có và một thứ mình không có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + O， + S + 沒 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你和他有錢嗎？",
+      "vi": "Bạn và anh ấy có tiền không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hàn tā yǒu qián ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我借給他一本書。",
+        "我送她一本中文書。",
+        "他去河內看王先生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Tā qù hé nèi kàn wáng xiān shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我沒錢"
+      ]
+    }
+  },
+  {
+    "id": "verbp_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我借給他一本書。",
+      "vi": "Tôi cho anh ấy mượn một quyển sách."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiè gěi tā yì běn shū."
+    },
+    "note": {
+      "vi": "Hãy cho một người bạn mượn thứ bạn có."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 借給 + N + Num+M + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小明沒有書。",
+      "vi": "Tiểu Minh không có sách."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo míng méi yǒu shū."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我送她一本中文書。",
+        "他有錢，我沒錢。",
+        "我給你看照片。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Tā yǒu qián, wǒ méi qián.",
+        "Wǒ gěi nǐ kàn zhào piàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "借給他一本書"
+      ]
+    }
+  },
+  {
+    "id": "verbp_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我送她一本中文書。",
+      "vi": "Tôi tặng cô ấy một quyển sách tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ sòng tā yì běn zhōng wén shū."
+    },
+    "note": {
+      "vi": "Hãy tặng một người bạn một món quà bằng 送."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 送 + N + Num+M + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "瑪麗明天生日。",
+      "vi": "Ngày mai là sinh nhật Mary."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Mǎ lì míng tiān shēng rì."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我借給他一本書。",
+        "我爸爸在醫院工作。",
+        "他有錢，我沒錢。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Tā yǒu qián, wǒ méi qián."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "送她一本中文書"
+      ]
+    }
+  },
+  {
+    "id": "verbp_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "媽媽給我買了一件衣服。",
+      "vi": "Mẹ đã mua cho tôi một chiếc áo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mā ma gěi wǒ mǎi le yí jiàn yī fú."
+    },
+    "note": {
+      "vi": "Hãy nói ai đã mua món gì cho bạn bằng 給."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 給 + O + 買 + 了 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你媽媽買了什麼？",
+      "vi": "Mẹ bạn đã mua gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ mā ma mǎi le shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我借給他一本書。",
+        "我送她一本中文書。",
+        "她每天騎自行車去上班。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Tā měi tiān qí zì xíng chē qù shàng bān."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "買了一件衣服"
+      ]
+    }
+  },
+  {
+    "id": "verbp_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他去河內看王先生。",
+      "vi": "Anh ấy đi Hà Nội thăm ông Vương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā qù hé nèi kàn wáng xiān shēng."
+    },
+    "note": {
+      "vi": "Hãy kể một người đi đâu để làm gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 去 + Place + V + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他明天去哪裡？",
+      "vi": "Ngày mai anh ấy đi đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā míng tiān qù nǎ lǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他有錢，我沒錢。",
+        "我借給他一本書。",
+        "我送她一本中文書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā yǒu qián, wǒ méi qián.",
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Wǒ sòng tā yì běn zhōng wén shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "去河內看王先生"
+      ]
+    }
+  },
+  {
+    "id": "verbp_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她每天騎自行車去上班。",
+      "vi": "Mỗi ngày cô ấy đạp xe đi làm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā měi tiān qí zì xíng chē qù shàng bān."
+    },
+    "note": {
+      "vi": "Hãy nói bạn đi làm hoặc đi học bằng phương tiện gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 每天 + V + O + 去 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她怎麼去上班？",
+      "vi": "Cô ấy đi làm bằng gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā zěn me qù shàng bān?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "媽媽給我買了一件衣服。",
+        "我送她一本中文書。",
+        "他去河內看王先生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mā ma gěi wǒ mǎi le yí jiàn yī fú.",
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Tā qù hé nèi kàn wáng xiān shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "騎自行車去上班"
+      ]
+    }
+  },
+  {
+    "id": "verbp_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我爸爸在醫院工作。",
+      "vi": "Bố tôi làm việc ở bệnh viện."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ bà ba zài yī yuàn gōng zuò."
+    },
+    "note": {
+      "vi": "Hãy nói người thân của bạn làm việc ở đâu bằng 在."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 在 + Place + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你爸爸在哪裡工作？",
+      "vi": "Bố bạn làm việc ở đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ bà ba zài nǎ lǐ gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我送她一本中文書。",
+        "他有錢，我沒錢。",
+        "我借給他一本書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Tā yǒu qián, wǒ méi qián.",
+        "Wǒ jiè gěi tā yì běn shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "在醫院工作"
+      ]
+    }
+  },
+  {
+    "id": "verbp_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我在看電影。",
+      "vi": "Tôi đang xem phim."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zài kàn diàn yǐng."
+    },
+    "note": {
+      "vi": "Hãy nói bây giờ bạn đang làm gì bằng 在."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 在 + V + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你在做什麼？",
+      "vi": "Bạn đang làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zài zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我給你看照片。",
+        "他有錢，我沒錢。",
+        "我借給他一本書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ gěi nǐ kàn zhào piàn.",
+        "Tā yǒu qián, wǒ méi qián.",
+        "Wǒ jiè gěi tā yì běn shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "在看電影"
+      ]
+    }
+  },
+  {
+    "id": "verbp_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我給你看照片。",
+      "vi": "Tôi cho bạn xem ảnh nhé."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ gěi nǐ kàn zhào piàn."
+    },
+    "note": {
+      "vi": "Hãy mời ai đó xem ảnh, dùng 給 và 看."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 給 + O + 看 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有在日本拍的照片嗎？",
+      "vi": "Bạn có ảnh chụp ở Nhật không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu zài rì běn pāi de zhào piàn ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我借給他一本書。",
+        "我在看電影。",
+        "他有錢，我沒錢。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Wǒ zài kàn diàn yǐng.",
+        "Tā yǒu qián, wǒ méi qián."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "給你看照片"
+      ]
+    }
+  }
+]

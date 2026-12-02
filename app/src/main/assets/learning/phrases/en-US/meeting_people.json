@@ -1,0 +1,308 @@
+[
+  {
+    "id": "meet_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Hello, I am very glad to meet you!",
+      "vi": "Chào bạn, rất vui được làm quen!"
+    },
+    "note": {
+      "vi": "Hãy chào một người mới quen bằng 很高興認識你."
+    },
+    "grammar": {
+      "en-US": "Hello, + S + be + glad + to + meet + you!"
+    },
+    "leadIn": {
+      "en-US": "Hello! I am David.",
+      "vi": "Chào bạn! Mình là David."
+    },
+    "distractors": {
+      "en-US": [
+        "Hello, I am very glad meet you!",
+        "Hello, I am very glad to meeting you!",
+        "Hello, I very am glad to meet you!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "very glad to meet you",
+        "very glad meet you",
+        "very glad to meeting you",
+        "glad very to meet you"
+      ]
+    }
+  },
+  {
+    "id": "meet_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My name is Mary, and you?",
+      "vi": "Tôi tên là Mary, còn bạn?"
+    },
+    "note": {
+      "vi": "Hãy giới thiệu tên bạn rồi hỏi lại bằng 你呢."
+    },
+    "grammar": {
+      "en-US": "My + name + be + N, + and + you?"
+    },
+    "leadIn": {
+      "en-US": "What is your name?",
+      "vi": "Bạn tên là gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "My name are Mary, and you?",
+        "Name my is Mary, and you?",
+        "My name is Mary, and you are?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "My name is Mary",
+        "My name are Mary",
+        "Name my is Mary",
+        "My names is Mary"
+      ]
+    }
+  },
+  {
+    "id": "meet_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "How old are you this year?",
+      "vi": "Năm nay bạn mấy tuổi rồi?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tuổi một đứa trẻ bằng 幾歲."
+    },
+    "grammar": {
+      "en-US": "How + old + be + S?"
+    },
+    "leadIn": {
+      "en-US": "I am Xiaoli, the new student.",
+      "vi": "Mình là Tiểu Lệ, mình là học sinh mới."
+    },
+    "distractors": {
+      "en-US": [
+        "How old be you?",
+        "How old you?",
+        "How older are you?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "How old are you",
+        "How old be you",
+        "How old you",
+        "How older are you"
+      ]
+    }
+  },
+  {
+    "id": "meet_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am ten years old this year.",
+      "vi": "Năm nay tôi mười tuổi rồi."
+    },
+    "note": {
+      "vi": "Hãy nói tuổi thật của bạn theo mẫu này."
+    },
+    "grammar": {
+      "en-US": "S + be + Num + years + old."
+    },
+    "leadIn": {
+      "en-US": "How old are you?",
+      "vi": "Bạn bao nhiêu tuổi rồi?"
+    },
+    "distractors": {
+      "en-US": [
+        "I am ten year old this year.",
+        "I have ten years old this year.",
+        "I am old ten years this year."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "ten years old",
+        "ten year old",
+        "have ten years old",
+        "old ten years"
+      ]
+    }
+  },
+  {
+    "id": "meet_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My family has four people and a dog.",
+      "vi": "Nhà tôi có bốn người và một con chó."
+    },
+    "note": {
+      "vi": "Hãy kể gia đình bạn có mấy người và nuôi gì."
+    },
+    "grammar": {
+      "en-US": "My + family + have + Num + people + and + Num + N."
+    },
+    "leadIn": {
+      "en-US": "How many people are in your family?",
+      "vi": "Nhà bạn có mấy người?"
+    },
+    "distractors": {
+      "en-US": [
+        "My family have four people and a dog.",
+        "My family has four persons and a dog.",
+        "My family is four people and a dog."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has four people",
+        "have four people",
+        "has four persons",
+        "is four people"
+      ]
+    }
+  },
+  {
+    "id": "meet_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She is not very tall, and her hair is very long.",
+      "vi": "Cô bé không cao lắm, tóc rất dài."
+    },
+    "note": {
+      "vi": "Hãy tả một người bằng 不是很 và 很."
+    },
+    "grammar": {
+      "en-US": "S + be + not + very + Adj, + and + her + N + be + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "Is your daughter tall?",
+      "vi": "Con gái anh có cao không?"
+    },
+    "distractors": {
+      "en-US": [
+        "She is not very tall, and her hair are very long.",
+        "She is not very tall, and her hair is long very.",
+        "She is not very tall, and hair her is very long."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "her hair is very long",
+        "her hair are very long",
+        "her hair is long very",
+        "hair her is very long"
+      ]
+    }
+  },
+  {
+    "id": "meet_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She is wearing red clothes.",
+      "vi": "Cô bé mặc áo màu đỏ."
+    },
+    "note": {
+      "vi": "Hãy nói một người bạn thường mặc màu gì."
+    },
+    "grammar": {
+      "en-US": "S + wear + Adj + clothes."
+    },
+    "leadIn": {
+      "en-US": "What is she wearing?",
+      "vi": "Cô bé mặc áo gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "She wearing red clothes.",
+        "She is wearing clothes red.",
+        "She are wearing red clothes."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "wearing red clothes",
+        "wearing clothes red",
+        "wear red clothes",
+        "wearing reds clothes"
+      ]
+    }
+  },
+  {
+    "id": "meet_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This is milk, please drink it, do not be shy!",
+      "vi": "Đây là sữa bò, các cháu uống đi, đừng khách sáo!"
+    },
+    "note": {
+      "vi": "Hãy mời khách dùng đồ uống bằng 別客氣."
+    },
+    "grammar": {
+      "en-US": "This + be + N, + please + drink, + do + not + be + shy!"
+    },
+    "leadIn": {
+      "en-US": "Thank you, auntie.",
+      "vi": "Cháu cảm ơn dì ạ."
+    },
+    "distractors": {
+      "en-US": [
+        "This is milk, please drink it, not do be shy!",
+        "This is milk, please drink it, do be not shy!",
+        "This is milk, please drink it, do not shy be!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "do not be shy",
+        "not do be shy",
+        "do be not shy",
+        "do not shy be"
+      ]
+    }
+  },
+  {
+    "id": "meet_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Excuse me, how old are you this year?",
+      "vi": "Xin lỗi, xin hỏi năm nay bác bao nhiêu tuổi rồi?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tuổi một người lớn một cách lịch sự."
+    },
+    "grammar": {
+      "en-US": "Excuse + me, + how + old + be + you?"
+    },
+    "leadIn": {
+      "en-US": "Excuse me, is there something I can help with?",
+      "vi": "Xin hỏi, có việc gì không ạ?"
+    },
+    "distractors": {
+      "en-US": [
+        "Excuse me, how old be you?",
+        "Excuse me, how old you?",
+        "Excuse me, how older are you?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "how old are you",
+        "how old be you",
+        "how old you",
+        "how older are you"
+      ]
+    }
+  }
+]

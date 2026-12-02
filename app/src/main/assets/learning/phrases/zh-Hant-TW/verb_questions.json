@@ -1,0 +1,398 @@
+[
+  {
+    "id": "verbq_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你明天去北京嗎？",
+      "vi": "Ngày mai bạn đi Bắc Kinh à?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ míng tiān qù běi jīng ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn ngày mai đi đâu bằng 嗎."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Time + V + O + 嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天大家都去北京。",
+      "vi": "Ngày mai mọi người đều đi Bắc Kinh."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān dà jiā dōu qù běi jīng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你明天有空嗎？",
+        "你喝茶還是咖啡？",
+        "你去不去中國？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ míng tiān yǒu kōng ma?",
+        "Nǐ hē chá hái shì kā fēi?",
+        "Nǐ qù bú qù zhōng guó?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "去北京嗎"
+      ]
+    }
+  },
+  {
+    "id": "verbq_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你喝不喝茶？",
+      "vi": "Bạn có uống trà không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ hē bù hē chá?"
+    },
+    "note": {
+      "vi": "Hãy hỏi mời một người uống trà bằng dạng động từ, 不, động từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + V + 不 + V + O？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是我們家的茶。",
+      "vi": "Đây là trà nhà mình."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì wǒ men jiā de chá."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你去不去中國？",
+        "你喝茶還是咖啡？",
+        "你認識她嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ qù bú qù zhōng guó?",
+        "Nǐ hē chá hái shì kā fēi?",
+        "Nǐ rèn shì tā ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "喝不喝茶"
+      ]
+    }
+  },
+  {
+    "id": "verbq_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你認識她嗎？",
+      "vi": "Bạn có quen cô ấy không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ rèn shì tā ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có quen một người khác không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + V + O + 嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她是王護士。",
+      "vi": "Cô ấy là y tá Vương."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì wáng hù shì."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你喝不喝茶？",
+        "你明天有空嗎？",
+        "你明天去北京嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ hē bù hē chá?",
+        "Nǐ míng tiān yǒu kōng ma?",
+        "Nǐ míng tiān qù běi jīng ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "認識她嗎"
+      ]
+    }
+  },
+  {
+    "id": "verbq_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你有沒有姐姐？",
+      "vi": "Bạn có chị gái không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ yǒu méi yǒu jiě jie?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có anh chị em không bằng 有沒有."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有沒有 + O？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我有兩個哥哥。",
+      "vi": "Mình có hai anh trai."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yǒu liǎng ge gē ge."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你明天有空嗎？",
+        "你去不去中國？",
+        "你明天去北京嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ míng tiān yǒu kōng ma?",
+        "Nǐ qù bú qù zhōng guó?",
+        "Nǐ míng tiān qù běi jīng ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "有沒有姐姐"
+      ]
+    }
+  },
+  {
+    "id": "verbq_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你喝茶還是咖啡？",
+      "vi": "Bạn uống trà hay cà phê?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ hē chá hái shì kā fēi?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người chọn một trong hai thức uống bằng 還是."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + V + N + 還是 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們喝點兒東西吧。",
+      "vi": "Chúng ta uống chút gì đi."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men hē diǎn ér dōng xi ba."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你明天去北京嗎？",
+        "你喝不喝茶？",
+        "你有沒有姐姐？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ hē bù hē chá?",
+        "Nǐ yǒu méi yǒu jiě jie?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "茶還是咖啡"
+      ]
+    }
+  },
+  {
+    "id": "verbq_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你去不去中國？",
+      "vi": "Bạn có đi Trung Quốc không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ qù bú qù zhōng guó?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người có đi một nơi nào đó không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + V + 不 + V + O？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我先去越南，再去中國。",
+      "vi": "Tôi đi Việt Nam trước rồi đi Trung Quốc."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ xiān qù yuè nán, zài qù zhōng guó."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你喝不喝茶？",
+        "你明天去北京嗎？",
+        "你有沒有姐姐？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ hē bù hē chá?",
+        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ yǒu méi yǒu jiě jie?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "去不去中國"
+      ]
+    }
+  },
+  {
+    "id": "verbq_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你明天有空嗎？",
+      "vi": "Ngày mai bạn có rảnh không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ míng tiān yǒu kōng ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người có rảnh vào cuối tuần không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Time + 有空 + 嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天是週末。",
+      "vi": "Ngày mai là cuối tuần."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān shì zhōu mò."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你明天去北京嗎？",
+        "你有沒有姐姐？",
+        "你認識她嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ yǒu méi yǒu jiě jie?",
+        "Nǐ rèn shì tā ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "有空嗎"
+      ]
+    }
+  },
+  {
+    "id": "verbq_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你們都去日本，是嗎？",
+      "vi": "Các bạn đều đi Nhật Bản, phải không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ men dōu qù rì běn, shì ma?"
+    },
+    "note": {
+      "vi": "Hãy xác nhận lại một việc bằng 是嗎."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 都 + V + O， + 是嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們明天去旅行。",
+      "vi": "Ngày mai chúng mình đi du lịch."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men míng tiān qù lǚ xíng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你明天去北京嗎？",
+        "你喝茶還是咖啡？",
+        "你喜歡不喜歡這部電影？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ hē chá hái shì kā fēi?",
+        "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是嗎"
+      ]
+    }
+  },
+  {
+    "id": "verbq_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你喜歡不喜歡這部電影？",
+      "vi": "Bạn có thích bộ phim này không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi cảm nhận về một bộ phim bằng 部."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + V + 不 + V + 這 + 部 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我想看電影。",
+      "vi": "Mình muốn xem phim."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ xiǎng kàn diàn yǐng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你們都去日本，是嗎？",
+        "你明天去北京嗎？",
+        "你喝茶還是咖啡？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ men dōu qù rì běn, shì ma?",
+        "Nǐ míng tiān qù běi jīng ma?",
+        "Nǐ hē chá hái shì kā fēi?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這部電影"
+      ]
+    }
+  }
+]

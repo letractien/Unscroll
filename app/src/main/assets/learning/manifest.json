@@ -28,15 +28,27 @@
         "dates_phones",
         "measure_words",
         "have_animals",
-        "longer_sentences",
-        "linked_sentences",
         "asking_correcting",
         "large_numbers",
         "more_words",
         "titles_family",
         "names_places",
-        "animals_nature",
-        "things_numbers"
+        "things_numbers",
+        "adjective_degree",
+        "adjective_questions",
+        "room_and_things",
+        "meeting_people",
+        "verb_sentences",
+        "verb_questions",
+        "verb_phrases",
+        "daily_life",
+        "ask_quantity",
+        "time_and_dates",
+        "age_and_price",
+        "daily_schedule",
+        "clothes_and_preferences",
+        "gifts_and_calls",
+        "appointments_and_market"
       ]
     }
   ],
@@ -129,24 +141,6 @@
       }
     },
     {
-      "id": "longer_sentences",
-      "idPrefix": "long",
-      "pool": "application",
-      "title": {
-        "en": "Longer sentences",
-        "vi": "Câu mở rộng"
-      }
-    },
-    {
-      "id": "linked_sentences",
-      "idPrefix": "link",
-      "pool": "thinking",
-      "title": {
-        "en": "Linking ideas",
-        "vi": "Câu ghép ý"
-      }
-    },
-    {
       "id": "asking_correcting",
       "idPrefix": "ask",
       "pool": "application",
@@ -192,15 +186,6 @@
       }
     },
     {
-      "id": "animals_nature",
-      "idPrefix": "animal",
-      "pool": "application",
-      "title": {
-        "en": "Animals at home and outside",
-        "vi": "Động vật và thiên nhiên"
-      }
-    },
-    {
       "id": "things_numbers",
       "idPrefix": "object",
       "pool": "thinking",
@@ -208,6 +193,271 @@
         "en": "Things, places and big numbers",
         "vi": "Đồ vật, nơi chốn và số lớn"
       }
+    },
+    {
+      "id": "adjective_degree",
+      "idPrefix": "adj",
+      "pool": "application",
+      "title": {
+        "en": "Adjective sentences",
+        "vi": "Câu tính từ và mức độ"
+      }
+    },
+    {
+      "id": "adjective_questions",
+      "idPrefix": "adjq",
+      "pool": "application",
+      "title": {
+        "en": "Adjective questions",
+        "vi": "Câu hỏi với tính từ"
+      }
+    },
+    {
+      "id": "room_and_things",
+      "idPrefix": "room",
+      "pool": "application",
+      "title": {
+        "en": "Room and things",
+        "vi": "Căn phòng và đồ đạc"
+      }
+    },
+    {
+      "id": "meeting_people",
+      "idPrefix": "meet",
+      "pool": "reflex",
+      "title": {
+        "en": "Meeting people",
+        "vi": "Làm quen và tả người"
+      }
+    },
+    {
+      "id": "verb_sentences",
+      "idPrefix": "verb",
+      "pool": "application",
+      "title": {
+        "en": "Verb sentences",
+        "vi": "Câu động từ vị ngữ"
+      }
+    },
+    {
+      "id": "verb_questions",
+      "idPrefix": "verbq",
+      "pool": "application",
+      "title": {
+        "en": "Verb questions",
+        "vi": "Câu hỏi với động từ"
+      }
+    },
+    {
+      "id": "verb_phrases",
+      "idPrefix": "verbp",
+      "pool": "thinking",
+      "title": {
+        "en": "Objects, goals and places",
+        "vi": "Hai tân ngữ, liên động, ở đâu"
+      }
+    },
+    {
+      "id": "daily_life",
+      "idPrefix": "life",
+      "pool": "reflex",
+      "title": {
+        "en": "Daily life and phone calls",
+        "vi": "Đời sống và điện thoại"
+      }
+    },
+    {
+      "id": "ask_quantity",
+      "idPrefix": "qty",
+      "pool": "application",
+      "title": {
+        "en": "How many and how much",
+        "vi": "Hỏi số lượng: 幾 và 多少"
+      }
+    },
+    {
+      "id": "time_and_dates",
+      "idPrefix": "time",
+      "pool": "application",
+      "title": {
+        "en": "Time, dates and days",
+        "vi": "Giờ, ngày, thứ"
+      }
+    },
+    {
+      "id": "age_and_price",
+      "idPrefix": "cost",
+      "pool": "thinking",
+      "title": {
+        "en": "Age and price",
+        "vi": "Tuổi và giá cả"
+      }
+    },
+    {
+      "id": "daily_schedule",
+      "idPrefix": "sched",
+      "pool": "reflex",
+      "title": {
+        "en": "Daily schedule",
+        "vi": "Lịch sinh hoạt hằng ngày"
+      }
+    },
+    {
+      "id": "clothes_and_preferences",
+      "idPrefix": "b03e",
+      "pool": "application",
+      "title": {
+        "en": "Clothes and preferences",
+        "vi": "Thử đồ và nhận xét"
+      }
+    },
+    {
+      "id": "gifts_and_calls",
+      "idPrefix": "b04e",
+      "pool": "application",
+      "title": {
+        "en": "Gifts, calls and daily actions",
+        "vi": "Quà tặng, gọi điện và sinh hoạt"
+      }
+    },
+    {
+      "id": "appointments_and_market",
+      "idPrefix": "b05e",
+      "pool": "application",
+      "title": {
+        "en": "Making plans and shopping",
+        "vi": "Hẹn gặp và đi chợ"
+      }
+    },
+    {
+      "id": "words_lesson1",
+      "idPrefix": "vocaba",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 1 words",
+        "vi": "Từ vựng bài 1"
+      },
+      "kind": "word",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "typing_lesson1",
+      "idPrefix": "spella",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 1 readings",
+        "vi": "Gõ pinyin bài 1"
+      },
+      "kind": "typing",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "words_lesson2",
+      "idPrefix": "vocabb",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 2 words",
+        "vi": "Từ vựng bài 2"
+      },
+      "kind": "word",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "typing_lesson2",
+      "idPrefix": "spellb",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 2 readings",
+        "vi": "Gõ pinyin bài 2"
+      },
+      "kind": "typing",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "words_lesson3",
+      "idPrefix": "vocabc",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 3 words",
+        "vi": "Từ vựng bài 3"
+      },
+      "kind": "word",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "typing_lesson3",
+      "idPrefix": "spellc",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 3 readings",
+        "vi": "Gõ pinyin bài 3"
+      },
+      "kind": "typing",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "words_lesson4",
+      "idPrefix": "vocabd",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 4 words",
+        "vi": "Từ vựng bài 4"
+      },
+      "kind": "word",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "typing_lesson4",
+      "idPrefix": "spelld",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 4 readings",
+        "vi": "Gõ pinyin bài 4"
+      },
+      "kind": "typing",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "words_lesson5",
+      "idPrefix": "vocabe",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 5 words",
+        "vi": "Từ vựng bài 5"
+      },
+      "kind": "word",
+      "languages": [
+        "zh-Hant-TW"
+      ]
+    },
+    {
+      "id": "typing_lesson5",
+      "idPrefix": "spelle",
+      "pool": "reflex",
+      "title": {
+        "en": "Lesson 5 readings",
+        "vi": "Gõ pinyin bài 5"
+      },
+      "kind": "typing",
+      "languages": [
+        "zh-Hant-TW"
+      ]
     }
   ]
 }

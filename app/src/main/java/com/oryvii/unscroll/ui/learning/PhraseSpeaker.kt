@@ -1,11 +1,16 @@
 package com.oryvii.unscroll.ui.learning
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.oryvii.unscroll.data.learning.StudyLanguage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.json.JSONObject
 
 enum class SpeakResult { SPOKEN, ENGINE_STARTING, ENGINE_UNAVAILABLE, VOICE_MISSING }
 
@@ -21,6 +26,17 @@ enum class SpeakerState { IDLE, STARTING, READY, FAILED }
 class PhraseSpeaker(context: Context) {
     private val appContext = context.applicationContext
     private var engine: TextToSpeech? = null
+    private var recording: MediaPlayer? = null
+    private var recordingKey: String? = null
+    private val recordings by lazy {
+        runCatching {
+            val json = appContext.assets.open("$RECORDING_PATH/index.json").bufferedReader().use { JSONObject(it.readText()) }
+            json.keys().asSequence().associateWith { key ->
+                val clip = json.getJSONArray(key)
+                Clip(clip.getLong(0), clip.getLong(1))
+            }
+        }.getOrDefault(emptyMap())
+    }
 
     // Callback khởi tạo của một engine đã bị shutdown không được ghi đè trạng thái của engine mới.
     private var generation = 0
@@ -35,6 +51,8 @@ class PhraseSpeaker(context: Context) {
     private var utteranceCounter = 0
     @Volatile
     private var activeUtterance: String? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var activeError: (() -> Unit)? = null
 
     // Where the reading is, as a character offset in the full sentence: [base] is where the current utterance
     // began (it is not 0 after a resume) and [position] the start of the word last reported by the engine.
@@ -56,8 +74,8 @@ class PhraseSpeaker(context: Context) {
         }
 
         @Deprecated("Deprecated in Java")
-        override fun onError(utteranceId: String?) = finished(utteranceId)
-        override fun onError(utteranceId: String?, errorCode: Int) = finished(utteranceId)
+        override fun onError(utteranceId: String?) = failed(utteranceId)
+        override fun onError(utteranceId: String?, errorCode: Int) = failed(utteranceId)
         override fun onStop(utteranceId: String?, interrupted: Boolean) = finished(utteranceId)
     }
 
@@ -65,6 +83,17 @@ class PhraseSpeaker(context: Context) {
         if (utteranceId != null && utteranceId == activeUtterance) {
             activeUtterance = null
             _speaking.value = null
+        }
+    }
+
+    private fun failed(utteranceId: String?) {
+        mainHandler.post {
+            if (utteranceId != null && utteranceId == activeUtterance) {
+                val onError = activeError
+                activeError = null
+                finished(utteranceId)
+                onError?.invoke()
+            }
         }
     }
 
@@ -90,8 +119,11 @@ class PhraseSpeaker(context: Context) {
      * Play / pause button. While this sentence is being read it pauses; pressed again it carries on from the
      * word where it stopped instead of starting over. Any other sentence is read from its beginning.
      */
-    fun toggle(text: String, language: StudyLanguage): SpeakResult {
+    fun toggle(text: String, language: StudyLanguage, onPlaybackError: () -> Unit = {}): SpeakResult {
         val key = keyOf(text, language)
+        val clip = if (language.speechLocale.toLanguageTag() == "zh-TW") recordings[text] else null
+        if (clip != null) return toggleRecording(key, clip, onPlaybackError)
+        if (recording != null) releaseRecording()
         if (_speaking.value == key) {
             val at = position
             stop()
@@ -100,10 +132,58 @@ class PhraseSpeaker(context: Context) {
             return SpeakResult.SPOKEN
         }
         val from = if (pausedKey == key && pausedAt in 1 until text.length) pausedAt else 0
-        return speak(text, language, from = from)
+        return speak(text, language, from, onPlaybackError)
     }
 
-    fun speak(text: String, language: StudyLanguage, slow: Boolean = false, from: Int = 0): SpeakResult {
+    private fun toggleRecording(key: String, clip: Clip, onError: () -> Unit): SpeakResult {
+        try {
+            val current = recording
+            if (current != null && recordingKey == key) {
+                if (current.isPlaying) {
+                    current.pause()
+                    _speaking.value = null
+                } else {
+                    current.start()
+                    _speaking.value = key
+                }
+                return SpeakResult.SPOKEN
+            }
+            stop()
+            val player = MediaPlayer().also { recording = it }
+            player.setAudioAttributes(AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build())
+            appContext.assets.openFd("$RECORDING_PATH/course.mp3").use {
+                player.setDataSource(it.fileDescriptor, it.startOffset + clip.offset, clip.length)
+            }
+            player.setOnCompletionListener { if (recording === it) releaseRecording() }
+            player.setOnErrorListener { failed, _, _ ->
+                if (recording === failed) {
+                    releaseRecording()
+                    onError()
+                }
+                true
+            }
+            player.prepare()
+            player.start()
+            recordingKey = key
+            _speaking.value = key
+            return SpeakResult.SPOKEN
+        } catch (_: Exception) {
+            releaseRecording()
+            return SpeakResult.ENGINE_UNAVAILABLE
+        }
+    }
+
+    private fun releaseRecording() {
+        recording?.release()
+        recording = null
+        recordingKey = null
+        _speaking.value = null
+    }
+
+    private fun speak(text: String, language: StudyLanguage, from: Int, onError: () -> Unit): SpeakResult {
         when (_state.value) {
             SpeakerState.IDLE -> {
                 start()
@@ -114,17 +194,26 @@ class PhraseSpeaker(context: Context) {
             SpeakerState.READY -> Unit
         }
         val tts = engine ?: return SpeakResult.ENGINE_STARTING
-        if (tts.isLanguageAvailable(language.speechLocale) < TextToSpeech.LANG_AVAILABLE) return SpeakResult.VOICE_MISSING
-        if (tts.setLanguage(language.speechLocale) < TextToSpeech.LANG_AVAILABLE) return SpeakResult.VOICE_MISSING
-        tts.setSpeechRate(if (slow) SLOW_RATE else NORMAL_RATE)
+        val locale = language.speechLocale
+        if (locale.toLanguageTag() == "zh-TW") {
+            val voice = tts.voices.orEmpty().firstOrNull {
+                it.locale.language == locale.language && it.locale.country == locale.country &&
+                    !it.isNetworkConnectionRequired && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features
+            } ?: return SpeakResult.VOICE_MISSING
+            if (tts.setVoice(voice) == TextToSpeech.ERROR) return SpeakResult.VOICE_MISSING
+        } else if (tts.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
+            return SpeakResult.VOICE_MISSING
+        }
         val utterance = "phrase-${++utteranceCounter}"
         pausedKey = null
         base = from
         position = from
+        activeError = onError
         activeUtterance = utterance
         _speaking.value = keyOf(text, language)
         // ERROR (for example the engine's service died) must not be reported as speech that never comes.
         if (tts.speak(text.substring(from), TextToSpeech.QUEUE_FLUSH, null, utterance) == TextToSpeech.ERROR) {
+            activeError = null
             activeUtterance = null
             _speaking.value = null
             return SpeakResult.ENGINE_UNAVAILABLE
@@ -133,7 +222,9 @@ class PhraseSpeaker(context: Context) {
     }
 
     fun stop() {
+        if (recording != null) releaseRecording()
         activeUtterance = null
+        activeError = null
         _speaking.value = null
         engine?.stop()
     }
@@ -141,7 +232,9 @@ class PhraseSpeaker(context: Context) {
     /** Giải phóng engine; gọi [start] lại khi cần đọc tiếp. */
     fun shutdown() {
         generation++
+        if (recording != null) releaseRecording()
         activeUtterance = null
+        activeError = null
         pausedKey = null
         _speaking.value = null
         engine?.shutdown()
@@ -149,9 +242,10 @@ class PhraseSpeaker(context: Context) {
         _state.value = SpeakerState.IDLE
     }
 
+    private data class Clip(val offset: Long, val length: Long)
+
     companion object {
-        private const val NORMAL_RATE = 1.0f
-        private const val SLOW_RATE = 0.6f
+        private const val RECORDING_PATH = "learning/speech/zh-TW"
 
         /** Identifies one sentence in one language, to tell which play button is active. */
         fun keyOf(text: String, language: StudyLanguage): String = keyOf(text, language.tag)

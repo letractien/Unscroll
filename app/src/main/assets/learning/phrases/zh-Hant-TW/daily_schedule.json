@@ -1,0 +1,364 @@
+[
+  {
+    "id": "sched_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "明天中午你要不要跟我們一起吃飯？",
+      "vi": "Trưa mai bạn có muốn ăn cơm cùng chúng tôi không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Míng tiān zhōng wǔ nǐ yào bú yào gēn wǒ men yì qǐ chī fàn?"
+    },
+    "note": {
+      "vi": "Hãy mời một người cùng ăn bằng 一起."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + S + 要不要 + 跟 + O + 一起 + V？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天中午你有空嗎？",
+      "vi": "Trưa mai bạn rảnh không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān zhōng wǔ nǐ yǒu kōng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，林先生多大年紀了？",
+        "你有幾個中國朋友？",
+        "你一天喝幾杯水？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, lín xiān shēng duō dà nián jì le?",
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "跟我們一起吃飯"
+      ]
+    }
+  },
+  {
+    "id": "sched_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我和妹妹每天早上都一起去上課。",
+      "vi": "Sáng nào tôi và em gái cũng cùng nhau đi học."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ hé mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nói bạn và một người thân làm gì cùng nhau mỗi ngày."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 和 + N + 每天 + 都 + 一起 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你每天都跟妹妹一起去上課嗎？",
+      "vi": "Ngày nào bạn cũng đi học cùng em gái à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ měi tiān dōu gēn mèi mei yì qǐ qù shàng kè ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "和你在一起，每分每秒都很開心。",
+        "媽媽早上在醫院上班，晚上教中文。",
+        "林先生很忙，昨天去上海，今天去北京。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Hàn nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn.",
+        "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
+        "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "都一起去上課"
+      ]
+    }
+  },
+  {
+    "id": "sched_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "林先生很忙，昨天去上海，今天去北京。",
+      "vi": "Ông Lâm rất bận, hôm qua đi Thượng Hải, hôm nay đi Bắc Kinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng."
+    },
+    "note": {
+      "vi": "Hãy kể một người hôm qua và hôm nay đi đâu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很忙， + 昨天 + 去 + Place， + 今天 + 去 + Place。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "林先生怎麼樣？",
+      "vi": "Ông Lâm thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Lín xiān shēng zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我和妹妹每天早上都一起去上課。",
+        "媽媽早上在醫院上班，晚上教中文。",
+        "和你在一起，每分每秒都很開心。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
+        "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
+        "Hàn nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "昨天去上海"
+      ]
+    }
+  },
+  {
+    "id": "sched_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "媽媽早上在醫院上班，晚上教中文。",
+      "vi": "Buổi sáng mẹ làm ở bệnh viện, buổi tối dạy tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén."
+    },
+    "note": {
+      "vi": "Hãy kể hai hoạt động của một người vào hai buổi khác nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Time + 在 + Place + 上班， + Time + 教 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你媽媽一天都做什麼？",
+      "vi": "Một ngày mẹ bạn làm những việc gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ mā ma yì tiān dōu zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我和妹妹每天早上都一起去上課。",
+        "林先生很忙，昨天去上海，今天去北京。",
+        "小花早上學習，下午工作。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
+        "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng.",
+        "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "晚上教中文"
+      ]
+    }
+  },
+  {
+    "id": "sched_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小花早上學習，下午工作。",
+      "vi": "Tiểu Hoa buổi sáng học, buổi chiều làm việc."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò."
+    },
+    "note": {
+      "vi": "Hãy kể một ngày của bạn theo từng buổi."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 早上 + V， + 下午 + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小花早上和下午做什麼？",
+      "vi": "Tiểu Hoa buổi sáng và buổi chiều làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo huā zǎo shàng hàn xià wǔ zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我和妹妹每天早上都一起去上課。",
+        "媽媽早上在醫院上班，晚上教中文。",
+        "我十月二十一號生日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
+        "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
+        "Wǒ shí yuè èr shí yī hào shēng rì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "下午工作"
+      ]
+    }
+  },
+  {
+    "id": "sched_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "明天晚上八點見！",
+      "vi": "Hẹn tám giờ tối mai gặp!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Míng tiān wǎn shàng bā diǎn jiàn!"
+    },
+    "note": {
+      "vi": "Hãy hẹn gặp một người vào một giờ cụ thể."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + Num + 點見！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們明天幾點見？",
+      "vi": "Ngày mai mấy giờ chúng ta gặp?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men míng tiān jǐ diǎn jiàn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我十月二十一號生日！",
+        "小花早上學習，下午工作！",
+        "我和妹妹每天早上都一起去上課！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ shí yuè èr shí yī hào shēng rì!",
+        "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò!",
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "晚上八點見"
+      ]
+    }
+  },
+  {
+    "id": "sched_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我十月二十一號生日。",
+      "vi": "Sinh nhật tôi là ngày hai mươi mốt tháng mười."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ shí yuè èr shí yī hào shēng rì."
+    },
+    "note": {
+      "vi": "Hãy nói sinh nhật của bạn bằng tháng và số."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + N + Num + 號 + 生日。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你什麼時候生日？",
+      "vi": "Khi nào là sinh nhật bạn?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shén me shí hòu shēng rì?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小花早上學習，下午工作。",
+        "明天晚上八點見。",
+        "我和妹妹每天早上都一起去上課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò.",
+        "Míng tiān wǎn shàng bā diǎn jiàn.",
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十月二十一號"
+      ]
+    }
+  },
+  {
+    "id": "sched_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "和你在一起，每分每秒都很開心。",
+      "vi": "Ở bên bạn, từng phút từng giây tôi đều thấy vui."
+    },
+    "reading": {
+      "zh-Hant-TW": "Hàn nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Hé nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nói bạn thấy thế nào khi ở bên một người bằng 每分每秒."
+    },
+    "grammar": {
+      "zh-Hant-TW": "和 + 你 + 在一起， + 每分每秒 + 都 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你喜歡和我在一起嗎？",
+      "vi": "Bạn có thích ở bên tôi không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ xǐ huān hàn wǒ zài yì qǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我和妹妹每天早上都一起去上課。",
+        "媽媽早上在醫院上班，晚上教中文。",
+        "林先生很忙，昨天去上海，今天去北京。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
+        "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
+        "Lín xiān shēng hěn máng, zuó tiān qù shàng hǎi, jīn tiān qù běi jīng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "每分每秒都很開心"
+      ]
+    }
+  }
+]

@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一本貓。",
-        "我是一隻貓。",
-        "我一隻有貓。"
+        "小安沒有貓。",
+        "我沒有狗。",
+        "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì běn māo.",
-        "Wǒ shì yì zhī māo.",
-        "Wǒ yì zhī yǒu māo."
+        "Xiǎo ān méi yǒu māo.",
+        "Wǒ méi yǒu gǒu.",
+        "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一隻貓",
-        "一本貓",
-        "隻一貓",
-        "一貓隻"
+        "一隻貓"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我不有狗。",
-        "我沒是狗。",
-        "你沒有狗。"
+        "我有一隻貓。",
+        "小安沒有貓。",
+        "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ bù yǒu gǒu.",
-        "Wǒ méi shì gǒu.",
-        "Nǐ méi yǒu gǒu."
+        "Wǒ yǒu yì zhī māo.",
+        "Xiǎo ān méi yǒu māo.",
+        "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "沒有狗",
-        "不有狗",
-        "沒是狗",
-        "有沒狗"
+        "沒有狗"
       ]
     }
   },
@@ -111,32 +105,29 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "小明有幾隻雞？",
-      "vi": "Tiểu Minh có mấy con gà?"
+      "zh-Hant-TW": "小麗有三隻鴨，小明有幾隻雞？",
+      "vi": "Tiểu Lệ có ba con vịt, còn Tiểu Minh có mấy con gà?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo míng yǒu jǐ zhī jī?"
+      "zh-Hant-TW": "Xiǎo lì yǒu sān zhī yā, xiǎo míng yǒu jǐ zhī jī?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小明有二隻雞。",
-        "小明有兩本雞。",
-        "小明是兩隻雞。"
+        "小麗有三隻鴨。",
+        "我有一隻貓。",
+        "妹妹有四條魚。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo míng yǒu èr zhī jī.",
-        "Xiǎo míng yǒu liǎng běn jī.",
-        "Xiǎo míng shì liǎng zhī jī."
+        "Xiǎo lì yǒu sān zhī yā.",
+        "Wǒ yǒu yì zhī māo.",
+        "Mèi mei yǒu sì tiáo yú."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "兩隻雞",
-        "二隻雞",
-        "兩本雞",
-        "隻兩雞"
+        "兩隻雞"
       ]
     }
   },
@@ -158,32 +149,29 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "小麗有幾隻鴨？",
-      "vi": "Tiểu Lệ có mấy con vịt?"
+      "zh-Hant-TW": "小明家有兩隻雞。小麗，你有幾隻鴨？",
+      "vi": "Nhà Tiểu Minh có hai con gà. Tiểu Lệ có mấy con vịt?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo lì yǒu jǐ zhī yā?"
+      "zh-Hant-TW": "Xiǎo míng jiā yǒu liǎng zhī jī. Xiǎo lì, nǐ yǒu jǐ zhī yā?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小麗有三本鴨。",
-        "小麗有三張鴨。",
-        "小麗是三隻鴨。"
+        "小明有兩隻雞。",
+        "我有一隻貓。",
+        "妹妹有四條魚。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo lì yǒu sān běn yā.",
-        "Xiǎo lì yǒu sān zhāng yā.",
-        "Xiǎo lì shì sān zhī yā."
+        "Xiǎo míng yǒu liǎng zhī jī.",
+        "Wǒ yǒu yì zhī māo.",
+        "Mèi mei yǒu sì tiáo yú."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "有三隻鴨",
-        "有三本鴨",
-        "是三隻鴨",
-        "有隻三鴨"
+        "有三隻鴨"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "妹妹有四本魚。",
-        "妹妹有四張魚。",
-        "妹妹是四條魚。"
+        "弟弟有一條蛇。",
+        "小明有兩隻雞。",
+        "小麗有三隻鴨。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Mèi mei yǒu sì běn yú.",
-        "Mèi mei yǒu sì zhāng yú.",
-        "Mèi mei shì sì tiáo yú."
+        "Dì di yǒu yì tiáo shé.",
+        "Xiǎo míng yǒu liǎng zhī jī.",
+        "Xiǎo lì yǒu sān zhī yā."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "四條魚",
-        "四本魚",
-        "四張魚",
-        "條四魚"
+        "四條魚"
       ]
     }
   },
@@ -252,32 +237,29 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "王先生有幾頭牛？",
-      "vi": "Ông Vương có mấy con bò?"
+      "zh-Hant-TW": "阮太太有六頭豬，王先生有幾頭牛？",
+      "vi": "Bà Nguyễn có sáu con heo, ông Vương có mấy con bò?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wáng xiān shēng yǒu jǐ tóu niú?"
+      "zh-Hant-TW": "Ruǎn tài tai yǒu liù tóu zhū, wáng xiān shēng yǒu jǐ tóu niú?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王先生有五本牛。",
-        "王先生有五張牛。",
-        "王先生是五頭牛。"
+        "阮太太有六頭豬。",
+        "媽媽有七頭羊。",
+        "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng xiān shēng yǒu wǔ běn niú.",
-        "Wáng xiān shēng yǒu wǔ zhāng niú.",
-        "Wáng xiān shēng shì wǔ tóu niú."
+        "Ruǎn tài tai yǒu liù tóu zhū.",
+        "Mā ma yǒu qī tóu yáng.",
+        "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "五頭牛",
-        "五本牛",
-        "五張牛",
-        "頭五牛"
+        "五頭牛"
       ]
     }
   },
@@ -299,32 +281,29 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "阮太太有幾頭豬？",
-      "vi": "Bà Nguyễn có mấy con heo?"
+      "zh-Hant-TW": "王先生有五頭牛，阮太太有幾頭豬？",
+      "vi": "Ông Vương có năm con bò, bà Nguyễn có mấy con heo?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Ruǎn tài tai yǒu jǐ tóu zhū?"
+      "zh-Hant-TW": "Wáng xiān shēng yǒu wǔ tóu niú, ruǎn tài tai yǒu jǐ tóu zhū?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "阮太太有六本豬。",
-        "阮太太有六張豬。",
-        "阮太太是六頭豬。"
+        "王先生有五頭牛。",
+        "媽媽有七頭羊。",
+        "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ruǎn tài tai yǒu liù běn zhū.",
-        "Ruǎn tài tai yǒu liù zhāng zhū.",
-        "Ruǎn tài tai shì liù tóu zhū."
+        "Wáng xiān shēng yǒu wǔ tóu niú.",
+        "Mā ma yǒu qī tóu yáng.",
+        "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "有六頭豬",
-        "有六本豬",
-        "是六頭豬",
-        "有頭六豬"
+        "有六頭豬"
       ]
     }
   },
@@ -354,24 +333,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "媽媽有七本羊。",
-        "媽媽有七張羊。",
-        "媽媽是七頭羊。"
+        "小明有兩隻雞。",
+        "小麗有三隻鴨。",
+        "妹妹有四條魚。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Mā ma yǒu qī běn yáng.",
-        "Mā ma yǒu qī zhāng yáng.",
-        "Mā ma shì qī tóu yáng."
+        "Xiǎo míng yǒu liǎng zhī jī.",
+        "Xiǎo lì yǒu sān zhī yā.",
+        "Mèi mei yǒu sì tiáo yú."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "七頭羊",
-        "七本羊",
-        "七張羊",
-        "頭七羊"
+        "七頭羊"
       ]
     }
   },
@@ -393,32 +369,29 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "弟弟有什麼動物？",
-      "vi": "Em trai có con vật gì?"
+      "zh-Hant-TW": "你弟弟在路上看到蛇，他家也有蛇嗎？",
+      "vi": "Em trai bạn thấy rắn trên đường. Em ấy cũng nuôi rắn à?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Dì di yǒu shén me dòng wù?"
+      "zh-Hant-TW": "Nǐ dì di zài lù shàng kàn dào shé, tā jiā yě yǒu shé ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "弟弟有一本蛇。",
-        "弟弟是一條蛇。",
-        "弟弟一條有蛇。"
+        "妹妹有四條魚。",
+        "我有一隻貓。",
+        "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dì di yǒu yì běn shé.",
-        "Dì di shì yì tiáo shé.",
-        "Dì di yì tiáo yǒu shé."
+        "Mèi mei yǒu sì tiáo yú.",
+        "Wǒ yǒu yì zhī māo.",
+        "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "有一條蛇",
-        "有一本蛇",
-        "是一條蛇",
-        "有條一蛇"
+        "有一條蛇"
       ]
     }
   },
@@ -448,24 +421,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小安不有貓。",
-        "小安沒是貓。",
-        "小安有沒貓。"
+        "我有一隻貓。",
+        "我沒有狗。",
+        "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo ān bù yǒu māo.",
-        "Xiǎo ān méi shì māo.",
-        "Xiǎo ān yǒu méi māo."
+        "Wǒ yǒu yì zhī māo.",
+        "Wǒ méi yǒu gǒu.",
+        "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "沒有貓",
-        "不有貓",
-        "沒是貓",
-        "有沒貓"
+        "沒有貓"
       ]
     }
   }

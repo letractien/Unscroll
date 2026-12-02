@@ -1,0 +1,293 @@
+[
+  {
+    "id": "time_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "It is 10:25 now.",
+      "vi": "Bây giờ là mười giờ hai mươi lăm phút."
+    },
+    "note": {
+      "vi": "Hãy đọc giờ hiện tại theo mẫu này."
+    },
+    "grammar": {
+      "en-US": "It + be + Num + now."
+    },
+    "leadIn": {
+      "en-US": "What time is it now?",
+      "vi": "Bây giờ mấy giờ rồi?"
+    },
+    "distractors": {
+      "en-US": [
+        "It is 10:25 nows.",
+        "It are 10:25 now.",
+        "It is now 25:10."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is 10:25 now",
+        "are 10:25 now",
+        "is 10:25 nows",
+        "is now 25:10"
+      ]
+    }
+  },
+  {
+    "id": "time_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Today is May 20th.",
+      "vi": "Hôm nay là ngày hai mươi tháng năm."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay là ngày mấy bằng 號."
+    },
+    "grammar": {
+      "en-US": "Today + be + N + Num."
+    },
+    "leadIn": {
+      "en-US": "What is today's date?",
+      "vi": "Hôm nay ngày mấy tháng mấy?"
+    },
+    "distractors": {
+      "en-US": [
+        "Today are May 20th.",
+        "Today May is 20th.",
+        "Today is May twentys."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is May 20th",
+        "are May 20th",
+        "May is 20th",
+        "is May twentys"
+      ]
+    }
+  },
+  {
+    "id": "time_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Tomorrow will be Friday.",
+      "vi": "Ngày mai là thứ Sáu."
+    },
+    "note": {
+      "vi": "Hãy nói ngày mai là thứ mấy."
+    },
+    "grammar": {
+      "en-US": "Tomorrow + be + Day."
+    },
+    "leadIn": {
+      "en-US": "What day is tomorrow?",
+      "vi": "Ngày mai là thứ mấy?"
+    },
+    "distractors": {
+      "en-US": [
+        "Tomorrow are be Friday.",
+        "Tomorrow will is Friday.",
+        "Tomorrow will be Fridays."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "will be Friday",
+        "are be Friday",
+        "will is Friday",
+        "will be Fridays"
+      ]
+    }
+  },
+  {
+    "id": "time_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "What time shall we meet?",
+      "vi": "Mấy giờ chúng ta gặp nhau?"
+    },
+    "note": {
+      "vi": "Hãy hẹn giờ gặp một người bạn bằng 幾點."
+    },
+    "grammar": {
+      "en-US": "What + time + shall + S + V?"
+    },
+    "leadIn": {
+      "en-US": "Let us eat together tomorrow.",
+      "vi": "Ngày mai chúng ta cùng ăn cơm nhé."
+    },
+    "distractors": {
+      "en-US": [
+        "What time we shall meet?",
+        "What time shall meet we?",
+        "What time shall we meets?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "shall we meet",
+        "we shall meet",
+        "shall meet we",
+        "shall we meets"
+      ]
+    }
+  },
+  {
+    "id": "time_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I went to bed at nine last night.",
+      "vi": "Tối qua chín giờ tôi đi ngủ."
+    },
+    "note": {
+      "vi": "Hãy nói tối qua bạn ngủ lúc mấy giờ."
+    },
+    "grammar": {
+      "en-US": "S + V + at + Num + Time."
+    },
+    "leadIn": {
+      "en-US": "What time did you go to bed yesterday?",
+      "vi": "Hôm qua bạn mấy giờ đi ngủ?"
+    },
+    "distractors": {
+      "en-US": [
+        "I went bed to at nine last night.",
+        "I go to bed at nine last night.",
+        "I went to bed in nine last night."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "went to bed at nine",
+        "go to bed at nine",
+        "went bed to at nine",
+        "went to bed in nine"
+      ]
+    }
+  },
+  {
+    "id": "time_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She goes to work at 8:30 every morning.",
+      "vi": "Mỗi sáng tám giờ rưỡi cô ấy đi làm."
+    },
+    "note": {
+      "vi": "Hãy nói bạn bắt đầu làm việc hoặc học lúc mấy giờ."
+    },
+    "grammar": {
+      "en-US": "S + V + at + Time + every + morning."
+    },
+    "leadIn": {
+      "en-US": "What time does she go to work?",
+      "vi": "Cô ấy mấy giờ đi làm?"
+    },
+    "distractors": {
+      "en-US": [
+        "She go to work at 8:30 every morning.",
+        "She goes work to at 8:30 every morning.",
+        "She goes to works at 8:30 every morning."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "goes to work at 8:30",
+        "go to work at 8:30",
+        "goes work to at 8:30",
+        "goes to works at 8:30"
+      ]
+    }
+  },
+  {
+    "id": "time_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "It's already ten to nine.",
+      "vi": "Bây giờ đã chín giờ kém mười rồi."
+    },
+    "note": {
+      "vi": "Hãy dùng 差十分 để nói một giờ còn thiếu mười phút."
+    },
+    "grammar": {
+      "en-US": "It + be + already + Num + to + Num."
+    },
+    "leadIn": {
+      "en-US": "Is it half past eight already?",
+      "vi": "Bây giờ tám giờ rưỡi rồi à?"
+    }
+  },
+  {
+    "id": "time_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "When are you going to China?",
+      "vi": "Khi nào bạn đi Trung Quốc?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người khi nào làm một việc bằng 什麼時候."
+    },
+    "grammar": {
+      "en-US": "When + be + S + going + to + Place?"
+    },
+    "leadIn": {
+      "en-US": "I want to go on a trip.",
+      "vi": "Mình muốn đi du lịch."
+    },
+    "distractors": {
+      "en-US": [
+        "When you are going to China?",
+        "When are going you to China?",
+        "When do you going to China?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "When are you going",
+        "When you are going",
+        "When are going you",
+        "When do you going"
+      ]
+    }
+  },
+  {
+    "id": "time_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The day after tomorrow is Saturday.",
+      "vi": "Ngày kia là thứ Bảy."
+    },
+    "note": {
+      "vi": "Hãy nói ngày kia là thứ mấy."
+    },
+    "grammar": {
+      "en-US": "The + day + after + tomorrow + be + Day."
+    },
+    "leadIn": {
+      "en-US": "Tomorrow is Friday, and the day after?",
+      "vi": "Ngày mai là thứ Sáu, còn ngày kia?"
+    },
+    "distractors": {
+      "en-US": [
+        "The day after tomorrow are Saturday.",
+        "The day after tomorrow is Saturdays.",
+        "The day after tomorrow Saturday is."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is Saturday",
+        "are Saturday",
+        "is Saturdays",
+        "Saturday is"
+      ]
+    }
+  }
+]

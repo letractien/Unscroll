@@ -1,6 +1,6 @@
 // Checks the Traditional Chinese content against the lesson specs in tools/lessons (docs/CHINESE_CONTENT_RULES.md).
 //
-//   node tools/check_lessons.mjs                 report every lesson; fails on a problem of a lesson that is not legacy
+//   node tools/check_lessons.mjs                 report every lesson and fail on any problem
 //   node tools/check_lessons.mjs --selftest      proves that each rule reports deliberately bad data
 //   node tools/check_lessons.mjs --print <id>    prints the questions of a category in both languages, to be read
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -25,7 +25,7 @@ export function load() {
     .filter((name) => /^bai_\d+\.json$/.test(name))
     .sort()
     .map((name) => ({ name: name.replace(".json", ""), ...readJson(join(specs, name)) }));
-  const categories = readJson(join(learning, "manifest.json")).categories.map((c) => c.id);
+  const categories = readJson(join(learning, "manifest.json")).categories.filter((c) => !c.kind).map((c) => c.id);
   const content = Object.fromEntries(
     categories.map((id) => [
       id,
@@ -50,7 +50,7 @@ function measurePairs(text, table) {
 
 export function check({ shared, lessons, categories, content }) {
   const problems = [];
-  const report = (lesson, rule, message) => problems.push({ lesson: lesson?.name ?? "-", legacy: !!lesson?.legacy, rule, message });
+  const report = (lesson, rule, message) => problems.push({ lesson: lesson?.name ?? "-", rule, message });
 
   for (const id of categories) {
     const owners = lessons.filter((l) => l.categories.includes(id));
@@ -60,11 +60,15 @@ export function check({ shared, lessons, categories, content }) {
   const known = new Set(Object.keys(shared.functionWords).flatMap((words) => hanOf(words)));
   for (const lesson of lessons) {
     lesson.vocabulary.forEach(([word]) => hanOf(word).forEach((ch) => known.add(ch)));
+    (lesson.supportVocabulary ?? []).forEach((word) => hanOf(word).forEach((ch) => known.add(ch)));
     const items = lesson.categories.flatMap((id) => content[id] ?? []);
 
     // Size: one to two weeks of study.
     const { min, max } = shared.lessonSize;
     if (items.length < min || items.length > max) report(lesson, "size", `${items.length} sentences, wanted ${min}-${max}`);
+    const groups = lesson.categories.length;
+    const { min: minGroups, max: maxGroups } = shared.lessonGroups;
+    if (groups < minGroups || groups > maxGroups) report(lesson, "size", `${groups} groups, wanted ${minGroups}-${maxGroups}`);
     for (const id of lesson.categories) {
       const count = content[id]?.length ?? 0;
       if (count < shared.categorySize.min || count > shared.categorySize.max) {
@@ -73,7 +77,8 @@ export function check({ shared, lessons, categories, content }) {
     }
 
     // Vocabulary: every word of the PDF is studied and comes back, and nothing unknown slips in.
-    const excluded = new Set((lesson.excludedVocabulary ?? []).map((e) => e.word));
+    // A word learned only by its card (see the word cards in docs/CHINESE_CONTENT_RULES.md) need not be in a sentence.
+    const excluded = new Set([...(lesson.excludedVocabulary ?? []).map((e) => e.word), ...(lesson.cardOnlyVocabulary ?? [])]);
     for (const [word] of lesson.vocabulary) {
       if (excluded.has(word)) continue;
       const answers = items.filter((p) => p.text.includes(word)).length;
@@ -137,23 +142,24 @@ export function check({ shared, lessons, categories, content }) {
   return problems;
 }
 
-/** Prints the report and returns false when a lesson that must comply does not. */
+/** Prints the report and returns false on any problem. */
 export function run() {
   const data = load();
   const problems = check(data);
   for (const lesson of data.lessons) {
     const own = problems.filter((p) => p.lesson === lesson.name);
     const count = lesson.categories.reduce((sum, id) => sum + (data.content[id]?.length ?? 0), 0);
-    console.log(`${lesson.name}${lesson.legacy ? " (legacy, report only)" : ""}: ${count} sentences, ${own.length} problems`);
+    console.log(`${lesson.name}: ${count} sentences in ${lesson.categories.length} groups, ${own.length} problems`);
     own.forEach((p) => console.log(`  [${p.rule}] ${p.message}`));
   }
   problems.filter((p) => p.lesson === "-").forEach((p) => console.log(`[${p.rule}] ${p.message}`));
-  return problems.every((p) => p.legacy);
+  return problems.length === 0;
 }
 
 function selftest() {
   const shared = {
     lessonSize: { min: 1, max: 3 },
+    lessonGroups: { min: 1, max: 1 },
     categorySize: { min: 1, max: 2 },
     grammarMinItems: 1,
     situationMinItems: 1,
@@ -200,9 +206,10 @@ function print(category) {
   const en = phrasesOf("en-US", category);
   zh.forEach((p, i) => {
     for (const [tag, q] of [[ZH, p], ["en-US", en[i]]]) {
-      const blank = q.cloze[tag][0];
-      console.log(`${p.id} ${q.leadIn[tag]} > ${q.text[tag].replace(blank, `[${blank}]`)}`);
-      console.log(`    blank x ${q.cloze[tag].slice(1).join(" / ")} || choose x ${q.distractors[tag].join(" / ")}`);
+      const blank = q.cloze?.[tag]?.[0];
+      const reply = blank ? q.text[tag].replace(blank, `[${blank}]`) : q.text[tag];
+      console.log(`${p.id} ${q.leadIn[tag]} > ${reply}`);
+      console.log(`    ${(q.distractors?.[tag] ?? []).join(" / ")}`);
     }
     console.log(`    ${p.reading[ZH]} | ${p.text.vi} | ${p.leadIn.vi} | ${p.note.vi}`);
   });

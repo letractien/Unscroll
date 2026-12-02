@@ -1,0 +1,192 @@
+[
+  {
+    "id": "b04e_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I want to give her a gift.",
+      "vi": "Tôi muốn tặng cô ấy một món quà."
+    },
+    "note": {
+      "vi": "Hãy nói bạn muốn tặng quà cho ai, dùng 送."
+    },
+    "grammar": {
+      "en-US": "S + want + to + give + O + N."
+    },
+    "leadIn": {
+      "en-US": "Tomorrow is Mary's birthday. What do you have in mind?",
+      "vi": "Ngày mai là sinh nhật Mary, bạn có ý gì không?"
+    }
+  },
+  {
+    "id": "b04e_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am giving her a new shirt.",
+      "vi": "Tôi tặng cô ấy một chiếc áo mới."
+    },
+    "note": {
+      "vi": "Hãy đổi món quà trong câu có hai tân ngữ."
+    },
+    "grammar": {
+      "en-US": "S + be + V-ing + O + Adj + N."
+    },
+    "leadIn": {
+      "en-US": "What are you giving her as a gift?",
+      "vi": "Bạn tặng cô ấy món quà gì?"
+    }
+  },
+  {
+    "id": "b04e_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am buying her a cup of milk tea.",
+      "vi": "Tôi mua cho cô ấy một ly trà sữa."
+    },
+    "note": {
+      "vi": "Hãy nói bạn mua gì cho một người khác."
+    },
+    "grammar": {
+      "en-US": "S + be + V-ing + O + a + cup + of + N."
+    },
+    "leadIn": {
+      "en-US": "What are you going to buy for Mary?",
+      "vi": "Bạn định mua gì cho Mary?"
+    }
+  },
+  {
+    "id": "b04e_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "She does not drink milk tea.",
+      "vi": "Cô ấy không uống trà sữa."
+    },
+    "note": {
+      "vi": "Hãy dùng 不 để nói về một thói quen."
+    },
+    "grammar": {
+      "en-US": "S + do + not + drink + O."
+    },
+    "leadIn": {
+      "en-US": "Does Mary drink milk tea?",
+      "vi": "Mary có uống trà sữa không?"
+    }
+  },
+  {
+    "id": "b04e_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I cook at home.",
+      "vi": "Tôi nấu ăn ở nhà."
+    },
+    "note": {
+      "vi": "Hãy nói bạn làm một việc ở đâu bằng 在."
+    },
+    "grammar": {
+      "en-US": "S + cook + at + Place."
+    },
+    "leadIn": {
+      "en-US": "Where do you cook?",
+      "vi": "Bạn nấu ăn ở đâu?"
+    }
+  },
+  {
+    "id": "b04e_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He gets home very late every day.",
+      "vi": "Ngày nào anh ấy cũng về nhà rất muộn."
+    },
+    "note": {
+      "vi": "Hãy nói giờ về nhà thường ngày của bạn."
+    },
+    "grammar": {
+      "en-US": "S + V + very + late + every + day."
+    },
+    "leadIn": {
+      "en-US": "When does he get home each day?",
+      "vi": "Ngày nào anh ấy về nhà lúc nào?"
+    }
+  },
+  {
+    "id": "b04e_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Tomorrow I am going to the bookstore to buy books.",
+      "vi": "Ngày mai tôi đi nhà sách mua sách."
+    },
+    "note": {
+      "vi": "Hãy dùng 去 và 買 để nói bạn đi đâu mua đồ."
+    },
+    "grammar": {
+      "en-US": "Time + S + be + going + to + Place + to + buy + O."
+    },
+    "leadIn": {
+      "en-US": "Where are you going to buy books tomorrow?",
+      "vi": "Ngày mai bạn đi đâu mua sách?"
+    }
+  },
+  {
+    "id": "b04e_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I want to call my teacher.",
+      "vi": "Tôi muốn gọi điện cho thầy cô."
+    },
+    "note": {
+      "vi": "Hãy đổi người bạn muốn gọi."
+    },
+    "grammar": {
+      "en-US": "S + want + to + call + O."
+    },
+    "leadIn": {
+      "en-US": "Who do you want to call?",
+      "vi": "Bạn muốn gọi điện cho ai?"
+    }
+  },
+  {
+    "id": "b04e_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She is in class at school right now.",
+      "vi": "Bây giờ cô ấy đang học ở trường."
+    },
+    "note": {
+      "vi": "Hãy dùng 在 để nói người đó đang ở đâu và làm gì."
+    },
+    "grammar": {
+      "en-US": "S + be + in + class + at + Place + right + now."
+    },
+    "leadIn": {
+      "en-US": "Where is Mary right now?",
+      "vi": "Bây giờ Mary ở đâu?"
+    }
+  },
+  {
+    "id": "b04e_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Would you like coffee or milk tea?",
+      "vi": "Bạn muốn uống cà phê hay trà sữa?"
+    },
+    "note": {
+      "vi": "Hãy đổi hai lựa chọn và đặt câu hỏi bằng 還是."
+    },
+    "grammar": {
+      "en-US": "Would + S + like + N + or + N?"
+    },
+    "leadIn": {
+      "en-US": "I would like something to drink.",
+      "vi": "Tôi muốn uống chút gì đó."
+    }
+  }
+]

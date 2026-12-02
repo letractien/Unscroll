@@ -1,39 +1,5 @@
 [
   {
-    "id": "object_001",
-    "level": "A1",
-    "frequency": 5,
-    "text": {
-      "en-US": "Yes, Hanoi has a river.",
-      "vi": "Có, Hà Nội có một con sông."
-    },
-    "note": {
-      "vi": "Hãy nói một thành phố có con sông nào đó."
-    },
-    "grammar": {
-      "en-US": "Yes, + Place + have + N."
-    },
-    "leadIn": {
-      "en-US": "Does Hanoi have a river?",
-      "vi": "Hà Nội có sông không?"
-    },
-    "distractors": {
-      "en-US": [
-        "Yes, Hanoi have a river.",
-        "Yes, Hanoi has a rivers.",
-        "Yes, Hanoi is a river."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "has a river",
-        "have a river",
-        "has a rivers",
-        "is a river"
-      ]
-    }
-  },
-  {
     "id": "object_002",
     "level": "A1",
     "frequency": 5,
@@ -106,74 +72,6 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "Ten times one hundred thousand is one million.",
-      "vi": "Mười lần mười vạn là một triệu."
-    },
-    "note": {
-      "vi": "Hãy đọc mười lần một triệu bằng đơn vị lớn hơn."
-    },
-    "grammar": {
-      "en-US": "Num + times + Num + be + Num."
-    },
-    "leadIn": {
-      "en-US": "What is ten times one hundred thousand?",
-      "vi": "Mười lần mười vạn là bao nhiêu?"
-    },
-    "distractors": {
-      "en-US": [
-        "Ten times one hundred thousand are one million.",
-        "Ten times one hundred thousand is million one.",
-        "Ten times one hundred thousand is a one million."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "one million",
-        "million one",
-        "a one million",
-        "one millions"
-      ]
-    }
-  },
-  {
-    "id": "object_005",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "en-US": "One hundred million is one hundred times one million.",
-      "vi": "Một trăm triệu là một trăm lần một triệu."
-    },
-    "note": {
-      "vi": "Hãy nói một nghìn vạn bằng bao nhiêu lần một trăm vạn."
-    },
-    "grammar": {
-      "en-US": "Num + be + Num + times + Num."
-    },
-    "leadIn": {
-      "en-US": "How many millions is one hundred million?",
-      "vi": "Một trăm triệu là bao nhiêu lần một triệu?"
-    },
-    "distractors": {
-      "en-US": [
-        "One hundred million is one hundred time one million.",
-        "One hundred million is one hundred times million one.",
-        "One hundred million are one hundred times one million."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "one hundred times one million",
-        "one hundred time one million",
-        "one hundred times million one",
-        "one hundred times one millions"
-      ]
-    }
-  },
-  {
-    "id": "object_006",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
       "en-US": "There is a river in front of my home.",
       "vi": "Phía trước nhà tôi có một con sông."
     },
@@ -184,8 +82,8 @@
       "en-US": "There + be + N + Place."
     },
     "leadIn": {
-      "en-US": "What is in front of your home?",
-      "vi": "Phía trước nhà bạn có gì?"
+      "en-US": "What is in front of your home in Hanoi?",
+      "vi": "Phía trước nhà bạn ở Hà Nội có gì?"
     },
     "distractors": {
       "en-US": [
@@ -204,41 +102,7 @@
     }
   },
   {
-    "id": "object_007",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "en-US": "Ten million is one hundred times one hundred thousand.",
-      "vi": "Một nghìn vạn là một trăm lần mười vạn."
-    },
-    "note": {
-      "vi": "Hãy nói một triệu bằng bao nhiêu lần mười vạn."
-    },
-    "grammar": {
-      "en-US": "Num + be + Num + times + Num."
-    },
-    "leadIn": {
-      "en-US": "How many hundred thousands make ten million?",
-      "vi": "Một nghìn vạn là bao nhiêu lần mười vạn?"
-    },
-    "distractors": {
-      "en-US": [
-        "Ten million is one hundred time one hundred thousand.",
-        "Ten million is one hundred times hundred thousand one.",
-        "Ten million are one hundred times one hundred thousand."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "one hundred times one hundred thousand",
-        "one hundred time one hundred thousand",
-        "one hundred times hundred thousand one",
-        "one hundred times one hundred thousands"
-      ]
-    }
-  },
-  {
-    "id": "object_008",
+    "id": "object_005",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -269,6 +133,150 @@
         "one hundred sheets paper of",
         "one hundred papers of sheet"
       ]
+    }
+  },
+  {
+    "id": "object_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Our school has three hundred teachers.",
+      "vi": "Trường chúng tôi có ba trăm giáo viên."
+    },
+    "note": {
+      "vi": "Hãy đọc số giáo viên bằng 位, không dùng 個."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "How many teachers does your school have?",
+      "vi": "Trường các bạn có bao nhiêu giáo viên?"
+    },
+    "distractors": {
+      "en-US": [
+        "Our school have three hundred teachers.",
+        "Our school has three hundred teacher.",
+        "Our school has hundred three teachers."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "three hundred teachers",
+        "three hundred teacher",
+        "hundred three teachers",
+        "three hundreds teachers"
+      ]
+    }
+  },
+  {
+    "id": "object_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That school has five thousand and two students.",
+      "vi": "Trường kia có năm nghìn không trăm linh hai học sinh."
+    },
+    "note": {
+      "vi": "Hãy đọc 5002 và nhớ chỉ đọc một chữ 零."
+    },
+    "grammar": {
+      "en-US": "That + N + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "How many students does that school have?",
+      "vi": "Trường kia có bao nhiêu học sinh?"
+    },
+    "distractors": {
+      "en-US": [
+        "That school have five thousand and two students.",
+        "That school has five thousand and two student.",
+        "That school has five thousand two and students."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "five thousand and two students",
+        "five thousand and two student",
+        "five thousand two and students",
+        "five thousand and twos students"
+      ]
+    }
+  },
+  {
+    "id": "object_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have one hundred and twelve sheets of paper.",
+      "vi": "Tôi có một trăm mười hai tờ giấy."
+    },
+    "note": {
+      "vi": "Hãy đọc 112, giữ cả chữ 一 trước 十."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "Are all the sheets on the table yours?",
+      "vi": "Giấy trên bàn đều của bạn à?"
+    }
+  },
+  {
+    "id": "object_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have two hundred and fifteen books at home.",
+      "vi": "Nhà tôi có hai trăm mười lăm quyển sách."
+    },
+    "note": {
+      "vi": "Hãy nói số sách ở nhà bạn và nhớ dùng 本."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N + at + home."
+    },
+    "leadIn": {
+      "en-US": "Do you have many books at home?",
+      "vi": "Nhà bạn có nhiều sách không?"
+    }
+  },
+  {
+    "id": "object_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have three hundred and fifty sheets of paper.",
+      "vi": "Tôi có ba trăm năm mươi tờ giấy."
+    },
+    "note": {
+      "vi": "Hãy nói 350 với đầy đủ đơn vị rồi đọc gọn."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "Do you have three hundred and fifty sheets of paper?",
+      "vi": "Bạn có ba trăm năm mươi tờ giấy à?"
+    }
+  },
+  {
+    "id": "object_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "One hundred thousand has five zeros.",
+      "vi": "Một trăm nghìn có năm chữ số 0."
+    },
+    "note": {
+      "vi": "Hãy nói số chữ số 0 trong 10.000 và 100.000."
+    },
+    "grammar": {
+      "en-US": "Num + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "Ten million has seven zeros. What about one hundred thousand?",
+      "vi": "Mười triệu có bảy số 0, còn một trăm nghìn thì sao?"
     }
   }
 ]

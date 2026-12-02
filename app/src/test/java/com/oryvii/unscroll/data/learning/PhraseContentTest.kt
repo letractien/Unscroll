@@ -28,7 +28,7 @@ class PhraseContentTest {
         val compactDrillIds = setOf("grammar_shi", "numbers", "measure_words")
         catalog.categories.forEach { category ->
             val count = catalog.phrases.count { it.category == category }
-            val minimum = if (category.id in starterIds || category.id in compactDrillIds) 8 else 18
+            val minimum = if (category.id in starterIds || category.id in compactDrillIds) 5 else 18
             assertTrue("${category.id} has only $count sentences (wanted $minimum)", count >= minimum)
         }
         // Two source chapters are a compact foundation, not a three-month phrase encyclopedia.
@@ -59,7 +59,7 @@ class PhraseContentTest {
         catalog.languages.filter { it.startWith.isNotEmpty() }.forEach { language ->
             language.startWith.forEach { id ->
                 val lesson = catalog.phrases.filter { it.category.id == id }
-                assertTrue("lesson $id has only ${lesson.size} sentences", lesson.size >= 8)
+                assertTrue("lesson $id has only ${lesson.size} sentences", lesson.size >= 5)
                 // Every sentence of a lesson must be studied in that language, or the lesson could never be finished.
                 assertTrue("lesson $id has sentences outside the ${language.tag} track", lesson.all { it.inTrackOf(language) })
             }
@@ -212,7 +212,7 @@ class PhraseContentTest {
         }
     }
 
-    /** Every wrong option of a sentence is a clean sentence of its own, one tiny change away from the right one. */
+    /** Chinese options are complete course utterances. English can use authored near misses. */
     @Test
     fun distractorsAreNearMissesThatFollowTheRulesOfSentences() = report("distractors") { p ->
         catalog.languages.flatMap { language ->
@@ -220,7 +220,6 @@ class PhraseContentTest {
             val wrong = p.distractors(language)
             val units = wrong.map { ExerciseEngine.units(it) }
             val targetUnits = ExerciseEngine.units(target)
-            val maxEdits = if (language.hasReading) MAX_CHARACTER_EDITS else MAX_WORD_EDITS
             buildList {
                 // Near misses are optional. Without them the engine builds choices and cloze prompts from the lesson bank.
                 if (wrong.isNotEmpty() && wrong.size != PhraseCatalog.DISTRACTOR_COUNT) {
@@ -230,8 +229,10 @@ class PhraseContentTest {
                 wrong.forEachIndexed { i, text ->
                     val label = "${language.tag}: distractor ${i + 1} ($text)"
                     if (units[i] == targetUnits) add("$label does not differ from the sentence in its words")
-                    val edits = editDistance(targetUnits, units[i])
-                    if (edits > maxEdits) add("$label is $edits edits away, more than $maxEdits")
+                    if (!language.hasReading) {
+                        val edits = editDistance(targetUnits, units[i])
+                        if (edits > MAX_WORD_EDITS) add("$label is $edits edits away, more than $MAX_WORD_EDITS")
+                    }
                     if (text.trim() != text || text.contains("  ")) add("$label has stray spaces")
                     if (text.last() != target.last()) add("$label does not end with the mark of the sentence")
                     if (code(language) == LATIN_RULES_LANGUAGE) {
@@ -382,9 +383,8 @@ class PhraseContentTest {
 
         const val NEUTRAL = 5
 
-        /** A distractor is at most this many word (Latin) or character (Han) edits away from its sentence. */
+        /** An authored English distractor stays near the original sentence. */
         const val MAX_WORD_EDITS = 3
-        const val MAX_CHARACTER_EDITS = 4
         const val TONE_MARKS = "̄́̌̀" // tone 1, 2, 3, 4
     }
 

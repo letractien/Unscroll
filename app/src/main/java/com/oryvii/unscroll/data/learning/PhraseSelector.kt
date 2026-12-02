@@ -36,7 +36,9 @@ class PhraseSelector(
         /** The language's first lessons (category ids), interleaved across lessons so each day mixes multiple grammar types. */
         lessonOrder: List<String> = emptyList(),
         /** The grammar formula of a sentence in the language being studied, used to avoid repeating the same pattern in one day. */
-        grammarOf: ((Phrase) -> String)? = null
+        grammarOf: ((Phrase) -> String)? = null,
+        /** New phrases come in the order they are written (a word list), not by the weighted draw. */
+        inOrder: Boolean = false
     ): Phrase {
         require(phrases.isNotEmpty())
         val ids = phrases.mapTo(HashSet()) { it.id }
@@ -79,6 +81,7 @@ class PhraseSelector(
             reviewTurn -> weighted(due.sortedBy { rows.getValue(it.id).lastSeenAt }.take(REVIEW_WINDOW)) {
                 reviewWeight(it, rows.getValue(it.id))
             }
+            newQuotaLeft && inOrder -> unseen.first()
             newQuotaLeft -> nextLessonSentence(unseen, lessonOrder, seenByLesson)
                 ?: nextDialogueSentence(unseen, focusCategoryId)
                 ?: pickNew(

@@ -1,0 +1,308 @@
+[
+  {
+    "id": "verbq_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Are you going to Beijing tomorrow?",
+      "vi": "Ngày mai bạn đi Bắc Kinh à?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn ngày mai đi đâu bằng 嗎."
+    },
+    "grammar": {
+      "en-US": "Be + S + going + to + Place?"
+    },
+    "leadIn": {
+      "en-US": "Everyone is going to Beijing tomorrow.",
+      "vi": "Ngày mai mọi người đều đi Bắc Kinh."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you going to Beijing tomorrow?",
+        "Are you go to Beijing tomorrow?",
+        "Are going you to Beijing tomorrow?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "going to Beijing",
+        "go to Beijing",
+        "going Beijing to",
+        "going at Beijing"
+      ]
+    }
+  },
+  {
+    "id": "verbq_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Do you drink tea?",
+      "vi": "Bạn có uống trà không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi mời một người uống trà bằng dạng động từ, 不, động từ."
+    },
+    "grammar": {
+      "en-US": "Do + S + V + O?"
+    },
+    "leadIn": {
+      "en-US": "This is our family's tea.",
+      "vi": "Đây là trà nhà mình."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you drinks tea?",
+        "Do you tea drink?",
+        "Do you are drink tea?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "you drink tea",
+        "you drinks tea",
+        "you tea drink",
+        "you are drink tea"
+      ]
+    }
+  },
+  {
+    "id": "verbq_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Do you know her?",
+      "vi": "Bạn có quen cô ấy không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có quen một người khác không."
+    },
+    "grammar": {
+      "en-US": "Do + S + V + O?"
+    },
+    "leadIn": {
+      "en-US": "She is Nurse Wang.",
+      "vi": "Cô ấy là y tá Vương."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you knows her?",
+        "Do you know she?",
+        "Are you know her?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "you know her",
+        "you knows her",
+        "you know she",
+        "you are know her"
+      ]
+    }
+  },
+  {
+    "id": "verbq_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Do you have an older sister?",
+      "vi": "Bạn có chị gái không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có anh chị em không bằng 有沒有."
+    },
+    "grammar": {
+      "en-US": "Do + S + have + O?"
+    },
+    "leadIn": {
+      "en-US": "I have two older brothers.",
+      "vi": "Mình có hai anh trai."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you has an older sister?",
+        "Are you have an older sister?",
+        "Do you have older an sister?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "have an older sister",
+        "has an older sister",
+        "have older an sister",
+        "are have an older sister"
+      ]
+    }
+  },
+  {
+    "id": "verbq_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Do you drink tea or coffee?",
+      "vi": "Bạn uống trà hay cà phê?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người chọn một trong hai thức uống bằng 還是."
+    },
+    "grammar": {
+      "en-US": "Do + S + V + N + or + N?"
+    },
+    "leadIn": {
+      "en-US": "Let us have something to drink.",
+      "vi": "Chúng ta uống chút gì đi."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you drink tea or coffees?",
+        "Do you drinks tea or coffee?",
+        "Do you drink or tea coffee?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "tea or coffee",
+        "tea or coffees",
+        "or tea coffee",
+        "tea coffee or"
+      ]
+    }
+  },
+  {
+    "id": "verbq_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Are you going to China?",
+      "vi": "Bạn có đi Trung Quốc không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người có đi một nơi nào đó không."
+    },
+    "grammar": {
+      "en-US": "Be + S + going + to + Place?"
+    },
+    "leadIn": {
+      "en-US": "I am going to Vietnam first and then to China.",
+      "vi": "Tôi đi Việt Nam trước rồi đi Trung Quốc."
+    },
+    "distractors": {
+      "en-US": [
+        "Are you go to China?",
+        "Do you going to China?",
+        "Are going you to China?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "going to China",
+        "go to China",
+        "going China to",
+        "going at China"
+      ]
+    }
+  },
+  {
+    "id": "verbq_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Are you free tomorrow?",
+      "vi": "Ngày mai bạn có rảnh không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người có rảnh vào cuối tuần không."
+    },
+    "grammar": {
+      "en-US": "Be + S + free + Time?"
+    },
+    "leadIn": {
+      "en-US": "Tomorrow is the weekend.",
+      "vi": "Ngày mai là cuối tuần."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you free tomorrow?",
+        "Is you free tomorrow?",
+        "Are free you tomorrow?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "you free tomorrow",
+        "free you tomorrow",
+        "you frees tomorrow",
+        "you be free tomorrow"
+      ]
+    }
+  },
+  {
+    "id": "verbq_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "You are all going to Japan, right?",
+      "vi": "Các bạn đều đi Nhật Bản, phải không?"
+    },
+    "note": {
+      "vi": "Hãy xác nhận lại một việc bằng 是嗎."
+    },
+    "grammar": {
+      "en-US": "S + be + all + V + O, + right?"
+    },
+    "leadIn": {
+      "en-US": "We are going on a trip tomorrow.",
+      "vi": "Ngày mai chúng mình đi du lịch."
+    },
+    "distractors": {
+      "en-US": [
+        "You are all go to Japan, right?",
+        "You are all going to Japan, righting?",
+        "You are all going Japan to, right?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "all going to Japan",
+        "all go to Japan",
+        "all going Japan to",
+        "all gone to Japan"
+      ]
+    }
+  },
+  {
+    "id": "verbq_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Do you like this movie?",
+      "vi": "Bạn có thích bộ phim này không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi cảm nhận về một bộ phim bằng 部."
+    },
+    "grammar": {
+      "en-US": "Do + S + like + this + N?"
+    },
+    "leadIn": {
+      "en-US": "I want to watch a movie.",
+      "vi": "Mình muốn xem phim."
+    },
+    "distractors": {
+      "en-US": [
+        "Do you likes this movie?",
+        "Are you like this movie?",
+        "Do you like movie this?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this movie",
+        "this movies",
+        "movie this",
+        "these movie"
+      ]
+    }
+  }
+]

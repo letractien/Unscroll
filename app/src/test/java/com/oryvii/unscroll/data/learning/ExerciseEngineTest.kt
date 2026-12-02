@@ -2,11 +2,12 @@ package com.oryvii.unscroll.data.learning
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
-/** Uses the real catalog as fixtures: no sentence or Han character is written in this file. */
+/** Uses the shipped catalog and targeted answer fixtures. */
 class ExerciseEngineTest {
     private val catalog = TestCatalog.catalog
     private val han = catalog.languages.first { language -> catalog.phrases.any { p -> p.text(language).any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN } } }
@@ -149,15 +150,15 @@ class ExerciseEngineTest {
     }
 
     @Test
-    fun theHarderFormsOpenOnlyForRememberedSentencesAfterTheUnlock() {
+    fun theHarderFormsOpenOnlyAfterSpacedConfirmationOfTheSentence() {
         val chooseOnly = listOf(ExerciseMode.CHOOSE)
-        assertEquals(chooseOnly, ExerciseEngine.modesFor(3, 5, unlocked = false))
-        assertEquals(chooseOnly, ExerciseEngine.modesFor(0, 5, unlocked = true))
-        assertEquals(ExerciseMode.CLOZE, ExerciseEngine.modesFor(1, 0, unlocked = true).first())
-        assertEquals(ExerciseMode.MEANING, ExerciseEngine.modesFor(1, 1, unlocked = true).first())
-        val advanced = (0..4).map { ExerciseEngine.modesFor(3, it, unlocked = true).first() }
-        assertEquals(5, advanced.toSet().size)
-        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modesFor(3, 2, unlocked = true).last())
+        assertEquals(chooseOnly, ExerciseEngine.modesFor(0, 5, chinese = true))
+        assertEquals(chooseOnly, ExerciseEngine.modesFor(1, 50, chinese = true))
+        assertEquals(ExerciseMode.HAN_CLOZE, ExerciseEngine.modesFor(2, 0, chinese = true).first())
+        assertEquals(ExerciseMode.HAN, ExerciseEngine.modesFor(2, 1, chinese = true).first())
+        val advanced = (0..5).map { ExerciseEngine.modesFor(3, it, chinese = true).first() }
+        assertEquals(6, advanced.toSet().size)
+        assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modesFor(3, 2, chinese = true).last())
     }
 
     @Test
@@ -166,9 +167,12 @@ class ExerciseEngineTest {
             val track = catalog.phrases.filter { it.inTrackOf(language) }
             track.forEach { p ->
                 val cloze = ExerciseEngine.cloze(p, language, Random(7))
-                assertTrue("${p.id} ${language.tag} has no blank question", cloze != null && "____" in cloze.maskedSentence)
-                assertEquals(p.id, ExerciseEngine.OPTION_COUNT, cloze!!.options.toSet().size)
-                assertTrue(p.id, cloze.answer in cloze.options)
+                if (language == han) assertNotNull("${p.id} needs a typed blank", cloze)
+                if (cloze != null) {
+                    assertTrue(p.id, "____" in cloze.maskedSentence)
+                    assertEquals(p.id, if (language == han) 1 else ExerciseEngine.OPTION_COUNT, cloze.options.toSet().size)
+                    assertTrue(p.id, cloze.answer in cloze.options)
+                }
 
                 ExerciseEngine.arrange(p, language, Random(7))?.let { arrange ->
                     assertEquals(p.id, ExerciseEngine.tileUnits(p.text(language)), listOf(arrange.start) + arrange.answer)
@@ -188,18 +192,18 @@ class ExerciseEngineTest {
         catalog.languages.forEach { language ->
             catalog.phrases.forEach { p ->
                 assertTrue("${p.id} ${language.tag} lead-in", !p.leadIn(language).isNullOrBlank())
-                assertEquals("${p.id} ${language.tag}", PhraseCatalog.DISTRACTOR_COUNT, p.distractors(language).size)
+                if (language == han) assertEquals(p.id, PhraseCatalog.DISTRACTOR_COUNT, p.distractors(language).size)
             }
         }
     }
 
     /** A shared lead-in is answered by every sentence that has it, which gives a question several right answers. */
     @Test
-    fun noLeadInIsSharedAndNoWrongOptionIsAnotherSentenceOfTheCatalog() {
+    fun leadInsVaryAndHiddenTranslationQuestionsDoNotSharePossibleReplies() {
         catalog.languages.forEach { language ->
             val shared = catalog.phrases.groupBy { it.leadIn(language) }.values.filter { it.size > 1 }
             // Two sentences may follow the same line only when neither offers the other as a wrong option.
-            shared.forEach { group ->
+            if (language != han) shared.forEach { group ->
                 val texts = group.map { it.text(language) }.toSet()
                 group.forEach { p -> assertTrue("${p.id} ${language.tag}", p.distractors(language).none { it in texts }) }
             }
@@ -211,11 +215,31 @@ class ExerciseEngineTest {
     }
 
     @Test
-    fun aTypedReadingNeedsNoToneMarksSpacesOrPunctuation() {
+    fun markedCatalogReadingsCanBeTypedWithoutSpacesOrPunctuation() {
         catalog.phrases.forEach { p ->
-            val bare = ExerciseEngine.typedReading(p.reading(han)!!)
-            assertTrue(p.id, bare.isNotEmpty() && bare.all { it in 'a'..'z' })
-            assertEquals(p.id, bare, ExerciseEngine.typedReading(bare.uppercase()))
+            val reading = p.reading(han)!!
+            val compact = reading.filter { it.isLetter() }
+            assertTrue(p.id, PinyinAnswer.matches(compact.uppercase(), listOf(reading)))
         }
+    }
+
+    @Test
+    fun pinyinRequiresCorrectTonesAndKeepsUmlautDistinct() {
+        assertTrue(PinyinAnswer.matches("ni3 hao3 ma0", listOf("Nǐ hǎo ma?")))
+        assertTrue(PinyinAnswer.matches("nǐ-hǎo ma", listOf("Nǐ hǎo ma?")))
+        assertFalse(PinyinAnswer.matches("ni hao ma", listOf("Nǐ hǎo ma?")))
+        assertFalse(PinyinAnswer.matches("ni3hao4ma5", listOf("Nǐ hǎo ma?")))
+        assertTrue(PinyinAnswer.matches("nu:3", listOf("nǚ")))
+        assertTrue(PinyinAnswer.matches("nv3", listOf("nǚ")))
+        assertFalse(PinyinAnswer.matches("nu3", listOf("nǚ")))
+    }
+
+    @Test
+    fun hanTypingIgnoresPunctuationAndWhitespace() {
+        val answer = checkNotNull(catalog.phrase("thing_001")).text(han)
+        val characters = ExerciseEngine.units(answer)
+        assertTrue(ExerciseEngine.matchesHan(characters.joinToString(" "), answer))
+        assertFalse(ExerciseEngine.matchesHan(characters.drop(1).joinToString(""), answer))
+        assertFalse(ExerciseEngine.matchesHan(characters.reversed().joinToString(""), answer))
     }
 }

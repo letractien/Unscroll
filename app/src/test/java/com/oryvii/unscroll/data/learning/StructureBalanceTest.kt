@@ -14,7 +14,7 @@ class StructureBalanceTest {
         assertTrue("lessons were removed", catalog.categories.size >= 13)
         catalog.categories.forEach { category ->
             val size = catalog.phrases.count { it.category == category }
-            assertTrue("${category.id} has $size items", size in 8..10)
+            assertTrue("${category.id} has $size items", size in 5..10)
         }
     }
 

@@ -1,0 +1,403 @@
+[
+  {
+    "id": "meet_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你好，很高興認識你！",
+      "vi": "Chào bạn, rất vui được làm quen!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!"
+    },
+    "note": {
+      "vi": "Hãy chào một người mới quen bằng 很高興認識你."
+    },
+    "grammar": {
+      "zh-Hant-TW": "你好， + 很 + 高興 + 認識 + 你！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！我是大衛。",
+      "vi": "Chào bạn! Mình là David."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo! Wǒ shì dà wèi."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她不是很高，頭髮很長！",
+        "我家有四口人和一隻狗！",
+        "她穿紅色的衣服！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā bú shì hěn gāo, tóu fà hěn cháng!",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu!",
+        "Tā chuān hóng sè de yī fú!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "很高興認識你"
+      ]
+    }
+  },
+  {
+    "id": "meet_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我叫瑪麗，你呢？",
+      "vi": "Tôi tên là Mary, còn bạn?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiào mǎ lì, nǐ ne?"
+    },
+    "note": {
+      "vi": "Hãy giới thiệu tên bạn rồi hỏi lại bằng 你呢."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 叫 + N， + 你呢？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你叫什麼名字？",
+      "vi": "Bạn tên là gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiào shén me míng zi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今年幾歲了？",
+        "不好意思，請問您今年多大了？",
+        "我很好，你呢？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn nián jǐ suì le?",
+        "Bù hǎo yì sī, qǐng wèn nín jīn nián duō dà le?",
+        "Wǒ hěn hǎo, nǐ ne?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我叫瑪麗"
+      ]
+    }
+  },
+  {
+    "id": "meet_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你今年幾歲了？",
+      "vi": "Năm nay bạn mấy tuổi rồi?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ jīn nián jǐ suì le?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tuổi một đứa trẻ bằng 幾歲."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今年 + 幾歲 + 了？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我是小麗，我是新同學。",
+      "vi": "Mình là Tiểu Lệ, mình là học sinh mới."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ shì xiǎo lì, wǒ shì xīn tóng xué."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我叫瑪麗，你呢？",
+        "不好意思，請問您今年多大了？",
+        "你今天忙不忙？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiào mǎ lì, nǐ ne?",
+        "Bù hǎo yì sī, qǐng wèn nín jīn nián duō dà le?",
+        "Nǐ jīn tiān máng bù máng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "今年幾歲了"
+      ]
+    }
+  },
+  {
+    "id": "meet_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我今年十歲了。",
+      "vi": "Năm nay tôi mười tuổi rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jīn nián shí suì le."
+    },
+    "note": {
+      "vi": "Hãy nói tuổi thật của bạn theo mẫu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今年 + Num + 歲 + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你多大了？",
+      "vi": "Bạn bao nhiêu tuổi rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ duō dà le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她穿紅色的衣服。",
+        "你好，很高興認識你。",
+        "我家有四口人和一隻狗。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā chuān hóng sè de yī fú.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十歲了"
+      ]
+    }
+  },
+  {
+    "id": "meet_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我家有四口人和一隻狗。",
+      "vi": "Nhà tôi có bốn người và một con chó."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu sì kǒu rén hé yì zhī gǒu."
+      ]
+    },
+    "note": {
+      "vi": "Hãy kể gia đình bạn có mấy người và nuôi gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 家 + 有 + Num + 口人 + 和 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有幾口人？",
+      "vi": "Nhà bạn có mấy người?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu jǐ kǒu rén?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她不是很高，頭髮很長。",
+        "你好，很高興認識你。",
+        "我今年十歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā bú shì hěn gāo, tóu fà hěn cháng.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Wǒ jīn nián shí suì le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "四口人"
+      ]
+    }
+  },
+  {
+    "id": "meet_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她不是很高，頭髮很長。",
+      "vi": "Cô bé không cao lắm, tóc rất dài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā bú shì hěn gāo, tóu fà hěn cháng."
+    },
+    "note": {
+      "vi": "Hãy tả một người bằng 不是很 và 很."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + 很 + Adj， + N + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你女兒高不高？",
+      "vi": "Con gái anh có cao không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ nǚ ér gāo bù gāo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你好，很高興認識你。",
+        "我家有四口人和一隻狗。",
+        "她穿紅色的衣服。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu.",
+        "Tā chuān hóng sè de yī fú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "頭髮很長"
+      ]
+    }
+  },
+  {
+    "id": "meet_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她穿紅色的衣服。",
+      "vi": "Cô bé mặc áo màu đỏ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā chuān hóng sè de yī fú."
+    },
+    "note": {
+      "vi": "Hãy nói một người bạn thường mặc màu gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 穿 + Adj + 的 + 衣服。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她穿什麼衣服？",
+      "vi": "Cô bé mặc áo gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā chuān shén me yī fú?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我今年十歲了。",
+        "你好，很高興認識你。",
+        "她不是很高，頭髮很長。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jīn nián shí suì le.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Tā bú shì hěn gāo, tóu fà hěn cháng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "紅色的衣服"
+      ]
+    }
+  },
+  {
+    "id": "meet_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是牛奶，你們喝吧，別客氣！",
+      "vi": "Đây là sữa bò, các cháu uống đi, đừng khách sáo!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì niú nǎi, nǐ men hē ba, bié kè qì!"
+    },
+    "note": {
+      "vi": "Hãy mời khách dùng đồ uống bằng 別客氣."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 是 + N， + 你們 + 喝吧， + 別客氣！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "謝謝阿姨。",
+      "vi": "Cháu cảm ơn dì ạ."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiè xie ā yí."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她不是很高，頭髮很長！",
+        "你好，很高興認識你！",
+        "我家有四口人和一隻狗！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā bú shì hěn gāo, tóu fà hěn cháng!",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "別客氣"
+      ]
+    }
+  },
+  {
+    "id": "meet_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不好意思，請問您今年多大了？",
+      "vi": "Xin lỗi, xin hỏi năm nay bác bao nhiêu tuổi rồi?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Bù hǎo yì sī, qǐng wèn nín jīn nián duō dà le?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tuổi một người lớn một cách lịch sự."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不好意思，請問 + 您 + 多大 + 了？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，有什麼事嗎？",
+      "vi": "Xin hỏi, có việc gì không ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, yǒu shén me shì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今年幾歲了？",
+        "我叫瑪麗，你呢？",
+        "好久不見，你好嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn nián jǐ suì le?",
+        "Wǒ jiào mǎ lì, nǐ ne?",
+        "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "多大了"
+      ]
+    }
+  }
+]

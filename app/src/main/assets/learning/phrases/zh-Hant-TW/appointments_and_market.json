@@ -1,0 +1,442 @@
+[
+  {
+    "id": "b05e_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我來北京三年了。",
+      "vi": "Tôi đến Bắc Kinh được ba năm rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ lái běi jīng sān nián le."
+    },
+    "note": {
+      "vi": "Hãy nói bạn đã ở một nơi bao nhiêu năm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 來 + Place + Num + 年 + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你來北京多少年了？",
+      "vi": "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ lái běi jīng duō shǎo nián le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我在這裡工作十三年了。",
+        "那我要買三斤蘋果。",
+        "我們下午五點半見。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
+        "Nà wǒ yào mǎi sān jīn píng guǒ.",
+        "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "三年了"
+      ]
+    }
+  },
+  {
+    "id": "b05e_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我在這裡工作十三年了。",
+      "vi": "Tôi làm việc ở đây được mười ba năm rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zài zhè lǐ gōng zuò shí sān nián le."
+    },
+    "note": {
+      "vi": "Hãy hỏi rồi nói bạn đã làm việc ở một nơi bao lâu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 在 + Place + 工作 + Num + 年 + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你在這裡工作多少年了？",
+      "vi": "Bạn làm việc ở đây bao nhiêu năm rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zài zhè lǐ gōng zuò duō shǎo nián le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我來北京三年了。",
+        "我這個星期日回越南。",
+        "今天我沒時間去看老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ lái běi jīng sān nián le.",
+        "Wǒ zhè ge xīng qí rì huí yuè nán.",
+        "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十三年了"
+      ]
+    }
+  },
+  {
+    "id": "b05e_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我們下午五點半見。",
+      "vi": "Chúng ta gặp nhau lúc năm giờ rưỡi chiều."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
+    },
+    "note": {
+      "vi": "Hãy hẹn gặp vào một giờ rưỡi bất kỳ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 下午 + Num + 點半 + 見。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "下班以後，我們幾點見？",
+      "vi": "Tan làm rồi chúng ta gặp lúc mấy giờ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xià bān yǐ hòu, wǒ men jǐ diǎn jiàn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那我要買三斤蘋果。",
+        "我來北京三年了。",
+        "我這個星期日回越南。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà wǒ yào mǎi sān jīn píng guǒ.",
+        "Wǒ lái běi jīng sān nián le.",
+        "Wǒ zhè ge xīng qí rì huí yuè nán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "下午五點半"
+      ]
+    }
+  },
+  {
+    "id": "b05e_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我這個星期日回越南。",
+      "vi": "Chủ nhật này tôi về Việt Nam."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zhè ge xīng qí rì huí yuè nán."
+    },
+    "note": {
+      "vi": "Hãy nói khi nào bạn về quê vào tuần này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 這個 + 星期日 + 回 + Place。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你什麼時候回越南？",
+      "vi": "Khi nào bạn về Việt Nam?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ shén me shí hòu huí yuè nán?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我在這裡工作十三年了。",
+        "今天只有十幾個人來。",
+        "我們下午五點半見。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
+        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái.",
+        "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這個星期日"
+      ]
+    }
+  },
+  {
+    "id": "b05e_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今天只有十幾個人來。",
+      "vi": "Hôm nay chỉ có hơn mười người đến."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān zhǐ yǒu shí jǐ ge rén lái."
+    },
+    "note": {
+      "vi": "Hãy đổi 十幾 thành một số lượng ước chừng khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 只有 + 十幾 + M + 人 + 來。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "今天有幾個人來？",
+      "vi": "Hôm nay có mấy người đến?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jīn tiān yǒu jǐ ge rén lái?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "上禮拜每天都有幾十個人。",
+        "我這個星期日回越南。",
+        "今天我沒時間去看老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Shàng lǐ bài měi tiān dōu yǒu jǐ shí ge rén.",
+        "Wǒ zhè ge xīng qí rì huí yuè nán.",
+        "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "十幾個人"
+      ]
+    }
+  },
+  {
+    "id": "b05e_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "上禮拜每天都有幾十個人。",
+      "vi": "Tuần trước ngày nào cũng có mấy chục người."
+    },
+    "reading": {
+      "zh-Hant-TW": "Shàng lǐ bài měi tiān dōu yǒu jǐ shí ge rén."
+    },
+    "note": {
+      "vi": "Hãy phân biệt 十幾 và 幾十 khi nói số người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "上 + 禮拜 + 每天 + 都有 + 幾十 + M + 人。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "上禮拜有很多人嗎？",
+      "vi": "Tuần trước có đông người không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Shàng lǐ bài yǒu hěn duō rén ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今天只有十幾個人來。",
+        "我在這裡工作十三年了。",
+        "今天我沒時間去看老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái.",
+        "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
+        "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "幾十個人"
+      ]
+    }
+  },
+  {
+    "id": "b05e_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "蘋果一斤八十塊。",
+      "vi": "Táo giá tám mươi tệ Đài Loan một cân Đài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Píng guǒ yì jīn bā shí kuài."
+    },
+    "note": {
+      "vi": "Hãy đổi giá một cân táo rồi đọc lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 一斤 + Num + 塊。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "老闆，蘋果一斤多少錢？",
+      "vi": "Chủ quán ơi, táo giá bao nhiêu một cân Đài?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Lǎo bǎn, píng guǒ yì jīn duō shǎo qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那我要買三斤蘋果。",
+        "蘋果一斤五十塊。",
+        "我來北京三年了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà wǒ yào mǎi sān jīn píng guǒ.",
+        "Píng guǒ yì jīn wǔ shí kuài.",
+        "Wǒ lái běi jīng sān nián le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一斤八十塊"
+      ]
+    }
+  },
+  {
+    "id": "b05e_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那我要買三斤蘋果。",
+      "vi": "Vậy tôi muốn mua ba cân Đài táo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà wǒ yào mǎi sān jīn píng guǒ."
+    },
+    "note": {
+      "vi": "Hãy nói bạn muốn mua bao nhiêu cân trái cây."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + S + 要 + 買 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你要買多少蘋果？",
+      "vi": "Bạn muốn mua bao nhiêu táo?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yào mǎi duō shǎo píng guǒ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "蘋果一斤八十塊。",
+        "我來北京三年了。",
+        "我們下午五點半見。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Píng guǒ yì jīn bā shí kuài.",
+        "Wǒ lái běi jīng sān nián le.",
+        "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "三斤蘋果"
+      ]
+    }
+  },
+  {
+    "id": "b05e_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今天我沒時間去看老師。",
+      "vi": "Hôm nay tôi không có thời gian đi thăm thầy cô."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay bạn không có thời gian làm việc gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + S + 沒時間 + 去 + 看 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你今天有時間去看老師嗎？",
+      "vi": "Hôm nay bạn có thời gian đi thăm thầy cô không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jīn tiān yǒu shí jiān qù kàn lǎo shī ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我在這裡工作十三年了。",
+        "今天只有十幾個人來。",
+        "我這個星期日回越南。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
+        "Jīn tiān zhǐ yǒu shí jǐ ge rén lái.",
+        "Wǒ zhè ge xīng qí rì huí yuè nán."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒時間去看老師"
+      ]
+    }
+  },
+  {
+    "id": "b05e_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "下禮拜一是幾月幾號？",
+      "vi": "Thứ Hai tuần sau là ngày mấy tháng mấy?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Xià lǐ bài yī shì jǐ yuè jǐ hào?"
+    },
+    "note": {
+      "vi": "Hãy hỏi ngày tháng của một ngày trong tuần."
+    },
+    "grammar": {
+      "zh-Hant-TW": "下 + 禮拜一 + 是 + 幾月幾號？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們下禮拜一一起吃飯吧！",
+      "vi": "Thứ Hai tuần sau chúng ta cùng ăn nhé!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men xià lǐ bài yī yì qǐ chī fàn ba!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你有幾個中國朋友？",
+        "你一天喝幾杯水？",
+        "你要幾杯咖啡？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ yǒu jǐ ge zhōng guó péng yǒu?",
+        "Nǐ yì tiān hē jǐ bēi shuǐ?",
+        "Nǐ yào jǐ bēi kā fēi?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "幾月幾號"
+      ]
+    }
+  }
+]

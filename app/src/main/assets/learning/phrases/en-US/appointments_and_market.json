@@ -1,0 +1,192 @@
+[
+  {
+    "id": "b05e_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I have been in Beijing for three years.",
+      "vi": "Tôi đến Bắc Kinh được ba năm rồi."
+    },
+    "note": {
+      "vi": "Hãy nói bạn đã ở một nơi bao nhiêu năm."
+    },
+    "grammar": {
+      "en-US": "S + have + been + in + Place + for + Num + years."
+    },
+    "leadIn": {
+      "en-US": "How many years have you been in Beijing?",
+      "vi": "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
+    }
+  },
+  {
+    "id": "b05e_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I have worked here for thirteen years.",
+      "vi": "Tôi làm việc ở đây được mười ba năm rồi."
+    },
+    "note": {
+      "vi": "Hãy hỏi rồi nói bạn đã làm việc ở một nơi bao lâu."
+    },
+    "grammar": {
+      "en-US": "S + have + V-ed + here + for + Num + years."
+    },
+    "leadIn": {
+      "en-US": "How many years have you worked here?",
+      "vi": "Bạn làm việc ở đây bao nhiêu năm rồi?"
+    }
+  },
+  {
+    "id": "b05e_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Let's meet at half past five in the afternoon.",
+      "vi": "Chúng ta gặp nhau lúc năm giờ rưỡi chiều."
+    },
+    "note": {
+      "vi": "Hãy hẹn gặp vào một giờ rưỡi bất kỳ."
+    },
+    "grammar": {
+      "en-US": "Let's + meet + at + Time."
+    },
+    "leadIn": {
+      "en-US": "What time shall we meet after work?",
+      "vi": "Tan làm rồi chúng ta gặp lúc mấy giờ?"
+    }
+  },
+  {
+    "id": "b05e_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I am going back to Vietnam this Sunday.",
+      "vi": "Chủ nhật này tôi về Việt Nam."
+    },
+    "note": {
+      "vi": "Hãy nói khi nào bạn về quê vào tuần này."
+    },
+    "grammar": {
+      "en-US": "S + be + going + back + to + Place + this + Time."
+    },
+    "leadIn": {
+      "en-US": "When are you going back to Vietnam?",
+      "vi": "Khi nào bạn về Việt Nam?"
+    }
+  },
+  {
+    "id": "b05e_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Only a dozen or so people came today.",
+      "vi": "Hôm nay chỉ có hơn mười người đến."
+    },
+    "note": {
+      "vi": "Hãy đổi 十幾 thành một số lượng ước chừng khác."
+    },
+    "grammar": {
+      "en-US": "Only + Num + N + came + Time."
+    },
+    "leadIn": {
+      "en-US": "How many people came today?",
+      "vi": "Hôm nay có mấy người đến?"
+    }
+  },
+  {
+    "id": "b05e_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There were dozens of people every day last week.",
+      "vi": "Tuần trước ngày nào cũng có mấy chục người."
+    },
+    "note": {
+      "vi": "Hãy phân biệt 十幾 và 幾十 khi nói số người."
+    },
+    "grammar": {
+      "en-US": "There + be + Num + N + every + day + Time."
+    },
+    "leadIn": {
+      "en-US": "Were there many people last week?",
+      "vi": "Tuần trước có đông người không?"
+    }
+  },
+  {
+    "id": "b05e_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The apples cost eighty Taiwan dollars per Taiwanese catty.",
+      "vi": "Táo giá tám mươi tệ Đài Loan một cân Đài."
+    },
+    "note": {
+      "vi": "Hãy đổi giá một cân táo rồi đọc lại."
+    },
+    "grammar": {
+      "en-US": "N + cost + Num + Taiwan + dollars + per + M."
+    },
+    "leadIn": {
+      "en-US": "Excuse me, how much are the apples per Taiwanese catty?",
+      "vi": "Chủ quán ơi, táo giá bao nhiêu một cân Đài?"
+    }
+  },
+  {
+    "id": "b05e_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Then I would like to buy three Taiwanese catties of apples.",
+      "vi": "Vậy tôi muốn mua ba cân Đài táo."
+    },
+    "note": {
+      "vi": "Hãy nói bạn muốn mua bao nhiêu cân trái cây."
+    },
+    "grammar": {
+      "en-US": "Then + S + would + like + to + buy + Num + M + of + N."
+    },
+    "leadIn": {
+      "en-US": "How many apples would you like to buy?",
+      "vi": "Bạn muốn mua bao nhiêu táo?"
+    }
+  },
+  {
+    "id": "b05e_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I don't have time to visit my teacher today.",
+      "vi": "Hôm nay tôi không có thời gian đi thăm thầy cô."
+    },
+    "note": {
+      "vi": "Hãy nói hôm nay bạn không có thời gian làm việc gì."
+    },
+    "grammar": {
+      "en-US": "S + don't + have + time + to + visit + O + Time."
+    },
+    "leadIn": {
+      "en-US": "Do you have time to visit your teacher today?",
+      "vi": "Hôm nay bạn có thời gian đi thăm thầy cô không?"
+    }
+  },
+  {
+    "id": "b05e_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "What is the date next Monday?",
+      "vi": "Thứ Hai tuần sau là ngày mấy tháng mấy?"
+    },
+    "note": {
+      "vi": "Hãy hỏi ngày tháng của một ngày trong tuần."
+    },
+    "grammar": {
+      "en-US": "What + be + the + date + Time?"
+    },
+    "leadIn": {
+      "en-US": "Let's have a meal together next Monday!",
+      "vi": "Thứ Hai tuần sau chúng ta cùng ăn nhé!"
+    }
+  }
+]

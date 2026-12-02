@@ -1,0 +1,278 @@
+[
+  {
+    "id": "adj_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This book is very new.",
+      "vi": "Quyển sách này rất mới."
+    },
+    "note": {
+      "vi": "Hãy đổi quyển sách thành một đồ vật khác rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "How is this book?",
+      "vi": "Quyển sách này thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "This book very is new.",
+        "This book is very newly.",
+        "This book are very new."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is very new",
+        "very is new",
+        "is very newly",
+        "are very new"
+      ]
+    }
+  },
+  {
+    "id": "adj_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Those two ladies are very beautiful.",
+      "vi": "Hai cô kia vô cùng xinh đẹp."
+    },
+    "note": {
+      "vi": "Hãy dùng 非常 để khen hai người khác."
+    },
+    "grammar": {
+      "en-US": "Those + Num + N + be + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "How are those two ladies?",
+      "vi": "Hai cô kia thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "Those two ladies is very beautiful.",
+        "Those two ladies are beautiful very.",
+        "Those two ladies are very beautifully."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "are very beautiful",
+        "is very beautiful",
+        "are beautiful very",
+        "are very beautifully"
+      ]
+    }
+  },
+  {
+    "id": "adj_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This piece of clothing is so pretty!",
+      "vi": "Chiếc áo này đẹp quá!"
+    },
+    "note": {
+      "vi": "Hãy khen một món đồ bạn thích bằng 太 và 了."
+    },
+    "grammar": {
+      "en-US": "S + be + so + Adj!"
+    },
+    "leadIn": {
+      "en-US": "That is my new piece of clothing.",
+      "vi": "Đó là áo mới của mình."
+    },
+    "distractors": {
+      "en-US": [
+        "This piece of clothing so is pretty!",
+        "This piece of clothing is pretty so!",
+        "This pieces of clothing is so pretty!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is so pretty",
+        "so is pretty",
+        "is pretty so",
+        "are so pretty"
+      ]
+    }
+  },
+  {
+    "id": "adj_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This bed is a little old.",
+      "vi": "Cái giường này hơi cũ."
+    },
+    "note": {
+      "vi": "Hãy dùng 有點 để nói một thứ hơi chưa vừa ý."
+    },
+    "grammar": {
+      "en-US": "S + be + a little + Adj."
+    },
+    "leadIn": {
+      "en-US": "How is this bed?",
+      "vi": "Cái giường này thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "This bed has a little old.",
+        "This bed is little a old.",
+        "This bed is a little olds."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is a little old",
+        "has a little old",
+        "is little a old",
+        "is a little olds"
+      ]
+    }
+  },
+  {
+    "id": "adj_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That table isn't big. It's actually quite small.",
+      "vi": "Cái bàn kia không to, thật ra rất nhỏ."
+    },
+    "note": {
+      "vi": "Hãy đính chính một nhận xét về kích thước bằng 其實."
+    },
+    "grammar": {
+      "en-US": "That + N + isn't + Adj. + It + be + actually + quite + Adj."
+    },
+    "leadIn": {
+      "en-US": "Is that table big?",
+      "vi": "Cái bàn kia có to không?"
+    }
+  },
+  {
+    "id": "adj_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I think Chinese is easy, not hard.",
+      "vi": "Tôi thấy tiếng Trung không khó, rất dễ."
+    },
+    "note": {
+      "vi": "Hãy nói một môn học dễ hay khó bằng 我覺得."
+    },
+    "grammar": {
+      "en-US": "S + think + O + be + Adj, + not + Adj."
+    },
+    "leadIn": {
+      "en-US": "What do you think of Chinese?",
+      "vi": "Bạn thấy tiếng Trung thế nào?"
+    }
+  },
+  {
+    "id": "adj_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This person is not too good.",
+      "vi": "Người này không tốt lắm."
+    },
+    "note": {
+      "vi": "Hãy dùng 不太 để nói nhẹ một điều chưa tốt."
+    },
+    "grammar": {
+      "en-US": "S + be + not + too + Adj."
+    },
+    "leadIn": {
+      "en-US": "What do you think of this person?",
+      "vi": "Bạn thấy người này thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "This person not is too good.",
+        "This person is not good too.",
+        "This person is too not good."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is not too good",
+        "not is too good",
+        "is not good too",
+        "is too not good"
+      ]
+    }
+  },
+  {
+    "id": "adj_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He is very unhappy.",
+      "vi": "Anh ấy rất không vui."
+    },
+    "note": {
+      "vi": "Hãy dùng 很不 để nói mức độ cao hơn 不太."
+    },
+    "grammar": {
+      "en-US": "S + be + very + unhappy."
+    },
+    "leadIn": {
+      "en-US": "What is wrong with him?",
+      "vi": "Anh ấy làm sao thế?"
+    },
+    "distractors": {
+      "en-US": [
+        "He is unhappy very.",
+        "He very is unhappy.",
+        "He is very unhappily."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is very unhappy",
+        "very is unhappy",
+        "is unhappy very",
+        "is very unhappily"
+      ]
+    }
+  },
+  {
+    "id": "adj_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiaoming is very smart and also very hardworking.",
+      "vi": "Tiểu Minh rất thông minh, cũng rất chăm chỉ."
+    },
+    "note": {
+      "vi": "Hãy dùng 也 để khen thêm một điểm tốt nữa."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj + and + also + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "How is Xiaoming?",
+      "vi": "Tiểu Minh thế nào?"
+    },
+    "distractors": {
+      "en-US": [
+        "Xiaoming is very smart and also hardworking very.",
+        "Xiaoming is very smart and very also hardworking.",
+        "Xiaoming is smart very and also very hardworking."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "also very hardworking",
+        "very also hardworking",
+        "also hardworking very",
+        "also very hardworkingly"
+      ]
+    }
+  }
+]

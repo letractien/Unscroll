@@ -82,8 +82,8 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "How many chickens does Xiaoming have?",
-      "vi": "Tiểu Minh có mấy con gà?"
+      "en-US": "Xiaoli has three ducks. How many chickens does Xiaoming have?",
+      "vi": "Tiểu Lệ có ba con vịt, còn Tiểu Minh có mấy con gà?"
     },
     "distractors": {
       "en-US": [
@@ -116,8 +116,8 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "How many ducks does Xiao Li have?",
-      "vi": "Tiểu Lệ có mấy con vịt?"
+      "en-US": "Xiaoming has two chickens at home. Xiaoli, how many ducks do you have?",
+      "vi": "Nhà Tiểu Minh có hai con gà. Tiểu Lệ có mấy con vịt?"
     },
     "distractors": {
       "en-US": [
@@ -184,8 +184,8 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "How many cows does Mr Wang have?",
-      "vi": "Ông Vương có mấy con bò?"
+      "en-US": "Mrs. Ruan has six pigs. How many cows does Mr. Wang have?",
+      "vi": "Bà Nguyễn có sáu con heo, ông Vương có mấy con bò?"
     },
     "distractors": {
       "en-US": [
@@ -218,8 +218,8 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "How many pigs does Mrs Ruan have?",
-      "vi": "Bà Nguyễn có mấy con heo?"
+      "en-US": "Mr. Wang has five cows. How many pigs does Mrs. Ruan have?",
+      "vi": "Ông Vương có năm con bò, bà Nguyễn có mấy con heo?"
     },
     "distractors": {
       "en-US": [
@@ -286,8 +286,8 @@
       "en-US": "S + have + O."
     },
     "leadIn": {
-      "en-US": "What animal does your younger brother have?",
-      "vi": "Em trai có con vật gì?"
+      "en-US": "Your younger brother saw a snake on the road. Does he have a snake too?",
+      "vi": "Em trai bạn thấy rắn trên đường. Em ấy cũng nuôi rắn à?"
     },
     "distractors": {
       "en-US": [

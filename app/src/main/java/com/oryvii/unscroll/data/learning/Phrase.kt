@@ -9,13 +9,25 @@ enum class Level { A1, A2, B1, B2, C1 }
  */
 data class ContentPool(val id: String, val weight: Int)
 
+/**
+ * What a category holds. Recognition ([WORD]) introduces each word before its reading ([TYPING]).
+ * Both are practised alongside dialogue ([SENTENCE]).
+ */
+enum class CategoryKind { SENTENCE, WORD, TYPING }
+
 /** A category from the manifest. Titles are keyed by UI language code (for example "en"). */
 data class Category(
     val id: String,
     val idPrefix: String,
     val poolId: String,
-    private val titles: Map<String, String>
+    private val titles: Map<String, String>,
+    val kind: CategoryKind = CategoryKind.SENTENCE,
+    /** The study languages (tags) that have this category; null = all of them. */
+    val languages: Set<String>? = null
 ) {
+    /** Whether the category has phrases in the study language [tag]. */
+    fun covers(tag: String): Boolean = languages?.contains(tag) ?: true
+
     /** The title in [uiLanguage] (a language code), or the English one when it has no translation. */
     fun title(uiLanguage: String): String = titles[uiLanguage] ?: titles.getValue(FALLBACK_UI_LANGUAGE)
 
@@ -54,9 +66,15 @@ data class Phrase(
     /** The fill-in-the-blank question by language tag: the word to blank out first, then the wrong words. */
     private val clozes: Map<String, List<String>> = emptyMap(),
     /** True for a sentence the learner added: it has the one study language it was written in, and its notes and hints are optional. */
-    val isCustom: Boolean = false
+    val isCustom: Boolean = false,
+    private val readingAlternatives: Map<String, List<String>> = emptyMap()
 ) {
+    /** A sentence, as opposed to a single word card. */
+    val isSentence: Boolean get() = category.kind == CategoryKind.SENTENCE
+
     fun text(language: StudyLanguage): String = texts.getValue(language.tag)
+
+    fun alternativeReadings(language: StudyLanguage): List<String> = readingAlternatives[language.tag].orEmpty()
 
     /** The word to blank out and then its wrong choices; empty when the sentence has no such question. */
     fun cloze(language: StudyLanguage): List<String> = clozes[language.tag].orEmpty()

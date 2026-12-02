@@ -29,6 +29,7 @@ internal class JsonSchemaLite(private val root: JsonObject) {
                 "minimum" -> if (value.isNumber() && value.asDouble < argument.asDouble) problems += "$path: below ${argument.asDouble}"
                 "maximum" -> if (value.isNumber() && value.asDouble > argument.asDouble) problems += "$path: above ${argument.asDouble}"
                 "minItems" -> if (value.isJsonArray && value.asJsonArray.size() < argument.asInt) problems += "$path: fewer than ${argument.asInt} items"
+                "maxItems" -> if (value.isJsonArray && value.asJsonArray.size() > argument.asInt) problems += "$path: more than ${argument.asInt} items"
                 "items" -> if (value.isJsonArray) {
                     value.asJsonArray.forEachIndexed { i, element -> problems += validate(argument.asJsonObject, element, "$path[$i]") }
                 }

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "adj_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這本書很新。",
+      "vi": "Quyển sách này rất mới."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè běn shū hěn xīn."
+    },
+    "note": {
+      "vi": "Hãy đổi quyển sách thành một đồ vật khác rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這本書怎麼樣？",
+      "vi": "Quyển sách này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè běn shū zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他很不開心。",
+        "這張床有點舊。",
+        "這個人不太好。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā hěn bù kāi xīn.",
+        "Zhè zhāng chuáng yǒu diǎn jiù.",
+        "Zhè ge rén bú tài hǎo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "很新"
+      ]
+    }
+  },
+  {
+    "id": "adj_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那兩位小姐非常漂亮。",
+      "vi": "Hai cô kia vô cùng xinh đẹp."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
+    },
+    "note": {
+      "vi": "Hãy dùng 非常 để khen hai người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + Num+M + N + 非常 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那兩位小姐怎麼樣？",
+      "vi": "Hai cô kia thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà liǎng wèi xiǎo jiě zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服太漂亮了。",
+        "那張桌子不大，其實很小。",
+        "小明很聰明，也很認真。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú tài piào liàng le.",
+        "Nà zhāng zhuō zi bú dà, qí shí hěn xiǎo.",
+        "Xiǎo míng hěn cōng míng, yě hěn rèn zhēn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "非常漂亮"
+      ]
+    }
+  },
+  {
+    "id": "adj_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件衣服太漂亮了！",
+      "vi": "Chiếc áo này đẹp quá!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú tài piào liàng le!"
+    },
+    "note": {
+      "vi": "Hãy khen một món đồ bạn thích bằng 太 và 了."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 太 + Adj + 了！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那是我的新衣服。",
+      "vi": "Đó là áo mới của mình."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà shì wǒ de xīn yī fú."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那兩位小姐非常漂亮！",
+        "這個人不太好！",
+        "這張床有點舊！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng!",
+        "Zhè ge rén bú tài hǎo!",
+        "Zhè zhāng chuáng yǒu diǎn jiù!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "太漂亮了"
+      ]
+    }
+  },
+  {
+    "id": "adj_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這張床有點舊。",
+      "vi": "Cái giường này hơi cũ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè zhāng chuáng yǒu diǎn jiù."
+    },
+    "note": {
+      "vi": "Hãy dùng 有點 để nói một thứ hơi chưa vừa ý."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有點 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這張床怎麼樣？",
+      "vi": "Cái giường này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè zhāng chuáng zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這個人不太好。",
+        "這本書很新。",
+        "這件衣服太漂亮了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè ge rén bú tài hǎo.",
+        "Zhè běn shū hěn xīn.",
+        "Zhè jiàn yī fú tài piào liàng le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "有點舊"
+      ]
+    }
+  },
+  {
+    "id": "adj_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那張桌子不大，其實很小。",
+      "vi": "Cái bàn kia không to, thật ra rất nhỏ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà zhāng zhuō zi bú dà, qí shí hěn xiǎo."
+    },
+    "note": {
+      "vi": "Hãy đính chính một nhận xét về kích thước bằng 其實."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + M + N + 不 + Adj， + 其實 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那張桌子大嗎？",
+      "vi": "Cái bàn kia có to không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà zhāng zhuō zi dà ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我覺得中文不難，很容易。",
+        "小明很聰明，也很認真。",
+        "那兩位小姐非常漂亮。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jué de zhōng wén bù nán, hěn róng yì.",
+        "Xiǎo míng hěn cōng míng, yě hěn rèn zhēn.",
+        "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "其實很小"
+      ]
+    }
+  },
+  {
+    "id": "adj_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我覺得中文不難，很容易。",
+      "vi": "Tôi thấy tiếng Trung không khó, rất dễ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jué de zhōng wén bù nán, hěn róng yì."
+    },
+    "note": {
+      "vi": "Hãy nói một môn học dễ hay khó bằng 我覺得."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 覺得 + N + 不 + Adj， + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得中文怎麼樣？",
+      "vi": "Bạn thấy tiếng Trung thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhōng wén zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那張桌子不大，其實很小。",
+        "小明很聰明，也很認真。",
+        "那兩位小姐非常漂亮。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhāng zhuō zi bú dà, qí shí hěn xiǎo.",
+        "Xiǎo míng hěn cōng míng, yě hěn rèn zhēn.",
+        "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不難，很容易"
+      ]
+    }
+  },
+  {
+    "id": "adj_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這個人不太好。",
+      "vi": "Người này không tốt lắm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè ge rén bú tài hǎo."
+    },
+    "note": {
+      "vi": "Hãy dùng 不太 để nói nhẹ một điều chưa tốt."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不太 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得這個人怎麼樣？",
+      "vi": "Bạn thấy người này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhè ge rén zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這張床有點舊。",
+        "這本書很新。",
+        "這件衣服太漂亮了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè zhāng chuáng yǒu diǎn jiù.",
+        "Zhè běn shū hěn xīn.",
+        "Zhè jiàn yī fú tài piào liàng le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不太好"
+      ]
+    }
+  },
+  {
+    "id": "adj_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他很不開心。",
+      "vi": "Anh ấy rất không vui."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā hěn bù kāi xīn."
+    },
+    "note": {
+      "vi": "Hãy dùng 很不 để nói mức độ cao hơn 不太."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很 + 不 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他怎麼了？",
+      "vi": "Anh ấy làm sao thế?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā zěn me le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本書很新。",
+        "這個人不太好。",
+        "這張床有點舊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn shū hěn xīn.",
+        "Zhè ge rén bú tài hǎo.",
+        "Zhè zhāng chuáng yǒu diǎn jiù."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "很不開心"
+      ]
+    }
+  },
+  {
+    "id": "adj_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小明很聰明，也很認真。",
+      "vi": "Tiểu Minh rất thông minh, cũng rất chăm chỉ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo míng hěn cōng míng, yě hěn rèn zhēn."
+    },
+    "note": {
+      "vi": "Hãy dùng 也 để khen thêm một điểm tốt nữa."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很 + Adj， + 也 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小明怎麼樣？",
+      "vi": "Tiểu Minh thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo míng zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那張桌子不大，其實很小。",
+        "我覺得中文不難，很容易。",
+        "那兩位小姐非常漂亮。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhāng zhuō zi bú dà, qí shí hěn xiǎo.",
+        "Wǒ jué de zhōng wén bù nán, hěn róng yì.",
+        "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "也很認真"
+      ]
+    }
+  }
+]

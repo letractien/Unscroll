@@ -1,0 +1,308 @@
+[
+  {
+    "id": "qty_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "How many Chinese friends do you have?",
+      "vi": "Bạn có mấy người bạn Trung Quốc?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có mấy người bạn nước ngoài."
+    },
+    "grammar": {
+      "en-US": "How + many + N + do + S + have?"
+    },
+    "leadIn": {
+      "en-US": "I have a lot of friends.",
+      "vi": "Mình có rất nhiều bạn."
+    },
+    "distractors": {
+      "en-US": [
+        "How many Chinese friends you have?",
+        "How much Chinese friends do you have?",
+        "How many Chinese friend do you have?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "How many Chinese friends",
+        "How much Chinese friends",
+        "How many Chinese friend",
+        "How many friends Chinese"
+      ]
+    }
+  },
+  {
+    "id": "qty_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I only know one.",
+      "vi": "Tôi chỉ quen một người."
+    },
+    "note": {
+      "vi": "Hãy trả lời một câu hỏi số lượng bằng 只."
+    },
+    "grammar": {
+      "en-US": "S + only + V + Num."
+    },
+    "leadIn": {
+      "en-US": "How many Japanese friends do you know?",
+      "vi": "Bạn quen mấy người bạn Nhật?"
+    },
+    "distractors": {
+      "en-US": [
+        "I only knows one.",
+        "I only know ones.",
+        "Only I know one."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "only know",
+        "know only",
+        "only knows",
+        "only known"
+      ]
+    }
+  },
+  {
+    "id": "qty_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "How many cups of coffee do you want?",
+      "vi": "Bạn muốn mấy ly cà phê?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người muốn mấy ly đồ uống."
+    },
+    "grammar": {
+      "en-US": "How + many + cups + of + N + do + S + want?"
+    },
+    "leadIn": {
+      "en-US": "I want to drink coffee.",
+      "vi": "Mình muốn uống cà phê."
+    },
+    "distractors": {
+      "en-US": [
+        "How many cup of coffee do you want?",
+        "How much cups of coffee do you want?",
+        "How many cups of coffee you do want?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "How many cups of coffee",
+        "How much cups of coffee",
+        "How many cup of coffee",
+        "How many coffee of cups"
+      ]
+    }
+  },
+  {
+    "id": "qty_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "How many years have you been in Beijing?",
+      "vi": "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người ở một nơi đã bao lâu."
+    },
+    "grammar": {
+      "en-US": "How + many + years + have + S + been + Place?"
+    },
+    "leadIn": {
+      "en-US": "I study Chinese in Beijing.",
+      "vi": "Mình học tiếng Trung ở Bắc Kinh."
+    },
+    "distractors": {
+      "en-US": [
+        "How many year have you been in Beijing?",
+        "How much years have you been in Beijing?",
+        "How many years you have been in Beijing?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "How many years",
+        "How much years",
+        "How many year",
+        "How years many"
+      ]
+    }
+  },
+  {
+    "id": "qty_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I am very tired these days.",
+      "vi": "Mấy ngày nay tôi rất mệt."
+    },
+    "note": {
+      "vi": "Hãy dùng 這幾天 để nói về mấy ngày gần đây."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj + these + days."
+    },
+    "leadIn": {
+      "en-US": "What is wrong with you?",
+      "vi": "Bạn làm sao thế?"
+    },
+    "distractors": {
+      "en-US": [
+        "I am tired very these days.",
+        "I are very tired these days.",
+        "I am very tired this days."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "these days",
+        "this days",
+        "these day",
+        "days these"
+      ]
+    }
+  },
+  {
+    "id": "qty_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He knows more than ten Chinese friends.",
+      "vi": "Anh ấy quen hơn mười người bạn Trung Quốc."
+    },
+    "note": {
+      "vi": "Hãy dùng 十幾 để nói một số lượng hơn mười."
+    },
+    "grammar": {
+      "en-US": "S + V + more + than + ten + N."
+    },
+    "leadIn": {
+      "en-US": "Does he have Chinese friends?",
+      "vi": "Anh ấy có bạn Trung Quốc không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He knows more than ten Chinese friend.",
+        "He know more than ten Chinese friends.",
+        "He knows more ten than Chinese friends."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "more than ten Chinese friends",
+        "more than ten Chinese friend",
+        "more ten than Chinese friends",
+        "more than Chinese ten friends"
+      ]
+    }
+  },
+  {
+    "id": "qty_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Excuse me, how much is this one?",
+      "vi": "Xin hỏi, cái này bao nhiêu?"
+    },
+    "note": {
+      "vi": "Hãy hỏi giá một món đồ đang cầm trên tay."
+    },
+    "grammar": {
+      "en-US": "Excuse + me, + how + much + be + this + one?"
+    },
+    "leadIn": {
+      "en-US": "Hello, what would you like to buy?",
+      "vi": "Chào bạn, bạn muốn mua gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Excuse me, how many is this one?",
+        "Excuse me, how much this one is?",
+        "Excuse me, how much are this one?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "how much is this one",
+        "how many is this one",
+        "how much this one is",
+        "how much are this one"
+      ]
+    }
+  },
+  {
+    "id": "qty_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Not many people know him.",
+      "vi": "Không có bao nhiêu người biết anh ấy."
+    },
+    "note": {
+      "vi": "Hãy dùng 沒有多少 để nói là có rất ít."
+    },
+    "grammar": {
+      "en-US": "Not + many + N + V + O."
+    },
+    "leadIn": {
+      "en-US": "Do many people know him?",
+      "vi": "Có nhiều người biết anh ấy không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Not many people knows him.",
+        "Not much people know him.",
+        "Many not people know him."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Not many people",
+        "Not much people",
+        "Many not people",
+        "Not many peoples"
+      ]
+    }
+  },
+  {
+    "id": "qty_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How many glasses of water do you drink a day?",
+      "vi": "Một ngày bạn uống mấy ly nước?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người uống bao nhiêu ly nước mỗi ngày."
+    },
+    "grammar": {
+      "en-US": "How + many + glasses + of + N + do + S + V + a + day?"
+    },
+    "leadIn": {
+      "en-US": "I drink a lot of water every day.",
+      "vi": "Ngày nào mình cũng uống rất nhiều nước."
+    },
+    "distractors": {
+      "en-US": [
+        "How many glass of water do you drink a day?",
+        "How much glasses of water do you drink a day?",
+        "How many glasses of water you drink a day?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "How many glasses of water",
+        "How many glass of water",
+        "How much glasses of water",
+        "How many water of glasses"
+      ]
+    }
+  }
+]

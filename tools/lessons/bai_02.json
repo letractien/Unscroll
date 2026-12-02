@@ -1,17 +1,13 @@
 {
   "pdf": "[PT] 1.1 Số từ lượng từ BT.pdf",
   "title": "Số từ và lượng từ",
-  "legacy": true,
   "categories": [
     "counting_objects",
     "dates_phones",
     "measure_words",
     "have_animals",
-    "longer_sentences",
-    "linked_sentences",
     "large_numbers",
     "more_words",
-    "animals_nature",
     "things_numbers"
   ],
   "vocabulary": [
@@ -366,7 +362,7 @@
     {
       "id": "short_number",
       "name": "Cách đọc số rút gọn",
-      "pattern": "一百二(?![十百])"
+      "pattern": "(?:一百二|三千五|三百五)(?![十百])"
     },
     {
       "id": "large_units",
@@ -420,13 +416,6 @@
         "have_008",
         "have_009",
         "have_010",
-        "long_001",
-        "long_003",
-        "long_004",
-        "long_008",
-        "link_002",
-        "link_006",
-        "link_009",
         "word_004"
       ]
     },
@@ -441,12 +430,11 @@
         "date_004",
         "date_005",
         "date_006",
+        "date_007",
         "date_008",
         "date_009",
-        "date_010",
-        "long_009",
-        "link_010",
-        "word_008"
+        "word_008",
+        "date_010"
       ]
     },
     {
@@ -464,17 +452,6 @@
         "measure_008",
         "measure_009",
         "measure_010",
-        "long_002",
-        "long_005",
-        "long_006",
-        "long_007",
-        "long_010",
-        "link_001",
-        "link_003",
-        "link_004",
-        "link_005",
-        "link_007",
-        "link_008",
         "word_001",
         "word_002",
         "word_003",
@@ -488,14 +465,16 @@
       "name": "Đọc và tính số lớn",
       "source": "NGỮ PHÁP, Luyện tập 1, 2",
       "items": [
+        "num_001",
+        "num_002",
         "num_003",
+        "num_004",
         "num_005",
-        "num_008",
+        "num_006",
+        "num_007",
         "num_009",
         "num_010",
-        "num_011",
-        "num_012",
-        "num_013"
+        "num_011"
       ]
     },
     {
@@ -503,14 +482,18 @@
       "name": "Con vật, nơi chốn và đồ đạc",
       "source": "Từ mới: 雞 鴨 牛 豬 羊 魚 蛇 路 床 河",
       "items": [
-        "animal_001",
-        "animal_002",
-        "animal_003",
-        "animal_004",
-        "animal_005",
-        "animal_006",
-        "animal_007",
-        "animal_008"
+        "have_001",
+        "have_002",
+        "have_003",
+        "have_004",
+        "have_005",
+        "have_006",
+        "have_007",
+        "have_008",
+        "have_009",
+        "have_010",
+        "word_009",
+        "word_010"
       ]
     },
     {
@@ -518,15 +501,37 @@
       "name": "Đồ vật, việc và số lớn",
       "source": "Từ mới: 河內, 刀, 事情, 十萬, 億",
       "items": [
-        "object_001",
         "object_002",
         "object_003",
         "object_004",
         "object_005",
         "object_006",
-        "object_007",
-        "object_008"
+        "object_008",
+        "object_009",
+        "object_010",
+        "object_011",
+        "object_012"
       ]
     }
+  ],
+  "supportVocabulary": [
+    "下個月",
+    "過生日",
+    "想",
+    "打電話給",
+    "做工作",
+    "動物",
+    "可以說",
+    "還可以",
+    "怎麼",
+    "請問",
+    "朋友",
+    "前面",
+    "星期",
+    "在哪裡",
+    "要",
+    "找",
+    "第幾課",
+    "這些"
   ]
 }

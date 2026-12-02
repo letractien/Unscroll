@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你是學生。",
-        "我是很學生。",
-        "我學生是。"
+        "他不是醫生。",
+        "她是護士。",
+        "他是我哥哥。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ shì xué shēng.",
-        "Wǒ shì hěn xué shēng.",
-        "Wǒ xué shēng shì."
+        "Tā bú shì yī shēng.",
+        "Tā shì hù shì.",
+        "Tā shì wǒ gē ge."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是學生",
-        "很學生",
-        "學生是",
-        "在學生"
+        "是學生"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我是老師嗎？",
-        "你嗎是老師？",
-        "你是老師什麼？"
+        "這是誰的書？",
+        "這是哪本書？",
+        "這是書嗎？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ shì lǎo shī ma?",
-        "Nǐ ma shì lǎo shī?",
-        "Nǐ shì lǎo shī shén me?"
+        "Zhè shì shéi de shū?",
+        "Zhè shì nǎ běn shū?",
+        "Zhè shì shū ma?"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是老師嗎",
-        "嗎是老師",
-        "是嗎老師",
-        "是老師什麼"
+        "是老師嗎"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他是不醫生。",
-        "他沒是醫生。",
-        "你不是醫生。"
+        "他是我哥哥。",
+        "我是學生。",
+        "她是我妹妹。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì bù yī shēng.",
-        "Tā méi shì yī shēng.",
-        "Nǐ bú shì yī shēng."
+        "Tā shì wǒ gē ge.",
+        "Wǒ shì xué shēng.",
+        "Tā shì wǒ mèi mei."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "不是醫生",
-        "是不醫生",
-        "沒是醫生",
-        "不醫生是"
+        "不是醫生"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她有護士。",
-        "她護士是。",
-        "我是護士。"
+        "我是學生。",
+        "她是我妹妹。",
+        "他不是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā yǒu hù shì.",
-        "Tā hù shì shì.",
-        "Wǒ shì hù shì."
+        "Wǒ shì xué shēng.",
+        "Tā shì wǒ mèi mei.",
+        "Tā bú shì yī shēng."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是護士",
-        "有護士",
-        "護士是",
-        "很護士"
+        "是護士"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小安有工程師。",
-        "小安工程師是。",
-        "小安的是工程師。"
+        "王小明是我同學。",
+        "他不是醫生。",
+        "他是我哥哥。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo ān yǒu gōng chéng shī.",
-        "Xiǎo ān gōng chéng shī shì.",
-        "Xiǎo ān de shì gōng chéng shī."
+        "Wáng xiǎo míng shì wǒ tóng xué.",
+        "Tā bú shì yī shēng.",
+        "Tā shì wǒ gē ge."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是工程師",
-        "有工程師",
-        "工程師是",
-        "很工程師"
+        "是工程師"
       ]
     }
   },
@@ -260,24 +245,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王小明有我同學。",
-        "王小明是同學我。",
-        "王小明是我很同學。"
+        "小安是工程師。",
+        "我是學生。",
+        "他是我哥哥。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng xiǎo míng yǒu wǒ tóng xué.",
-        "Wáng xiǎo míng shì tóng xué wǒ.",
-        "Wáng xiǎo míng shì wǒ hěn tóng xué."
+        "Xiǎo ān shì gōng chéng shī.",
+        "Wǒ shì xué shēng.",
+        "Tā shì wǒ gē ge."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是我同學",
-        "有我同學",
-        "是同學我",
-        "很我同學"
+        "是我同學"
       ]
     }
   },
@@ -307,24 +289,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她是我哥哥。",
-        "他是我姐姐。",
-        "他有我哥哥。"
+        "他不是醫生。",
+        "她是我妹妹。",
+        "我是學生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì wǒ gē ge.",
-        "Tā shì wǒ jiě jie.",
-        "Tā yǒu wǒ gē ge."
+        "Tā bú shì yī shēng.",
+        "Tā shì wǒ mèi mei.",
+        "Wǒ shì xué shēng."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是我哥哥",
-        "是哥哥我",
-        "有我哥哥",
-        "我哥哥是"
+        "是我哥哥"
       ]
     }
   },
@@ -354,24 +333,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她是我弟弟。",
-        "他是我妹妹。",
-        "她有我妹妹。"
+        "他是我哥哥。",
+        "我是學生。",
+        "他不是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì wǒ dì di.",
-        "Tā shì wǒ mèi mei.",
-        "Tā yǒu wǒ mèi mei."
+        "Tā shì wǒ gē ge.",
+        "Wǒ shì xué shēng.",
+        "Tā bú shì yī shēng."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "是我妹妹",
-        "是妹妹我",
-        "有我妹妹",
-        "我妹妹是"
+        "是我妹妹"
       ]
     }
   }

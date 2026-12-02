@@ -1,9 +1,10 @@
 package com.oryvii.unscroll.data.learning
 
-/** Lịch ôn tập 1–3–7–14–30 ngày; sau mốc 30 ngày thì coi là đã thuộc. */
+/** A first success is confirmed on a later review, then the gaps grow to 3, 7, 14, 30 and 60 days. */
 object ReviewSchedule {
     val INTERVAL_DAYS = listOf(1, 3, 7, 14, 30)
     val MASTERED_STAGE = INTERVAL_DAYS.size
+    const val CONFIRMED_STAGE = 2
     private const val MASTERED_INTERVAL_DAYS = 60
     private const val DAY_MS = 24 * 60 * 60 * 1000L
 
@@ -11,7 +12,7 @@ object ReviewSchedule {
     const val AGAIN_DELAY_MS = 4 * 60 * 60 * 1000L
 
     fun intervalMs(stage: Int): Long =
-        INTERVAL_DAYS.getOrElse(stage) { MASTERED_INTERVAL_DAYS } * DAY_MS
+        INTERVAL_DAYS.getOrElse((stage - 1).coerceAtLeast(0)) { MASTERED_INTERVAL_DAYS } * DAY_MS
 
     fun firstSeen(phraseId: String, language: String, now: Long) = PhraseProgress(
         phraseId = phraseId,
@@ -46,7 +47,7 @@ object ReviewSchedule {
         !remembered -> progress.copy(reviewStage = 0, nextReviewAt = now + AGAIN_DELAY_MS)
         progress.nextReviewAt <= now || isUnrated(progress) -> {
             val stage = minOf(progress.reviewStage + 1, MASTERED_STAGE)
-            progress.copy(reviewStage = stage, nextReviewAt = now + intervalMs(stage))
+            progress.copy(reviewStage = stage, nextReviewAt = now + intervalMs(progress.reviewStage + 1))
         }
         else -> progress
     }

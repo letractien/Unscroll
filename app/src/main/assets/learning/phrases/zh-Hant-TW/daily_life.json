@@ -1,0 +1,354 @@
+[
+  {
+    "id": "life_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "請問，您貴姓？",
+      "vi": "Xin hỏi, quý danh của ông là gì?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, nín guì xìng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi họ của một người lớn tuổi một cách lịch sự."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問， + 您貴姓？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "您好！",
+      "vi": "Chào ông ạ!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nín hǎo!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "明天我們一起去吃飯，好嗎？",
+        "你有沒有姐姐？",
+        "你去不去中國？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Míng tiān wǒ men yì qǐ qù chī fàn, hǎo ma?",
+        "Nǐ yǒu méi yǒu jiě jie?",
+        "Nǐ qù bú qù zhōng guó?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "您貴姓"
+      ]
+    }
+  },
+  {
+    "id": "life_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我姓阮，叫阮明越。",
+      "vi": "Tôi họ Nguyễn, tên là Nguyễn Minh Việt."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xìng ruǎn, jiào ruǎn míng yuè."
+    },
+    "note": {
+      "vi": "Hãy nói họ và tên của bạn theo mẫu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 姓 + N， + 叫 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，您貴姓？",
+      "vi": "Xin hỏi, quý danh của ông là gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, nín guì xìng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他每天走路去上班。",
+        "好啊，我今天晚上有空。",
+        "喂，我找瑪麗。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Wèi, wǒ zhǎo mǎ lì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我姓阮"
+      ]
+    }
+  },
+  {
+    "id": "life_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他每天走路去上班。",
+      "vi": "Mỗi ngày ông ấy đi bộ đi làm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā měi tiān zǒu lù qù shàng bān."
+    },
+    "note": {
+      "vi": "Hãy kể bố hoặc mẹ bạn đi làm bằng cách nào."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 每天 + 走路去上班。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你爸爸怎麼去上班？",
+      "vi": "Bố bạn đi làm bằng gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ bà ba zěn me qù shàng bān?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我姓阮，叫阮明越。",
+        "好啊，我今天晚上有空。",
+        "下雨的時候，他搭公車。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ xìng ruǎn, jiào ruǎn míng yuè.",
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Xià yǔ de shí hòu, tā dā gōng chē."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "走路去上班"
+      ]
+    }
+  },
+  {
+    "id": "life_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "下雨的時候，他搭公車。",
+      "vi": "Khi trời mưa, anh ấy đi xe buýt."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xià yǔ de shí hòu, tā dā gōng chē."
+    },
+    "note": {
+      "vi": "Hãy nói khi trời mưa bạn đi làm bằng gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "下雨 + 的 + 時候， + S + 搭 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "下雨他也走路嗎？",
+      "vi": "Trời mưa anh ấy cũng đi bộ à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xià yǔ tā yě zǒu lù ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "好啊，我今天晚上有空。",
+        "他每天走路去上班。",
+        "週末，我喜歡跟朋友聊天。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "搭公車"
+      ]
+    }
+  },
+  {
+    "id": "life_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "週末，我喜歡跟朋友聊天。",
+      "vi": "Cuối tuần tôi thích trò chuyện với bạn bè."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān."
+    },
+    "note": {
+      "vi": "Hãy nói cuối tuần bạn thích làm gì với bạn bè."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 喜歡 + 跟 + N + V。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "週末你喜歡做什麼？",
+      "vi": "Cuối tuần bạn thích làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhōu mò nǐ xǐ huān zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "好啊，我今天晚上有空。",
+        "下雨的時候，他搭公車。",
+        "我姓阮，叫阮明越。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng.",
+        "Xià yǔ de shí hòu, tā dā gōng chē.",
+        "Wǒ xìng ruǎn, jiào ruǎn míng yuè."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "跟朋友聊天"
+      ]
+    }
+  },
+  {
+    "id": "life_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "好啊，我今天晚上有空。",
+      "vi": "Được đấy, tối nay tôi rảnh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng."
+    },
+    "note": {
+      "vi": "Hãy nhận lời hẹn và nói khi nào bạn rảnh."
+    },
+    "grammar": {
+      "zh-Hant-TW": "好啊， + S + Time + 有空。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們一起吃飯，好不好？",
+      "vi": "Chúng ta cùng ăn cơm nhé?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men yì qǐ chī fàn, hǎo bù hǎo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "週末，我喜歡跟朋友聊天。",
+        "他每天走路去上班。",
+        "下雨的時候，他搭公車。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān.",
+        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Xià yǔ de shí hòu, tā dā gōng chē."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "今天晚上有空"
+      ]
+    }
+  },
+  {
+    "id": "life_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "喂，我找瑪麗。",
+      "vi": "Alô, tôi tìm Mary."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wèi, wǒ zhǎo mǎ lì."
+    },
+    "note": {
+      "vi": "Hãy gọi điện và nói bạn tìm ai."
+    },
+    "grammar": {
+      "zh-Hant-TW": "喂， + S + 找 + O。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "喂，你好！",
+      "vi": "Alô, chào bạn!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wèi, nǐ hǎo!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我姓阮，叫阮明越。",
+        "他每天走路去上班。",
+        "好啊，我今天晚上有空。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ xìng ruǎn, jiào ruǎn míng yuè.",
+        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kōng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我找瑪麗"
+      ]
+    }
+  },
+  {
+    "id": "life_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "明天我們一起去吃飯，好嗎？",
+      "vi": "Ngày mai chúng ta cùng đi ăn nhé?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Míng tiān wǒ men yì qǐ qù chī fàn, hǎo ma?"
+    },
+    "note": {
+      "vi": "Hãy rủ một người bạn đi ăn bằng 好嗎."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + S + 一起 + 去 + V + O， + 好嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天你有空嗎？",
+      "vi": "Ngày mai bạn rảnh không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān nǐ yǒu kōng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，您貴姓？",
+        "你們都去日本，是嗎？",
+        "你明天去北京嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, nín guì xìng?",
+        "Nǐ men dōu qù rì běn, shì ma?",
+        "Nǐ míng tiān qù běi jīng ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一起去吃飯"
+      ]
+    }
+  }
+]

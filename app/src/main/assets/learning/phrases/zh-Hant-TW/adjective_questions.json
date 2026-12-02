@@ -1,0 +1,398 @@
+[
+  {
+    "id": "adjq_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件衣服漂亮嗎？",
+      "vi": "Chiếc áo này có đẹp không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú piào liàng ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về một món đồ khác bằng 嗎."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Adj + 嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這件衣服是我的。",
+      "vi": "Cái áo này là của mình."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú shì wǒ de."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服怎麼樣？",
+        "這是什麼樣的書？",
+        "好久不見，你好嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú zěn me yàng?",
+        "Zhè shì shén me yàng de shū?",
+        "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "漂亮嗎"
+      ]
+    }
+  },
+  {
+    "id": "adjq_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "好久不見，你好嗎？",
+      "vi": "Lâu quá không gặp, bạn khỏe không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi thăm một người bạn lâu ngày mới gặp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "好久不見， + S + 好 + 嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好！",
+      "vi": "Chào bạn!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我很好，你呢？",
+        "這件衣服漂亮嗎？",
+        "這件衣服漂亮不漂亮？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ hěn hǎo, nǐ ne?",
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè jiàn yī fú piào liàng bú piào liàng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "你好嗎"
+      ]
+    }
+  },
+  {
+    "id": "adjq_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件衣服漂亮不漂亮？",
+      "vi": "Cái áo này đẹp hay không đẹp?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú piào liàng bú piào liàng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi lại bằng cách lặp tính từ có 不 ở giữa."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Adj + 不 + Adj？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我有一件新衣服。",
+      "vi": "Mình có một cái áo mới."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yǒu yí jiàn xīn yī fú."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今天忙不忙？",
+        "學中文難不難？",
+        "這件衣服怎麼樣？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn tiān máng bù máng?",
+        "Xué zhōng wén nán bù nán?",
+        "Zhè jiàn yī fú zěn me yàng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "漂亮不漂亮"
+      ]
+    }
+  },
+  {
+    "id": "adjq_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你今天忙不忙？",
+      "vi": "Hôm nay bạn có bận không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ jīn tiān máng bù máng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người bạn có bận không bằng dạng 不."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Adj + 不 + Adj？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我今天有點事。",
+      "vi": "Hôm nay mình có chút việc."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ jīn tiān yǒu diǎn shì."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "學中文難不難？",
+        "這件衣服漂亮不漂亮？",
+        "我很好，你呢？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xué zhōng wén nán bù nán?",
+        "Zhè jiàn yī fú piào liàng bú piào liàng?",
+        "Wǒ hěn hǎo, nǐ ne?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "忙不忙"
+      ]
+    }
+  },
+  {
+    "id": "adjq_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阮同學怎麼樣？",
+      "vi": "Bạn Nguyễn thế nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn tóng xué zěn me yàng?"
+    },
+    "note": {
+      "vi": "Hãy dùng 怎麼樣 để hỏi về một người bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 怎麼樣？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你認識阮同學嗎？",
+      "vi": "Bạn có biết bạn Nguyễn không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ rèn shì ruǎn tóng xué ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服怎麼樣？",
+        "這是什麼樣的書？",
+        "學中文難不難？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú zěn me yàng?",
+        "Zhè shì shén me yàng de shū?",
+        "Xué zhōng wén nán bù nán?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "怎麼樣"
+      ]
+    }
+  },
+  {
+    "id": "adjq_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這件衣服怎麼樣？",
+      "vi": "Chiếc áo này thế nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú zěn me yàng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về một món đồ bạn định mua."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 怎麼樣？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這件衣服是新的。",
+      "vi": "Cái áo này là đồ mới."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú shì xīn de."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮同學怎麼樣？",
+        "這件衣服漂亮嗎？",
+        "這是什麼樣的書？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn tóng xué zěn me yàng?",
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè shì shén me yàng de shū?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "怎麼樣"
+      ]
+    }
+  },
+  {
+    "id": "adjq_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我很好，你呢？",
+      "vi": "Tôi rất khỏe, còn bạn?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ hěn hǎo, nǐ ne?"
+    },
+    "note": {
+      "vi": "Hãy dùng 呢 để hỏi lại người đối diện."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 很 + Adj， + 你呢？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好嗎？",
+      "vi": "Bạn khỏe không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今天忙不忙？",
+        "好久不見，你好嗎？",
+        "阮同學怎麼樣？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn tiān máng bù máng?",
+        "Hǎo jiǔ bú jiàn, nǐ hǎo ma?",
+        "Ruǎn tóng xué zěn me yàng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "你呢"
+      ]
+    }
+  },
+  {
+    "id": "adjq_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是什麼樣的書？",
+      "vi": "Đây là loại sách thế nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì shén me yàng de shū?"
+    },
+    "note": {
+      "vi": "Hãy dùng 什麼樣 để hỏi về loại của một đồ vật."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 是 + 什麼樣 + 的 + N？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我有一本書。",
+      "vi": "Mình có một quyển sách."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yǒu yì běn shū."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服怎麼樣？",
+        "這件衣服漂亮嗎？",
+        "阮同學怎麼樣？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú zěn me yàng?",
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Ruǎn tóng xué zěn me yàng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "什麼樣的書"
+      ]
+    }
+  },
+  {
+    "id": "adjq_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "學中文難不難？",
+      "vi": "Học tiếng Trung có khó không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Xué zhōng wén nán bù nán?"
+    },
+    "note": {
+      "vi": "Hãy hỏi về một môn học bạn đang học."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Adj + 不 + Adj？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我在學中文。",
+      "vi": "Mình đang học tiếng Trung."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ zài xué zhōng wén."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今天忙不忙？",
+        "這件衣服漂亮不漂亮？",
+        "阮同學怎麼樣？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn tiān máng bù máng?",
+        "Zhè jiàn yī fú piào liàng bú piào liàng?",
+        "Ruǎn tóng xué zěn me yàng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "難不難"
+      ]
+    }
+  }
+]

@@ -8,13 +8,17 @@ class ReviewScheduleTest {
     private val tag = TestCatalog.catalog.languages.first().tag
 
     @Test
-    fun followsOneThreeSevenFourteenThirtyThenMastered() {
+    fun followsOneThreeSevenFourteenThirtyThenSixtyDays() {
         var progress = ReviewSchedule.firstSeen("x", tag, 0)
         assertEquals(day, progress.nextReviewAt)
         // The very first rating promotes at once; every later one waits until the sentence is due.
         progress = ReviewSchedule.rate(progress, remembered = true, now = 0)
-        assertEquals(3 * day, progress.nextReviewAt)
-        listOf(7, 14, 30, 60).forEach { days ->
+        assertEquals(day, progress.nextReviewAt)
+        assertEquals(1, progress.reviewStage)
+        val confirmed = ReviewSchedule.rate(progress, remembered = true, now = progress.nextReviewAt)
+        assertEquals(ReviewSchedule.CONFIRMED_STAGE, confirmed.reviewStage)
+        assertEquals(4 * day, confirmed.nextReviewAt)
+        listOf(3, 7, 14, 30, 60).forEach { days ->
             val due = progress.nextReviewAt
             progress = ReviewSchedule.rate(progress, remembered = true, now = due)
             assertEquals(due + days * day, progress.nextReviewAt)
@@ -27,13 +31,13 @@ class ReviewScheduleTest {
     @Test
     fun gotItBeforeTheSentenceIsDueDoesNotSkipTheSpacing() {
         var progress = ReviewSchedule.firstSeen("x", tag, 0)
-        progress = ReviewSchedule.rate(progress, remembered = true, now = 0) // stage 1, due at day 3
+        progress = ReviewSchedule.rate(progress, remembered = true, now = 0)
         // Extra practice shows it again a few hours later and the learner taps Got it every time.
         repeat(5) { hour ->
             progress = ReviewSchedule.rate(progress, remembered = true, now = (hour + 1) * 3_600_000L)
         }
         assertEquals(1, progress.reviewStage)
-        assertEquals(3 * day, progress.nextReviewAt)
+        assertEquals(day, progress.nextReviewAt)
     }
 
     @Test

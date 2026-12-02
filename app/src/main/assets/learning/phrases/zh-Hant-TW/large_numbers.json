@@ -1,6 +1,6 @@
 [
   {
-    "id": "num_003",
+    "id": "num_001",
     "level": "A1",
     "frequency": 5,
     "text": {
@@ -25,31 +25,28 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "也可以說一百零二。",
-        "也可以說一百兩。",
-        "也可以說百二一。"
+        "也可以說三千五。",
+        "我有一百零二張紙。",
+        "一千萬不是一億。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Yě kě yǐ shuō yì bǎi líng èr.",
-        "Yě kě yǐ shuō yì bǎi liǎng.",
-        "Yě kě yǐ shuō bǎi èr yī."
+        "Yě kě yǐ shuō sān qiān wǔ.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
+        "Yì qiān wàn bú shì yí yì."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一百二",
-        "一百零二",
-        "一百兩",
-        "百二一"
+        "一百二"
       ]
     }
   },
   {
-    "id": "num_005",
+    "id": "num_002",
     "level": "A1",
-    "frequency": 4,
+    "frequency": 5,
     "text": {
       "zh-Hant-TW": "我們學校有兩千個學生。",
       "vi": "Trường chúng tôi có hai nghìn học sinh."
@@ -72,172 +69,28 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們學校有兩千本學生。",
-        "我們學校有兩個千學生。",
-        "我們學校是兩千個學生。"
+        "我們學校有一千兩百個學生。",
+        "臺灣有兩千三百萬人。",
+        "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu liǎng qiān běn xué shēng.",
-        "Wǒ men xué xiào yǒu liǎng ge qiān xué shēng.",
-        "Wǒ men xué xiào shì liǎng qiān ge xué shēng."
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng.",
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "兩千個學生",
-        "兩千本學生",
-        "兩個千學生",
-        "千兩個學生"
+        "兩千個學生"
       ]
     }
   },
   {
-    "id": "num_008",
+    "id": "num_003",
     "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "一百個一萬是一百萬。",
-      "vi": "Một trăm lần một vạn là một triệu."
-    },
-    "reading": {
-      "zh-Hant-TW": "Yì bǎi ge yí wàn shì yì bǎi wàn."
-    },
-    "note": {
-      "vi": "Hãy đọc số ba triệu theo đơn vị trăm vạn."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 個 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "一百個一萬是多少？",
-      "vi": "Một trăm lần một vạn là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Yì bǎi ge yí wàn shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "一百個一萬是一百千。",
-        "一百個一萬是一千萬。",
-        "一百個一萬是一萬百。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Yì bǎi ge yí wàn shì yì bǎi qiān.",
-        "Yì bǎi ge yí wàn shì yì qiān wàn.",
-        "Yì bǎi ge yí wàn shì yí wàn bǎi."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "一百萬",
-        "一百千",
-        "一千萬",
-        "一萬百"
-      ]
-    }
-  },
-  {
-    "id": "num_009",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "十個一百萬是一千萬。",
-      "vi": "Mười lần một triệu là mười triệu."
-    },
-    "reading": {
-      "zh-Hant-TW": "Shí ge yì bǎi wàn shì yì qiān wàn."
-    },
-    "note": {
-      "vi": "Hãy đọc số ba mươi triệu theo đơn vị nghìn vạn."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 個 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "十個一百萬是多少？",
-      "vi": "Mười lần một triệu là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Shí ge yì bǎi wàn shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "十個一百萬是十百萬。",
-        "十個一百萬是一百萬。",
-        "十個一百萬是一億萬。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Shí ge yì bǎi wàn shì shí bǎi wàn.",
-        "Shí ge yì bǎi wàn shì yì bǎi wàn.",
-        "Shí ge yì bǎi wàn shì yí yì wàn."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "一千萬",
-        "十百萬",
-        "一百千",
-        "千一萬"
-      ]
-    }
-  },
-  {
-    "id": "num_010",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "十個一千萬是一億。",
-      "vi": "Mười lần mười triệu là một trăm triệu."
-    },
-    "reading": {
-      "zh-Hant-TW": "Shí ge yì qiān wàn shì yí yì."
-    },
-    "note": {
-      "vi": "Hãy đọc số chín trăm tám mươi triệu bằng đơn vị lớn nhất."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 個 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "十個一千萬是多少？",
-      "vi": "Mười lần mười triệu là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Shí ge yì qiān wàn shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "十個一千萬是十千萬。",
-        "十個一千萬是一百萬。",
-        "十個一千萬是億一。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Shí ge yì qiān wàn shì shí qiān wàn.",
-        "Shí ge yì qiān wàn shì yì bǎi wàn.",
-        "Shí ge yì qiān wàn shì yì yī."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "是一億",
-        "是十千萬",
-        "是一百萬",
-        "是億一"
-      ]
-    }
-  },
-  {
-    "id": "num_011",
-    "level": "A1",
-    "frequency": 4,
+    "frequency": 5,
     "text": {
       "zh-Hant-TW": "我家有三百零七本書。",
       "vi": "Nhà tôi có ba trăm linh bảy quyển sách."
@@ -260,31 +113,28 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有三百零七張書。",
-        "我家有三百零零七本書。",
-        "我家有零三百七本書。"
+        "我家有一百一十本書。",
+        "臺灣有兩千三百萬人。",
+        "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu sān bǎi líng qī zhāng shū.",
-        "Wǒ jiā yǒu sān bǎi líng líng qī běn shū.",
-        "Wǒ jiā yǒu líng sān bǎi qī běn shū."
+        "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "三百零七本書",
-        "三百零七張書",
-        "三百零零七本書",
-        "零三百七本書"
+        "三百零七本書"
       ]
     }
   },
   {
-    "id": "num_012",
+    "id": "num_004",
     "level": "A1",
-    "frequency": 4,
+    "frequency": 5,
     "text": {
       "zh-Hant-TW": "我們學校有一千兩百個學生。",
       "vi": "Trường chúng tôi có một nghìn hai trăm học sinh."
@@ -307,29 +157,26 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們學校有一千兩百本學生。",
-        "我們學校有一千兩百學生個。",
-        "我們學校有兩一千百個學生。"
+        "我們學校有兩千個學生。",
+        "我家有一百一十本書。",
+        "臺灣有兩千三百萬人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi běn xué shēng.",
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi xué shēng ge.",
-        "Wǒ men xué xiào yǒu liǎng yì qiān bǎi ge xué shēng."
+        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng.",
+        "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一千兩百個學生",
-        "一千兩百本學生",
-        "一千兩百學生個",
-        "兩一千百個學生"
+        "一千兩百個學生"
       ]
     }
   },
   {
-    "id": "num_013",
+    "id": "num_005",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -354,24 +201,241 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有一百一十張書。",
-        "我家有一百一十書本。",
-        "我家有百一十一本書。"
+        "我家有三百零七本書。",
+        "我有一百零二張紙。",
+        "我們學校有一千兩百個學生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu yì bǎi yī shí zhāng shū.",
-        "Wǒ jiā yǒu yì bǎi yī shí shū běn.",
-        "Wǒ jiā yǒu bǎi yī shí yī běn shū."
+        "Wǒ jiā yǒu sān bǎi líng qī běn shū.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng."
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "一百一十本書",
-        "一百一十張書",
-        "一百一十書本",
-        "百一十一本書"
+        "一百一十本書"
+      ]
+    }
+  },
+  {
+    "id": "num_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "越南有一億人。",
+      "vi": "Việt Nam có một trăm triệu người."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yuè nán yǒu yí yì rén."
+    },
+    "note": {
+      "vi": "Hãy đọc số dân của một nước bằng đơn vị 億."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "臺灣有兩千三百萬人，越南呢？",
+      "vi": "Đài Loan có hai mươi ba triệu dân, còn Việt Nam thì sao?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tái wān yǒu liǎng qiān sān bǎi wàn rén, yuè nán ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我有一百零二張紙。",
+        "臺灣有兩千三百萬人。",
+        "我們學校有兩千個學生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一億人"
+      ]
+    }
+  },
+  {
+    "id": "num_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "臺灣有兩千三百萬人。",
+      "vi": "Đài Loan có hai mươi ba triệu người."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
+    },
+    "note": {
+      "vi": "Hãy đọc 兩千三百萬 theo từng đơn vị: nghìn, trăm, vạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "臺灣有多少人？",
+      "vi": "Đài Loan có bao nhiêu người?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tái wān yǒu duō shǎo rén?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們學校有兩千個學生。",
+        "我有一百零二張紙。",
+        "越南有一億人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
+        "Yuè nán yǒu yí yì rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩千三百萬人"
+      ]
+    }
+  },
+  {
+    "id": "num_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我有一百零二張紙。",
+      "vi": "Tôi có một trăm linh hai tờ giấy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
+    },
+    "note": {
+      "vi": "Hãy đọc 102, sau đó đổi số tờ giấy."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有多少張紙？",
+      "vi": "Bạn có bao nhiêu tờ giấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu duō shǎo zhāng zhǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "臺灣有兩千三百萬人。",
+        "我們學校有兩千個學生。",
+        "越南有一億人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Wǒ men xué xiào yǒu liǎng qiān ge xué shēng.",
+        "Yuè nán yǒu yí yì rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一百零二張紙"
+      ]
+    }
+  },
+  {
+    "id": "num_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "也可以說三千五。",
+      "vi": "Cũng có thể nói gọn là ba nghìn rưỡi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yě kě yǐ shuō sān qiān wǔ."
+    },
+    "note": {
+      "vi": "Hãy đọc 3500 theo dạng đầy đủ rồi đọc rút gọn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "也 + 可以 + 說 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "三千五百還可以怎麼說？",
+      "vi": "Ba nghìn năm trăm còn nói thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Sān qiān wǔ bǎi hái kě yǐ zěn me shuō?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "也可以說一百二。",
+        "一千萬不是一億。",
+        "臺灣有兩千三百萬人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yě kě yǐ shuō yì bǎi èr.",
+        "Yì qiān wàn bú shì yí yì.",
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "三千五"
+      ]
+    }
+  },
+  {
+    "id": "num_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一千萬不是一億。",
+      "vi": "Mười triệu không phải một trăm triệu."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yì qiān wàn bú shì yí yì."
+    },
+    "note": {
+      "vi": "Hãy đọc 10.000.000 và 100.000.000 thành hai số riêng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Num + 不是 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "十萬有五個零。那一千萬是一億嗎？",
+      "vi": "Một trăm nghìn có năm số 0. Vậy mười triệu có phải một trăm triệu không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Shí wàn yǒu wǔ ge líng. Nà yì qiān wàn shì yí yì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "也可以說一百二。",
+        "越南有一億人。",
+        "我有一百零二張紙。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yě kě yǐ shuō yì bǎi èr.",
+        "Yuè nán yǒu yí yì rén.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不是一億"
       ]
     }
   }

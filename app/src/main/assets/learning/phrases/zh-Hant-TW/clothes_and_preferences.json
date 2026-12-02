@@ -1,0 +1,398 @@
+[
+  {
+    "id": "b03e_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件衣服有點小。",
+      "vi": "Chiếc áo này hơi nhỏ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú yǒu diǎn xiǎo."
+    },
+    "note": {
+      "vi": "Hãy nêu một điểm chưa vừa ý khi thử đồ bằng 有點."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + N + 有點 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這件衣服怎麼樣？",
+      "vi": "Chiếc áo này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這雙鞋有點舊。",
+        "這件衣服真的很漂亮。",
+        "我喜歡紅色的衣服。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Zhè jiàn yī fú zhēn de hěn piào liàng.",
+        "Wǒ xǐ huān hóng sè de yī fú."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "有點小"
+      ]
+    }
+  },
+  {
+    "id": "b03e_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那件太長了。",
+      "vi": "Chiếc kia dài quá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà jiàn tài cháng le."
+    },
+    "note": {
+      "vi": "Hãy đổi 長 thành một tính từ khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + M + 太 + Adj + 了。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那件衣服呢？",
+      "vi": "Còn chiếc áo kia thì sao?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà jiàn yī fú ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件不太好看。",
+        "這件衣服有點小。",
+        "這雙鞋有點舊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn bú tài hǎo kàn.",
+        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
+        "Zhè shuāng xié yǒu diǎn jiù."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "太長了"
+      ]
+    }
+  },
+  {
+    "id": "b03e_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我喜歡紅色的衣服。",
+      "vi": "Tôi thích quần áo màu đỏ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xǐ huān hóng sè de yī fú."
+    },
+    "note": {
+      "vi": "Hãy nói bạn thích quần áo màu gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 喜歡 + Adj + 的 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你喜歡什麼樣的衣服？",
+      "vi": "Bạn thích quần áo kiểu nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ xǐ huān shén me yàng de yī fú?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服真的很漂亮。",
+        "這件衣服有點小。",
+        "我覺得這兩件都很好看。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú zhēn de hěn piào liàng.",
+        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
+        "Wǒ jué de zhè liǎng jiàn dōu hěn hǎo kàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "紅色的衣服"
+      ]
+    }
+  },
+  {
+    "id": "b03e_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件衣服真的很漂亮。",
+      "vi": "Chiếc áo này đẹp thật."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú zhēn de hěn piào liàng."
+    },
+    "note": {
+      "vi": "Hãy dùng 真的 rất tự nhiên để khen một món đồ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + N + 真的 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你喜歡這件衣服嗎？",
+      "vi": "Bạn có thích chiếc áo này không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ xǐ huān zhè jiàn yī fú ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服有點小。",
+        "我喜歡紅色的衣服。",
+        "我覺得這兩件都很好看。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
+        "Wǒ xǐ huān hóng sè de yī fú.",
+        "Wǒ jué de zhè liǎng jiàn dōu hěn hǎo kàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "真的很漂亮"
+      ]
+    }
+  },
+  {
+    "id": "b03e_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我覺得這兩件都很好看。",
+      "vi": "Tôi thấy cả hai chiếc đều đẹp."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jué de zhè liǎng jiàn dōu hěn hǎo kàn."
+    },
+    "note": {
+      "vi": "Hãy dùng 都 để nhận xét cả hai món."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 覺得 + 這 + Num+M + 都 + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這兩件衣服怎麼樣？",
+      "vi": "Hai chiếc áo này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè liǎng jiàn yī fú zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服真的很漂亮。",
+        "這件不太好看。",
+        "這雙鞋非常好看。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú zhēn de hěn piào liàng.",
+        "Zhè jiàn bú tài hǎo kàn.",
+        "Zhè shuāng xié fēi cháng hǎo kàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "都很好看"
+      ]
+    }
+  },
+  {
+    "id": "b03e_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這件不太好看。",
+      "vi": "Chiếc này trông không đẹp lắm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn bú tài hǎo kàn."
+    },
+    "note": {
+      "vi": "Hãy nêu một nhận xét nhẹ nhàng với 不太."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + 不太 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得這件衣服好看嗎？",
+      "vi": "Bạn thấy chiếc áo này đẹp không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhè jiàn yī fú hǎo kàn ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這雙鞋非常好看。",
+        "這件衣服有點小。",
+        "那件太長了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shuāng xié fēi cháng hǎo kàn.",
+        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
+        "Nà jiàn tài cháng le."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不太好看"
+      ]
+    }
+  },
+  {
+    "id": "b03e_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那件衣服新不新？",
+      "vi": "Chiếc áo kia có mới không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà jiàn yī fú xīn bù xīn?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một đồ vật có mới không theo mẫu 新不新."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + M + N + Adj + 不 + Adj？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這件衣服很新。",
+      "vi": "Chiếc áo này rất mới."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú hěn xīn."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服漂亮嗎？",
+        "這件衣服怎麼樣？",
+        "這件衣服漂亮不漂亮？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè jiàn yī fú zěn me yàng?",
+        "Zhè jiàn yī fú piào liàng bú piào liàng?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "新不新"
+      ]
+    }
+  },
+  {
+    "id": "b03e_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這雙鞋有點舊。",
+      "vi": "Đôi giày này hơi cũ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shuāng xié yǒu diǎn jiù."
+    },
+    "note": {
+      "vi": "Hãy dùng 雙 và 有點 để tả một đôi giày."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + N + 有點 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這雙鞋怎麼樣？",
+      "vi": "Đôi giày này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shuāng xié zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服有點小。",
+        "這雙鞋非常好看。",
+        "這件不太好看。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
+        "Zhè shuāng xié fēi cháng hǎo kàn.",
+        "Zhè jiàn bú tài hǎo kàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "有點舊"
+      ]
+    }
+  },
+  {
+    "id": "b03e_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這雙鞋非常好看。",
+      "vi": "Đôi giày này rất đẹp."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shuāng xié fēi cháng hǎo kàn."
+    },
+    "note": {
+      "vi": "Hãy dùng 非常 để khen mạnh hơn 很."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + M + N + 非常 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你喜歡哪雙鞋？",
+      "vi": "Bạn thích đôi giày nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ xǐ huān nǎ shuāng xié?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件不太好看。",
+        "這雙鞋有點舊。",
+        "這件衣服有點小。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn bú tài hǎo kàn.",
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Zhè jiàn yī fú yǒu diǎn xiǎo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "非常好看"
+      ]
+    }
+  }
+]

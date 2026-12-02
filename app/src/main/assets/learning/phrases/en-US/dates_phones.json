@@ -204,7 +204,7 @@
     }
   },
   {
-    "id": "date_008",
+    "id": "date_007",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -238,7 +238,7 @@
     }
   },
   {
-    "id": "date_009",
+    "id": "date_008",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -272,7 +272,7 @@
     }
   },
   {
-    "id": "date_010",
+    "id": "date_009",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -303,6 +303,25 @@
         "Year the 2026",
         "The 2026th years"
       ]
+    }
+  },
+  {
+    "id": "date_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My phone number is 0912 345 678.",
+      "vi": "Số điện thoại của tôi là 0912 345 678."
+    },
+    "note": {
+      "vi": "Hãy đọc số điện thoại theo từng chữ số, ngắt sau mỗi cụm."
+    },
+    "grammar": {
+      "en-US": "S + phone + number + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is your phone number?",
+      "vi": "Số điện thoại của bạn là bao nhiêu?"
     }
   }
 ]

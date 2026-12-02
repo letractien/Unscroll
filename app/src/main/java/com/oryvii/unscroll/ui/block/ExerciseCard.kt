@@ -87,8 +87,7 @@ sealed interface ExerciseStep {
     ) : ExerciseStep {
         fun canCheck(mode: ExerciseMode): Boolean = when (mode) {
             ExerciseMode.ARRANGE -> picked.isNotEmpty()
-            ExerciseMode.PINYIN -> typed.isNotBlank()
-            else -> selected != null
+            else -> if (mode.usesTextInput) typed.isNotBlank() else selected != null
         }
     }
 
@@ -114,6 +113,7 @@ sealed interface ExerciseStep {
  */
 data class ExerciseUi(
     val mode: ExerciseMode = ExerciseMode.CHOOSE,
+    val audioPlayed: Boolean = false,
     val cue: String,
     val cueTag: String,
     val grammarHint: String,
@@ -129,7 +129,6 @@ data class ExerciseUi(
     /** The given first tile and the tiles that must follow it, for [ExerciseMode.ARRANGE]. */
     val arrangeStart: String? = null,
     val arrangeAnswer: List<String> = emptyList(),
-    val listenTextRevealed: Boolean = false,
     val step: ExerciseStep,
     /** The reading (for example pinyin) of each option, by the option's text; empty for a language without one. */
     val optionReadings: Map<String, String> = emptyMap(),
@@ -216,6 +215,9 @@ fun ExerciseCard(
                             ExerciseMode.MEANING -> stringResource(R.string.exercise_prompt_meaning)
                             ExerciseMode.ARRANGE -> stringResource(R.string.exercise_prompt_arrange)
                             ExerciseMode.PINYIN -> stringResource(R.string.exercise_prompt_pinyin)
+                            ExerciseMode.HAN -> stringResource(R.string.exercise_prompt_han)
+                            ExerciseMode.HAN_CLOZE -> stringResource(R.string.exercise_prompt_han_cloze)
+                            ExerciseMode.LISTEN -> stringResource(R.string.exercise_listen_prompt)
                             else -> exercise.sceneLabel.ifBlank { stringResource(R.string.exercise_prompt) }
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -241,8 +243,11 @@ fun ExerciseCard(
                                 onChange = onMeaningToggle
                             )
                         }
-                        // The switch is only for a language with a reading system, and only while choosing.
-                        if (step is ExerciseStep.Choosing && exercise.optionReadings.isNotEmpty() && exercise.readingName != null) {
+                        // The switch is for a language with a reading system, while choosing: it shows the reading under the
+                        // options and under the partner's line, so it is there whenever either has one.
+                        val hasReadingToShow = exercise.optionReadings.isNotEmpty() ||
+                            (exercise.previousTurnText != null && !exercise.previousTurnReading.isNullOrBlank())
+                        if (step is ExerciseStep.Choosing && hasReadingToShow && exercise.readingName != null) {
                             ToggleChip(
                                 label = exercise.readingName.replaceFirstChar { it.uppercase() },
                                 checked = exercise.readingShown,
@@ -297,7 +302,7 @@ fun ExerciseCard(
                                     )
                                 }
                             }
-                            ExerciseMode.CHOOSE, ExerciseMode.ARRANGE -> {
+                            ExerciseMode.CHOOSE, ExerciseMode.ARRANGE, ExerciseMode.HAN -> {
                                 if (translated) Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
                                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.cueTag)
@@ -305,8 +310,16 @@ fun ExerciseCard(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
+                                if (exercise.mode == ExerciseMode.HAN && step is ExerciseStep.Result) {
+                                    Text(
+                                        text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    exercise.fullSentenceReading?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
+                                }
                             }
-                            ExerciseMode.CLOZE -> {
+                            ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE -> {
                                 if (translated) Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
                                     style = MaterialTheme.typography.bodyMedium.copy(
@@ -380,7 +393,7 @@ fun ExerciseCard(
                                         )
                                     }
                                     Column(modifier = Modifier.weight(1f)) {
-                                        if (isResult || exercise.listenTextRevealed) {
+                                        if (isResult) {
                                             Text(
                                                 text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
                                                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)
@@ -398,14 +411,14 @@ fun ExerciseCard(
                                             }
                                         } else {
                                             Text(
-                                                text = stringResource(R.string.exercise_listen_prompt),
+                                                text = stringResource(R.string.exercise_listen_synthesized),
                                                 style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.primary
                                             )
                                         }
                                     }
-                                    if (!isResult && !exercise.listenTextRevealed) {
+                                    if (!isResult) {
                                         Surface(
                                             onClick = onRevealListenText,
                                             shape = CircleShape,
@@ -437,7 +450,7 @@ fun ExerciseCard(
                     }
                 }
                 if (exercise.mode == ExerciseMode.ARRANGE) ArrangeArea(exercise, onToggleTile)
-                if (exercise.mode == ExerciseMode.PINYIN) ReadingInput(exercise, onType, onCheck)
+                if (exercise.mode.usesTextInput) AnswerInput(exercise, onType, onCheck)
                 val visibleOptions = when (step) {
                     is ExerciseStep.Recall -> emptyList()
                     is ExerciseStep.Choosing -> if (exercise.mode == ExerciseMode.ARRANGE) emptyList() else step.options
@@ -493,6 +506,7 @@ fun ExerciseCard(
             when (step) {
                 is ExerciseStep.Recall -> Button(
                     onClick = onRevealChoices,
+                    enabled = exercise.mode != ExerciseMode.LISTEN || exercise.audioPlayed,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
@@ -501,7 +515,9 @@ fun ExerciseCard(
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.exercise_reveal_choices),
+                        text = stringResource(
+                            if (exercise.mode == ExerciseMode.LISTEN) R.string.exercise_listen_choices else R.string.exercise_reveal_choices
+                        ),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -643,13 +659,14 @@ private fun Tile(text: String, tag: String, filled: Boolean, onClick: (() -> Uni
 
 /** Where the reading is typed; after the answer the typed text stays, marked when it was wrong. */
 @Composable
-private fun ReadingInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck: () -> Unit) {
+private fun AnswerInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck: () -> Unit) {
     val step = exercise.step
     val typed = when (step) {
         is ExerciseStep.Choosing -> step.typed
         is ExerciseStep.Result -> step.typed
         is ExerciseStep.Recall -> return
     }
+    val pinyin = exercise.mode == ExerciseMode.PINYIN
     OutlinedTextField(
         value = typed,
         onValueChange = onType,
@@ -657,11 +674,12 @@ private fun ReadingInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck
         isError = step is ExerciseStep.Result && !step.correct,
         singleLine = true,
         textStyle = MaterialTheme.typography.titleMedium,
-        label = { Text(stringResource(R.string.exercise_reading_input_hint)) },
+        label = { Text(stringResource(if (pinyin) R.string.exercise_reading_input_hint else R.string.exercise_han_input_hint)) },
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
             autoCorrectEnabled = false,
-            keyboardType = KeyboardType.Ascii,
+            keyboardType = if (pinyin) KeyboardType.Ascii else KeyboardType.Text,
+            hintLocales = LocaleList(if (pinyin) "en" else exercise.studyLanguageTag),
             imeAction = ImeAction.Done
         ),
         keyboardActions = KeyboardActions(onDone = { onCheck() }),

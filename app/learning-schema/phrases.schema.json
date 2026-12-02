@@ -46,6 +46,12 @@
           "description": "Transcription for the languages that have a readingSystem.",
           "$ref": "#/$defs/textByLanguage"
         },
+        "readingAlternatives": {
+          "description": "Other accepted transcriptions of the same text, with tones for pinyin.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/languageTag" },
+          "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        },
         "note": {
           "description": "When to use the sentence, in the meaning language only.",
           "$ref": "#/$defs/textByLanguage",
@@ -82,10 +88,10 @@
           "$ref": "#/$defs/textByLanguage"
         },
         "cloze": {
-          "description": "Optional: for a study language, the word of the sentence to blank out followed by three wrong words, none of which gives a possible answer.",
+          "description": "Optional: the chunk to blank out, by study language. For a choice question it is followed by exactly three wrong chunks.",
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/languageTag" },
-          "additionalProperties": { "type": "array", "minItems": 4, "items": { "type": "string", "minLength": 1 } }
+          "additionalProperties": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string", "minLength": 1 } }
         }
       }
     }

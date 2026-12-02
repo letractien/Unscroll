@@ -25,24 +25,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "老師，再見！",
+        "同學，你好！",
         "老師，謝謝你！",
-        "老師，對不起！"
+        "老師，再見！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Lǎo shī, zài jiàn!",
+        "Tóng xué, nǐ hǎo!",
         "Lǎo shī, xiè xie nǐ!",
-        "Lǎo shī, duì bù qǐ!"
+        "Lǎo shī, zài jiàn!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "你好",
-        "再見",
-        "謝謝你",
-        "對不起"
+        "你好"
       ]
     }
   },
@@ -72,24 +69,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "同學，再見！",
-        "同學，對不起！",
+        "老師，你好！",
+        "同學，不客氣！",
         "同學，沒關係！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tóng xué, zài jiàn!",
-        "Tóng xué, duì bù qǐ!",
+        "Lǎo shī, nǐ hǎo!",
+        "Tóng xué, bú kè qì!",
         "Tóng xué, méi guān xì!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "你好",
-        "再見",
-        "對不起",
-        "沒關係"
+        "你好"
       ]
     }
   },
@@ -119,24 +113,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "老師、同學，大家再見！",
-        "老師、同學，大家對不起！",
-        "老師、同學，大家好們！"
+        "老師，你好！",
+        "同學，你好！",
+        "老師，謝謝你！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Lǎo shī, tóng xué, dà jiā zài jiàn!",
-        "Lǎo shī, tóng xué, dà jiā duì bù qǐ!",
-        "Lǎo shī, tóng xué, dà jiā hǎo men!"
+        "Lǎo shī, nǐ hǎo!",
+        "Tóng xué, nǐ hǎo!",
+        "Lǎo shī, xiè xie nǐ!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "大家好",
-        "大家再見",
-        "大家對不起",
-        "大家好們"
+        "大家好"
       ]
     }
   },
@@ -166,24 +157,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
+        "老師，你好！",
         "老師，對不起！",
-        "老師，沒關係！",
-        "老師，不客氣！"
+        "老師，再見！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "Lǎo shī, nǐ hǎo!",
         "Lǎo shī, duì bù qǐ!",
-        "Lǎo shī, méi guān xì!",
-        "Lǎo shī, bú kè qì!"
+        "Lǎo shī, zài jiàn!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "謝謝你",
-        "對不起",
-        "不客氣",
-        "沒關係"
+        "謝謝你"
       ]
     }
   },
@@ -213,24 +201,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "同學，對不起！",
-        "同學，再見！",
-        "同學，你好！"
+        "同學，沒關係！",
+        "同學，你好！",
+        "老師，對不起！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tóng xué, duì bù qǐ!",
-        "Tóng xué, zài jiàn!",
-        "Tóng xué, nǐ hǎo!"
+        "Tóng xué, méi guān xì!",
+        "Tóng xué, nǐ hǎo!",
+        "Lǎo shī, duì bù qǐ!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "不客氣",
-        "對不起",
-        "你好嗎",
-        "不可以"
+        "不客氣"
       ]
     }
   },
@@ -261,23 +246,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "老師，謝謝你！",
-        "老師，不客氣！",
-        "老師，沒關係！"
+        "老師，你好！",
+        "同學，不客氣！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Lǎo shī, xiè xie nǐ!",
-        "Lǎo shī, bú kè qì!",
-        "Lǎo shī, méi guān xì!"
+        "Lǎo shī, nǐ hǎo!",
+        "Tóng xué, bú kè qì!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "對不起",
-        "不客氣",
-        "沒關係",
-        "謝謝你"
+        "對不起"
       ]
     }
   },
@@ -308,23 +290,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "同學，不客氣！",
-        "同學，謝謝你！",
-        "同學，對不起！"
+        "同學，你好！",
+        "老師，謝謝你！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tóng xué, bú kè qì!",
-        "Tóng xué, xiè xie nǐ!",
-        "Tóng xué, duì bù qǐ!"
+        "Tóng xué, nǐ hǎo!",
+        "Lǎo shī, xiè xie nǐ!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "沒關係",
-        "不客氣",
-        "謝謝你",
-        "對不起"
+        "沒關係"
       ]
     }
   },
@@ -355,23 +334,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "老師，你好！",
-        "老師，對不起！",
-        "老師，不客氣！"
+        "老師，謝謝你！",
+        "老師，對不起！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Lǎo shī, nǐ hǎo!",
-        "Lǎo shī, duì bù qǐ!",
-        "Lǎo shī, bú kè qì!"
+        "Lǎo shī, xiè xie nǐ!",
+        "Lǎo shī, duì bù qǐ!"
       ]
     },
     "cloze": {
       "zh-Hant-TW": [
-        "再見",
-        "你好",
-        "對不起",
-        "不客氣"
+        "再見"
       ]
     }
   }

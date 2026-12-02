@@ -1,0 +1,173 @@
+[
+  {
+    "id": "b03e_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This shirt is a little small.",
+      "vi": "Chiếc áo này hơi nhỏ."
+    },
+    "note": {
+      "vi": "Hãy nêu một điểm chưa vừa ý khi thử đồ bằng 有點."
+    },
+    "grammar": {
+      "en-US": "This + N + be + a + little + Adj."
+    },
+    "leadIn": {
+      "en-US": "How is this shirt?",
+      "vi": "Chiếc áo này thế nào?"
+    }
+  },
+  {
+    "id": "b03e_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That one is too long.",
+      "vi": "Chiếc kia dài quá."
+    },
+    "note": {
+      "vi": "Hãy đổi 長 thành một tính từ khác."
+    },
+    "grammar": {
+      "en-US": "That + one + be + too + Adj."
+    },
+    "leadIn": {
+      "en-US": "How about that shirt?",
+      "vi": "Còn chiếc áo kia thì sao?"
+    }
+  },
+  {
+    "id": "b03e_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I like red clothes.",
+      "vi": "Tôi thích quần áo màu đỏ."
+    },
+    "note": {
+      "vi": "Hãy nói bạn thích quần áo màu gì."
+    },
+    "grammar": {
+      "en-US": "S + like + Adj + N."
+    },
+    "leadIn": {
+      "en-US": "What kind of clothes do you like?",
+      "vi": "Bạn thích quần áo kiểu nào?"
+    }
+  },
+  {
+    "id": "b03e_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This shirt is really pretty.",
+      "vi": "Chiếc áo này đẹp thật."
+    },
+    "note": {
+      "vi": "Hãy dùng 真的 rất tự nhiên để khen một món đồ."
+    },
+    "grammar": {
+      "en-US": "This + N + be + really + Adj."
+    },
+    "leadIn": {
+      "en-US": "Do you like this shirt?",
+      "vi": "Bạn có thích chiếc áo này không?"
+    }
+  },
+  {
+    "id": "b03e_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I think both of these look nice.",
+      "vi": "Tôi thấy cả hai chiếc đều đẹp."
+    },
+    "note": {
+      "vi": "Hãy dùng 都 để nhận xét cả hai món."
+    },
+    "grammar": {
+      "en-US": "S + think + both + N + look + Adj."
+    },
+    "leadIn": {
+      "en-US": "How are these two shirts?",
+      "vi": "Hai chiếc áo này thế nào?"
+    }
+  },
+  {
+    "id": "b03e_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This one does not look very nice.",
+      "vi": "Chiếc này trông không đẹp lắm."
+    },
+    "note": {
+      "vi": "Hãy nêu một nhận xét nhẹ nhàng với 不太."
+    },
+    "grammar": {
+      "en-US": "This + one + does + not + look + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "Do you think this shirt looks nice?",
+      "vi": "Bạn thấy chiếc áo này đẹp không?"
+    }
+  },
+  {
+    "id": "b03e_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Is that shirt new?",
+      "vi": "Chiếc áo kia có mới không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một đồ vật có mới không theo mẫu 新不新."
+    },
+    "grammar": {
+      "en-US": "Be + that + N + Adj?"
+    },
+    "leadIn": {
+      "en-US": "This shirt is very new.",
+      "vi": "Chiếc áo này rất mới."
+    }
+  },
+  {
+    "id": "b03e_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "These shoes are a little worn.",
+      "vi": "Đôi giày này hơi cũ."
+    },
+    "note": {
+      "vi": "Hãy dùng 雙 và 有點 để tả một đôi giày."
+    },
+    "grammar": {
+      "en-US": "These + N + be + a + little + Adj."
+    },
+    "leadIn": {
+      "en-US": "What are these shoes like?",
+      "vi": "Đôi giày này thế nào?"
+    }
+  },
+  {
+    "id": "b03e_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "These shoes look great.",
+      "vi": "Đôi giày này rất đẹp."
+    },
+    "note": {
+      "vi": "Hãy dùng 非常 để khen mạnh hơn 很."
+    },
+    "grammar": {
+      "en-US": "These + N + look + Adj."
+    },
+    "leadIn": {
+      "en-US": "Which pair of shoes do you like?",
+      "vi": "Bạn thích đôi giày nào?"
+    }
+  }
+]

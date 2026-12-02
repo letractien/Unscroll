@@ -1,0 +1,244 @@
+[
+  {
+    "id": "life_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Excuse me, what is your surname?",
+      "vi": "Xin hỏi, quý danh của ông là gì?"
+    },
+    "note": {
+      "vi": "Hãy hỏi họ của một người lớn tuổi một cách lịch sự."
+    },
+    "grammar": {
+      "en-US": "Excuse + me, + what + be + your + surname?"
+    },
+    "leadIn": {
+      "en-US": "Hello, sir!",
+      "vi": "Chào ông ạ!"
+    },
+    "distractors": {
+      "en-US": [
+        "Excuse me, what your surname is?",
+        "Excuse me, what is surname your?",
+        "Excuse me, what are your surname?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "what is your surname",
+        "what your surname is",
+        "what is surname your",
+        "what are your surname"
+      ]
+    }
+  },
+  {
+    "id": "life_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My surname is Ruan, and I am called Ruan Mingyue.",
+      "vi": "Tôi họ Nguyễn, tên là Nguyễn Minh Việt."
+    },
+    "note": {
+      "vi": "Hãy nói họ và tên của bạn theo mẫu này."
+    },
+    "grammar": {
+      "en-US": "My + surname + be + N, + and + I + be + called + N."
+    },
+    "leadIn": {
+      "en-US": "Excuse me, what is your surname?",
+      "vi": "Xin hỏi, quý danh của ông là gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "My surname are Ruan, and I am called Ruan Mingyue.",
+        "Surname my is Ruan, and I am called Ruan Mingyue.",
+        "My surname is Ruan, and I called am Ruan Mingyue."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "My surname is Ruan",
+        "My surname are Ruan",
+        "Surname my is Ruan",
+        "My surnames is Ruan"
+      ]
+    }
+  },
+  {
+    "id": "life_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He walks to work every day.",
+      "vi": "Mỗi ngày ông ấy đi bộ đi làm."
+    },
+    "note": {
+      "vi": "Hãy kể bố hoặc mẹ bạn đi làm bằng cách nào."
+    },
+    "grammar": {
+      "en-US": "S + walk + to + work + every + day."
+    },
+    "leadIn": {
+      "en-US": "How does your father get to work?",
+      "vi": "Bố bạn đi làm bằng gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "He walk to work every day.",
+        "He walks work to every day.",
+        "He walks to works every day."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "walks to work",
+        "walk to work",
+        "walks work to",
+        "walks to works"
+      ]
+    }
+  },
+  {
+    "id": "life_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "When it rains, he takes the bus.",
+      "vi": "Khi trời mưa, anh ấy đi xe buýt."
+    },
+    "note": {
+      "vi": "Hãy nói khi trời mưa bạn đi làm bằng gì."
+    },
+    "grammar": {
+      "en-US": "When + it + rains, + S + takes + the + N."
+    },
+    "leadIn": {
+      "en-US": "Does he walk when it rains too?",
+      "vi": "Trời mưa anh ấy cũng đi bộ à?"
+    }
+  },
+  {
+    "id": "life_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "On weekends, I like to chat with friends.",
+      "vi": "Cuối tuần tôi thích trò chuyện với bạn bè."
+    },
+    "note": {
+      "vi": "Hãy nói cuối tuần bạn thích làm gì với bạn bè."
+    },
+    "grammar": {
+      "en-US": "S + like + to + V + with + N."
+    },
+    "leadIn": {
+      "en-US": "What do you like to do on weekends?",
+      "vi": "Cuối tuần bạn thích làm gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "On weekends, I like chat with friends.",
+        "On weekends, I like to friends chat with.",
+        "On weekends, I likes to chat with friends."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "chat with friends",
+        "chat friends with",
+        "chats with friends",
+        "chat with friend"
+      ]
+    }
+  },
+  {
+    "id": "life_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Sure, I'm free tonight.",
+      "vi": "Được đấy, tối nay tôi rảnh."
+    },
+    "note": {
+      "vi": "Hãy nhận lời hẹn và nói khi nào bạn rảnh."
+    },
+    "grammar": {
+      "en-US": "Sure, + S + be + free + Time."
+    },
+    "leadIn": {
+      "en-US": "Shall we have a meal together?",
+      "vi": "Chúng ta cùng ăn cơm nhé?"
+    }
+  },
+  {
+    "id": "life_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Hello, I am looking for Mary.",
+      "vi": "Alô, tôi tìm Mary."
+    },
+    "note": {
+      "vi": "Hãy gọi điện và nói bạn tìm ai."
+    },
+    "grammar": {
+      "en-US": "Hello, + I + be + looking + for + O."
+    },
+    "leadIn": {
+      "en-US": "Hello, hi there!",
+      "vi": "Alô, chào bạn!"
+    },
+    "distractors": {
+      "en-US": [
+        "Hello, I looking for Mary.",
+        "Hello, I am look for Mary.",
+        "Hello, I am looking Mary for."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "am looking for Mary",
+        "looking for Mary",
+        "am look for Mary",
+        "am looking Mary for"
+      ]
+    }
+  },
+  {
+    "id": "life_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Shall we go eat together tomorrow?",
+      "vi": "Ngày mai chúng ta cùng đi ăn nhé?"
+    },
+    "note": {
+      "vi": "Hãy rủ một người bạn đi ăn bằng 好嗎."
+    },
+    "grammar": {
+      "en-US": "Shall + we + go + V + together + Time?"
+    },
+    "leadIn": {
+      "en-US": "Are you free tomorrow?",
+      "vi": "Ngày mai bạn rảnh không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Shall go we eat together tomorrow?",
+        "Shall we go eats together tomorrow?",
+        "Shall we eat go together tomorrow?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "go eat together",
+        "go eats together",
+        "eat go together",
+        "go together eat"
+      ]
+    }
+  }
+]

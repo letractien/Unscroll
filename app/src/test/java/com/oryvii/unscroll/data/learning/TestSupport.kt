@@ -6,9 +6,13 @@ import java.io.File
 
 /** The real content, read straight from the assets folder. */
 internal object TestCatalog {
-    val catalog: Catalog by lazy {
+    /** Everything shipped, word cards included. */
+    val full: Catalog by lazy {
         PhraseCatalog.parse { path -> File("src/main/assets/learning/$path").inputStream() }
     }
+
+    /** The sentences only: most content rules are about sentences, and every sentence exists in every study language. */
+    val catalog: Catalog by lazy { full.sentencesOnly() }
 }
 
 /**

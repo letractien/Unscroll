@@ -1,0 +1,278 @@
+[
+  {
+    "id": "verbp_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He has money, and I have no money.",
+      "vi": "Anh ấy có tiền, tôi không có tiền."
+    },
+    "note": {
+      "vi": "Hãy so sánh một thứ mình có và một thứ mình không có."
+    },
+    "grammar": {
+      "en-US": "S + have + O, + and + S + have + no + O."
+    },
+    "leadIn": {
+      "en-US": "Do you and he have money?",
+      "vi": "Bạn và anh ấy có tiền không?"
+    },
+    "distractors": {
+      "en-US": [
+        "He have money, and I have no money.",
+        "He has money, and I has no money.",
+        "He has money, and I have not money."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "I have no money",
+        "I has no money",
+        "I have not money",
+        "I no have money"
+      ]
+    }
+  },
+  {
+    "id": "verbp_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I lend him a book.",
+      "vi": "Tôi cho anh ấy mượn một quyển sách."
+    },
+    "note": {
+      "vi": "Hãy cho một người bạn mượn thứ bạn có."
+    },
+    "grammar": {
+      "en-US": "S + lend + N + a + O."
+    },
+    "leadIn": {
+      "en-US": "Xiaoming has no book.",
+      "vi": "Tiểu Minh không có sách."
+    },
+    "distractors": {
+      "en-US": [
+        "I lend a book him.",
+        "I lends him a book.",
+        "I lend to him a book."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "lend him a book",
+        "lend a book him",
+        "lends him a book",
+        "lend to him a book"
+      ]
+    }
+  },
+  {
+    "id": "verbp_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I give her a Chinese book.",
+      "vi": "Tôi tặng cô ấy một quyển sách tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy tặng một người bạn một món quà bằng 送."
+    },
+    "grammar": {
+      "en-US": "S + give + N + a + O."
+    },
+    "leadIn": {
+      "en-US": "Tomorrow is Mary's birthday.",
+      "vi": "Ngày mai là sinh nhật Mary."
+    },
+    "distractors": {
+      "en-US": [
+        "I give a Chinese book her.",
+        "I gives her a Chinese book.",
+        "I give she a Chinese book."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "give her a Chinese book",
+        "give a Chinese book her",
+        "gives her a Chinese book",
+        "give she a Chinese book"
+      ]
+    }
+  },
+  {
+    "id": "verbp_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mom bought me a shirt.",
+      "vi": "Mẹ đã mua cho tôi một chiếc áo."
+    },
+    "note": {
+      "vi": "Hãy nói ai đã mua món gì cho bạn bằng 給."
+    },
+    "grammar": {
+      "en-US": "S + bought + O + a + N."
+    },
+    "leadIn": {
+      "en-US": "What did your mom buy?",
+      "vi": "Mẹ bạn đã mua gì?"
+    }
+  },
+  {
+    "id": "verbp_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "He goes to Hanoi to see Mr. Wang.",
+      "vi": "Anh ấy đi Hà Nội thăm ông Vương."
+    },
+    "note": {
+      "vi": "Hãy kể một người đi đâu để làm gì."
+    },
+    "grammar": {
+      "en-US": "S + go + to + Place + to + V + O."
+    },
+    "leadIn": {
+      "en-US": "Where is he going tomorrow?",
+      "vi": "Ngày mai anh ấy đi đâu?"
+    },
+    "distractors": {
+      "en-US": [
+        "He goes to Hanoi see Mr. Wang.",
+        "He go to Hanoi to see Mr. Wang.",
+        "He goes to Hanoi to sees Mr. Wang."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "goes to Hanoi to see",
+        "goes to Hanoi see",
+        "go to Hanoi to see",
+        "goes to Hanoi to sees"
+      ]
+    }
+  },
+  {
+    "id": "verbp_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She rides a bicycle to work every day.",
+      "vi": "Mỗi ngày cô ấy đạp xe đi làm."
+    },
+    "note": {
+      "vi": "Hãy nói bạn đi làm hoặc đi học bằng phương tiện gì."
+    },
+    "grammar": {
+      "en-US": "S + V + O + to + work + every + day."
+    },
+    "leadIn": {
+      "en-US": "How does she get to work?",
+      "vi": "Cô ấy đi làm bằng gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "She ride a bicycle to work every day.",
+        "She rides a bicycle to works every day.",
+        "She rides a bicycles to work every day."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "rides a bicycle to work",
+        "ride a bicycle to work",
+        "rides a bicycle to works",
+        "rides a bicycles to work"
+      ]
+    }
+  },
+  {
+    "id": "verbp_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My father works at a hospital.",
+      "vi": "Bố tôi làm việc ở bệnh viện."
+    },
+    "note": {
+      "vi": "Hãy nói người thân của bạn làm việc ở đâu bằng 在."
+    },
+    "grammar": {
+      "en-US": "S + V + at + Place."
+    },
+    "leadIn": {
+      "en-US": "Where does your father work?",
+      "vi": "Bố bạn làm việc ở đâu?"
+    },
+    "distractors": {
+      "en-US": [
+        "My father work at a hospital.",
+        "My father works a hospital at.",
+        "My father at a hospital works."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "works at a hospital",
+        "work at a hospital",
+        "works a hospital at",
+        "at a hospital works"
+      ]
+    }
+  },
+  {
+    "id": "verbp_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I am watching a movie.",
+      "vi": "Tôi đang xem phim."
+    },
+    "note": {
+      "vi": "Hãy nói bây giờ bạn đang làm gì bằng 在."
+    },
+    "grammar": {
+      "en-US": "S + be + V-ing + O."
+    },
+    "leadIn": {
+      "en-US": "What are you doing?",
+      "vi": "Bạn đang làm gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "I watching a movie.",
+        "I am watch a movie.",
+        "I am watching movie a."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "am watching a movie",
+        "watching a movie",
+        "am watch a movie",
+        "am watching movie a"
+      ]
+    }
+  },
+  {
+    "id": "verbp_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'll show you the photos.",
+      "vi": "Tôi cho bạn xem ảnh nhé."
+    },
+    "note": {
+      "vi": "Hãy mời ai đó xem ảnh, dùng 給 và 看."
+    },
+    "grammar": {
+      "en-US": "S + will + show + O + the + N."
+    },
+    "leadIn": {
+      "en-US": "Do you have any photos you took in Japan?",
+      "vi": "Bạn có ảnh chụp ở Nhật không?"
+    }
+  }
+]
