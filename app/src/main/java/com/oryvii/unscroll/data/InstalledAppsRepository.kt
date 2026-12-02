@@ -8,7 +8,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.util.Locale
 
 @Immutable
 data class InstalledApp(
@@ -57,24 +56,31 @@ class InstalledAppsRepository(context: Context) {
                 }
                     .filter { it.packageName != appContext.packageName }
                     .distinctBy { it.packageName }
-                    .sortedBy { it.label.lowercase(Locale.ROOT) }
+                    .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
 
                 cachedApps = apps
+                cachedLabels = apps.associate { it.packageName to it.label }
                 cachedAtElapsed = SystemClock.elapsedRealtime()
                 apps
             }
         }
     }
 
-    private companion object {
-        const val REFRESH_INTERVAL_MS = 15_000L
-        val loadLock = Mutex()
+    companion object {
+        private const val REFRESH_INTERVAL_MS = 15_000L
+        private val loadLock = Mutex()
 
         // Shared by every instance: the list is the same for the whole process.
         @Volatile
-        var cachedApps: List<InstalledApp>? = null
+        private var cachedApps: List<InstalledApp>? = null
 
         @Volatile
-        var cachedAtElapsed: Long = 0L
+        private var cachedLabels: Map<String, String> = emptyMap()
+
+        @Volatile
+        private var cachedAtElapsed: Long = 0L
+
+        /** Synchronous in-memory lookup so BlockActivity / monitor never need a PackageManager IPC on the hot path. */
+        fun cachedLabel(packageName: String): String? = cachedLabels[packageName]
     }
 }

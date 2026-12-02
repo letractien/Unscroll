@@ -127,7 +127,7 @@ fun PhraseCard(
 
                 Surface(
                     shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = BlockConstants.CARD_INNER_ALPHA),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(

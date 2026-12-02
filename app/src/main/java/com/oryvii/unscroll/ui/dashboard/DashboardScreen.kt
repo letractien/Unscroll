@@ -1,6 +1,7 @@
 package com.oryvii.unscroll.ui.dashboard
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -88,7 +89,10 @@ fun DashboardScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = CircleShape,
-                elevation = FloatingActionButtonDefaults.elevation(defaultElevation = LimitConfigConstants.FAB_ELEVATION.dp)
+                elevation = FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 2.dp,
+                    pressedElevation = 4.dp
+                )
             ) {
                 Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_app))
             }
@@ -268,6 +272,7 @@ fun RecentAppsSection(
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = LimitConfigConstants.ALPHA_SUBTLE)
                 )
             } else {
+                val timeFormatter = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
                 Column(
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
@@ -277,6 +282,7 @@ fun RecentAppsSection(
                         key(recentApp.packageName) {
                             RecentAppItem(
                                 recentApp = recentApp,
+                                timeFormatter = timeFormatter,
                                 onClick = { onAppClick(recentApp.packageName) },
                                 onToggleLimit = { onToggleLimit(recentApp.packageName, it) },
                                 onDelete = { onDeleteApp(recentApp.packageName) }
@@ -299,12 +305,12 @@ fun RecentAppsSection(
 @Composable
 fun RecentAppItem(
     recentApp: RecentApp,
+    timeFormatter: DateFormat = remember { DateFormat.getTimeInstance(DateFormat.SHORT) },
     onClick: () -> Unit,
     onToggleLimit: (Boolean) -> Unit,
     onDelete: () -> Unit
 ) {
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
-    val timeFormatter = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
 
     Surface(
         modifier = Modifier
@@ -377,7 +383,7 @@ fun RecentAppItem(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = stringResource(R.string.delete_schedule_button),
+                    contentDescription = stringResource(R.string.delete_confirm_button),
                     tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                     modifier = Modifier.size(dimensionResource(R.dimen.icon_size_small))
                 )
@@ -632,15 +638,26 @@ fun DashboardCurrentPeriodCard(
                     ) {
                         repeat(appPages.size) { index ->
                             val isCurrentPage = pagerState.currentPage == index
+                            val dotSize by animateDpAsState(
+                                targetValue = if (isCurrentPage) 6.dp else 4.dp,
+                                animationSpec = Motion.fastDpSpec,
+                                label = "pagerDotSize"
+                            )
+                            val dotColor by animateColorAsState(
+                                targetValue = if (isCurrentPage) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+                                },
+                                animationSpec = Motion.fastColorSpec,
+                                label = "pagerDotColor"
+                            )
                             Box(
                                 modifier = Modifier
                                     .padding(horizontal = 3.dp)
-                                    .size(if (isCurrentPage) 6.dp else 4.dp)
+                                    .size(dotSize)
                                     .clip(CircleShape)
-                                    .background(
-                                        if (isCurrentPage) MaterialTheme.colorScheme.primary
-                                        else MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.3f)
-                                    )
+                                    .background(dotColor)
                             )
                         }
                     }

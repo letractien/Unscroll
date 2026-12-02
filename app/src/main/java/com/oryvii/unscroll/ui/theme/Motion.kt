@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 
@@ -31,6 +32,7 @@ object Motion {
     val fastFloatSpec: FiniteAnimationSpec<Float> = tween(DURATION_FAST, easing = EasingStandard)
     val sizeSpec: FiniteAnimationSpec<IntSize> = tween(DURATION_STANDARD, easing = EasingStandard)
     val fastColorSpec: FiniteAnimationSpec<Color> = tween(DURATION_FAST, easing = EasingStandard)
+    val fastDpSpec: FiniteAnimationSpec<Dp> = tween(DURATION_FAST, easing = EasingStandard)
 
     val fadeInStandard: EnterTransition = fadeIn(tween(DURATION_STANDARD, easing = EasingStandard))
     val expandEnter: EnterTransition =

@@ -60,7 +60,9 @@ import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import com.oryvii.unscroll.util.NavigationConstants
 import com.oryvii.unscroll.util.PermissionManager
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Follows the host lifecycle but never goes above CREATED while [active] is false, so
@@ -95,16 +97,19 @@ private fun rememberCappedLifecycleOwner(active: Boolean): LifecycleOwner {
 class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
-        // Refresh the installed-app list when stale (apps may have been installed meanwhile),
-        // without repeating 100+ PackageManager IPCs on every quick dialog or notification bounce.
+        // Refresh the installed-app list when stale (apps may have been installed meanwhile) and check
+        // usage permission off the main thread so returning to the app never blocks Frame 0 on binder IPCs.
         lifecycleScope.launch {
-            runCatching { InstalledAppsRepository(applicationContext).refreshIfStale() }
-        }
-        if (PermissionManager.hasUsageStatsPermission(this)) {
-            runCatching {
-                ContextCompat.startForegroundService(this, Intent(this, UsageMonitorService::class.java))
-            }.onFailure { error ->
-                Log.e(LimitConfigConstants.TAG_USAGE_MONITOR, LimitConfigConstants.MSG_FAILED_AUTO_START, error)
+            launch { runCatching { InstalledAppsRepository(applicationContext).refreshIfStale() } }
+            val hasUsage = withContext(Dispatchers.IO) {
+                PermissionManager.hasUsageStatsPermission(applicationContext)
+            }
+            if (hasUsage) {
+                runCatching {
+                    ContextCompat.startForegroundService(this@MainActivity, Intent(this@MainActivity, UsageMonitorService::class.java))
+                }.onFailure { error ->
+                    Log.e(LimitConfigConstants.TAG_USAGE_MONITOR, LimitConfigConstants.MSG_FAILED_AUTO_START, error)
+                }
             }
         }
     }

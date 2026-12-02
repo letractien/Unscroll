@@ -225,7 +225,8 @@ fun ExerciseCard(
             onListen = { onListenOption(word.text) }
         )
     }
-    val translated = exercise.meaningShown || step is ExerciseStep.Result
+    // A word card is asked by its meaning, so the meaning is always on screen.
+    val translated = exercise.meaningShown || exercise.wordCard || step is ExerciseStep.Result
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -263,7 +264,9 @@ fun ExerciseCard(
                             ExerciseMode.HAN -> stringResource(R.string.exercise_prompt_han)
                             ExerciseMode.HAN_CLOZE -> stringResource(R.string.exercise_prompt_han_cloze)
                             ExerciseMode.LISTEN -> stringResource(R.string.exercise_listen_prompt)
-                            else -> exercise.sceneLabel.ifBlank { stringResource(R.string.exercise_prompt) }
+                            else -> exercise.sceneLabel.ifBlank {
+                                stringResource(if (exercise.wordCard) R.string.exercise_prompt_word else R.string.exercise_prompt)
+                            }
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,

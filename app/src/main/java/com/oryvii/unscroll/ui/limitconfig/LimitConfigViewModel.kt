@@ -241,13 +241,15 @@ class LimitConfigViewModel(
                 // Confirms the cached copy; never overwrite edits made since it was shown.
                 if (!hasUnsavedChanges()) applyLimit(limit)
             } else {
-                // Fetch app name if limit doesn't exist
-                val pm = getApplication<Application>().packageManager
-                val appName = try {
-                    val appInfo = pm.getApplicationInfo(packageName, 0)
-                    pm.getApplicationLabel(appInfo).toString().ifBlank { packageName }
-                } catch (e: Exception) {
-                    packageName
+                // Fetch app name off the main thread (preferring the in-memory cache to avoid binder IPC)
+                val appName = InstalledAppsRepository.cachedLabel(packageName) ?: withContext(Dispatchers.IO) {
+                    val pm = getApplication<Application>().packageManager
+                    try {
+                        val appInfo = pm.getApplicationInfo(packageName, 0)
+                        pm.getApplicationLabel(appInfo).toString().ifBlank { packageName }
+                    } catch (e: Exception) {
+                        packageName
+                    }
                 }
                 
                 // App mới chưa có config → tự enable + distribute đều theo mode mặc định

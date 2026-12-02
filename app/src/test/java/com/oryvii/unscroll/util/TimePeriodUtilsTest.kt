@@ -151,4 +151,34 @@ class TimePeriodUtilsTest {
         // Should not auto-skip when feature is disabled
         assertFalse(TimePeriodUtils.shouldAutoSkipPeriod(periodLimit, 0))
     }
+
+    @Test
+    fun testHourlyMetadataAndPrecomputedRanges() {
+        for (period in TimePeriod.entries) {
+            val hour = period.hourOfDay()
+            if (period.isHourly()) {
+                assertFalse(period.isSession())
+                assertTrue(hour in 0..23)
+                assertEquals("HOUR_$hour", period.name)
+                assertEquals(hour * 60 to (hour + 1) * 60, TimePeriodUtils.getTimePeriodRange(period))
+            } else {
+                assertTrue(period.isSession())
+                assertEquals(-1, hour)
+            }
+        }
+    }
+
+    @Test
+    fun testCalendarOverloadsResolveExpectedPeriods() {
+        val cal = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 14)
+            set(Calendar.MINUTE, 30)
+            set(Calendar.SECOND, 0)
+        }
+        assertEquals(TimePeriod.AFTERNOON, TimePeriodUtils.getCurrentPeriodForMode(false, cal))
+        assertEquals(TimePeriod.HOUR_14, TimePeriodUtils.getCurrentPeriodForMode(true, cal))
+        assertEquals(18 * 3600, TimePeriodUtils.getCurrentPeriodEndTime(false, cal))
+        assertEquals(15 * 3600, TimePeriodUtils.getCurrentPeriodEndTime(true, cal))
+        assertEquals("0s", TimePeriodUtils.formatDuration(-5))
+    }
 }

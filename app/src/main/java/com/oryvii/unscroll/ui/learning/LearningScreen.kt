@@ -43,6 +43,7 @@ import com.oryvii.unscroll.data.learning.FocusPlan
 import com.oryvii.unscroll.data.learning.LearningSource
 import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import com.oryvii.unscroll.ui.block.BlockConstants
 import com.oryvii.unscroll.ui.components.AnimatedExpandChevron
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
@@ -174,32 +175,32 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             saved.filter { it.language.tag == selectedLanguage.tag }
         }
 
-        // Lộ trình của ngôn ngữ đang chọn (cấp độ theo manifest: tiếng Anh câu phức B1 trở lên, tiếng Trung đi từ A1 đến B1)
-        val visiblePhrases = remember(ui.phrases, categoryFilter, selectedLanguage) {
-            ui.phrases.filter { phrase ->
-                phrase.isSentence && phrase.inTrackOf(selectedLanguage) &&
-                    (categoryFilter == null || phrase.category.id == categoryFilter)
+        // Lộ trình của ngôn ngữ đang chọn (lọc 1 lần duy nhất cho cả thư viện, bài mở đầu và nhóm tuần)
+        val trackPhrases = remember(ui.phrases, selectedLanguage) {
+            ui.phrases.filter { it.inTrackOf(selectedLanguage) }
+        }
+        val visiblePhrases = remember(trackPhrases, categoryFilter) {
+            trackPhrases.filter { phrase ->
+                phrase.isSentence && (categoryFilter == null || phrase.category.id == categoryFilter)
             }
         }
         // Starter lessons of the language (its startWith): mixed across grammar types until all are seen.
         val lessonCategories = remember(ui.categories, selectedLanguage) {
             selectedLanguage.startWith.mapNotNull { id -> ui.categories.firstOrNull { it.id == id } }
         }
-        val starterProgress = remember(ui.phrases, lessonCategories, seenIds, selectedLanguage, ui.settings.of(selectedLanguage.tag).source) {
+        val starterProgress = remember(trackPhrases, lessonCategories, seenIds, selectedLanguage, ui.settings.of(selectedLanguage.tag).source) {
             if (ui.settings.of(selectedLanguage.tag).source != LearningSource.SAMPLES || lessonCategories.isEmpty()) null
             else {
                 val starterIds = lessonCategories.mapTo(HashSet()) { it.id }
-                val starterPhrases = ui.phrases.filter {
-                    it.category.id in starterIds && it.inTrackOf(selectedLanguage)
-                }
+                val starterPhrases = trackPhrases.filter { it.category.id in starterIds }
                 val seen = seenIds[selectedLanguage.tag].orEmpty()
                 val seenCount = starterPhrases.count { it.id in seen }
                 if (seenCount < starterPhrases.size) seenCount to starterPhrases.size else null
             }
         }
-        val trackCategories = remember(ui.categories, ui.phrases, selectedLanguage) {
+        val trackCategories = remember(ui.categories, trackPhrases) {
             // The same groups the sentence picker rotates through, so the card names the group that is really in use.
-            FocusPlan.groupsOf(ui.categories.filter { it.kind == CategoryKind.SENTENCE }, ui.phrases.filter { it.inTrackOf(selectedLanguage) })
+            FocusPlan.groupsOf(ui.categories.filter { it.kind == CategoryKind.SENTENCE }, trackPhrases)
         }
         val listState = rememberLazyListState()
         var libraryLimit by rememberSaveable(selectedLanguage.tag, categoryFilter, libraryExpanded) {
@@ -296,7 +297,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             item(key = "track_tabs", contentType = "track_tabs") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
                 ) {
                     ui.languages.forEach { language ->
                         val isSelectedTab = language.tag == selectedLanguage.tag
@@ -327,6 +328,15 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                             },
                             animationSpec = Motion.fastColorSpec,
                             label = "languageTabText"
+                        )
+                        val statusDotColor by animateColorAsState(
+                            targetValue = if (isEnabledInSettings) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant
+                            },
+                            animationSpec = Motion.fastColorSpec,
+                            label = "languageTabDot"
                         )
 
                         Surface(
@@ -360,11 +370,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                                 Spacer(Modifier.width(6.dp))
                                 Surface(
                                     shape = CircleShape,
-                                    color = if (isEnabledInSettings) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.outlineVariant
-                                    },
+                                    color = statusDotColor,
                                     modifier = Modifier.size(8.dp)
                                 ) {}
                             }
@@ -528,7 +534,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 if (vocabularyExpanded) {
                     item(key = "vocabulary_lessons", contentType = "filter_row") {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(vocabulary.lessons, key = { it.number }) { candidate ->
+                            items(vocabulary.lessons, key = { it.number }, contentType = { "filter_pill" }) { candidate ->
                                 TealFilterPill(
                                     selected = lesson.number == candidate.number,
                                     onClick = { vocabularyLesson = candidate.number },
@@ -604,7 +610,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                             contentType = "loading_more"
                         ) {
                             LaunchedEffect(libraryLimit, visiblePhrases.size) {
-                                delay(180)
+                                delay(16)
                                 libraryLimit = (libraryLimit + LIBRARY_PAGE_SIZE).coerceAtMost(visiblePhrases.size)
                             }
                             Box(
@@ -692,7 +698,7 @@ private fun CollapsibleSectionHeader(
                 ) {
                     Text(
                         text = count.toString(),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -725,7 +731,7 @@ private fun StatusMiniChip(text: String, highlighted: Boolean) {
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = if (highlighted) {
                 MaterialTheme.colorScheme.primary
@@ -896,7 +902,7 @@ private fun LearningPhraseCard(
             Spacer(modifier = Modifier.height(6.dp))
             Surface(
                 shape = MaterialTheme.shapes.small,
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = BlockConstants.CARD_INNER_ALPHA),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
@@ -1159,7 +1165,7 @@ private fun LibraryPhraseCard(
 
             Surface(
                 shape = MaterialTheme.shapes.small,
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.16f),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = BlockConstants.CARD_INNER_ALPHA),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {

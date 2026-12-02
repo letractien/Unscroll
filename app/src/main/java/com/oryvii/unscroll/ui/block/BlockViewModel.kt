@@ -282,7 +282,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 mode = mode,
                 cue = card.phrase.meaning,
                 cueTag = card.phrase.meaningTag,
-                grammarHint = if (semanticChoice) "" else card.phrase.grammar(card.language),
+                grammarHint = if (semanticChoice || !card.phrase.isSentence) "" else card.phrase.grammar(card.language),
                 applicationPrompt = card.phrase.note,
                 languageName = card.language.name,
                 optionTag = optionTag,

@@ -28,14 +28,32 @@ internal class BulkUsageCache(private val maxAgeMs: Long = DEFAULT_MAX_AGE_MS) {
         hourly: Boolean,
         period: TimePeriod,
         nowElapsed: Long = SystemClock.elapsedRealtime()
+    ): Pair<Map<TimePeriod, Int>, Long> = getOrLoad(
+        packageName = packageName,
+        hourly = hourly,
+        period = period,
+        day = QuotaPolicy.dayKey(java.util.Calendar.getInstance()),
+        nowElapsed = nowElapsed
+    ) {
+        TimePeriodUtils.getBulkUsageStats(context, packageName, hourly)
+    }
+
+    @Synchronized
+    internal fun getOrLoad(
+        packageName: String,
+        hourly: Boolean,
+        period: TimePeriod,
+        day: String,
+        nowElapsed: Long,
+        load: () -> Pair<Map<TimePeriod, Int>, Long>
     ): Pair<Map<TimePeriod, Int>, Long> {
         // The day (with its time zone) is part of the key: a screen left open across midnight must not keep
         // showing yesterday's total as today's.
-        val requested = Key(packageName, hourly, period, QuotaPolicy.dayKey(java.util.Calendar.getInstance()))
+        val requested = Key(packageName, hourly, period, day)
         entries[requested]?.let { cached ->
             if (nowElapsed - cached.takenAtElapsed < maxAgeMs) return cached.value
         }
-        return TimePeriodUtils.getBulkUsageStats(context, packageName, hourly).also {
+        return load().also {
             entries[requested] = Entry(it, nowElapsed)
         }
     }
@@ -46,9 +64,10 @@ internal class BulkUsageCache(private val maxAgeMs: Long = DEFAULT_MAX_AGE_MS) {
         hourly: Boolean,
         period: TimePeriod,
         value: Pair<Map<TimePeriod, Int>, Long>,
-        nowElapsed: Long = SystemClock.elapsedRealtime()
+        nowElapsed: Long = SystemClock.elapsedRealtime(),
+        day: String = QuotaPolicy.dayKey(java.util.Calendar.getInstance())
     ) {
-        val key = Key(packageName, hourly, period, QuotaPolicy.dayKey(java.util.Calendar.getInstance()))
+        val key = Key(packageName, hourly, period, day)
         entries[key] = Entry(value, nowElapsed)
     }
 

@@ -70,32 +70,33 @@ class PhraseRepository(
         // Rows of sentences that were removed from the content must not count towards the quotas.
         val rowsByLanguage = loads.mapValues { (_, load) -> load.await().filter { data.phrase(it.phraseId) != null } }
 
-        val dayStart = startOfDay(now)
-        val language = TrackChooser.choose(
-            enabled,
-            rowsByLanguage.entries.associate { (language, rows) -> language.tag to (rows.maxOfOrNull { it.lastSeenAt } ?: 0L) },
-            random
-        )
-        val rows = rowsByLanguage.getValue(language).associateBy { it.phraseId }
-        // Each language studies its own track (its levels), one group a week; the card shows that language only.
-        val own = config.of(language.tag)
-        val (sentences, vocabulary) = data.studyTrack(language, own.source).partition { it.isSentence }
-        val words = WordPractice.cards(vocabulary, language, rows)
-        val wordTurn = words.isNotEmpty() && (sentences.isEmpty() || WordPractice.wordTurn(words, sentences, rows))
-        val track = if (wordTurn) words else sentences
-        val group = FocusPlan.groupOfTheWeek(
-            FocusPlan.groupsOf(data.categories.filter { it.kind == CategoryKind.SENTENCE }, track), now
-        )
-        val phrase = withContext(Dispatchers.Default) {
-            PhraseSelector(data.poolWeights, random).pick(
-                track, rows, now, dayStart, language.levels, group?.id,
-                inOrder = wordTurn,
-                complexityOf = if (language.simplestFirst) { p -> ExerciseEngine.units(p.text(language)).size } else null,
-                levelOf = { it.level(language) },
-                dailyNew = if (wordTurn) Int.MAX_VALUE else own.dailyNew,
-                lessonOrder = if (own.source == LearningSource.SAMPLES) language.startWith else emptyList(),
-                grammarOf = { it.grammar(language) }
+        val (language, rows, phrase) = withContext(Dispatchers.Default) {
+            val dayStart = startOfDay(now)
+            val chosenLanguage = TrackChooser.choose(
+                enabled,
+                rowsByLanguage.entries.associate { (lang, langRows) -> lang.tag to (langRows.maxOfOrNull { it.lastSeenAt } ?: 0L) },
+                random
             )
+            val chosenRows = rowsByLanguage.getValue(chosenLanguage).associateBy { it.phraseId }
+            // Each language studies its own track (its levels), one group a week; the card shows that language only.
+            val own = config.of(chosenLanguage.tag)
+            val (sentences, vocabulary) = data.studyTrack(chosenLanguage, own.source).partition { it.isSentence }
+            val words = WordPractice.cards(vocabulary, chosenLanguage, chosenRows)
+            val wordTurn = words.isNotEmpty() && (sentences.isEmpty() || WordPractice.wordTurn(words, sentences, chosenRows))
+            val track = if (wordTurn) words else sentences
+            val group = FocusPlan.groupOfTheWeek(
+                FocusPlan.groupsOf(data.categories.filter { it.kind == CategoryKind.SENTENCE }, track), now
+            )
+            val picked = PhraseSelector(data.poolWeights, random).pick(
+                track, chosenRows, now, dayStart, chosenLanguage.levels, group?.id,
+                inOrder = wordTurn,
+                complexityOf = if (chosenLanguage.simplestFirst) { p -> ExerciseEngine.units(p.text(chosenLanguage)).size } else null,
+                levelOf = { it.level(chosenLanguage) },
+                dailyNew = if (wordTurn) Int.MAX_VALUE else own.dailyNew,
+                lessonOrder = if (own.source == LearningSource.SAMPLES) chosenLanguage.startWith else emptyList(),
+                grammarOf = { it.grammar(chosenLanguage) }
+            )
+            Triple(chosenLanguage, chosenRows, picked)
         }
         val updated = rows[phrase.id]?.let { ReviewSchedule.seenAgain(it, now) }
             ?: ReviewSchedule.firstSeen(phrase.id, language.tag, now)

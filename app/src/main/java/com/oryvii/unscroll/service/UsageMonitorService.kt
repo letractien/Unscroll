@@ -29,6 +29,7 @@ import com.oryvii.unscroll.data.AppDatabase
 import com.oryvii.unscroll.data.AppLimit
 import com.oryvii.unscroll.data.AppLimitDao
 import com.oryvii.unscroll.data.AppLimitRepository
+import com.oryvii.unscroll.data.InstalledAppsRepository
 import com.oryvii.unscroll.data.LimitDistributionMode
 import com.oryvii.unscroll.data.RewardRepository
 import com.oryvii.unscroll.data.RewardSnapshot
@@ -60,6 +61,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
 import java.util.Calendar
+import java.util.TimeZone
 import kotlin.math.abs
 
 class UsageMonitorService : Service() {
@@ -352,6 +354,8 @@ class UsageMonitorService : Service() {
         private var lastRewardSettleMs = 0L
         private var lastRewardChangeSeq = RewardRepository.changes.value
         private var cachedReward = rewardRepository.snapshot()
+        // Reused sequentially on the monitor coroutine so 1-second ticks do not allocate GregorianCalendars.
+        private val reusableCal = Calendar.getInstance()
 
         private fun latestRewardSnapshot(): RewardSnapshot {
             val seq = RewardRepository.changes.value
@@ -502,23 +506,22 @@ class UsageMonitorService : Service() {
         private fun resolveForegroundApp(now: Long): String? {
             val start = scanWindow.startFor(now)
             val app = try {
-                val observed = mutableListOf<ObservedActivityEvent>()
                 UsageEventSource.query(usageStatsManager, start, now, FOREGROUND_EVENT_TYPES) { event ->
-                    observed += when (event.eventType) {
-                        UsageEvents.Event.ACTIVITY_RESUMED ->
-                            ObservedActivityEvent(event.packageName, event.className, event.timeStamp, isResumed = true)
-                        UsageEvents.Event.ACTIVITY_PAUSED ->
-                            ObservedActivityEvent(event.packageName, event.className, event.timeStamp, isResumed = false)
-                        UsageEvents.Event.ACTIVITY_STOPPED ->
-                            ObservedActivityEvent(
-                                event.packageName, event.className, event.timeStamp, isResumed = false, isStop = true
-                            )
-                        else -> ObservedActivityEvent(
+                    when (event.eventType) {
+                        UsageEvents.Event.ACTIVITY_RESUMED -> foregroundTracker.observeEvent(
+                            event.packageName, event.className, event.timeStamp, isResumed = true
+                        )
+                        UsageEvents.Event.ACTIVITY_PAUSED -> foregroundTracker.observeEvent(
+                            event.packageName, event.className, event.timeStamp, isResumed = false
+                        )
+                        UsageEvents.Event.ACTIVITY_STOPPED -> foregroundTracker.observeEvent(
+                            event.packageName, event.className, event.timeStamp, isResumed = false, isStop = true
+                        )
+                        else -> foregroundTracker.observeEvent(
                             event.packageName, null, event.timeStamp, isResumed = false, endsAllActivities = true
                         )
                     }
                 }
-                foregroundTracker.observe(observed)
                 foregroundTracker.foregroundPackage(::isEnforced)?.takeIf { it.isNotBlank() }
             } catch (e: Exception) {
                 Log.e(LimitConfigConstants.TAG_USAGE_MONITOR, LimitConfigConstants.MSG_ERROR_FOREGROUND_APP, e)
@@ -593,7 +596,7 @@ class UsageMonitorService : Service() {
 
             // Only governed by earned time, and none is left.
             lastAppPackage = null
-            val label = runCatching {
+            val label = InstalledAppsRepository.cachedLabel(currentApp) ?: runCatching {
                 packageManager.getApplicationLabel(packageManager.getApplicationInfo(currentApp, 0)).toString()
             }.getOrDefault(currentApp)
             // Room's observer can lag behind a switch saved from the UI.
@@ -614,7 +617,10 @@ class UsageMonitorService : Service() {
             elapsed: Long,
             clockChanged: Boolean
         ): Long {
-            val nowCal = Calendar.getInstance()
+            val nowCal = reusableCal.apply {
+                timeZone = TimeZone.getDefault()
+                timeInMillis = System.currentTimeMillis()
+            }
             val isHourly = limit.distributionMode == LimitDistributionMode.HOURLY
             val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourly, nowCal)
             val dayOfWeek = nowCal.get(Calendar.DAY_OF_WEEK)
@@ -635,10 +641,10 @@ class UsageMonitorService : Service() {
             }
             // The night period occurs twice on one calendar date (00:00-06:00 ends the previous night, 22:00-24:00
             // starts the next), so the memo is keyed by the cycle, not just the date.
-            val cycleKey = QuotaPolicy.dayKey(nowCal) +
-                if (!isHourly && currentPeriod == TimePeriod.NIGHT &&
-                    secondOfDay < LimitConfigConstants.MORNING_START * LimitConfigConstants.SECONDS_PER_MINUTE
-                ) "-early" else ""
+            val day = QuotaPolicy.dayKey(nowCal)
+            val cycleKey = if (!isHourly && currentPeriod == TimePeriod.NIGHT &&
+                secondOfDay < LimitConfigConstants.MORNING_START * LimitConfigConstants.SECONDS_PER_MINUTE
+            ) "$day-early" else day
             val memo = exhausted
             if (memo != null && !clockChanged && memo.app == currentApp && memo.limit == limit &&
                 memo.period == currentPeriod && memo.dayKey == cycleKey
@@ -648,7 +654,7 @@ class UsageMonitorService : Service() {
                 stopBonusSpending()
                 return block(currentApp, limit, reward, memo.decision)
             }
-            syncUsageIfNeeded(currentApp, limit, currentPeriod, isHourly, nowCal, elapsed, clockChanged)
+            syncUsageIfNeeded(currentApp, limit, currentPeriod, isHourly, day, elapsed, clockChanged)
 
             // The quota check is scheduled from the remaining time (restricted sessions were checked above).
             if (elapsed < nextQuotaCheckElapsed) {
@@ -677,13 +683,12 @@ class UsageMonitorService : Service() {
             limit: AppLimit,
             currentPeriod: TimePeriod,
             isHourly: Boolean,
-            nowCal: Calendar,
+            day: String,
             elapsed: Long,
             clockChanged: Boolean
         ) {
             val isAppChanged = currentApp != lastAppPackage
             val isPeriodChanged = currentPeriod != lastCheckedPeriod
-            val day = QuotaPolicy.dayKey(nowCal)
             val contextChanged = day != lastDay || lastLimit != limit || clockChanged
             val isSyncNeeded = elapsed - lastSyncElapsed >= LimitConfigConstants.USAGE_SYNC_INTERVAL_MS
             if (!(isAppChanged || isPeriodChanged || isSyncNeeded || contextChanged)) return

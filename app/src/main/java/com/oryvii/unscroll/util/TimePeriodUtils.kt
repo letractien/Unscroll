@@ -17,12 +17,27 @@ object TimePeriodUtils {
     private val SESSION_PERIODS: List<TimePeriod> = TimePeriod.entries.filter { it.isSession() }
     private val HOURLY_PERIODS: List<TimePeriod> = TimePeriod.entries.filter { it.isHourly() }
     private val HOURLY_BY_HOUR: Array<TimePeriod> = Array(24) { hour ->
-        HOURLY_PERIODS.firstOrNull { it.name == "HOUR_$hour" } ?: TimePeriod.HOUR_0
+        HOURLY_PERIODS[hour]
+    }
+    private val PERIOD_RANGES: Array<Pair<Int, Int>> = Array(TimePeriod.entries.size) { ordinal ->
+        val period = TimePeriod.entries[ordinal]
+        val hour = period.hourOfDay()
+        if (hour >= 0) {
+            Pair(hour * LimitConfigConstants.MINUTES_PER_HOUR, (hour + 1) * LimitConfigConstants.MINUTES_PER_HOUR)
+        } else {
+            when (period) {
+                TimePeriod.MORNING -> Pair(LimitConfigConstants.MORNING_START, LimitConfigConstants.MORNING_END)
+                TimePeriod.AFTERNOON -> Pair(LimitConfigConstants.AFTERNOON_START, LimitConfigConstants.AFTERNOON_END)
+                TimePeriod.EVENING -> Pair(LimitConfigConstants.EVENING_START, LimitConfigConstants.EVENING_END)
+                TimePeriod.NIGHT -> Pair(LimitConfigConstants.NIGHT_START, LimitConfigConstants.NIGHT_END)
+                else -> Pair(0, 0)
+            }
+        }
     }
     private val SORTED_SESSION_PERIODS: List<TimePeriod> =
-        SESSION_PERIODS.sortedBy { getTimePeriodRange(it).first }
+        SESSION_PERIODS.sortedBy { PERIOD_RANGES[it.ordinal].first }
     private val SORTED_HOURLY_PERIODS: List<TimePeriod> =
-        HOURLY_PERIODS.sortedBy { getTimePeriodRange(it).first }
+        HOURLY_PERIODS.sortedBy { PERIOD_RANGES[it.ordinal].first }
 
     /**
      * Get current TimePeriod based on current time
@@ -68,31 +83,18 @@ object TimePeriodUtils {
     /**
      * Get time range (minutes from midnight) for a TimePeriod
      */
-    fun getTimePeriodRange(period: TimePeriod): Pair<Int, Int> {
-        if (period.isHourly()) {
-            val hour = try { period.name.removePrefix("HOUR_").toInt() } catch (e: Exception) { 0 }
-            return Pair(hour * LimitConfigConstants.MINUTES_PER_HOUR, (hour + 1) * LimitConfigConstants.MINUTES_PER_HOUR)
-        }
-        return when (period) {
-            TimePeriod.MORNING -> Pair(LimitConfigConstants.MORNING_START, LimitConfigConstants.MORNING_END)
-            TimePeriod.AFTERNOON -> Pair(LimitConfigConstants.AFTERNOON_START, LimitConfigConstants.AFTERNOON_END)
-            TimePeriod.EVENING -> Pair(LimitConfigConstants.EVENING_START, LimitConfigConstants.EVENING_END)
-            TimePeriod.NIGHT -> Pair(LimitConfigConstants.NIGHT_START, LimitConfigConstants.NIGHT_END)
-            else -> Pair(0, 0)
-        }
-    }
+    fun getTimePeriodRange(period: TimePeriod): Pair<Int, Int> = PERIOD_RANGES[period.ordinal]
     
     /**
      * Check if a TimePeriod has passed
      */
-    fun isPeriodPassed(period: TimePeriod): Boolean {
-        val calendar = Calendar.getInstance()
-        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR + 
-                           calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + 
-                           calendar.get(Calendar.SECOND)
-        
-        if (period.isHourly()) {
-            val hour = try { period.name.removePrefix("HOUR_").toInt() } catch (e: Exception) { 0 }
+    fun isPeriodPassed(period: TimePeriod, calendar: Calendar = Calendar.getInstance()): Boolean {
+        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
+            calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
+            calendar.get(Calendar.SECOND)
+
+        val hour = period.hourOfDay()
+        if (hour >= 0) {
             val hourEndSeconds = (hour + 1) * LimitConfigConstants.SECONDS_PER_HOUR
             return currentSecond >= hourEndSeconds
         }
@@ -149,11 +151,10 @@ object TimePeriodUtils {
     /**
      * Get current period end time in seconds from midnight
      */
-    fun getCurrentPeriodEndTime(isHourlyMode: Boolean = false): Int {
-        val calendar = Calendar.getInstance()
-        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR + 
-                           calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + 
-                           calendar.get(Calendar.SECOND)
+    fun getCurrentPeriodEndTime(isHourlyMode: Boolean = false, calendar: Calendar = Calendar.getInstance()): Int {
+        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
+            calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
+            calendar.get(Calendar.SECOND)
         
         if (isHourlyMode) {
             val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
@@ -192,12 +193,12 @@ object TimePeriodUtils {
      */
     fun getNextEnabledPeriod(
         periodLimits: List<TimePeriodLimit>,
-        isHourlyMode: Boolean = false
+        isHourlyMode: Boolean = false,
+        calendar: Calendar = Calendar.getInstance()
     ): Pair<TimePeriodLimit?, Int> {
-        val calendar = Calendar.getInstance()
-        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR + 
-                           calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + 
-                           calendar.get(Calendar.SECOND)
+        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
+            calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
+            calendar.get(Calendar.SECOND)
         
         val sortedPeriods = if (isHourlyMode) HOURLY_PERIODS else SESSION_PERIODS
         
@@ -231,15 +232,22 @@ object TimePeriodUtils {
      */
     fun formatDuration(totalSeconds: Int): String {
         val seconds = totalSeconds.coerceAtLeast(0)
+        if (seconds == 0) return "0s"
         val hours = seconds / LimitConfigConstants.SECONDS_PER_HOUR
         val minutes = (seconds % LimitConfigConstants.SECONDS_PER_HOUR) / LimitConfigConstants.SECONDS_PER_MINUTE
         val secs = seconds % LimitConfigConstants.SECONDS_PER_MINUTE
         // Zero units add nothing but noise ("1h 0m 0s" -> "1h").
-        return listOfNotNull(
-            "${hours}h".takeIf { hours > 0 },
-            "${minutes}m".takeIf { minutes > 0 },
-            "${secs}s".takeIf { secs > 0 }
-        ).joinToString(" ").ifEmpty { "0s" }
+        return buildString(12) {
+            if (hours > 0) append(hours).append('h')
+            if (minutes > 0) {
+                if (isNotEmpty()) append(' ')
+                append(minutes).append('m')
+            }
+            if (secs > 0) {
+                if (isNotEmpty()) append(' ')
+                append(secs).append('s')
+            }
+        }
     }
 
     /**
@@ -312,15 +320,11 @@ object TimePeriodUtils {
      * For session periods, returns the period name (Morning, Afternoon, etc.)
      */
     fun getPeriodDisplayName(period: TimePeriod): String {
-        if (period.isHourly()) {
-            val hour = try { 
-                period.name.removePrefix("HOUR_").toInt() 
-            } catch (e: Exception) { 
-                0 
-            }
+        val hour = period.hourOfDay()
+        if (hour >= 0) {
             return String.format(Locale.getDefault(), "%02d:00 - %02d:00", hour, (hour + 1) % 24)
         }
-        
+
         // For session periods, return the period name
         // This will be localized in the UI layer
         return period.name
@@ -381,13 +385,12 @@ object TimePeriodUtils {
             as? UsageStatsManager ?: return Pair(emptyMap(), 0L)
             
         val now = System.currentTimeMillis()
-        val currentHour = Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.HOUR_OF_DAY)
-        val calendar = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
+        val calendar = Calendar.getInstance().apply { timeInMillis = now }
+        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
+        calendar.set(Calendar.HOUR_OF_DAY, 0)
+        calendar.set(Calendar.MINUTE, 0)
+        calendar.set(Calendar.SECOND, 0)
+        calendar.set(Calendar.MILLISECOND, 0)
         val startOfDay = calendar.timeInMillis
         
         // Define periods we care about

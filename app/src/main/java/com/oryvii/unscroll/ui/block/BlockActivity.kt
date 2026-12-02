@@ -24,6 +24,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.data.InstalledAppsRepository
 import com.oryvii.unscroll.data.learning.StudyLanguage
 import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
@@ -50,17 +52,20 @@ import com.oryvii.unscroll.ui.learning.SpeakResult
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class BlockActivity : ComponentActivity() {
     private var redirectPackageName by mutableStateOf<String?>(null)
 
     // The app that was blocked (null when the block did not come from a limited app).
     private var blockedPackage by mutableStateOf<String?>(null)
+    private var blockedAppNameExtra by mutableStateOf<String?>(null)
     private var rewardBlocked by mutableStateOf(false)
     private val viewModel: BlockViewModel by viewModels()
 
@@ -80,8 +85,26 @@ class BlockActivity : ComponentActivity() {
                 val exercise by viewModel.exercise.collectAsStateWithLifecycle()
                 val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
                 val speakingKey by speaker.speaking.collectAsStateWithLifecycle()
-                val redirectAppName = remember(redirectPackageName) { redirectPackageName?.let(::getAppLabel) }
-                val blockedAppName = remember(blockedPackage) { blockedPackage?.let(::getAppLabel) }
+                val redirectAppName by produceState(
+                    initialValue = redirectPackageName?.let(InstalledAppsRepository::cachedLabel),
+                    key1 = redirectPackageName
+                ) {
+                    val pkg = redirectPackageName ?: run { value = null; return@produceState }
+                    value = InstalledAppsRepository.cachedLabel(pkg) ?: withContext(Dispatchers.IO) { getAppLabel(pkg) }
+                }
+                val blockedAppName by produceState(
+                    initialValue = blockedAppNameExtra ?: blockedPackage?.let(InstalledAppsRepository::cachedLabel),
+                    key1 = blockedPackage,
+                    key2 = blockedAppNameExtra
+                ) {
+                    val extra = blockedAppNameExtra
+                    if (!extra.isNullOrBlank()) {
+                        value = extra
+                        return@produceState
+                    }
+                    val pkg = blockedPackage ?: run { value = null; return@produceState }
+                    value = InstalledAppsRepository.cachedLabel(pkg) ?: withContext(Dispatchers.IO) { getAppLabel(pkg) }
+                }
                 BlockActivityContent(
                     redirectAppName = redirectAppName,
                     rewardBlocked = rewardBlocked,
@@ -156,6 +179,7 @@ class BlockActivity : ComponentActivity() {
         rewardBlocked = intent.getBooleanExtra(LimitConfigConstants.EXTRA_REWARD_BLOCKED, false)
         // The blocked app and the reason tell the question whether a right answer can earn bonus time.
         blockedPackage = intent.getStringExtra(LimitConfigConstants.EXTRA_PACKAGE_NAME)
+        blockedAppNameExtra = intent.getStringExtra(LimitConfigConstants.EXTRA_APP_NAME)?.takeIf { it.isNotBlank() }
         viewModel.setBlockContext(reason = intent.getStringExtra(LimitConfigConstants.EXTRA_BLOCK_REASON))
     }
 
@@ -596,7 +620,7 @@ private fun CloseButton(
             shape = MaterialTheme.shapes.medium,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
                 contentColor = MaterialTheme.colorScheme.primary
             )
         ) {

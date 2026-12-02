@@ -58,6 +58,10 @@ import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.Motion
 import kotlinx.coroutines.CancellationException
 
+private val PERCENT_PRESETS = listOf(10, 20, 30, 50)
+private val MILESTONE_PRESETS = listOf(15, 25, 30, 45, 60)
+private val REWARD_PRESETS = listOf(2, 5, 10, 15, 20)
+
 class RewardViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = RewardRepository(application)
     val snapshot = MutableStateFlow(repository.snapshot())
@@ -156,6 +160,14 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
     val requestBack = { if (config != savedConfig) showUnsavedDialog = true else onBack() }
     val focusPickerApps = remember(apps, targets) { apps.filter { it.packageName !in targets } }
     val rewardPickerApps = remember(apps, sources) { apps.filter { it.packageName !in sources } }
+    val draftSourcesSet = remember(draftSources) { draftSources.toSet() }
+    val draftTargetsSet = remember(draftTargets) { draftTargets.toSet() }
+    val singleSourceLabel = remember(apps, sources) {
+        if (sources.size == 1) {
+            val pkg = sources.first()
+            apps.find { it.packageName == pkg }?.label ?: pkg
+        } else null
+    }
 
     BackHandler(enabled = picker != null || !saving) {
         if (picker != null) {
@@ -223,7 +235,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
             AppPickerScreen(
                 title = stringResource(if (focusPicker) R.string.reward_focus_apps else R.string.reward_reward_apps),
                 apps = if (focusPicker) focusPickerApps else rewardPickerApps,
-                selectedPackages = if (focusPicker) draftSources.toSet() else draftTargets.toSet(),
+                selectedPackages = if (focusPicker) draftSourcesSet else draftTargetsSet,
                 isLoading = appsLoading,
                 singleSelection = false,
                 onNavigateBack = {
@@ -333,7 +345,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(dimensionResource(R.dimen.spacing_large))
+                            .padding(LimitConfigConstants.PADDING_MEDIUM.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Surface(
@@ -392,7 +404,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                     ((snapshot.milestoneProgressMs / 1000) % 60).toInt(),
                                     snapshot.config.milestoneMinutes
                                 ),
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
                             )
                         }
@@ -414,7 +426,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .toggleable(value = enabled, role = Role.Switch, onValueChange = { enabled = it })
-                            .padding(dimensionResource(R.dimen.spacing_large))
+                            .padding(LimitConfigConstants.PADDING_MEDIUM.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -455,7 +467,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     title = stringResource(R.string.reward_focus_apps),
                     value = when {
                         sources.isEmpty() -> stringResource(R.string.reward_select_apps)
-                        sources.size == 1 -> apps.find { it.packageName == sources.first() }?.label ?: sources.first()
+                        singleSourceLabel != null -> singleSourceLabel
                         else -> pluralStringResource(R.plurals.reward_apps_selected, sources.size, sources.size)
                     },
                     packageName = sources.firstOrNull().takeIf { sources.size == 1 },
@@ -493,7 +505,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(dimensionResource(R.dimen.spacing_large)),
+                            .padding(LimitConfigConstants.PADDING_MEDIUM.dp),
                         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_normal))
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -568,7 +580,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    listOf(10, 20, 30, 50).forEach { preset ->
+                                    PERCENT_PRESETS.forEach { preset ->
                                         PresetChip(
                                             label = "$preset%",
                                             isSelected = percent == preset,
@@ -630,7 +642,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        listOf(15, 25, 30, 45, 60).forEach { preset ->
+                                        MILESTONE_PRESETS.forEach { preset ->
                                             val label = if (preset >= 60) "${preset / 60}h" else "${preset}m"
                                             PresetChip(
                                                 label = label,
@@ -675,7 +687,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        listOf(2, 5, 10, 15, 20).forEach { preset ->
+                                        REWARD_PRESETS.forEach { preset ->
                                             PresetChip(
                                                 label = "${preset}m",
                                                 isSelected = reward == preset,
@@ -696,7 +708,11 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                             }
                         }
 
-                        if (snapshot.milestoneProgressMs > 0 && !config.keepsProgressFrom(snapshot.config)) {
+                        AnimatedVisibility(
+                            visible = snapshot.milestoneProgressMs > 0 && !config.keepsProgressFrom(snapshot.config),
+                            enter = Motion.expandEnter,
+                            exit = Motion.collapseExit
+                        ) {
                             Text(
                                 text = stringResource(R.string.reward_saving_resets_progress),
                                 style = MaterialTheme.typography.bodySmall,
@@ -725,7 +741,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                 role = Role.Switch,
                                 onValueChange = { countTowardsDailyLimit = it }
                             )
-                            .padding(dimensionResource(R.dimen.spacing_large)),
+                            .padding(LimitConfigConstants.PADDING_MEDIUM.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -837,7 +853,7 @@ private fun AppChoiceCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.spacing_large)),
+                .padding(LimitConfigConstants.PADDING_MEDIUM.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (packageName != null) {

@@ -25,33 +25,68 @@ internal class ForegroundActivityTracker {
     private val activeActivities = mutableMapOf<String, ActiveActivity>()
 
     val foregroundPackage: String?
-        get() = activeActivities.values.maxByOrNull { it.resumedAtMs }?.packageName
+        get() {
+            var latest: ActiveActivity? = null
+            for (activity in activeActivities.values) {
+                if (latest == null || activity.resumedAtMs > latest.resumedAtMs) {
+                    latest = activity
+                }
+            }
+            return latest?.packageName
+        }
 
     /**
      * The foreground package, but when several activities are resumed at once (split screen) one that
      * satisfies [preferred] wins over a more recently resumed one, so a limited app cannot hide next to
      * an unlimited one.
      */
-    fun foregroundPackage(preferred: (String) -> Boolean): String? =
-        activeActivities.values.filter { preferred(it.packageName) }.maxByOrNull { it.resumedAtMs }?.packageName
-            ?: foregroundPackage
+    fun foregroundPackage(preferred: (String) -> Boolean): String? {
+        var bestPreferred: ActiveActivity? = null
+        var bestAny: ActiveActivity? = null
+        for (activity in activeActivities.values) {
+            if (bestAny == null || activity.resumedAtMs > bestAny.resumedAtMs) {
+                bestAny = activity
+            }
+            if (preferred(activity.packageName) &&
+                (bestPreferred == null || activity.resumedAtMs > bestPreferred.resumedAtMs)
+            ) {
+                bestPreferred = activity
+            }
+        }
+        return (bestPreferred ?: bestAny)?.packageName
+    }
 
     fun reset() {
         activeActivities.clear()
     }
 
+    /** Processes one raw usage event directly without allocating a list or event wrapper per monitor tick. */
+    fun observeEvent(
+        packageName: String,
+        activityId: String?,
+        timestampMs: Long,
+        isResumed: Boolean,
+        isStop: Boolean = false,
+        endsAllActivities: Boolean = false
+    ) {
+        when {
+            endsAllActivities -> activeActivities.clear()
+            isResumed -> activeActivities[activityKey(packageName, activityId)] = ActiveActivity(packageName, timestampMs)
+            activityId.isNullOrBlank() -> activeActivities.entries.removeAll { it.value.packageName == packageName }
+            !isStop -> activeActivities.remove(activityKey(packageName, activityId))
+        }
+    }
+
     fun observe(events: List<ObservedActivityEvent>) {
-        events.forEach { event ->
-            val key = activityKey(event.packageName, event.activityId)
-            if (event.endsAllActivities) {
-                activeActivities.clear()
-            } else if (event.isResumed) {
-                activeActivities[key] = ActiveActivity(event.packageName, event.timestampMs)
-            } else if (event.activityId.isNullOrBlank()) {
-                activeActivities.entries.removeAll { it.value.packageName == event.packageName }
-            } else if (!event.isStop) {
-                activeActivities.remove(key)
-            }
+        for (event in events) {
+            observeEvent(
+                packageName = event.packageName,
+                activityId = event.activityId,
+                timestampMs = event.timestampMs,
+                isResumed = event.isResumed,
+                isStop = event.isStop,
+                endsAllActivities = event.endsAllActivities
+            )
         }
     }
 

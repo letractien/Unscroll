@@ -56,6 +56,13 @@ import com.oryvii.unscroll.ui.components.UnscrollBottomBar
 import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.util.TimePeriodUtils
 
+private val AUTO_RESUME_PRESETS = listOf(5, 15, 30, 60)
+private val PERIOD_DIALOG_PRESETS = listOf(15, 30, 45, 60)
+private val WEEKDAYS_LIST = listOf(2, 3, 4, 5, 6)
+private val WEEKDAYS_SET = setOf(2, 3, 4, 5, 6)
+private val WEEKENDS_LIST = listOf(1, 7)
+private val WEEKENDS_SET = setOf(1, 7)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LimitConfigScreen(
@@ -199,6 +206,10 @@ fun LimitConfigScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(horizontal = dimensionResource(R.dimen.spacing_normal)),
+            contentPadding = PaddingValues(
+                top = dimensionResource(R.dimen.spacing_small),
+                bottom = dimensionResource(R.dimen.spacing_large)
+            ),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_normal))
         ) {
             if (uiState.isLoading) {
@@ -249,7 +260,7 @@ fun LimitConfigScreen(
                     shape = MaterialTheme.shapes.large
                 ) {
                     Column(
-                        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))
+                        modifier = Modifier.padding(LimitConfigConstants.PADDING_MEDIUM.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.time_period_settings_title),
@@ -299,7 +310,9 @@ fun LimitConfigScreen(
                         if (filteredLimits.isNotEmpty()) {
                             OutlinedButton(
                                 onClick = { periodsExpanded = !periodsExpanded },
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 44.dp),
                                 shape = MaterialTheme.shapes.medium
                             ) {
                                 Text(
@@ -308,7 +321,8 @@ fun LimitConfigScreen(
                                     ),
                                     modifier = Modifier.weight(1f),
                                     textAlign = TextAlign.Start,
-                                    style = MaterialTheme.typography.labelMedium,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -451,8 +465,8 @@ fun LimitConfigScreen(
                     enabledDays = uiState.enabledDays,
                     onToggleDay = { viewModel.toggleDay(it) },
                     onPresetAllDays = { viewModel.setEnabledDays(emptyList()) },
-                    onPresetWeekdays = { viewModel.setEnabledDays(listOf(2, 3, 4, 5, 6)) },
-                    onPresetWeekends = { viewModel.setEnabledDays(listOf(1, 7)) }
+                    onPresetWeekdays = { viewModel.setEnabledDays(WEEKDAYS_LIST) },
+                    onPresetWeekends = { viewModel.setEnabledDays(WEEKENDS_LIST) }
                 )
             }
 
@@ -467,11 +481,13 @@ fun LimitConfigScreen(
                     ),
                     shape = MaterialTheme.shapes.large
                 ) {
-                    Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
+                    Column(modifier = Modifier.padding(LimitConfigConstants.PADDING_MEDIUM.dp)) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { blockedTimesExpanded = !blockedTimesExpanded },
+                                .heightIn(min = 48.dp)
+                                .clip(MaterialTheme.shapes.small)
+                                .clickable(role = Role.Button) { blockedTimesExpanded = !blockedTimesExpanded },
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -489,7 +505,7 @@ fun LimitConfigScreen(
                                 ) {
                                     Text(
                                         text = uiState.sessions.size.toString(),
-                                        style = MaterialTheme.typography.labelSmall,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -557,7 +573,7 @@ fun LimitConfigScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(dimensionResource(R.dimen.spacing_large))
+                            .padding(LimitConfigConstants.PADDING_MEDIUM.dp)
                     ) {
                         Row(
                             modifier = Modifier
@@ -651,7 +667,7 @@ fun LimitConfigScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
                                 ) {
-                                    listOf(5, 15, 30, 60).forEach { preset ->
+                                    AUTO_RESUME_PRESETS.forEach { preset ->
                                         val label = if (preset >= 60) "${preset / 60}h" else "${preset}m"
                                         PresetChip(
                                             label = label,
@@ -665,10 +681,6 @@ fun LimitConfigScreen(
                         }
                     }
                 }
-            }
-             
-            item(key = "bottom_spacer", contentType = "spacer") {
-                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_large)))
             }
             }
         }
@@ -695,7 +707,7 @@ private fun AppLimitSummaryCard(
 
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         shape = MaterialTheme.shapes.large
@@ -703,7 +715,7 @@ private fun AppLimitSummaryCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.spacing_large))
+                .padding(LimitConfigConstants.PADDING_MEDIUM.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(
@@ -784,7 +796,7 @@ private fun RedirectAppCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         shape = MaterialTheme.shapes.large
     ) {
-        Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
+        Column(modifier = Modifier.padding(LimitConfigConstants.PADDING_MEDIUM.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
@@ -804,7 +816,7 @@ private fun RedirectAppCard(
 
             if (selectedPackageName != null) {
                 Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
                     shape = MaterialTheme.shapes.medium
                 ) {
                     Row(
@@ -843,14 +855,19 @@ private fun RedirectAppCard(
 
             OutlinedButton(
                 onClick = { showPicker = true },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 44.dp),
+                shape = MaterialTheme.shapes.medium,
                 enabled = availableApps.isNotEmpty()
             ) {
                 Text(
-                    stringResource(
+                    text = stringResource(
                         if (selectedPackageName == null) R.string.choose_redirect_app
                         else R.string.change_redirect_app
-                    )
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -994,7 +1011,7 @@ fun DailyLimitCard(
         ),
         shape = MaterialTheme.shapes.large
     ) {
-        Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
+        Column(modifier = Modifier.padding(LimitConfigConstants.PADDING_MEDIUM.dp)) {
             // Header
             Text(
                 text = stringResource(R.string.daily_usage_limit),
@@ -1035,13 +1052,18 @@ fun DailyLimitCard(
                             text = if (dailyLimitSeconds <= 0) stringResource(R.string.no_daily_limit) else formatDuration(dailyLimitSeconds),
                             style = timeBaseStyle.copy(fontFeatureSettings = "tnum"),
                             fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
                         )
+                        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_small)))
                         Text(
                             text = stringResource(R.string.per_day),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
+                            maxLines = 1,
                             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_tiny))
                         )
                     }
@@ -1237,7 +1259,7 @@ fun WeeklyScheduleCard(
         ),
         shape = MaterialTheme.shapes.large
     ) {
-        Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
+        Column(modifier = Modifier.padding(LimitConfigConstants.PADDING_MEDIUM.dp)) {
             Text(
                 text = stringResource(R.string.weekly_schedule_title),
                 style = MaterialTheme.typography.titleMedium,
@@ -1262,13 +1284,13 @@ fun WeeklyScheduleCard(
                 )
                 PresetChip(
                     label = stringResource(R.string.apply_weekdays),
-                    isSelected = !isAllDays && enabledDays == setOf(2, 3, 4, 5, 6),
+                    isSelected = !isAllDays && enabledDays == WEEKDAYS_SET,
                     onClick = onPresetWeekdays,
                     modifier = Modifier.weight(1f)
                 )
                 PresetChip(
                     label = stringResource(R.string.apply_weekends),
-                    isSelected = !isAllDays && enabledDays == setOf(1, 7),
+                    isSelected = !isAllDays && enabledDays == WEEKENDS_SET,
                     onClick = onPresetWeekends,
                     modifier = Modifier.weight(1f)
                 )
@@ -1366,15 +1388,18 @@ fun TimePeriodCard(
         else -> ""
     }
     val textColor = MaterialTheme.colorScheme.primary
+    val containerColor by animateColorAsState(
+        targetValue = if (periodLimit.enabled) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
+        } else {
+            MaterialTheme.colorScheme.surface.copy(alpha = 0.55f)
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "sessionPeriodContainer"
+    )
 
     Card(
-        colors = CardDefaults.cardColors(
-            containerColor = if (periodLimit.enabled) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
-            } else {
-                MaterialTheme.colorScheme.surface.copy(alpha = 0.55f)
-            }
-        ),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
         elevation = CardDefaults.cardElevation(
             defaultElevation = LimitConfigConstants.CARD_ELEVATION_NONE.dp
         ),
@@ -1413,36 +1438,42 @@ fun TimePeriodCard(
                 )
             }
 
-            if (periodLimit.enabled) {
-                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                Surface(
-                    onClick = { showDialog = true },
-                    shape = MaterialTheme.shapes.small,
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+            AnimatedVisibility(
+                visible = periodLimit.enabled,
+                enter = Motion.expandEnter,
+                exit = Motion.collapseExit
+            ) {
+                Column {
+                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+                    Surface(
+                        onClick = { showDialog = true },
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            text = stringResource(R.string.limit_per_period, formatDuration(periodLimit.limitSeconds)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = textColor,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Icon(
-                            Icons.Default.Edit,
-                            contentDescription = stringResource(R.string.edit_period_limit),
-                            tint = textColor,
-                            modifier = Modifier.size(18.dp)
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.limit_per_period, formatDuration(periodLimit.limitSeconds)),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                                fontWeight = FontWeight.SemiBold,
+                                color = textColor,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Icon(
+                                Icons.Default.Edit,
+                                contentDescription = stringResource(R.string.edit_period_limit),
+                                tint = textColor,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -1506,7 +1537,7 @@ fun TimePeriodLimitDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf(15, 30, 45, 60).forEach { mins ->
+                    PERIOD_DIALOG_PRESETS.forEach { mins ->
                         val presetSec = mins * LimitConfigConstants.SECONDS_PER_MINUTE
                         if (presetSec <= maxSeconds) {
                             PresetChip(
@@ -1595,7 +1626,12 @@ fun HoursMinutesDurationSlider(
                 modifier = Modifier.weight(1f),
                 colors = SliderDefaults.colors(thumbColor = sliderColor, activeTrackColor = sliderColor)
             )
-            Text("$hours", modifier = Modifier.width(LimitConfigConstants.SLIDER_VALUE_WIDTH.dp), textAlign = TextAlign.End)
+            Text(
+                text = "$hours",
+                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                modifier = Modifier.width(LimitConfigConstants.SLIDER_VALUE_WIDTH.dp),
+                textAlign = TextAlign.End
+            )
         }
         // Minutes Slider
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1607,7 +1643,12 @@ fun HoursMinutesDurationSlider(
                 modifier = Modifier.weight(1f),
                 colors = SliderDefaults.colors(thumbColor = sliderColor, activeTrackColor = sliderColor)
             )
-            Text("$minutes", modifier = Modifier.width(LimitConfigConstants.SLIDER_VALUE_WIDTH.dp), textAlign = TextAlign.End)
+            Text(
+                text = "$minutes",
+                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                modifier = Modifier.width(LimitConfigConstants.SLIDER_VALUE_WIDTH.dp),
+                textAlign = TextAlign.End
+            )
         }
         // Seconds Slider
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1619,7 +1660,12 @@ fun HoursMinutesDurationSlider(
                 modifier = Modifier.weight(1f),
                 colors = SliderDefaults.colors(thumbColor = sliderColor, activeTrackColor = sliderColor)
             )
-            Text("$seconds", modifier = Modifier.width(LimitConfigConstants.SLIDER_VALUE_WIDTH.dp), textAlign = TextAlign.End)
+            Text(
+                text = "$seconds",
+                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                modifier = Modifier.width(LimitConfigConstants.SLIDER_VALUE_WIDTH.dp),
+                textAlign = TextAlign.End
+            )
         }
     }
 }
@@ -1670,7 +1716,7 @@ fun AddBlockScheduleCard(
                 )
                 Text(
                     text = formatMinutesToClock(startMinutes),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -1701,7 +1747,7 @@ fun AddBlockScheduleCard(
                 )
                 Text(
                     text = if (endMinutes >= 1440) "24:00" else formatMinutesToClock(endMinutes),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -1718,7 +1764,11 @@ fun AddBlockScheduleCard(
             )
         }
 
-        if (error != null) {
+        AnimatedVisibility(
+            visible = error != null,
+            enter = Motion.expandEnter,
+            exit = Motion.collapseExit
+        ) {
             Text(
                 text = error ?: "",
                 color = MaterialTheme.colorScheme.error,
@@ -1800,7 +1850,7 @@ fun BlockScheduleItem(session: Session, onDelete: () -> Unit) {
                 Column {
                     Text(
                         text = stringResource(R.string.time_range_format, formatTime(session.startTime), formatTime(session.endTime)),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                         fontWeight = FontWeight.Medium
                     )
                     val duration = (session.endTime - session.startTime).let { if (it < 0) it + 1440 else it }
@@ -1848,52 +1898,50 @@ fun HourlyPeriodCard(
     onUpdate: (TimePeriodLimit) -> Unit
 ) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
-    
-    val hour = try { 
-        periodLimit.period.name.removePrefix("HOUR_").toInt() 
-    } catch (e: Exception) { 0 }
+
+    val hour = periodLimit.period.hourOfDay().coerceAtLeast(0)
     val periodName = stringResource(R.string.hour_range_format, hour, (hour + 1) % 24)
-    
+
     val textColor = MaterialTheme.colorScheme.primary
+    val containerColor by animateColorAsState(
+        targetValue = if (periodLimit.enabled) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
+        } else {
+            MaterialTheme.colorScheme.surface.copy(alpha = 0.55f)
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "hourlyPeriodContainer"
+    )
 
     Card(
-        colors = CardDefaults.cardColors(
-            containerColor = if (periodLimit.enabled) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
-            } else {
-                MaterialTheme.colorScheme.surface.copy(alpha = 0.55f)
-            }
-        ),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
         elevation = CardDefaults.cardElevation(
             defaultElevation = LimitConfigConstants.CARD_ELEVATION_NONE.dp
         ),
         shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.toggleable(
-            value = periodLimit.enabled,
-            role = Role.Switch,
-            onValueChange = { onUpdate(periodLimit.copy(enabled = it)) }
-        )
+        modifier = Modifier
+            .heightIn(min = 56.dp)
+            .toggleable(
+                value = periodLimit.enabled,
+                role = Role.Switch,
+                onValueChange = { onUpdate(periodLimit.copy(enabled = it)) }
+            )
     ) {
         Column(
             modifier = Modifier
-                .padding(dimensionResource(R.dimen.spacing_small))
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(R.dimen.spacing_medium), vertical = dimensionResource(R.dimen.spacing_small)),
+            verticalArrangement = Arrangement.Center
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
-            ) {
-                Text(
-                    text = periodName,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (periodLimit.enabled) textColor else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                
-            }
-            
+            Text(
+                text = periodName,
+                style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                fontWeight = FontWeight.Bold,
+                color = if (periodLimit.enabled) textColor else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
             if (periodLimit.enabled) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1902,17 +1950,17 @@ fun HourlyPeriodCard(
                 ) {
                     Text(
                         text = formatDuration(periodLimit.limitSeconds),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                         fontWeight = FontWeight.Medium,
                         color = textColor,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    
+
                     IconButton(
                         onClick = { showDialog = true },
-                        modifier = Modifier.size(LimitConfigConstants.HOURLY_CARD_ICON_SIZE.dp)
+                        modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
                             Icons.Default.Edit,

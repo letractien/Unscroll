@@ -51,6 +51,22 @@ class ForegroundActivityTrackerTest {
         assertNull(tracker.foregroundPackage)
     }
 
+    @Test
+    fun `direct observeEvent matches list observe and prefers enforced app in split screen`() {
+        val tracker = ForegroundActivityTracker()
+        tracker.observeEvent("limited.app", "Feed", 10L, isResumed = true)
+        tracker.observeEvent("other.app", "Main", 20L, isResumed = true)
+
+        assertEquals("other.app", tracker.foregroundPackage)
+        assertEquals("limited.app", tracker.foregroundPackage { it == "limited.app" })
+
+        tracker.observeEvent("limited.app", "Feed", 30L, isResumed = false)
+        assertEquals("other.app", tracker.foregroundPackage { it == "limited.app" })
+
+        tracker.observeEvent("android", null, 40L, isResumed = false, endsAllActivities = true)
+        assertNull(tracker.foregroundPackage { it == "limited.app" })
+    }
+
     private fun event(
         packageName: String,
         activityId: String,

@@ -24,8 +24,6 @@ import java.time.LocalDate
 import android.os.SystemClock
 import android.util.Log
 import java.util.Calendar
-import java.util.Locale
-import kotlin.math.min
 
 @Immutable
 data class UsageState(
@@ -80,7 +78,11 @@ class DashboardViewModel(
             if (kept.isEmpty() && fresh.isNotEmpty()) {
                 // Ranking reads the usage log once per app and can take a while: show the list at once in a
                 // plain order (enabled first, then by name) and settle into the ranked order afterwards.
-                emit(fresh.sortedWith(compareBy<AppLimit> { !it.enabled }.thenBy { it.appName.lowercase(Locale.ROOT) }))
+                emit(
+                    fresh.sortedWith(
+                        compareBy<AppLimit> { !it.enabled }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
+                    )
+                )
             }
             val added = rank(fresh)
             order = kept + added.map { it.packageName }
@@ -99,20 +101,22 @@ class DashboardViewModel(
     private var rankedAtElapsed = 0L
 
     private fun rank(limits: List<AppLimit>): List<AppLimit> {
-        val remaining = limits.associate { it.packageName to remainingForOrder(it) }
+        if (limits.isEmpty()) return emptyList()
+        val hasUsage = PermissionManager.hasUsageStatsPermission(appContext)
+        val calendar = Calendar.getInstance()
+        val remaining = limits.associate { it.packageName to remainingForOrder(it, hasUsage, calendar) }
         return limits.sortedWith(
             compareBy<AppLimit> { !it.enabled }
                 .thenBy { remaining[it.packageName] ?: Int.MAX_VALUE }
-                .thenBy { it.appName.lowercase(Locale.ROOT) }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
                 .thenBy { it.packageName }
         )
     }
 
-    private fun remainingForOrder(limit: AppLimit): Int {
-        val calendar = Calendar.getInstance()
+    private fun remainingForOrder(limit: AppLimit, hasUsagePermission: Boolean, calendar: Calendar): Int {
         if (!limit.enabled || (limit.enabledDays.isNotEmpty() &&
                 calendar.get(Calendar.DAY_OF_WEEK) !in limit.enabledDays)) return Int.MAX_VALUE
-        if (!PermissionManager.hasUsageStatsPermission(appContext)) return Int.MAX_VALUE
+        if (!hasUsagePermission) return Int.MAX_VALUE
         val second = calendar.get(Calendar.HOUR_OF_DAY) * 3600 +
             calendar.get(Calendar.MINUTE) * 60 + calendar.get(Calendar.SECOND)
         if (limit.restrictedSessions.any { it.containsSecond(second) }) return 0
@@ -225,7 +229,8 @@ class DashboardViewModel(
 
             val distributionMode = appLimit.distributionMode
             val isHourlyMode = distributionMode == LimitDistributionMode.HOURLY
-            val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourlyMode)
+            val now = Calendar.getInstance()
+            val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourlyMode, now)
 
             // One scan, reused while fresh: the countdowns below still update every tick.
             val (usageByPeriod, totalUsageTodayMs) =
@@ -243,7 +248,8 @@ class DashboardViewModel(
             
             val nextPeriodInfo = TimePeriodUtils.getNextEnabledPeriod(
                 appLimit.timePeriodLimits,
-                isHourlyMode
+                isHourlyMode,
+                now
             )
             
             // 2. Calculate carry over efficiently from the usage map
@@ -257,7 +263,6 @@ class DashboardViewModel(
 
             val dailyLimitSeconds = (appLimit.dailyLimitDuration / LimitConfigConstants.MS_PER_SECOND).toInt()
             // The monitor's own decision function, so the numbers shown are the numbers that block.
-            val now = Calendar.getInstance()
             val dayOfWeek = now.get(Calendar.DAY_OF_WEEK)
             val secondOfDay = now.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
                 now.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + now.get(Calendar.SECOND)
@@ -288,7 +293,7 @@ class DashboardViewModel(
                 appName = appLimit.appName,
                 currentPeriodLimitSeconds = currentPeriodLimit?.limitSeconds ?: 0,
                 dailyLimitSeconds = dailyLimitSeconds,
-                periodEndTime = TimePeriodUtils.getCurrentPeriodEndTime(isHourlyMode),
+                periodEndTime = TimePeriodUtils.getCurrentPeriodEndTime(isHourlyMode, now),
                 selectedAppPackage = packageName
             )
         }

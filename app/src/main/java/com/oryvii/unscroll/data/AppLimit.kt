@@ -151,8 +151,11 @@ enum class TimePeriod {
     HOUR_12, HOUR_13, HOUR_14, HOUR_15, HOUR_16, HOUR_17,
     HOUR_18, HOUR_19, HOUR_20, HOUR_21, HOUR_22, HOUR_23;
 
-    fun isHourly(): Boolean = this.name.startsWith("HOUR_")
-    fun isSession(): Boolean = !isHourly()
+    fun isHourly(): Boolean = ordinal >= HOUR_0.ordinal
+    fun isSession(): Boolean = ordinal < HOUR_0.ordinal
+
+    /** Hour index 0..23 for hourly periods, or -1 for session periods (O(1), zero allocation). */
+    fun hourOfDay(): Int = if (isHourly()) ordinal - HOUR_0.ordinal else -1
 }
 
 @Immutable

@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -29,6 +30,7 @@ import com.oryvii.unscroll.data.InstalledApp
 
 import androidx.compose.ui.res.stringResource
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.CornerRadiusLarge
 import com.oryvii.unscroll.ui.theme.Motion
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -41,7 +43,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import java.util.Locale
 
 
 /** Shared search, grouping and app rows for scheduled limits and earned-time rules. */
@@ -139,7 +140,7 @@ fun AppPickerScreen(
 private fun groupPickerApps(apps: List<InstalledApp>, query: String): Map<String, List<InstalledApp>> =
     apps.asSequence().filter { it.label.contains(query.trim(), ignoreCase = true) }
         .distinctBy { it.packageName }
-        .sortedWith(compareBy<InstalledApp> { it.label.lowercase(Locale.ROOT) }.thenBy { it.packageName })
+        .sortedWith(compareBy<InstalledApp, String>(String.CASE_INSENSITIVE_ORDER) { it.label }.thenBy { it.packageName })
         .groupBy { app -> app.label.firstOrNull()?.uppercaseChar()?.takeIf { it.isLetter() }?.toString() ?: "#" }
 
 @Composable
@@ -152,16 +153,22 @@ private fun AppPickerRow(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
-    
-    // Optimization: Animating state but we will read it only in draw phase
+
+    // Optimization: Animating states read only in draw/graphicsLayer phases (zero per-frame recomposition).
     val scaleState = animateFloatAsState(
         targetValue = if (isPressed) 0.97f else 1f,
         animationSpec = Motion.fastFloatSpec,
         label = "card_scale"
     )
-
-    val selectedColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
-    val unselectedColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+    val containerColorState = animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "card_bg"
+    )
     val cardShape = MaterialTheme.shapes.large
     val iconShape = MaterialTheme.shapes.small
 
@@ -178,9 +185,9 @@ private fun AppPickerRow(
                 clip = true
             }
             .drawBehind {
-                // Optimization: Draw background directly to canvas, faster than .background()
+                // Optimization: Draw animated background directly to canvas, skipping recomposition & .background()
                 drawRoundRect(
-                    color = if (isSelected) selectedColor else unselectedColor,
+                    color = containerColorState.value,
                     cornerRadius = CornerRadius(CornerRadiusLarge.toPx())
                 )
             }
