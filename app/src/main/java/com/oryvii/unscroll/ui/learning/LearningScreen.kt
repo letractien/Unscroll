@@ -686,9 +686,9 @@ private fun CollapsibleSectionHeader(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
+                // The title is measured first at its full width: it is never cut, the free space goes to the spacer after it.
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
+                softWrap = false
             )
             if (count != null) {
                 Spacer(modifier = Modifier.width(8.dp))
