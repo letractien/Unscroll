@@ -1,0 +1,274 @@
+[
+  {
+    "id": "animal_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "His family has three chickens and two ducks.",
+      "vi": "Nhà anh ấy có ba con gà và hai con vịt."
+    },
+    "note": {
+      "vi": "Hãy đổi số lượng hai con vật rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N + and + Num + N."
+    },
+    "leadIn": {
+      "en-US": "What does his family have?",
+      "vi": "Nhà anh ấy có gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "His family has three chicken and two ducks.",
+        "His family have three chickens and two ducks.",
+        "His family has three chickens and two duck."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "three chickens",
+        "three chicken",
+        "a three chickens",
+        "chickens three"
+      ]
+    }
+  },
+  {
+    "id": "animal_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That cow is very big.",
+      "vi": "Con bò kia rất to."
+    },
+    "note": {
+      "vi": "Hãy tả một con vật khác bằng 很."
+    },
+    "grammar": {
+      "en-US": "That + N + be + very + Adj."
+    },
+    "leadIn": {
+      "en-US": "Look at that cow!",
+      "vi": "Nhìn kìa, con bò đó!"
+    },
+    "distractors": {
+      "en-US": [
+        "That cow are very big.",
+        "That cow is big very.",
+        "Those cow is very big."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "That cow",
+        "Those cow",
+        "That cows",
+        "Cow that"
+      ]
+    }
+  },
+  {
+    "id": "animal_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My home has one pig and two goats.",
+      "vi": "Nhà tôi có một con heo và hai con dê."
+    },
+    "note": {
+      "vi": "Hãy kể hai con vật trong nhà, nhớ dùng đúng lượng từ."
+    },
+    "grammar": {
+      "en-US": "S + have + Num + N + and + Num + N."
+    },
+    "leadIn": {
+      "en-US": "What animals does your home have?",
+      "vi": "Nhà bạn có những con vật gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "My home have one pig and two goats.",
+        "My home has one pig and two goat.",
+        "My home is one pig and two goats."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "one pig and two goats",
+        "one pig and two goat",
+        "one pig and goats two",
+        "one pigs and two goats"
+      ]
+    }
+  },
+  {
+    "id": "animal_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "The fish is in the river.",
+      "vi": "Cá ở dưới sông."
+    },
+    "note": {
+      "vi": "Hãy nói một con vật ở đâu bằng 在."
+    },
+    "grammar": {
+      "en-US": "N + be + in + Place."
+    },
+    "leadIn": {
+      "en-US": "Where is the fish?",
+      "vi": "Cá ở đâu?"
+    },
+    "distractors": {
+      "en-US": [
+        "The fish are in the river.",
+        "The fish is in river the.",
+        "The fish is to the river."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "in the river",
+        "in river the",
+        "to the river",
+        "river the in"
+      ]
+    }
+  },
+  {
+    "id": "animal_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There is a snake on the road.",
+      "vi": "Trên đường có một con rắn."
+    },
+    "note": {
+      "vi": "Hãy nói trên đường có gì, nhớ lượng từ 條."
+    },
+    "grammar": {
+      "en-US": "There + be + N + Place."
+    },
+    "leadIn": {
+      "en-US": "What is on the road?",
+      "vi": "Trên đường có gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "There are a snake on the road.",
+        "There is snake a on the road.",
+        "There have a snake on the road."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "There is a snake",
+        "There are a snake",
+        "There have a snake",
+        "Is there a snake"
+      ]
+    }
+  },
+  {
+    "id": "animal_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There is a cat on the bed.",
+      "vi": "Trên giường có một con mèo."
+    },
+    "note": {
+      "vi": "Hãy nói trên giường hoặc trên bàn có con vật gì."
+    },
+    "grammar": {
+      "en-US": "There + be + N + Place."
+    },
+    "leadIn": {
+      "en-US": "What is on the bed?",
+      "vi": "Trên giường có gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "There are a cat on the bed.",
+        "There have a cat on the bed.",
+        "There is cat a on the bed."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "There is a cat",
+        "There are a cat",
+        "There have a cat",
+        "Is there a cat"
+      ]
+    }
+  },
+  {
+    "id": "animal_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have a dog and also a cat.",
+      "vi": "Tôi có một con chó, cũng có một con mèo."
+    },
+    "note": {
+      "vi": "Hãy kể hai con vật bạn có, nối bằng 也."
+    },
+    "grammar": {
+      "en-US": "S + have + N + and + also + N."
+    },
+    "leadIn": {
+      "en-US": "What animals do you have?",
+      "vi": "Bạn có con vật gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "I have a dog and also a cats.",
+        "I have a dog and also an cat.",
+        "I has a dog and also a cat."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "also a cat",
+        "also an cat",
+        "also a cats",
+        "a also cat"
+      ]
+    }
+  },
+  {
+    "id": "animal_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Cows and goats are both animals.",
+      "vi": "Bò và dê đều là động vật."
+    },
+    "note": {
+      "vi": "Hãy dùng 和 và 都 để nói về hai con vật khác."
+    },
+    "grammar": {
+      "en-US": "N + and + N + be + both + N."
+    },
+    "leadIn": {
+      "en-US": "What are cows and goats?",
+      "vi": "Bò và dê là gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Cows and goats is both animals.",
+        "Cows and goats are both animal.",
+        "Cows goats and are both animals."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "Cows and goats",
+        "Cows goats and",
+        "and Cows goats",
+        "Cows and goat"
+      ]
+    }
+  }
+]

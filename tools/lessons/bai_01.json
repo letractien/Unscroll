@@ -7,7 +7,9 @@
     "people_identity",
     "countries_people",
     "things_questions",
-    "asking_correcting"
+    "asking_correcting",
+    "titles_family",
+    "names_places"
   ],
   "vocabulary": [
     [
@@ -367,6 +369,36 @@
         "thing_007",
         "thing_008",
         "ask_005"
+      ]
+    },
+    {
+      "id": "titles",
+      "name": "Xưng hô và người thân",
+      "source": "Từ mới: 先生, 太太, 小姐, 阿, 和, 知道, 大家",
+      "items": [
+        "title_001",
+        "title_002",
+        "title_003",
+        "title_004",
+        "title_005",
+        "title_006",
+        "title_007",
+        "title_008"
+      ]
+    },
+    {
+      "id": "names",
+      "name": "Tên người, nơi chốn, đồ vật và đáp lễ",
+      "source": "Từ mới: tên riêng, quốc gia, 筆, 報紙, 護士",
+      "items": [
+        "name_001",
+        "name_002",
+        "name_003",
+        "name_004",
+        "name_005",
+        "name_006",
+        "name_007",
+        "name_008"
       ]
     }
   ]

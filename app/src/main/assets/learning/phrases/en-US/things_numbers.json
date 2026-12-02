@@ -1,0 +1,274 @@
+[
+  {
+    "id": "object_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Yes, Hanoi has a river.",
+      "vi": "Có, Hà Nội có một con sông."
+    },
+    "note": {
+      "vi": "Hãy nói một thành phố có con sông nào đó."
+    },
+    "grammar": {
+      "en-US": "Yes, + Place + have + N."
+    },
+    "leadIn": {
+      "en-US": "Does Hanoi have a river?",
+      "vi": "Hà Nội có sông không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Yes, Hanoi have a river.",
+        "Yes, Hanoi has a rivers.",
+        "Yes, Hanoi is a river."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has a river",
+        "have a river",
+        "has a rivers",
+        "is a river"
+      ]
+    }
+  },
+  {
+    "id": "object_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Yes, my home has a knife.",
+      "vi": "Có, nhà tôi có một con dao."
+    },
+    "note": {
+      "vi": "Hãy kể một vật có tay cầm trong nhà, dùng 把."
+    },
+    "grammar": {
+      "en-US": "Yes, + S + have + N."
+    },
+    "leadIn": {
+      "en-US": "Does your home have a knife?",
+      "vi": "Nhà bạn có dao không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Yes, my home have a knife.",
+        "Yes, my home has a knifes.",
+        "Yes, my home is a knife."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has a knife",
+        "have a knife",
+        "has a knifes",
+        "is a knife"
+      ]
+    }
+  },
+  {
+    "id": "object_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I do not know about this matter.",
+      "vi": "Việc này tôi không biết."
+    },
+    "note": {
+      "vi": "Hãy đổi việc rồi nói bạn không biết về nó."
+    },
+    "grammar": {
+      "en-US": "S + do + not + know + about + N."
+    },
+    "leadIn": {
+      "en-US": "Do you know about this matter?",
+      "vi": "Bạn có biết việc này không?"
+    },
+    "distractors": {
+      "en-US": [
+        "I do not know about these matter.",
+        "I not know about this matter.",
+        "I does not know about this matter."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "do not know about",
+        "not do know about",
+        "does not know about",
+        "do not knows about"
+      ]
+    }
+  },
+  {
+    "id": "object_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Ten times one hundred thousand is one million.",
+      "vi": "Mười lần mười vạn là một triệu."
+    },
+    "note": {
+      "vi": "Hãy đọc mười lần một triệu bằng đơn vị lớn hơn."
+    },
+    "grammar": {
+      "en-US": "Num + times + Num + be + Num."
+    },
+    "leadIn": {
+      "en-US": "What is ten times one hundred thousand?",
+      "vi": "Mười lần mười vạn là bao nhiêu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Ten times one hundred thousand are one million.",
+        "Ten times one hundred thousand is million one.",
+        "Ten times one hundred thousand is a one million."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "one million",
+        "million one",
+        "a one million",
+        "one millions"
+      ]
+    }
+  },
+  {
+    "id": "object_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "One hundred million is one hundred times one million.",
+      "vi": "Một trăm triệu là một trăm lần một triệu."
+    },
+    "note": {
+      "vi": "Hãy nói một nghìn vạn bằng bao nhiêu lần một trăm vạn."
+    },
+    "grammar": {
+      "en-US": "Num + be + Num + times + Num."
+    },
+    "leadIn": {
+      "en-US": "How many millions is one hundred million?",
+      "vi": "Một trăm triệu là bao nhiêu lần một triệu?"
+    },
+    "distractors": {
+      "en-US": [
+        "One hundred million is one hundred time one million.",
+        "One hundred million is one hundred times million one.",
+        "One hundred million are one hundred times one million."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "one hundred times one million",
+        "one hundred time one million",
+        "one hundred times million one",
+        "one hundred times one millions"
+      ]
+    }
+  },
+  {
+    "id": "object_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There is a river in front of my home.",
+      "vi": "Phía trước nhà tôi có một con sông."
+    },
+    "note": {
+      "vi": "Hãy tả phía trước nhà bạn có gì, nhớ lượng từ."
+    },
+    "grammar": {
+      "en-US": "There + be + N + Place."
+    },
+    "leadIn": {
+      "en-US": "What is in front of your home?",
+      "vi": "Phía trước nhà bạn có gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "There are a river in front of my home.",
+        "There have a river in front of my home.",
+        "There is river a in front of my home."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "There is a river",
+        "There are a river",
+        "There have a river",
+        "Is there a river"
+      ]
+    }
+  },
+  {
+    "id": "object_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Ten million is one hundred times one hundred thousand.",
+      "vi": "Một nghìn vạn là một trăm lần mười vạn."
+    },
+    "note": {
+      "vi": "Hãy nói một triệu bằng bao nhiêu lần mười vạn."
+    },
+    "grammar": {
+      "en-US": "Num + be + Num + times + Num."
+    },
+    "leadIn": {
+      "en-US": "How many hundred thousands make ten million?",
+      "vi": "Một nghìn vạn là bao nhiêu lần mười vạn?"
+    },
+    "distractors": {
+      "en-US": [
+        "Ten million is one hundred time one hundred thousand.",
+        "Ten million is one hundred times hundred thousand one.",
+        "Ten million are one hundred times one hundred thousand."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "one hundred times one hundred thousand",
+        "one hundred time one hundred thousand",
+        "one hundred times hundred thousand one",
+        "one hundred times one hundred thousands"
+      ]
+    }
+  },
+  {
+    "id": "object_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This book has one hundred sheets of paper.",
+      "vi": "Quyển sách này có một trăm tờ giấy."
+    },
+    "note": {
+      "vi": "Hãy đổi số tờ giấy rồi nói lại, nhớ dùng 張."
+    },
+    "grammar": {
+      "en-US": "This + N + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "How many sheets of paper does this book have?",
+      "vi": "Quyển sách này có bao nhiêu tờ giấy?"
+    },
+    "distractors": {
+      "en-US": [
+        "This book have one hundred sheets of paper.",
+        "This book has one hundred sheet of paper.",
+        "This book is one hundred sheets of paper."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "one hundred sheets of paper",
+        "one hundred sheet of paper",
+        "one hundred sheets paper of",
+        "one hundred papers of sheet"
+      ]
+    }
+  }
+]

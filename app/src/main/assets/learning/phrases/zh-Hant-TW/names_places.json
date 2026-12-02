@@ -1,0 +1,378 @@
+[
+  {
+    "id": "name_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "大衛和瑪麗是同學。",
+      "vi": "David và Mary là bạn học."
+    },
+    "reading": {
+      "zh-Hant-TW": "Dà wèi hàn mǎ lì shì tóng xué."
+    },
+    "note": {
+      "vi": "Hãy nối hai tên người bằng 和 rồi nói họ là ai của nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 和 + N + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "大衛和瑪麗是誰？",
+      "vi": "David và Mary là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Dà wèi hàn mǎ lì shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大衛和瑪麗是學同。",
+        "大衛和瑪麗有同學。",
+        "大衛瑪麗和是同學。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Dà wèi hàn mǎ lì shì xué tóng.",
+        "Dà wèi hàn mǎ lì yǒu tóng xué.",
+        "Dà wèi mǎ lì hàn shì tóng xué."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "大衛和瑪麗",
+        "大衛瑪麗和",
+        "和大衛瑪麗",
+        "大和衛瑪麗"
+      ]
+    }
+  },
+  {
+    "id": "name_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "阮文日在臺灣學中文。",
+      "vi": "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn wén rì zài tái wān xué zhōng wén."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người và nơi học rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 在 + Place + 學 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阮文日在哪裡學中文？",
+      "vi": "Nguyễn Văn Nhật học tiếng Trung ở đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ruǎn wén rì zài nǎ lǐ xué zhōng wén?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮文日臺灣在學中文。",
+        "阮文日在臺灣中文學。",
+        "阮文日是臺灣學中文。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn wén rì tái wān zài xué zhōng wén.",
+        "Ruǎn wén rì zài tái wān zhōng wén xué.",
+        "Ruǎn wén rì shì tái wān xué zhōng wén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "在臺灣",
+        "臺灣在",
+        "是臺灣",
+        "在灣臺"
+      ]
+    }
+  },
+  {
+    "id": "name_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "不是，小安是美國人。",
+      "vi": "Không phải, Tiểu An là người Mỹ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bú shì, xiǎo ān shì měi guó rén."
+    },
+    "note": {
+      "vi": "Hãy đính chính quốc tịch của một người bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不是， + N + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小安是英國人嗎？",
+      "vi": "Tiểu An là người Anh à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo ān shì yīng guó rén ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不是，小安是人美國。",
+        "不是，小安有美國人。",
+        "不是，小安美國是人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Bú shì, xiǎo ān shì rén měi guó.",
+        "Bú shì, xiǎo ān yǒu měi guó rén.",
+        "Bú shì, xiǎo ān měi guó shì rén."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "小安是美國人",
+        "小安有美國人",
+        "小安美國是人",
+        "小是安美國人"
+      ]
+    }
+  },
+  {
+    "id": "name_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "不是，那是報紙。",
+      "vi": "Không phải, đó là tờ báo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bú shì, nà shì bào zhǐ."
+    },
+    "note": {
+      "vi": "Hãy chỉ một đồ vật và đính chính bằng đúng tên của nó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不是， + 那 + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那是書嗎？",
+      "vi": "Đó là sách à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà shì shū ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不是，那是紙報。",
+        "不是，那有報紙。",
+        "不是，那報紙是。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Bú shì, nà shì zhǐ bào.",
+        "Bú shì, nà yǒu bào zhǐ.",
+        "Bú shì, nà bào zhǐ shì."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "那是報紙",
+        "那是紙報",
+        "那有報紙",
+        "是那報紙"
+      ]
+    }
+  },
+  {
+    "id": "name_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王小明有一支筆。",
+      "vi": "Vương Tiểu Minh có một cây bút."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng xiǎo míng yǒu yì zhī bǐ."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người và số cây bút rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王小明有什麼？",
+      "vi": "Vương Tiểu Minh có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng xiǎo míng yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王小明有一本筆。",
+        "王小明是一支筆。",
+        "王小明有支一筆。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiǎo míng yǒu yì běn bǐ.",
+        "Wáng xiǎo míng shì yì zhī bǐ.",
+        "Wáng xiǎo míng yǒu zhī yì bǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一支筆",
+        "一本筆",
+        "一條筆",
+        "一筆支"
+      ]
+    }
+  },
+  {
+    "id": "name_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她是護士，也是我妹妹。",
+      "vi": "Cô ấy là y tá, cũng là em gái tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì hù shì, yě shì wǒ mèi mei."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người qua hai vai trò bằng 也."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N， + 也 + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她是誰？",
+      "vi": "Cô ấy là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她是護士，是也我妹妹。",
+        "她是護士，也有我妹妹。",
+        "她護士是，也是我妹妹。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā shì hù shì, shì yě wǒ mèi mei.",
+        "Tā shì hù shì, yě yǒu wǒ mèi mei.",
+        "Tā hù shì shì, yě shì wǒ mèi mei."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是我妹妹",
+        "是也我妹妹",
+        "也有我妹妹",
+        "也我是妹妹"
+      ]
+    }
+  },
+  {
+    "id": "name_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不客氣，再見！",
+      "vi": "Không có gì, tạm biệt!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Bú kè qì, zài jiàn!"
+    },
+    "note": {
+      "vi": "Hãy đáp lời cảm ơn rồi chào tạm biệt ngay."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不客氣， + 再見！"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "謝謝你，老師！",
+      "vi": "Em cảm ơn thầy ạ!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiè xie nǐ, lǎo shī!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "客氣不，再見！",
+        "不客氣，見再！",
+        "不客氣，再謝！"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Kè qì bù, zài jiàn!",
+        "Bú kè qì, jiàn zài!",
+        "Bú kè qì, zài xiè!"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不客氣",
+        "客氣不",
+        "不氣客",
+        "不客謝"
+      ]
+    }
+  },
+  {
+    "id": "name_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "沒關係，我們都是同學。",
+      "vi": "Không sao, chúng ta đều là bạn học."
+    },
+    "reading": {
+      "zh-Hant-TW": "Méi guān xì, wǒ men dōu shì tóng xué."
+    },
+    "note": {
+      "vi": "Hãy đáp lại lời xin lỗi bằng câu này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "沒關係， + S + 都是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "對不起，我不知道你是誰。",
+      "vi": "Xin lỗi, tôi không biết bạn là ai."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Duì bù qǐ, wǒ bù zhī dào nǐ shì shéi."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "沒關係，我們是都同學。",
+        "沒關係，我們都有同學。",
+        "沒關係，都我們是同學。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Méi guān xì, wǒ men shì dōu tóng xué.",
+        "Méi guān xì, wǒ men dōu yǒu tóng xué.",
+        "Méi guān xì, dōu wǒ men shì tóng xué."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我們都是同學",
+        "我們是都同學",
+        "我們都有同學",
+        "都我們是同學"
+      ]
+    }
+  }
+]

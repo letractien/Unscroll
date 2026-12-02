@@ -1,0 +1,274 @@
+[
+  {
+    "id": "title_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mr. Wang is my teacher.",
+      "vi": "Ông Vương là thầy giáo của tôi."
+    },
+    "note": {
+      "vi": "Hãy thay họ Vương bằng họ một người thầy cô của bạn."
+    },
+    "grammar": {
+      "en-US": "Mr. + N + be + my + N."
+    },
+    "leadIn": {
+      "en-US": "Miss, who is Mr. Wang?",
+      "vi": "Cô ơi, ông Vương là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mr. Wang has my teacher.",
+        "Mr. Wang is teacher my.",
+        "Mr. Wang are my teacher."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my teacher",
+        "teacher my",
+        "me teacher",
+        "my the teacher"
+      ]
+    }
+  },
+  {
+    "id": "title_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mrs. Wang is not a teacher, she is a doctor.",
+      "vi": "Bà Vương không phải giáo viên mà là bác sĩ."
+    },
+    "note": {
+      "vi": "Hãy đổi họ và hai nghề rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "Mrs. + N + be + not + N, + she + be + N."
+    },
+    "leadIn": {
+      "en-US": "Is Mrs. Wang a teacher?",
+      "vi": "Bà Vương là giáo viên à?"
+    },
+    "distractors": {
+      "en-US": [
+        "Mrs. Wang not is a teacher, she is a doctor.",
+        "Mrs. Wang is not a teacher, she has a doctor.",
+        "Mrs. Wang is not a teacher, she doctor is."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "she is a doctor",
+        "she has a doctor",
+        "she doctor is",
+        "she are a doctor"
+      ]
+    }
+  },
+  {
+    "id": "title_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Miss, are you from Taiwan?",
+      "vi": "Cô ơi, cô là người Đài Loan phải không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người phụ nữ trẻ về quốc tịch bằng cách gọi 小姐."
+    },
+    "grammar": {
+      "en-US": "Miss, + be + S + N?"
+    },
+    "leadIn": {
+      "en-US": "Hello, I am Xiao Wang.",
+      "vi": "Chào bạn, mình là Tiểu Vương."
+    },
+    "distractors": {
+      "en-US": [
+        "Miss, is you from Taiwan?",
+        "Miss, do you from Taiwan?",
+        "Miss, are from you Taiwan?"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "are you from Taiwan",
+        "is you from Taiwan",
+        "do you from Taiwan",
+        "are from you Taiwan"
+      ]
+    }
+  },
+  {
+    "id": "title_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "A Nan is my younger brother.",
+      "vi": "A Nam là em trai tôi."
+    },
+    "note": {
+      "vi": "Hãy đặt 阿 trước tên một người thân thật của bạn."
+    },
+    "grammar": {
+      "en-US": "N + be + my + N."
+    },
+    "leadIn": {
+      "en-US": "Who is A Nan?",
+      "vi": "A Nam là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "A Nan has my younger brother.",
+        "A Nan is brother younger my.",
+        "A Nan are my younger brother."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "my younger brother",
+        "brother my younger",
+        "me younger brother",
+        "my brother younger"
+      ]
+    }
+  },
+  {
+    "id": "title_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My younger brother and I are both students.",
+      "vi": "Tôi và em trai đều là học sinh."
+    },
+    "note": {
+      "vi": "Hãy dùng 和 nối bạn với một người thân rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "N + and + N + be + both + N."
+    },
+    "leadIn": {
+      "en-US": "Are you students?",
+      "vi": "Các bạn là học sinh à?"
+    },
+    "distractors": {
+      "en-US": [
+        "My younger brother and I am both students.",
+        "My younger brother and I both is students.",
+        "My younger brother and I are both student."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "My younger brother and I",
+        "Me younger brother and I",
+        "My younger brother with I",
+        "My brother younger and I"
+      ]
+    }
+  },
+  {
+    "id": "title_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Sorry, I do not know who he is.",
+      "vi": "Xin lỗi, tôi không biết anh ấy là ai."
+    },
+    "note": {
+      "vi": "Hãy dùng câu này khi bạn không biết một người là ai."
+    },
+    "grammar": {
+      "en-US": "S + do + not + know + who + S + be."
+    },
+    "leadIn": {
+      "en-US": "A Nan, do you know who he is?",
+      "vi": "A Nam, bạn biết anh ấy là ai không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Sorry, I do not know who is he.",
+        "Sorry, I not know who he is.",
+        "Sorry, I does not know who he is."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "do not know who he is",
+        "do not know who is he",
+        "not do know who he is",
+        "does not know who he is"
+      ]
+    }
+  },
+  {
+    "id": "title_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Yes, everyone knows Teacher Wang.",
+      "vi": "Biết, mọi người đều biết thầy Vương."
+    },
+    "note": {
+      "vi": "Hãy thay thầy Vương bằng một người nổi tiếng trong lớp."
+    },
+    "grammar": {
+      "en-US": "Everyone + knows + N."
+    },
+    "leadIn": {
+      "en-US": "Do you know Teacher Wang?",
+      "vi": "Bạn có biết thầy Vương không?"
+    },
+    "distractors": {
+      "en-US": [
+        "Yes, everyone know Teacher Wang.",
+        "Yes, everyone knows to Teacher Wang.",
+        "Yes, all everyone knows Teacher Wang."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "everyone knows",
+        "everyone know",
+        "everyone is knows",
+        "knows everyone"
+      ]
+    }
+  },
+  {
+    "id": "title_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Madam, this is your book.",
+      "vi": "Thưa bà, đây là sách của bà."
+    },
+    "note": {
+      "vi": "Hãy đưa một đồ vật cho người lớn bằng 您."
+    },
+    "grammar": {
+      "en-US": "N, + this + be + your + N."
+    },
+    "leadIn": {
+      "en-US": "Sorry, where is my book?",
+      "vi": "Xin lỗi, sách của tôi đâu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Madam, this is you book.",
+        "Madam, this has your book.",
+        "Madam, this are your book."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "this is your book",
+        "this has your book",
+        "this is you book",
+        "this are your book"
+      ]
+    }
+  }
+]

@@ -204,40 +204,6 @@
     }
   },
   {
-    "id": "date_007",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "en-US": "My telephone number is zero nine one two three four five six seven eight.",
-      "vi": "Số điện thoại của tôi là 0912345678."
-    },
-    "note": {
-      "vi": "Hãy đọc chậm số của bạn, mỗi chữ số một âm."
-    },
-    "grammar": {
-      "en-US": "S + be + Time."
-    },
-    "leadIn": {
-      "en-US": "What is your telephone number?",
-      "vi": "Số điện thoại của bạn là bao nhiêu?"
-    },
-    "distractors": {
-      "en-US": [
-        "Your telephone number is zero nine one two three four five six seven eight.",
-        "My number telephone is zero nine one two three four five six seven eight.",
-        "My telephone number has zero nine one two three four five six seven eight."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "My telephone number",
-        "My number telephone",
-        "Me telephone number",
-        "I telephone number"
-      ]
-    }
-  },
-  {
     "id": "date_008",
     "level": "A1",
     "frequency": 4,

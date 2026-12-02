@@ -40,7 +40,7 @@ All files are UTF-8, Unicode NFC, LF line endings. `.vscode/settings.json` maps 
 | `languages[].name` | The language's own name, shown on the language chips. |
 | `languages[].speech` | Locale given to text-to-speech; may be less specific than `tag`. |
 | `languages[].startWith` | Optional list of category ids a language starts with. Traditional Chinese lists all thirteen lessons in manifest order; new sentences are taken in turn from the lesson seen least. Each lesson contains 8–10 items. |
-| `languages[].levels` | Optional track of the language. The rebuilt source set is deliberately A1 only: 118 items: greetings, identity, countries, objects, numbers, dates, measure words, possession, longer and linked sentences, then yes-or-no questions, large numbers and the remaining course words. |
+| `languages[].levels` | Optional track of the language. The rebuilt source set is deliberately A1 only: 147 items: greetings, identity, countries, objects, numbers, dates, measure words, possession, longer and linked sentences, then yes-or-no questions, large numbers and the remaining course words and four vocabulary groups (titles, names, animals, things). |
 | `languages[].simplestFirst` | Optional boolean: teach this language from the simplest sentence to the most complex. New sentences then come from the easiest (shortest) third of what is left in the current group, so the track climbs as the easy ones are used up. On for Traditional Chinese, because the learner is just beginning in it; English takes complex and compound sentences of every kind from the start. |
 | `languages[].readingSystem` | Optional transcription shown under the sentence. When present, every phrase must carry a reading for the language. |
 | `pools[].weight` | Desired percentage of *new* sentences drawn from the pool (a selection weight, not a share of study time). |
@@ -205,6 +205,6 @@ The sentences are kept by `CustomPhraseStore` in the app's private file `learnin
 
 ## 13. Compact track and generated practice
 
-The built-in track contains 118 A1 items, 8–10 per lesson. It stays close to the vocabulary of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
+The built-in track contains 147 A1 items in 17 categories,, 8–10 each. It stays close to the vocabulary of the two supplied chapters, not a padded three-month bank. Tests cap every item at 18 learning units and require a genuine transfer prompt.
 
 Every built-in item has hand-written wrong sentences and a hand-written blank (section 11). Custom sentences have neither: their choices come from other sentences and they are never asked as `CLOZE`.

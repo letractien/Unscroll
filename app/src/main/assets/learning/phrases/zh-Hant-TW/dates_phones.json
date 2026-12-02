@@ -282,53 +282,6 @@
     }
   },
   {
-    "id": "date_007",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "我的電話號碼是零九一二三四五六七八。",
-      "vi": "Số điện thoại của tôi là 0912345678."
-    },
-    "reading": {
-      "zh-Hant-TW": "Wǒ de diàn huà hào mǎ shì líng jiǔ yī èr sān sì wǔ liù qī bā."
-    },
-    "note": {
-      "vi": "Hãy đọc chậm số của bạn, mỗi chữ số một âm."
-    },
-    "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "你的電話號碼是多少？",
-      "vi": "Số điện thoại của bạn là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Nǐ de diàn huà hào mǎ shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "你的電話號碼是零九一二三四五六七八。",
-        "我的號碼電話是零九一二三四五六七八。",
-        "我的電話號碼有零九一二三四五六七八。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Nǐ de diàn huà hào mǎ shì líng jiǔ yī èr sān sì wǔ liù qī bā.",
-        "Wǒ de hào mǎ diàn huà shì líng jiǔ yī èr sān sì wǔ liù qī bā.",
-        "Wǒ de diàn huà hào mǎ yǒu líng jiǔ yī èr sān sì wǔ liù qī bā."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "我的電話號碼",
-        "我的號碼電話",
-        "我的電話碼號",
-        "電話號碼我的"
-      ]
-    }
-  },
-  {
     "id": "date_008",
     "level": "A1",
     "frequency": 4,

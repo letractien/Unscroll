@@ -1,99 +1,5 @@
 [
   {
-    "id": "num_001",
-    "level": "A1",
-    "frequency": 5,
-    "text": {
-      "zh-Hant-TW": "八千加二是八千零二。",
-      "vi": "Tám nghìn cộng hai là tám nghìn không trăm linh hai."
-    },
-    "reading": {
-      "zh-Hant-TW": "Bā qiān jiā èr shì bā qiān líng èr."
-    },
-    "note": {
-      "vi": "Hãy đọc số ba trăm linh bảy, chỉ đọc một chữ số không."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 加 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "八千加二是多少？",
-      "vi": "Tám nghìn cộng hai là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Bā qiān jiā èr shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "八千加二是八千零零二。",
-        "八千加二是八千二。",
-        "八千加二是八千零十二。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Bā qiān jiā èr shì bā qiān líng líng èr.",
-        "Bā qiān jiā èr shì bā qiān èr.",
-        "Bā qiān jiā èr shì bā qiān líng shí èr."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "八千零二",
-        "八千零零二",
-        "八千二",
-        "八千零十二"
-      ]
-    }
-  },
-  {
-    "id": "num_002",
-    "level": "A1",
-    "frequency": 5,
-    "text": {
-      "zh-Hant-TW": "三百加十是三百一十。",
-      "vi": "Ba trăm cộng mười là ba trăm mười."
-    },
-    "reading": {
-      "zh-Hant-TW": "Sān bǎi jiā shí shì sān bǎi yī shí."
-    },
-    "note": {
-      "vi": "Hãy đọc số chín nghìn một trăm mười sáu, nhớ đọc đủ hàng chục."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 加 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "三百加十是多少？",
-      "vi": "Ba trăm cộng mười là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Sān bǎi jiā shí shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "三百加十是三百零十。",
-        "三百加十是三百十一。",
-        "三百加十是三百零一。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Sān bǎi jiā shí shì sān bǎi líng shí.",
-        "Sān bǎi jiā shí shì sān bǎi shí yī.",
-        "Sān bǎi jiā shí shì sān bǎi líng yī."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "三百一十",
-        "三百零十",
-        "三百十一",
-        "三百零一"
-      ]
-    }
-  },
-  {
     "id": "num_003",
     "level": "A1",
     "frequency": 5,
@@ -141,53 +47,6 @@
     }
   },
   {
-    "id": "num_004",
-    "level": "A1",
-    "frequency": 5,
-    "text": {
-      "zh-Hant-TW": "一百加一百是兩百。",
-      "vi": "Một trăm cộng một trăm là hai trăm."
-    },
-    "reading": {
-      "zh-Hant-TW": "Yì bǎi jiā yì bǎi shì liǎng bǎi."
-    },
-    "note": {
-      "vi": "Hãy cộng hai số hàng nghìn và đọc kết quả thành tiếng."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 加 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "一百加一百是多少？",
-      "vi": "Một trăm cộng một trăm là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Yì bǎi jiā yì bǎi shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "一百加一百是兩個百。",
-        "一百加一百是百兩。",
-        "一百加一百是兩十。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Yì bǎi jiā yì bǎi shì liǎng ge bǎi.",
-        "Yì bǎi jiā yì bǎi shì bǎi liǎng.",
-        "Yì bǎi jiā yì bǎi shì liǎng shí."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "是兩百",
-        "是兩個百",
-        "是百兩",
-        "是兩十"
-      ]
-    }
-  },
-  {
     "id": "num_005",
     "level": "A1",
     "frequency": 4,
@@ -231,100 +90,6 @@
         "兩千本學生",
         "兩個千學生",
         "千兩個學生"
-      ]
-    }
-  },
-  {
-    "id": "num_006",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "九千加一千是一萬。",
-      "vi": "Chín nghìn cộng một nghìn là một vạn."
-    },
-    "reading": {
-      "zh-Hant-TW": "Jiǔ qiān jiā yì qiān shì yí wàn."
-    },
-    "note": {
-      "vi": "Hãy đọc số hai vạn và số năm vạn bằng cùng đơn vị."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 加 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "九千加一千是多少？",
-      "vi": "Chín nghìn cộng một nghìn là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Jiǔ qiān jiā yì qiān shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "九千加一千是十千。",
-        "九千加一千是一千。",
-        "九千加一千是一個萬。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Jiǔ qiān jiā yì qiān shì shí qiān.",
-        "Jiǔ qiān jiā yì qiān shì yì qiān.",
-        "Jiǔ qiān jiā yì qiān shì yí ge wàn."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "是一萬",
-        "是十千",
-        "是一千",
-        "是一個萬"
-      ]
-    }
-  },
-  {
-    "id": "num_007",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "九萬加一萬是十萬。",
-      "vi": "Chín vạn cộng một vạn là mười vạn."
-    },
-    "reading": {
-      "zh-Hant-TW": "Jiǔ wàn jiā yí wàn shì shí wàn."
-    },
-    "note": {
-      "vi": "Hãy đọc số hai mươi vạn và đổi ra nghìn để kiểm tra."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Num + 加 + Num + 是 + Num。"
-    },
-    "leadIn": {
-      "zh-Hant-TW": "九萬加一萬是多少？",
-      "vi": "Chín vạn cộng một vạn là bao nhiêu?"
-    },
-    "leadInReading": {
-      "zh-Hant-TW": "Jiǔ wàn jiā yí wàn shì duō shǎo?"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "九萬加一萬是一萬。",
-        "九萬加一萬是十個萬。",
-        "九萬加一萬是百千。"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Jiǔ wàn jiā yí wàn shì yí wàn.",
-        "Jiǔ wàn jiā yí wàn shì shí ge wàn.",
-        "Jiǔ wàn jiā yí wàn shì bǎi qiān."
-      ]
-    },
-    "cloze": {
-      "zh-Hant-TW": [
-        "是十萬",
-        "是一萬",
-        "是十個萬",
-        "是百千"
       ]
     }
   },
@@ -466,6 +231,147 @@
         "是十千萬",
         "是一百萬",
         "是億一"
+      ]
+    }
+  },
+  {
+    "id": "num_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我家有三百零七本書。",
+      "vi": "Nhà tôi có ba trăm linh bảy quyển sách."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu sān bǎi líng qī běn shū."
+    },
+    "note": {
+      "vi": "Hãy đọc một số có chữ số không ở giữa, chỉ đọc một lần 零."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + 三百零七 + M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有多少本書？",
+      "vi": "Nhà bạn có bao nhiêu quyển sách?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu duō shǎo běn shū?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我家有三百零七張書。",
+        "我家有三百零零七本書。",
+        "我家有零三百七本書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu sān bǎi líng qī zhāng shū.",
+        "Wǒ jiā yǒu sān bǎi líng líng qī běn shū.",
+        "Wǒ jiā yǒu líng sān bǎi qī běn shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "三百零七本書",
+        "三百零七張書",
+        "三百零零七本書",
+        "零三百七本書"
+      ]
+    }
+  },
+  {
+    "id": "num_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我們學校有一千兩百個學生。",
+      "vi": "Trường chúng tôi có một nghìn hai trăm học sinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng."
+    },
+    "note": {
+      "vi": "Hãy đọc 1200 và 2200 theo cách này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + 一千兩百 + M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們學校有多少學生？",
+      "vi": "Trường các bạn có bao nhiêu học sinh?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men xué xiào yǒu duō shǎo xué shēng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們學校有一千兩百本學生。",
+        "我們學校有一千兩百學生個。",
+        "我們學校有兩一千百個學生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi běn xué shēng.",
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi xué shēng ge.",
+        "Wǒ men xué xiào yǒu liǎng yì qiān bǎi ge xué shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一千兩百個學生",
+        "一千兩百本學生",
+        "一千兩百學生個",
+        "兩一千百個學生"
+      ]
+    }
+  },
+  {
+    "id": "num_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我家有一百一十本書。",
+      "vi": "Nhà tôi có một trăm mười quyển sách."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu yì bǎi yī shí běn shū."
+    },
+    "note": {
+      "vi": "Hãy đọc 210 và 310, nhớ đọc đủ chữ 一 trước 十."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + 一百一十 + M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家的書有多少？",
+      "vi": "Nhà bạn có bao nhiêu sách?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā de shū yǒu duō shǎo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我家有一百一十張書。",
+        "我家有一百一十書本。",
+        "我家有百一十一本書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu yì bǎi yī shí zhāng shū.",
+        "Wǒ jiā yǒu yì bǎi yī shí shū běn.",
+        "Wǒ jiā yǒu bǎi yī shí yī běn shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一百一十本書",
+        "一百一十張書",
+        "一百一十書本",
+        "百一十一本書"
       ]
     }
   }

@@ -10,7 +10,9 @@
     "longer_sentences",
     "linked_sentences",
     "large_numbers",
-    "more_words"
+    "more_words",
+    "animals_nature",
+    "things_numbers"
   ],
   "vocabulary": [
     [
@@ -439,7 +441,6 @@
         "date_004",
         "date_005",
         "date_006",
-        "date_007",
         "date_008",
         "date_009",
         "date_010",
@@ -487,16 +488,44 @@
       "name": "Đọc và tính số lớn",
       "source": "NGỮ PHÁP, Luyện tập 1, 2",
       "items": [
-        "num_001",
-        "num_002",
         "num_003",
-        "num_004",
         "num_005",
-        "num_006",
-        "num_007",
         "num_008",
         "num_009",
-        "num_010"
+        "num_010",
+        "num_011",
+        "num_012",
+        "num_013"
+      ]
+    },
+    {
+      "id": "animals",
+      "name": "Con vật, nơi chốn và đồ đạc",
+      "source": "Từ mới: 雞 鴨 牛 豬 羊 魚 蛇 路 床 河",
+      "items": [
+        "animal_001",
+        "animal_002",
+        "animal_003",
+        "animal_004",
+        "animal_005",
+        "animal_006",
+        "animal_007",
+        "animal_008"
+      ]
+    },
+    {
+      "id": "things_more",
+      "name": "Đồ vật, việc và số lớn",
+      "source": "Từ mới: 河內, 刀, 事情, 十萬, 億",
+      "items": [
+        "object_001",
+        "object_002",
+        "object_003",
+        "object_004",
+        "object_005",
+        "object_006",
+        "object_007",
+        "object_008"
       ]
     }
   ]

@@ -32,7 +32,11 @@
         "linked_sentences",
         "asking_correcting",
         "large_numbers",
-        "more_words"
+        "more_words",
+        "titles_family",
+        "names_places",
+        "animals_nature",
+        "things_numbers"
       ]
     }
   ],
@@ -167,6 +171,42 @@
       "title": {
         "en": "More everyday words",
         "vi": "Từ bổ sung"
+      }
+    },
+    {
+      "id": "titles_family",
+      "idPrefix": "title",
+      "pool": "reflex",
+      "title": {
+        "en": "Titles and family",
+        "vi": "Xưng hô và người thân"
+      }
+    },
+    {
+      "id": "names_places",
+      "idPrefix": "name",
+      "pool": "reflex",
+      "title": {
+        "en": "Names and places",
+        "vi": "Tên người và nơi chốn"
+      }
+    },
+    {
+      "id": "animals_nature",
+      "idPrefix": "animal",
+      "pool": "application",
+      "title": {
+        "en": "Animals at home and outside",
+        "vi": "Động vật và thiên nhiên"
+      }
+    },
+    {
+      "id": "things_numbers",
+      "idPrefix": "object",
+      "pool": "thinking",
+      "title": {
+        "en": "Things, places and big numbers",
+        "vi": "Đồ vật, nơi chốn và số lớn"
       }
     }
   ]

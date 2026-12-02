@@ -1,0 +1,378 @@
+[
+  {
+    "id": "object_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "有，河內有一條河。",
+      "vi": "Có, Hà Nội có một con sông."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yǒu, hé nèi yǒu yì tiáo hé."
+    },
+    "note": {
+      "vi": "Hãy nói một thành phố có con sông nào đó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "有， + Place + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "河內有河嗎？",
+      "vi": "Hà Nội có sông không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Hé nèi yǒu hé ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "有，河內有一張河。",
+        "有，河內有一頭河。",
+        "有，河內有河一條。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yǒu, hé nèi yǒu yì zhāng hé.",
+        "Yǒu, hé nèi yǒu yì tóu hé.",
+        "Yǒu, hé nèi yǒu hé yì tiáo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一條河",
+        "一張河",
+        "一頭河",
+        "一河條"
+      ]
+    }
+  },
+  {
+    "id": "object_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "有，我家有一把刀。",
+      "vi": "Có, nhà tôi có một con dao."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yǒu, wǒ jiā yǒu yì bǎ dāo."
+    },
+    "note": {
+      "vi": "Hãy kể một vật có tay cầm trong nhà, dùng 把."
+    },
+    "grammar": {
+      "zh-Hant-TW": "有， + S + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有刀嗎？",
+      "vi": "Nhà bạn có dao không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu dāo ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "有，我家有一本刀。",
+        "有，我家有一張刀。",
+        "有，我家有一隻刀。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yǒu, wǒ jiā yǒu yì běn dāo.",
+        "Yǒu, wǒ jiā yǒu yì zhāng dāo.",
+        "Yǒu, wǒ jiā yǒu yì zhī dāo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一把刀",
+        "一本刀",
+        "一張刀",
+        "一刀把"
+      ]
+    }
+  },
+  {
+    "id": "object_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件事情我不知道。",
+      "vi": "Việc này tôi không biết."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn shì qíng wǒ bù zhī dào."
+    },
+    "note": {
+      "vi": "Hãy đổi việc rồi nói bạn không biết về nó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 件 + N + S + 不知道。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你知道這件事情嗎？",
+      "vi": "Bạn có biết việc này không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zhī dào zhè jiàn shì qíng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件事情我知不道。",
+        "這條事情我不知道。",
+        "這件事情不我知道。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn shì qíng wǒ zhī bú dào.",
+        "Zhè tiáo shì qíng wǒ bù zhī dào.",
+        "Zhè jiàn shì qíng bù wǒ zhī dào."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這件事情",
+        "這條事情",
+        "這張事情",
+        "這事件情"
+      ]
+    }
+  },
+  {
+    "id": "object_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "十個十萬是一百萬。",
+      "vi": "Mười lần mười vạn là một triệu."
+    },
+    "reading": {
+      "zh-Hant-TW": "Shí ge shí wàn shì yì bǎi wàn."
+    },
+    "note": {
+      "vi": "Hãy đọc mười lần một triệu bằng đơn vị lớn hơn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Num + 個 + Num + 是 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "十個十萬是多少？",
+      "vi": "Mười lần mười vạn là bao nhiêu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Shí ge shí wàn shì duō shǎo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "十個十萬是十百萬。",
+        "十個十萬是一百千。",
+        "十個十萬是百一萬。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Shí ge shí wàn shì shí bǎi wàn.",
+        "Shí ge shí wàn shì yì bǎi qiān.",
+        "Shí ge shí wàn shì bǎi yī wàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一百萬",
+        "十百萬",
+        "一百千",
+        "百一萬"
+      ]
+    }
+  },
+  {
+    "id": "object_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一億是一百個一百萬。",
+      "vi": "Một trăm triệu là một trăm lần một triệu."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yí yì shì yì bǎi ge yì bǎi wàn."
+    },
+    "note": {
+      "vi": "Hãy nói một nghìn vạn bằng bao nhiêu lần một trăm vạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Num + 是 + Num + 個 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "一億是多少個一百萬？",
+      "vi": "Một trăm triệu là bao nhiêu lần một triệu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Yí yì shì duō shǎo ge yì bǎi wàn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "一億是一百萬個一百。",
+        "一億是個一百一百萬。",
+        "一億是一百個百萬一。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yí yì shì yì bǎi wàn ge yì bǎi.",
+        "Yí yì shì ge yì bǎi yī bǎi wàn.",
+        "Yí yì shì yì bǎi ge bǎi wàn yī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一百個一百萬",
+        "一百萬個一百",
+        "一個百一百萬",
+        "一百個百萬一"
+      ]
+    }
+  },
+  {
+    "id": "object_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我家前面有一條河。",
+      "vi": "Phía trước nhà tôi có một con sông."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā qián miàn yǒu yì tiáo hé."
+    },
+    "note": {
+      "vi": "Hãy tả phía trước nhà bạn có gì, nhớ lượng từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家前面有什麼？",
+      "vi": "Phía trước nhà bạn có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā qián miàn yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我家前面有一本河。",
+        "我家前面有一張河。",
+        "我家有前面一條河。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiā qián miàn yǒu yì běn hé.",
+        "Wǒ jiā qián miàn yǒu yì zhāng hé.",
+        "Wǒ jiā yǒu qián miàn yì tiáo hé."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一條河",
+        "一本河",
+        "一張河",
+        "一河條"
+      ]
+    }
+  },
+  {
+    "id": "object_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一千萬是一百個十萬。",
+      "vi": "Một nghìn vạn là một trăm lần mười vạn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yì qiān wàn shì yì bǎi ge shí wàn."
+    },
+    "note": {
+      "vi": "Hãy nói một triệu bằng bao nhiêu lần mười vạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Num + 是 + Num + 個 + Num。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "一千萬是多少個十萬？",
+      "vi": "Một nghìn vạn là bao nhiêu lần mười vạn?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Yì qiān wàn shì duō shǎo ge shí wàn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "一千萬是十百個十萬。",
+        "一千萬是一百十萬個。",
+        "一千萬是個一百十萬。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yì qiān wàn shì shí bǎi ge shí wàn.",
+        "Yì qiān wàn shì yì bǎi shí wàn ge.",
+        "Yì qiān wàn shì ge yì bǎi shí wàn."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一百個十萬",
+        "一百十萬個",
+        "十萬個一百",
+        "個一百十萬"
+      ]
+    }
+  },
+  {
+    "id": "object_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這本書有一百張紙。",
+      "vi": "Quyển sách này có một trăm tờ giấy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè běn shū yǒu yì bǎi zhāng zhǐ."
+    },
+    "note": {
+      "vi": "Hãy đổi số tờ giấy rồi nói lại, nhớ dùng 張."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 本 + N + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這本書有多少張紙？",
+      "vi": "Quyển sách này có bao nhiêu tờ giấy?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè běn shū yǒu duō shǎo zhāng zhǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本書有一百本紙。",
+        "這本書有一百條紙。",
+        "這本書有張紙一百。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn shū yǒu yì bǎi běn zhǐ.",
+        "Zhè běn shū yǒu yì bǎi tiáo zhǐ.",
+        "Zhè běn shū yǒu zhāng zhǐ yì bǎi."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一百張紙",
+        "一百本紙",
+        "一百條紙",
+        "一百紙張"
+      ]
+    }
+  }
+]

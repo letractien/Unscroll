@@ -1,0 +1,378 @@
+[
+  {
+    "id": "title_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "王先生是我的老師。",
+      "vi": "Ông Vương là thầy giáo của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng xiān shēng shì wǒ de lǎo shī."
+    },
+    "note": {
+      "vi": "Hãy thay họ Vương bằng họ một người thầy cô của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 先生 + 是 + 我的 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小姐，王先生是誰？",
+      "vi": "Cô ơi, ông Vương là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo jiě, wáng xiān shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王先生有我的老師。",
+        "王先生是老師我的。",
+        "王先生是的我老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiān shēng yǒu wǒ de lǎo shī.",
+        "Wáng xiān shēng shì lǎo shī wǒ de.",
+        "Wáng xiān shēng shì de wǒ lǎo shī."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我的老師",
+        "老師我的",
+        "我老師的",
+        "的我老師"
+      ]
+    }
+  },
+  {
+    "id": "title_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "王太太不是老師，是醫生。",
+      "vi": "Bà Vương không phải giáo viên mà là bác sĩ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng tài tai bú shì lǎo shī, shì yī shēng."
+    },
+    "note": {
+      "vi": "Hãy đổi họ và hai nghề rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 太太 + 不是 + N， + 是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王太太是老師嗎？",
+      "vi": "Bà Vương là giáo viên à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng tài tai shì lǎo shī ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王太太不老師，是醫生。",
+        "王太太不是老師，醫生是。",
+        "王太太不是老師，有醫生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng tài tai bù lǎo shī, shì yī shēng.",
+        "Wáng tài tai bú shì lǎo shī, yī shēng shì.",
+        "Wáng tài tai bú shì lǎo shī, yǒu yī shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "是醫生",
+        "醫生是",
+        "有醫生",
+        "生醫是"
+      ]
+    }
+  },
+  {
+    "id": "title_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "小姐，你是臺灣人嗎？",
+      "vi": "Cô ơi, cô là người Đài Loan phải không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo jiě, nǐ shì tái wān rén ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một người phụ nữ trẻ về quốc tịch bằng cách gọi 小姐."
+    },
+    "grammar": {
+      "zh-Hant-TW": "小姐， + S + 是 + N + 嗎？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好，我是小王。",
+      "vi": "Chào bạn, mình là Tiểu Vương."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo, wǒ shì xiǎo wáng."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小姐，你臺灣是人嗎？",
+        "小姐，你是嗎臺灣人？",
+        "小姐，你有臺灣人嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo jiě, nǐ tái wān shì rén ma?",
+        "Xiǎo jiě, nǐ shì ma tái wān rén?",
+        "Xiǎo jiě, nǐ yǒu tái wān rén ma?"
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "你是臺灣人嗎",
+        "你臺灣是人嗎",
+        "你有臺灣人嗎",
+        "你是嗎臺灣人"
+      ]
+    }
+  },
+  {
+    "id": "title_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "阿南是我弟弟。",
+      "vi": "A Nam là em trai tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ā nán shì wǒ dì di."
+    },
+    "note": {
+      "vi": "Hãy đặt 阿 trước tên một người thân thật của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "阿 + N + 是 + 我 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿南是誰？",
+      "vi": "A Nam là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā nán shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿南有我弟弟。",
+        "阿南是弟弟我。",
+        "阿南我是弟弟。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā nán yǒu wǒ dì di.",
+        "Ā nán shì dì di wǒ.",
+        "Ā nán wǒ shì dì di."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我弟弟",
+        "弟弟我",
+        "有我弟弟",
+        "我弟的弟"
+      ]
+    }
+  },
+  {
+    "id": "title_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我和弟弟都是學生。",
+      "vi": "Tôi và em trai đều là học sinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ hàn dì di dōu shì xué shēng."
+    },
+    "note": {
+      "vi": "Hãy dùng 和 nối bạn với một người thân rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 和 + N + 都是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們是學生嗎？",
+      "vi": "Các bạn là học sinh à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men shì xué shēng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我和弟弟是都學生。",
+        "我和弟弟都有學生。",
+        "我弟弟和都是學生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ hàn dì di shì dōu xué shēng.",
+        "Wǒ hàn dì di dōu yǒu xué shēng.",
+        "Wǒ dì di hàn dōu shì xué shēng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "我和弟弟",
+        "弟弟和我",
+        "我弟弟和",
+        "和我弟弟"
+      ]
+    }
+  },
+  {
+    "id": "title_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "對不起，我不知道他是誰。",
+      "vi": "Xin lỗi, tôi không biết anh ấy là ai."
+    },
+    "reading": {
+      "zh-Hant-TW": "Duì bù qǐ, wǒ bù zhī dào tā shì shéi."
+    },
+    "note": {
+      "vi": "Hãy dùng câu này khi bạn không biết một người là ai."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不知道 + S + 是誰。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿南，你知道他是誰嗎？",
+      "vi": "A Nam, bạn biết anh ấy là ai không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā nán, nǐ zhī dào tā shì shéi ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "對不起，我知道不他是誰。",
+        "對不起，我不知道是他誰。",
+        "對不起，我不是知道他誰。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Duì bù qǐ, wǒ zhī dào bù tā shì shéi.",
+        "Duì bù qǐ, wǒ bù zhī dào shì tā shéi.",
+        "Duì bù qǐ, wǒ bú shì zhī dào tā shéi."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "不知道他是誰",
+        "知道不他是誰",
+        "不知道是他誰",
+        "不他知道是誰"
+      ]
+    }
+  },
+  {
+    "id": "title_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "知道，大家都知道王老師。",
+      "vi": "Biết, mọi người đều biết thầy Vương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhī dào, dà jiā dōu zhī dào wáng lǎo shī."
+    },
+    "note": {
+      "vi": "Hãy thay thầy Vương bằng một người nổi tiếng trong lớp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "大家 + 都 + 知道 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你知道王老師嗎？",
+      "vi": "Bạn có biết thầy Vương không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zhī dào wáng lǎo shī ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "知道，大家知道都王老師。",
+        "知道，都大家知道王老師。",
+        "知道，大家都知道老師王。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhī dào, dà jiā zhī dào dōu wáng lǎo shī.",
+        "Zhī dào, dōu dà jiā zhī dào wáng lǎo shī.",
+        "Zhī dào, dà jiā dōu zhī dào lǎo shī wáng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "大家都知道",
+        "大家知道都",
+        "都大家知道",
+        "大都家知道"
+      ]
+    }
+  },
+  {
+    "id": "title_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "太太，這是您的書。",
+      "vi": "Thưa bà, đây là sách của bà."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tài tai, zhè shì nín de shū."
+    },
+    "note": {
+      "vi": "Hãy đưa một đồ vật cho người lớn bằng 您."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N， + 這 + 是 + 您的 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "對不起，我的書呢？",
+      "vi": "Xin lỗi, sách của tôi đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Duì bù qǐ, wǒ de shū ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "太太，這是您書的。",
+        "太太，這有您的書。",
+        "太太，這是的您書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tài tai, zhè shì nín shū de.",
+        "Tài tai, zhè yǒu nín de shū.",
+        "Tài tai, zhè shì de nín shū."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "這是您的書",
+        "這有您的書",
+        "這是您書的",
+        "是這您的書"
+      ]
+    }
+  }
+]

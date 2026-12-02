@@ -1,6 +1,6 @@
 # Bộ nhập môn tiếng Trung phồn thể
 
-Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và `[PT] 1.1 Số từ lượng từ BT.pdf`. Bộ cũ gồm nhiều câu dài và chủ đề ngoài phạm vi hai bài đã được loại khỏi manifest; ứng dụng nạp 72 mục A1 ngắn trong 8 bài, cộng 20 câu dài hơn trong 2 bài (9, 10) và 26 câu phủ phần còn lại của hai PDF trong 3 bài (11-13): tổng 118 câu.
+Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và `[PT] 1.1 Số từ lượng từ BT.pdf`. Bộ cũ gồm nhiều câu dài và chủ đề ngoài phạm vi hai bài đã được loại khỏi manifest; ứng dụng nạp 72 mục A1 ngắn trong 8 bài, cộng 20 câu dài hơn trong 2 bài (9, 10) và 26 câu phủ phần còn lại của hai PDF trong 3 bài (11-13), cộng 32 câu từ vựng trong 4 nhóm (14-17): tổng 147 câu.
 
 ## Lộ trình
 
@@ -17,6 +17,10 @@ Nguồn nội dung hiện tại là hai tài liệu `[PT] 1 Mở đầu.pdf` và
 11. Hỏi lại và đính chính: `您好`, `是不是`, `不是…而是…`, `兩個人`.
 12. Số lớn: `零` giữa số, `一十`, cách nói gọn, `兩百`, `千`, `萬`, `億`.
 13. Từ bổ sung: `小姐`, `阿`, `知道`, `床`, `路`, `事情`, `第`, `星期`.
+14. Xưng hô và người thân (bài 1): `先生`, `太太`, `小姐`, `阿`, `和`, `知道`, `大家`, `弟弟`.
+15. Tên người và nơi chốn (bài 1): tên riêng, quốc gia, `筆`, `報紙`, `護士`, lời đáp lễ.
+16. Động vật và thiên nhiên (bài 1.1): `雞`, `鴨`, `牛`, `豬`, `羊`, `魚`, `蛇`, `河`, `路`, `床`.
+17. Đồ vật, nơi chốn và số lớn (bài 1.1): `河內`, `刀`, `事情`, `十萬`, `億`, `前面`.
 
 ## Một lượt học
 

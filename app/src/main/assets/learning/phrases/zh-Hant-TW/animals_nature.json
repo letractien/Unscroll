@@ -1,0 +1,378 @@
+[
+  {
+    "id": "animal_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他家有三隻雞和兩隻鴨。",
+      "vi": "Nhà anh ấy có ba con gà và hai con vịt."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā jiā yǒu sān zhī jī hàn liǎng zhī yā."
+    },
+    "note": {
+      "vi": "Hãy đổi số lượng hai con vật rồi nói lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N + 和 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他家有什麼？",
+      "vi": "Nhà anh ấy có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā jiā yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他家有三條雞和兩隻鴨。",
+        "他家有三隻雞和兩張鴨。",
+        "他家有三隻雞兩隻和鴨。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā jiā yǒu sān tiáo jī hàn liǎng zhī yā.",
+        "Tā jiā yǒu sān zhī jī hàn liǎng zhāng yā.",
+        "Tā jiā yǒu sān zhī jī liǎng zhī hàn yā."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "三隻雞",
+        "三條雞",
+        "三張雞",
+        "三雞隻"
+      ]
+    }
+  },
+  {
+    "id": "animal_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那頭牛很大。",
+      "vi": "Con bò kia rất to."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà tóu niú hěn dà."
+    },
+    "note": {
+      "vi": "Hãy tả một con vật khác bằng 很."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + M + N + 很 + Adj。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你看，那頭牛！",
+      "vi": "Nhìn kìa, con bò đó!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ kàn, nà tóu niú!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那條牛很大。",
+        "那張牛很大。",
+        "那位牛很大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà tiáo niú hěn dà.",
+        "Nà zhāng niú hěn dà.",
+        "Nà wèi niú hěn dà."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "那頭牛",
+        "那條牛",
+        "那張牛",
+        "那牛頭"
+      ]
+    }
+  },
+  {
+    "id": "animal_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我家有一頭豬和兩頭羊。",
+      "vi": "Nhà tôi có một con heo và hai con dê."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu yì tóu zhū hàn liǎng tóu yáng."
+    },
+    "note": {
+      "vi": "Hãy kể hai con vật trong nhà, nhớ dùng đúng lượng từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N + 和 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有什麼動物？",
+      "vi": "Nhà bạn có những con vật gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu shén me dòng wù?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我家有一條豬和兩條羊。",
+        "我家有一張豬和兩張羊。",
+        "我家有一本豬和兩本羊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu yì tiáo zhū hàn liǎng tiáo yáng.",
+        "Wǒ jiā yǒu yì zhāng zhū hàn liǎng zhāng yáng.",
+        "Wǒ jiā yǒu yì běn zhū hàn liǎng běn yáng."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一頭豬",
+        "一條豬",
+        "一張豬",
+        "一豬頭"
+      ]
+    }
+  },
+  {
+    "id": "animal_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "魚在河裡。",
+      "vi": "Cá ở dưới sông."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yú zài hé lǐ."
+    },
+    "note": {
+      "vi": "Hãy nói một con vật ở đâu bằng 在."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 在 + Place。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "魚在哪裡？",
+      "vi": "Cá ở đâu?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Yú zài nǎ lǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "魚河在裡。",
+        "魚在裡河。",
+        "魚有河裡。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yú hé zài lǐ.",
+        "Yú zài lǐ hé.",
+        "Yú yǒu hé lǐ."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "在河裡",
+        "在裡河",
+        "有河裡",
+        "河在裡"
+      ]
+    }
+  },
+  {
+    "id": "animal_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "路上有一條蛇。",
+      "vi": "Trên đường có một con rắn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Lù shàng yǒu yì tiáo shé."
+    },
+    "note": {
+      "vi": "Hãy nói trên đường có gì, nhớ lượng từ 條."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "路上有什麼？",
+      "vi": "Trên đường có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Lù shàng yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "路上有一本蛇。",
+        "路上有一張蛇。",
+        "路上是一條蛇。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lù shàng yǒu yì běn shé.",
+        "Lù shàng yǒu yì zhāng shé.",
+        "Lù shàng shì yì tiáo shé."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "有一條蛇",
+        "有一本蛇",
+        "有一張蛇",
+        "有一蛇條"
+      ]
+    }
+  },
+  {
+    "id": "animal_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "床上有一隻貓。",
+      "vi": "Trên giường có một con mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Chuáng shàng yǒu yì zhī māo."
+    },
+    "note": {
+      "vi": "Hãy nói trên giường hoặc trên bàn có con vật gì."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "床上有什麼？",
+      "vi": "Trên giường có gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Chuáng shàng yǒu shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "床上有一條貓。",
+        "床上有一張貓。",
+        "床上有一本貓。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Chuáng shàng yǒu yì tiáo māo.",
+        "Chuáng shàng yǒu yì zhāng māo.",
+        "Chuáng shàng yǒu yì běn māo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "一隻貓",
+        "一條貓",
+        "一張貓",
+        "一貓隻"
+      ]
+    }
+  },
+  {
+    "id": "animal_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我有一隻狗，也有一隻貓。",
+      "vi": "Tôi có một con chó, cũng có một con mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yǒu yì zhī gǒu, yě yǒu yì zhī māo."
+    },
+    "note": {
+      "vi": "Hãy kể hai con vật bạn có, nối bằng 也."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N， + 也 + 有 + Num+M + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有什麼動物？",
+      "vi": "Bạn có con vật gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu shén me dòng wù?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我有一隻狗，也有一頭貓。",
+        "我有一隻狗，也有一張貓。",
+        "我有一隻狗，有也一隻貓。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yì zhī gǒu, yě yǒu yì tóu māo.",
+        "Wǒ yǒu yì zhī gǒu, yě yǒu yì zhāng māo.",
+        "Wǒ yǒu yì zhī gǒu, yǒu yě yì zhī māo."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "也有一隻貓",
+        "也有一頭貓",
+        "也有一張貓",
+        "有也一隻貓"
+      ]
+    }
+  },
+  {
+    "id": "animal_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "牛和羊都是動物。",
+      "vi": "Bò và dê đều là động vật."
+    },
+    "reading": {
+      "zh-Hant-TW": "Niú hàn yáng dōu shì dòng wù."
+    },
+    "note": {
+      "vi": "Hãy dùng 和 và 都 để nói về hai con vật khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 和 + N + 都是 + N。"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "牛和羊是什麼？",
+      "vi": "Bò và dê là gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Niú hàn yáng shì shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "牛和羊都有動物。",
+        "牛和羊是都動物。",
+        "牛都和羊是動物。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Niú hàn yáng dōu yǒu dòng wù.",
+        "Niú hàn yáng shì dōu dòng wù.",
+        "Niú dōu hàn yáng shì dòng wù."
+      ]
+    },
+    "cloze": {
+      "zh-Hant-TW": [
+        "牛和羊",
+        "和牛羊",
+        "牛羊和",
+        "牛和動"
+      ]
+    }
+  }
+]

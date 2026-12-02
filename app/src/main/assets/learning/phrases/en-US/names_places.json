@@ -1,0 +1,274 @@
+[
+  {
+    "id": "name_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "David and Mary are classmates.",
+      "vi": "David và Mary là bạn học."
+    },
+    "note": {
+      "vi": "Hãy nối hai tên người bằng 和 rồi nói họ là ai của nhau."
+    },
+    "grammar": {
+      "en-US": "N + and + N + be + N."
+    },
+    "leadIn": {
+      "en-US": "Who are David and Mary?",
+      "vi": "David và Mary là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "David and Mary is classmates.",
+        "David and Mary are classmate.",
+        "David Mary and are classmates."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "David and Mary",
+        "David Mary and",
+        "and David Mary",
+        "David and Marys"
+      ]
+    }
+  },
+  {
+    "id": "name_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Ruan Wenri studies Chinese in Taiwan.",
+      "vi": "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người và nơi học rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "N + studies + N + in + Place."
+    },
+    "leadIn": {
+      "en-US": "Where does Ruan Wenri study Chinese?",
+      "vi": "Nguyễn Văn Nhật học tiếng Trung ở đâu?"
+    },
+    "distractors": {
+      "en-US": [
+        "Ruan Wenri studies Chinese at Taiwan.",
+        "Ruan Wenri is studies Chinese in Taiwan.",
+        "Ruan Wenri studies Chinese to Taiwan."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "in Taiwan",
+        "at Taiwan",
+        "to Taiwan",
+        "Taiwan in"
+      ]
+    }
+  },
+  {
+    "id": "name_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "No, Xiao An is from America.",
+      "vi": "Không phải, Tiểu An là người Mỹ."
+    },
+    "note": {
+      "vi": "Hãy đính chính quốc tịch của một người bạn."
+    },
+    "grammar": {
+      "en-US": "No, + N + be + from + Place."
+    },
+    "leadIn": {
+      "en-US": "Is Xiao An from Britain?",
+      "vi": "Tiểu An là người Anh à?"
+    },
+    "distractors": {
+      "en-US": [
+        "No, Xiao An is America.",
+        "No, Xiao An has from America.",
+        "No, Xiao An is from American."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is from America",
+        "is America",
+        "is from American",
+        "are from America"
+      ]
+    }
+  },
+  {
+    "id": "name_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "No, that is a newspaper.",
+      "vi": "Không phải, đó là tờ báo."
+    },
+    "note": {
+      "vi": "Hãy chỉ một đồ vật và đính chính bằng đúng tên của nó."
+    },
+    "grammar": {
+      "en-US": "No, + that + be + N."
+    },
+    "leadIn": {
+      "en-US": "Is that a book?",
+      "vi": "Đó là sách à?"
+    },
+    "distractors": {
+      "en-US": [
+        "No, that is newspaper a.",
+        "No, that has a newspaper.",
+        "No, that are a newspaper."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "is a newspaper",
+        "has a newspaper",
+        "a is newspaper",
+        "are a newspaper"
+      ]
+    }
+  },
+  {
+    "id": "name_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Wang Xiaoming has a pen.",
+      "vi": "Vương Tiểu Minh có một cây bút."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người và số cây bút rồi nói lại."
+    },
+    "grammar": {
+      "en-US": "N + have + Num + N."
+    },
+    "leadIn": {
+      "en-US": "What does Wang Xiaoming have?",
+      "vi": "Vương Tiểu Minh có gì?"
+    },
+    "distractors": {
+      "en-US": [
+        "Wang Xiaoming is a pen.",
+        "Wang Xiaoming have a pen.",
+        "Wang Xiaoming has pen a."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "has a pen",
+        "is a pen",
+        "have a pen",
+        "has pen a"
+      ]
+    }
+  },
+  {
+    "id": "name_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She is a nurse and also my younger sister.",
+      "vi": "Cô ấy là y tá, cũng là em gái tôi."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người qua hai vai trò bằng 也."
+    },
+    "grammar": {
+      "en-US": "S + be + N + and + also + N."
+    },
+    "leadIn": {
+      "en-US": "Who is she?",
+      "vi": "Cô ấy là ai?"
+    },
+    "distractors": {
+      "en-US": [
+        "She is a nurse and also has my younger sister.",
+        "She is a nurse and also my younger sister is.",
+        "She nurse is and also my younger sister."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "also my younger sister",
+        "my also younger sister",
+        "also has my younger sister",
+        "also my sister younger"
+      ]
+    }
+  },
+  {
+    "id": "name_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "You are welcome, goodbye!",
+      "vi": "Không có gì, tạm biệt!"
+    },
+    "note": {
+      "vi": "Hãy đáp lời cảm ơn rồi chào tạm biệt ngay."
+    },
+    "grammar": {
+      "en-US": "You + be + welcome, + goodbye!"
+    },
+    "leadIn": {
+      "en-US": "Thank you, teacher!",
+      "vi": "Em cảm ơn thầy ạ!"
+    },
+    "distractors": {
+      "en-US": [
+        "You are no welcome, goodbye!",
+        "You welcome are, goodbye!",
+        "You are welcome, goodbye to!"
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "You are welcome",
+        "You welcome are",
+        "You are no welcome",
+        "Are you welcome"
+      ]
+    }
+  },
+  {
+    "id": "name_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "It is alright, we are all classmates.",
+      "vi": "Không sao, chúng ta đều là bạn học."
+    },
+    "note": {
+      "vi": "Hãy đáp lại lời xin lỗi bằng câu này."
+    },
+    "grammar": {
+      "en-US": "It + be + alright, + S + be + all + N."
+    },
+    "leadIn": {
+      "en-US": "Sorry, I do not know who you are.",
+      "vi": "Xin lỗi, tôi không biết bạn là ai."
+    },
+    "distractors": {
+      "en-US": [
+        "It is alright, we are classmates all.",
+        "It is alright, we are all classmate.",
+        "It is alright, we is all classmates."
+      ]
+    },
+    "cloze": {
+      "en-US": [
+        "we are all classmates",
+        "we are classmates all",
+        "we are all classmate",
+        "are we all classmates"
+      ]
+    }
+  }
+]

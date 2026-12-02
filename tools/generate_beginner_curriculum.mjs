@@ -102,7 +102,7 @@ const categories = [
       ["妹妹的生日是十月十日。", "Mèi mei de shēng rì shì shí yuè shí rì.", "Sinh nhật em gái là ngày 10 tháng 10.", "My sister's birthday is October tenth.", "Hãy đổi người và ngày tháng để tạo câu thật."],
       ["你的生日是幾月幾日？", "Nǐ de shēng rì shì jǐ yuè jǐ rì?", "Sinh nhật bạn là ngày mấy tháng mấy?", "What date is your birthday?", "Hãy hỏi một người thật rồi nghe câu trả lời."],
       ["他的電話號碼是多少？", "Tā de diàn huà hào mǎ shì duō shǎo?", "Số điện thoại của anh ấy là bao nhiêu?", "What is his telephone number?", "Hãy đổi anh ấy thành bạn và hỏi lại."],
-      ["我的電話號碼是零九一二三四五六七八。", "Wǒ de diàn huà hào mǎ shì líng jiǔ yī èr sān sì wǔ liù qī bā.", "Số điện thoại của tôi là 0912345678.", "My telephone number is zero nine one two three four five six seven eight.", "Hãy đọc chậm số của bạn, mỗi chữ số một âm."],
+      null, // retired: sentence removed on request, its id is never reused
       ["這個號碼是三一五。", "Zhè ge hào mǎ shì sān yī wǔ.", "Số này là 315.", "This number is three one five.", "Hãy tự nghĩ một số có ba chữ số rồi đọc từng số."],
       ["一年有三百六十五天。", "Yì nián yǒu sān bǎi liù shí wǔ tiān.", "Một năm có 365 ngày.", "One year has three hundred sixty-five days.", "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại."],
       ["二零二六年有三百六十五天。", "Èr líng èr liù nián yǒu sān bǎi liù shí wǔ tiān.", "Năm 2026 có 365 ngày.", "The year 2026 has three hundred sixty-five days.", "Hãy đổi năm bằng năm hiện tại và đọc từng chữ số."],
@@ -202,16 +202,19 @@ const categories = [
     pool: "thinking",
     title: { en: "Large numbers", vi: "Số lớn" },
     items: [
-      ["八千加二是八千零二。", null, "Tám nghìn cộng hai là tám nghìn không trăm linh hai.", "Eight thousand plus two is eight thousand two.", "Hãy đọc số ba trăm linh bảy, chỉ đọc một chữ số không.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
-      ["三百加十是三百一十。", null, "Ba trăm cộng mười là ba trăm mười.", "Three hundred plus ten is three hundred ten.", "Hãy đọc số chín nghìn một trăm mười sáu, nhớ đọc đủ hàng chục.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      null, // retired: sentence removed on request, its id is never reused
+      null, // retired: sentence removed on request, its id is never reused
       ["也可以說一百二。", null, "Cũng có thể nói gọn là “một trăm hai”.", "You can also say one twenty.", "Hãy nói gọn số ba nghìn năm trăm theo cách tương tự.", "也 + 可以 + 說 + Num。", "S + can + also + say + Num."],
-      ["一百加一百是兩百。", null, "Một trăm cộng một trăm là hai trăm.", "One hundred plus one hundred is two hundred.", "Hãy cộng hai số hàng nghìn và đọc kết quả thành tiếng.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      null, // retired: sentence removed on request, its id is never reused
       ["我們學校有兩千個學生。", null, "Trường chúng tôi có hai nghìn học sinh.", "Our school has two thousand students.", "Hãy đoán số học sinh của một trường bạn biết rồi nói lại.", "S + 有 + Num+M + N。", "S + have + Num + N."],
-      ["九千加一千是一萬。", null, "Chín nghìn cộng một nghìn là một vạn.", "Nine thousand plus one thousand is ten thousand.", "Hãy đọc số hai vạn và số năm vạn bằng cùng đơn vị.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
-      ["九萬加一萬是十萬。", null, "Chín vạn cộng một vạn là mười vạn.", "Ninety thousand plus ten thousand is one hundred thousand.", "Hãy đọc số hai mươi vạn và đổi ra nghìn để kiểm tra.", "Num + 加 + Num + 是 + Num。", "Num + plus + Num + be + Num."],
+      null, // retired: sentence removed on request, its id is never reused
+      null, // retired: sentence removed on request, its id is never reused
       ["一百個一萬是一百萬。", null, "Một trăm lần một vạn là một triệu.", "One hundred times ten thousand is one million.", "Hãy đọc số ba triệu theo đơn vị trăm vạn.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
       ["十個一百萬是一千萬。", null, "Mười lần một triệu là mười triệu.", "Ten times one million is ten million.", "Hãy đọc số ba mươi triệu theo đơn vị nghìn vạn.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
       ["十個一千萬是一億。", null, "Mười lần mười triệu là một trăm triệu.", "Ten times ten million is one hundred million.", "Hãy đọc số chín trăm tám mươi triệu bằng đơn vị lớn nhất.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
+      ["我家有三百零七本書。", null, "Nhà tôi có ba trăm linh bảy quyển sách.", "My home has three hundred and seven books.", "Hãy đọc một số có chữ số không ở giữa, chỉ đọc một lần 零.", "S + 有 + 三百零七 + M + N。", "S + have + Num + N."],
+      ["我們學校有一千兩百個學生。", null, "Trường chúng tôi có một nghìn hai trăm học sinh.", "Our school has one thousand two hundred students.", "Hãy đọc 1200 và 2200 theo cách này.", "S + 有 + 一千兩百 + M + N。", "S + have + Num + N."],
+      ["我家有一百一十本書。", null, "Nhà tôi có một trăm mười quyển sách.", "My home has one hundred and ten books.", "Hãy đọc 210 và 310, nhớ đọc đủ chữ 一 trước 十.", "S + 有 + 一百一十 + M + N。", "S + have + Num + N."],
     ],
   },
   {
@@ -228,6 +231,70 @@ const categories = [
       ["我有一件事情要問你。", null, "Tôi có một việc muốn hỏi bạn.", "I have something to ask you.", "Hãy mở lời hỏi một người bạn bằng câu này.", "S + 有 + Num+M + N + 要 + V + O。", "S + have + O + to + V + O."],
       ["這是第二課。", null, "Đây là bài thứ hai.", "This is the second lesson.", "Hãy nói số thứ tự của bài bạn sẽ học tiếp theo.", "這 + 是 + 第 + Num + 課。", "This + be + N."],
       ["今天是星期二。", null, "Hôm nay là thứ Ba.", "It is Tuesday today.", "Hãy nói hôm nay và ngày mai là thứ mấy.", "Time + 是 + 星期 + Num。", "It + be + N + today."],
+    ],
+  },
+  {
+    id: "titles_family",
+    prefix: "title",
+    pool: "reflex",
+    title: { en: "Titles and family", vi: "Xưng hô và người thân" },
+    items: [
+      ["王先生是我的老師。", null, "Ông Vương là thầy giáo của tôi.", "Mr. Wang is my teacher.", "Hãy thay họ Vương bằng họ một người thầy cô của bạn.", "N + 先生 + 是 + 我的 + N。", "Mr. + N + be + my + N."],
+      ["王太太不是老師，是醫生。", null, "Bà Vương không phải giáo viên mà là bác sĩ.", "Mrs. Wang is not a teacher, she is a doctor.", "Hãy đổi họ và hai nghề rồi nói lại.", "N + 太太 + 不是 + N， + 是 + N。", "Mrs. + N + be + not + N, + she + be + N."],
+      ["小姐，你是臺灣人嗎？", null, "Cô ơi, cô là người Đài Loan phải không?", "Miss, are you from Taiwan?", "Hãy hỏi một người phụ nữ trẻ về quốc tịch bằng cách gọi 小姐.", "小姐， + S + 是 + N + 嗎？", "Miss, + be + S + N?"],
+      ["阿南是我弟弟。", null, "A Nam là em trai tôi.", "A Nan is my younger brother.", "Hãy đặt 阿 trước tên một người thân thật của bạn.", "阿 + N + 是 + 我 + N。", "N + be + my + N."],
+      ["我和弟弟都是學生。", null, "Tôi và em trai đều là học sinh.", "My younger brother and I are both students.", "Hãy dùng 和 nối bạn với một người thân rồi nói lại.", "N + 和 + N + 都是 + N。", "N + and + N + be + both + N."],
+      ["對不起，我不知道他是誰。", null, "Xin lỗi, tôi không biết anh ấy là ai.", "Sorry, I do not know who he is.", "Hãy dùng câu này khi bạn không biết một người là ai.", "S + 不知道 + S + 是誰。", "S + do + not + know + who + S + be."],
+      ["知道，大家都知道王老師。", null, "Biết, mọi người đều biết thầy Vương.", "Yes, everyone knows Teacher Wang.", "Hãy thay thầy Vương bằng một người nổi tiếng trong lớp.", "大家 + 都 + 知道 + N。", "Everyone + knows + N."],
+      ["太太，這是您的書。", null, "Thưa bà, đây là sách của bà.", "Madam, this is your book.", "Hãy đưa một đồ vật cho người lớn bằng 您.", "N， + 這 + 是 + 您的 + N。", "N, + this + be + your + N."],
+    ],
+  },
+  {
+    id: "names_places",
+    prefix: "name",
+    pool: "reflex",
+    title: { en: "Names and places", vi: "Tên người và nơi chốn" },
+    items: [
+      ["大衛和瑪麗是同學。", null, "David và Mary là bạn học.", "David and Mary are classmates.", "Hãy nối hai tên người bằng 和 rồi nói họ là ai của nhau.", "N + 和 + N + 是 + N。", "N + and + N + be + N."],
+      ["阮文日在臺灣學中文。", null, "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan.", "Ruan Wenri studies Chinese in Taiwan.", "Hãy đổi tên người và nơi học rồi nói lại.", "N + 在 + Place + 學 + N。", "N + studies + N + in + Place."],
+      ["不是，小安是美國人。", null, "Không phải, Tiểu An là người Mỹ.", "No, Xiao An is from America.", "Hãy đính chính quốc tịch của một người bạn.", "不是， + N + 是 + N。", "No, + N + be + from + Place."],
+      ["不是，那是報紙。", null, "Không phải, đó là tờ báo.", "No, that is a newspaper.", "Hãy chỉ một đồ vật và đính chính bằng đúng tên của nó.", "不是， + 那 + 是 + N。", "No, + that + be + N."],
+      ["王小明有一支筆。", null, "Vương Tiểu Minh có một cây bút.", "Wang Xiaoming has a pen.", "Hãy đổi tên người và số cây bút rồi nói lại.", "N + 有 + Num+M + N。", "N + have + Num + N."],
+      ["她是護士，也是我妹妹。", null, "Cô ấy là y tá, cũng là em gái tôi.", "She is a nurse and also my younger sister.", "Hãy giới thiệu một người qua hai vai trò bằng 也.", "S + 是 + N， + 也 + 是 + N。", "S + be + N + and + also + N."],
+      ["不客氣，再見！", null, "Không có gì, tạm biệt!", "You are welcome, goodbye!", "Hãy đáp lời cảm ơn rồi chào tạm biệt ngay.", "不客氣， + 再見！", "You + be + welcome, + goodbye!"],
+      ["沒關係，我們都是同學。", null, "Không sao, chúng ta đều là bạn học.", "It is alright, we are all classmates.", "Hãy đáp lại lời xin lỗi bằng câu này.", "沒關係， + S + 都是 + N。", "It + be + alright, + S + be + all + N."],
+    ],
+  },
+  {
+    id: "animals_nature",
+    prefix: "animal",
+    pool: "application",
+    title: { en: "Animals at home and outside", vi: "Động vật và thiên nhiên" },
+    items: [
+      ["他家有三隻雞和兩隻鴨。", null, "Nhà anh ấy có ba con gà và hai con vịt.", "His family has three chickens and two ducks.", "Hãy đổi số lượng hai con vật rồi nói lại.", "S + 有 + Num+M + N + 和 + Num+M + N。", "S + have + Num + N + and + Num + N."],
+      ["那頭牛很大。", null, "Con bò kia rất to.", "That cow is very big.", "Hãy tả một con vật khác bằng 很.", "那 + M + N + 很 + Adj。", "That + N + be + very + Adj."],
+      ["我家有一頭豬和兩頭羊。", null, "Nhà tôi có một con heo và hai con dê.", "My home has one pig and two goats.", "Hãy kể hai con vật trong nhà, nhớ dùng đúng lượng từ.", "S + 有 + Num+M + N + 和 + Num+M + N。", "S + have + Num + N + and + Num + N."],
+      ["魚在河裡。", null, "Cá ở dưới sông.", "The fish is in the river.", "Hãy nói một con vật ở đâu bằng 在.", "N + 在 + Place。", "N + be + in + Place."],
+      ["路上有一條蛇。", null, "Trên đường có một con rắn.", "There is a snake on the road.", "Hãy nói trên đường có gì, nhớ lượng từ 條.", "Place + 有 + Num+M + N。", "There + be + N + Place."],
+      ["床上有一隻貓。", null, "Trên giường có một con mèo.", "There is a cat on the bed.", "Hãy nói trên giường hoặc trên bàn có con vật gì.", "Place + 有 + Num+M + N。", "There + be + N + Place."],
+      ["我有一隻狗，也有一隻貓。", null, "Tôi có một con chó, cũng có một con mèo.", "I have a dog and also a cat.", "Hãy kể hai con vật bạn có, nối bằng 也.", "S + 有 + Num+M + N， + 也 + 有 + Num+M + N。", "S + have + N + and + also + N."],
+      ["牛和羊都是動物。", null, "Bò và dê đều là động vật.", "Cows and goats are both animals.", "Hãy dùng 和 và 都 để nói về hai con vật khác.", "N + 和 + N + 都是 + N。", "N + and + N + be + both + N."],
+    ],
+  },
+  {
+    id: "things_numbers",
+    prefix: "object",
+    pool: "thinking",
+    title: { en: "Things, places and big numbers", vi: "Đồ vật, nơi chốn và số lớn" },
+    items: [
+      ["有，河內有一條河。", null, "Có, Hà Nội có một con sông.", "Yes, Hanoi has a river.", "Hãy nói một thành phố có con sông nào đó.", "有， + Place + 有 + Num+M + N。", "Yes, + Place + have + N."],
+      ["有，我家有一把刀。", null, "Có, nhà tôi có một con dao.", "Yes, my home has a knife.", "Hãy kể một vật có tay cầm trong nhà, dùng 把.", "有， + S + 有 + Num+M + N。", "Yes, + S + have + N."],
+      ["這件事情我不知道。", null, "Việc này tôi không biết.", "I do not know about this matter.", "Hãy đổi việc rồi nói bạn không biết về nó.", "這 + 件 + N + S + 不知道。", "S + do + not + know + about + N."],
+      ["十個十萬是一百萬。", null, "Mười lần mười vạn là một triệu.", "Ten times one hundred thousand is one million.", "Hãy đọc mười lần một triệu bằng đơn vị lớn hơn.", "Num + 個 + Num + 是 + Num。", "Num + times + Num + be + Num."],
+      ["一億是一百個一百萬。", null, "Một trăm triệu là một trăm lần một triệu.", "One hundred million is one hundred times one million.", "Hãy nói một nghìn vạn bằng bao nhiêu lần một trăm vạn.", "Num + 是 + Num + 個 + Num。", "Num + be + Num + times + Num."],
+      ["我家前面有一條河。", null, "Phía trước nhà tôi có một con sông.", "There is a river in front of my home.", "Hãy tả phía trước nhà bạn có gì, nhớ lượng từ.", "Place + 有 + Num+M + N。", "There + be + N + Place."],
+      ["一千萬是一百個十萬。", null, "Một nghìn vạn là một trăm lần mười vạn.", "Ten million is one hundred times one hundred thousand.", "Hãy nói một triệu bằng bao nhiêu lần mười vạn.", "Num + 是 + Num + 個 + Num。", "Num + be + Num + times + Num."],
+      ["這本書有一百張紙。", null, "Quyển sách này có một trăm tờ giấy.", "This book has one hundred sheets of paper.", "Hãy đổi số tờ giấy rồi nói lại, nhớ dùng 張.", "這 + 本 + N + 有 + Num+M + N。", "This + N + have + Num + N."],
     ],
   },
 ];
@@ -269,7 +336,7 @@ function writeLanguage(tag, makePhrase) {
     }
   }
   for (const category of categories) {
-    const phrases = category.items.map((item, index) => makePhrase(category, item, index));
+    const phrases = category.items.flatMap((item, index) => (item ? [makePhrase(category, item, index)] : []));
     writeFileSync(join(dir, `${category.id}.json`), `${JSON.stringify(phrases, null, 2)}\n`, "utf8");
   }
 }
@@ -284,7 +351,7 @@ function questionOf(id) {
 
 // A blank may only be a whole unit of meaning: it never starts or ends inside one of these words.
 const WORDS = [
-  "老師", "同學", "大家", "你們", "我們", "你好", "謝謝", "客氣", "不客氣", "對不起", "沒關係", "再見", "學生", "醫生",
+  "老師", "同學", "大家", "你們", "我們", "你好", "謝謝", "客氣", "不客氣", "對不起", "沒關係", "再見", "前面", "學生", "醫生",
   "護士", "工程師", "越南", "中國", "臺灣", "美國", "英國", "什麼", "中文", "辭典", "報紙", "沒有", "不是", "生日",
   "電話", "號碼", "今天", "先生", "太太", "桌子", "椅子", "衣服", "媽媽", "爸爸", "哥哥", "姐姐", "弟弟", "妹妹",
   "小安", "小明", "小麗", "大衛", "瑪麗", "阮文日", "王小明", "河內", "朋友", "可是", "很多", "男生",
@@ -385,7 +452,7 @@ writeFileSync(
   "utf8",
 );
 
-console.log(`Generated ${categories.reduce((sum, category) => sum + category.items.length, 0)} beginner items in ${categories.length} categories.`);
+console.log(`Generated ${categories.reduce((sum, category) => sum + category.items.filter(Boolean).length, 0)} beginner items in ${categories.length} categories.`);
 
 // The rules of docs/CHINESE_CONTENT_RULES.md: a new lesson that breaks one fails the generation.
 if (!checkLessons()) process.exitCode = 1;
