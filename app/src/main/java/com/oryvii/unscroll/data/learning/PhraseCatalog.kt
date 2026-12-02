@@ -29,18 +29,32 @@ object PhraseCatalog {
     /** How many wrong options a sentence brings for its question (the question has the right one and these). */
     const val DISTRACTOR_COUNT = 3
 
+    private class MergedCache(val base: Catalog, val revision: Long, val catalog: Catalog)
+
     @Volatile
     private var cached = SoftReference<Catalog>(null)
-    private val loadLock = Mutex()
 
-    /** The built-in content plus the learner's own sentences; the sentences are read again at each call, the content is kept. */
+    @Volatile
+    private var mergedCache = SoftReference<MergedCache>(null)
+    private val loadLock = Mutex()
+    private val mergeLock = Mutex()
+
+    /** The built-in content plus the learner's own sentences; cached until custom sentences change. */
     suspend fun load(context: Context): Catalog {
         val base = loadBuiltIn(context)
-        return withContext(Dispatchers.IO) {
-            val app = context.applicationContext
-            val custom = CustomPhraseStore(app, base.meaningLanguage).read()
-            if (custom.isEmpty()) base
-            else CustomPhrases.merge(base, custom, app.getString(com.oryvii.unscroll.R.string.learning_custom_category))
+        val revision = CustomPhraseStore.revision()
+        mergedCache.get()?.takeIf { it.base === base && it.revision == revision }?.let { return it.catalog }
+        return mergeLock.withLock {
+            val currentRevision = CustomPhraseStore.revision()
+            mergedCache.get()?.takeIf { it.base === base && it.revision == currentRevision }?.let { return@withLock it.catalog }
+            withContext(Dispatchers.IO) {
+                val app = context.applicationContext
+                val custom = CustomPhraseStore(app, base.meaningLanguage).read()
+                val merged = if (custom.isEmpty()) base
+                else CustomPhrases.merge(base, custom, app.getString(com.oryvii.unscroll.R.string.learning_custom_category))
+                mergedCache = SoftReference(MergedCache(base, currentRevision, merged))
+                merged
+            }
         }
     }
 

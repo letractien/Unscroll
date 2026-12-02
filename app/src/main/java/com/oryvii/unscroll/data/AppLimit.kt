@@ -1,10 +1,12 @@
 package com.oryvii.unscroll.data
 
+import androidx.compose.runtime.Immutable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import androidx.room.ColumnInfo
 
+@Immutable
 @Entity(tableName = "app_limits")
 data class AppLimit(
     @PrimaryKey val packageName: String,
@@ -101,6 +103,7 @@ data class AppLimit(
     }
 }
 
+@Immutable
 data class Session(
     val startTime: Int, // Minutes from midnight (e.g., 19*60 + 0 = 1140 for 19:00)
     val endTime: Int    // Minutes from midnight
@@ -152,6 +155,7 @@ enum class TimePeriod {
     fun isSession(): Boolean = !isHourly()
 }
 
+@Immutable
 data class TimePeriodLimit(
     val period: TimePeriod,
     val limitSeconds: Int = LimitConfigConstants.DEFAULT_PERIOD_LIMIT_MINUTES * 60,

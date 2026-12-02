@@ -13,14 +13,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HourglassBottom
@@ -52,12 +48,12 @@ import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.SpeakResult
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class BlockActivity : ComponentActivity() {
@@ -119,14 +115,24 @@ class BlockActivity : ComponentActivity() {
     }
 
     /**
-     * Thẻ học luôn mở: khởi tạo giọng đọc ngay khi có câu (kể cả khi quay lại từ Home hoặc xoay màn hình).
-     * Đăng ký một lần ở onCreate: repeatOnLifecycle tự chạy lại mỗi lần Activity vào STARTED.
+     * Preloads the bundled audio index off the main thread when a card appears, and only binds Android's
+     * TextToSpeech service when the active sentence actually needs TTS (skipping TTS entirely for bundled
+     * offline clips saves startup latency, RAM and battery).
      */
     private fun startSpeakerWhenCardIsReady() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.card.first { it != null }
-                speaker.start()
+                viewModel.card.collectLatest { card ->
+                    if (card == null) return@collectLatest
+                    if (PhraseSpeaker.usesBundledAudio(card.language)) {
+                        PhraseSpeaker.preloadRecordings(this@BlockActivity)
+                        if (!speaker.hasRecording(card.phrase.text(card.language), card.language)) {
+                            speaker.start()
+                        }
+                    } else {
+                        speaker.start()
+                    }
+                }
             }
         }
     }
@@ -414,10 +420,11 @@ fun BlockScreen(
 @Composable
 private fun createBackgroundBrush(): Brush {
     val background = MaterialTheme.colorScheme.background
-    val topGlow = lerp(background, MaterialTheme.colorScheme.primaryContainer, 0.35f)
-    return Brush.verticalGradient(
-        colors = listOf(topGlow, background, background)
-    )
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
+    return remember(background, primaryContainer) {
+        val topGlow = lerp(background, primaryContainer, 0.35f)
+        Brush.verticalGradient(colors = listOf(topGlow, background, background))
+    }
 }
 
 @Composable
@@ -434,7 +441,7 @@ private fun BlockContent(
         // with an empty middle); the whole screen then fades in at once.
         AnimatedVisibility(
             visible = cardReady,
-            enter = fadeIn(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic))
+            enter = Motion.fadeInStandard
         ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -548,18 +555,16 @@ private fun BlockCompactHeader() {
 
 @Composable
 private fun BlockHeroBadge() {
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
+    val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
+    val badgeBrush = remember(primaryContainer, secondaryContainer) {
+        Brush.linearGradient(colors = listOf(primaryContainer, secondaryContainer))
+    }
     Box(
         modifier = Modifier
             .size(BlockConstants.EMPTY_BADGE_SIZE.dp)
             .clip(CircleShape)
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.primaryContainer,
-                        MaterialTheme.colorScheme.secondaryContainer
-                    )
-                )
-            ),
+            .background(badgeBrush),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -588,8 +593,8 @@ private fun CloseButton(
                 .fillMaxWidth()
                 .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
+            shape = MaterialTheme.shapes.medium,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                 contentColor = MaterialTheme.colorScheme.primary
@@ -597,7 +602,7 @@ private fun CloseButton(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -608,9 +613,9 @@ private fun CloseButton(
             onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                .heightIn(min = dimensionResource(R.dimen.button_height_large)),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+            shape = MaterialTheme.shapes.medium,
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -619,7 +624,7 @@ private fun CloseButton(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

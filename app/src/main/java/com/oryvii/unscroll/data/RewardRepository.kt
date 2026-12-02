@@ -4,11 +4,13 @@ import android.annotation.SuppressLint
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
+import androidx.compose.runtime.Immutable
 import androidx.core.content.edit
 import com.oryvii.unscroll.util.UsageEventSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.abs
 
+@Immutable
 data class RewardSnapshot(val config: RewardConfig, val balanceUnits: Long, val milestoneProgressMs: Long = 0) {
     val remainingMs: Long get() = balanceUnits / 100
 }

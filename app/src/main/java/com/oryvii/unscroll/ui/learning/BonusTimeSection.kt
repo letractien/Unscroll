@@ -1,36 +1,21 @@
 package com.oryvii.unscroll.ui.learning
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -38,40 +23,36 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.BonusSettings
-import com.oryvii.unscroll.data.learning.BonusSettingsStore
-import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.components.PresetChip
+import com.oryvii.unscroll.ui.theme.Motion
 
 /**
- * The "Bonus time from learning" card of the Language learning screen: a switch and the choice of ratio. It adds
- * no style of its own: it is a [SectionCard] with the same switch row and the same chips as the Earn time screen.
- * The daily cap is fixed ([BonusSettings.DEFAULT_CAP]) and only named in the description.
+ * The "Bonus time from learning" section of the Language learning screen: a switch and the choice of bonus seconds.
+ * It uses the same switch row, expansion motion and preset chips as Limit Config and Earn Time.
  */
 @Composable
-internal fun BonusTimeContent(languageTag: String, allTags: List<String>) {
-    val context = LocalContext.current
-    val store = remember { BonusSettingsStore(context) }
-    var settings by remember(languageTag) { mutableStateOf(store.read(languageTag)) }
-    fun update(next: BonusSettings) {
-        settings = next
-        store.write(languageTag, next, allTags)
-    }
-
+internal fun BonusTimeContent(
+    settings: BonusSettings,
+    onUpdate: (BonusSettings) -> Unit
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 48.dp)
                 .toggleable(
                     value = settings.enabled,
                     role = Role.Switch,
-                    onValueChange = { update(settings.copy(enabled = it)) }
+                    onValueChange = { onUpdate(settings.copy(enabled = it)) }
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.bonus_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = stringResource(R.string.bonus_description, settings.capMinutes),
@@ -79,20 +60,18 @@ internal fun BonusTimeContent(languageTag: String, allTags: List<String>) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(dimensionResource(R.dimen.spacing_medium)))
             Switch(checked = settings.enabled, onCheckedChange = null)
         }
         AnimatedVisibility(
             visible = settings.enabled,
-            enter = expandVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
-                fadeIn(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)),
-            exit = shrinkVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
-                fadeOut(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic))
+            enter = Motion.expandEnter,
+            exit = Motion.collapseExit
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp),
+                    .padding(top = dimensionResource(R.dimen.spacing_medium)),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Row(
@@ -107,7 +86,7 @@ internal fun BonusTimeContent(languageTag: String, allTags: List<String>) {
                     )
                     Text(
                         text = stringResource(R.string.bonus_ratio_value, settings.bonusSeconds),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -118,33 +97,16 @@ internal fun BonusTimeContent(languageTag: String, allTags: List<String>) {
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         rowSeconds.forEach { seconds ->
-                            SettingChip(
+                            PresetChip(
                                 label = stringResource(R.string.bonus_ratio_value, seconds),
                                 isSelected = settings.bonusSeconds == seconds,
-                                onClick = { update(settings.copy(bonusSeconds = seconds)) },
+                                onClick = { onUpdate(settings.copy(bonusSeconds = seconds)) },
                                 modifier = Modifier.weight(1f)
                             )
                         }
                     }
                 }
             }
-        }
-    }
-}
-
-/** Equal-width selectable chip, same look as the preset chips of the Earn time screen. */
-@Composable
-internal fun SettingChip(label: String, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
-        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-        border = BorderStroke(1.dp, if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-        modifier = modifier.height(34.dp)
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(text = label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
         }
     }
 }

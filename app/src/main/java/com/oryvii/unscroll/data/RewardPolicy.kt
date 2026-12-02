@@ -1,7 +1,10 @@
 package com.oryvii.unscroll.data
 
+import androidx.compose.runtime.Immutable
+
 enum class RewardMode { PERCENT, MILESTONE }
 
+@Immutable
 data class RewardConfig(
     val sources: Set<String> = emptySet(),
     val targets: Set<String> = emptySet(),

@@ -7,10 +7,13 @@ import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import com.google.gson.stream.JsonReader
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import org.json.JSONObject
+import kotlinx.coroutines.withContext
+import java.lang.ref.SoftReference
 
 enum class SpeakResult { SPOKEN, ENGINE_STARTING, ENGINE_UNAVAILABLE, VOICE_MISSING }
 
@@ -28,15 +31,6 @@ class PhraseSpeaker(context: Context) {
     private var engine: TextToSpeech? = null
     private var recording: MediaPlayer? = null
     private var recordingKey: String? = null
-    private val recordings by lazy {
-        runCatching {
-            val json = appContext.assets.open("$RECORDING_PATH/index.json").bufferedReader().use { JSONObject(it.readText()) }
-            json.keys().asSequence().associateWith { key ->
-                val clip = json.getJSONArray(key)
-                Clip(clip.getLong(0), clip.getLong(1))
-            }
-        }.getOrDefault(emptyMap())
-    }
 
     // Callback khởi tạo của một engine đã bị shutdown không được ghi đè trạng thái của engine mới.
     private var generation = 0
@@ -115,13 +109,17 @@ class PhraseSpeaker(context: Context) {
         }
     }
 
+    /** True when [text] in [language] is served by the offline audio pack and needs no TTS engine. */
+    fun hasRecording(text: String, language: StudyLanguage): Boolean =
+        usesBundledAudio(language) && recordingsFor(appContext).containsKey(text)
+
     /**
      * Play / pause button. While this sentence is being read it pauses; pressed again it carries on from the
      * word where it stopped instead of starting over. Any other sentence is read from its beginning.
      */
     fun toggle(text: String, language: StudyLanguage, onPlaybackError: () -> Unit = {}): SpeakResult {
         val key = keyOf(text, language)
-        val clip = if (language.speechLocale.toLanguageTag() == "zh-TW") recordings[text] else null
+        val clip = if (usesBundledAudio(language)) recordingsFor(appContext)[text] else null
         if (clip != null) return toggleRecording(key, clip, onPlaybackError)
         if (recording != null) releaseRecording()
         if (_speaking.value == key) {
@@ -165,10 +163,11 @@ class PhraseSpeaker(context: Context) {
                 }
                 true
             }
-            player.prepare()
-            player.start()
+            // prepareAsync: decoding the clip must not hold up the main thread (and the screen) while it opens.
+            player.setOnPreparedListener { if (recording === it) it.start() }
             recordingKey = key
             _speaking.value = key
+            player.prepareAsync()
             return SpeakResult.SPOKEN
         } catch (_: Exception) {
             releaseRecording()
@@ -246,6 +245,58 @@ class PhraseSpeaker(context: Context) {
 
     companion object {
         private const val RECORDING_PATH = "learning/speech/zh-TW"
+        private const val BUNDLED_SPEECH_TAG = "zh-TW"
+
+        private val recordingsLock = Any()
+
+        @Volatile
+        private var recordingsCache = SoftReference<Map<String, Clip>>(null)
+
+        /** Whether this language ships a bundled offline audio pack (so TTS binding can be avoided). */
+        fun usesBundledAudio(language: StudyLanguage): Boolean =
+            language.speechLocale.toLanguageTag() == BUNDLED_SPEECH_TAG
+
+        /** Preloads the audio index off the main thread so the first Listen tap is instant. */
+        suspend fun preloadRecordings(context: Context) {
+            if (recordingsCache.get() != null) return
+            val app = context.applicationContext
+            withContext(Dispatchers.IO) { recordingsFor(app) }
+        }
+
+        /** Releases the cached index when the UI goes to the background. */
+        fun clearRecordingCache() {
+            synchronized(recordingsLock) {
+                recordingsCache = SoftReference(null)
+            }
+        }
+
+        private fun recordingsFor(appContext: Context): Map<String, Clip> {
+            recordingsCache.get()?.let { return it }
+            return synchronized(recordingsLock) {
+                recordingsCache.get()?.let { return@synchronized it }
+                val loaded = runCatching {
+                    appContext.assets.open("$RECORDING_PATH/index.json").bufferedReader().use { buffered ->
+                        JsonReader(buffered).use { reader ->
+                            val map = HashMap<String, Clip>(512)
+                            reader.beginObject()
+                            while (reader.hasNext()) {
+                                val text = reader.nextName()
+                                reader.beginArray()
+                                val offset = reader.nextLong()
+                                val length = reader.nextLong()
+                                while (reader.hasNext()) reader.skipValue()
+                                reader.endArray()
+                                map[text] = Clip(offset, length)
+                            }
+                            reader.endObject()
+                            map
+                        }
+                    }
+                }.getOrDefault(emptyMap())
+                recordingsCache = SoftReference(loaded)
+                loaded
+            }
+        }
 
         /** Identifies one sentence in one language, to tell which play button is active. */
         fun keyOf(text: String, language: StudyLanguage): String = keyOf(text, language.tag)

@@ -1,6 +1,8 @@
 package com.oryvii.unscroll.data.learning
 
 import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.Immutable
 import androidx.core.content.edit
 
 /**
@@ -8,6 +10,7 @@ import androidx.core.content.edit
  * [bonusSeconds] is the maximum bonus seconds earned per correct answer (counting down to 10% over 40 s).
  * The feature starts switched off, so no answer earns time until the learner chooses it.
  */
+@Immutable
 data class BonusSettings(
     val enabled: Boolean = false,
     val capMinutes: Int = DEFAULT_CAP,
@@ -68,8 +71,15 @@ class BonusSettingsStore(context: Context) {
     }
 
     /** Whether any language earns bonus time: only then may the bank be spent. */
-    fun anyEnabled(): Boolean =
-        prefs.all.any { (key, value) -> (key == KEY_ENABLED || key.startsWith("${KEY_ENABLED}_")) && value == true }
+    fun anyEnabled(): Boolean {
+        if (cachedPrefs === prefs) cachedAnyEnabled?.let { return it }
+        val result = prefs.all.any { (key, value) ->
+            (key == KEY_ENABLED || key.startsWith("${KEY_ENABLED}_")) && value == true
+        }
+        cachedPrefs = prefs
+        cachedAnyEnabled = result
+        return result
+    }
 
     /** Saves the choices of [tag]; [allTags] are every study language, so the others keep what they had. */
     fun write(tag: String, settings: BonusSettings, allTags: Collection<String>) {
@@ -83,6 +93,8 @@ class BonusSettingsStore(context: Context) {
             remove(KEY_ENABLED)
             putInt(KEY_CAP, settings.capMinutes)
         }
+        cachedPrefs = prefs
+        cachedAnyEnabled = all.values.any { it.enabled }
     }
 
     private fun keyOf(key: String, tag: String) = "${key}_$tag"
@@ -92,5 +104,11 @@ class BonusSettingsStore(context: Context) {
         const val KEY_CAP = "bonus_cap_minutes"
         const val KEY_BONUS_SECONDS = "bonus_seconds_per_answer"
         const val KEY_LEGACY_RATIO = "bonus_ratio"
+
+        @Volatile
+        var cachedPrefs: SharedPreferences? = null
+
+        @Volatile
+        var cachedAnyEnabled: Boolean? = null
     }
 }

@@ -1,12 +1,6 @@
 package com.oryvii.unscroll.ui.learning
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -46,8 +39,9 @@ import com.oryvii.unscroll.data.learning.CustomPhrase
 import com.oryvii.unscroll.data.learning.LearningSettings
 import com.oryvii.unscroll.data.learning.LearningSource
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import com.oryvii.unscroll.ui.components.PresetChip
 import com.oryvii.unscroll.ui.components.localizedText
-import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.theme.Motion
 
 private const val DAILY_CHIPS_PER_ROW = 4
 
@@ -62,23 +56,24 @@ internal fun DailyAmountContent(dailyNew: Int, onSelect: (Int) -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.learning_daily_amount_title),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = stringResource(R.string.learning_daily_amount_value, dailyNew),
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
         // Two rows of four: eight chips in one row would be too narrow to tap.
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             LearningSettings.DAILY_CHOICES.chunked(DAILY_CHIPS_PER_ROW).forEach { amounts ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     amounts.forEach { amount ->
-                        SettingChip(
+                        PresetChip(
                             label = amount.toString(),
                             isSelected = dailyNew == amount,
                             onClick = { onSelect(amount) },
@@ -105,18 +100,19 @@ internal fun CustomSentencesContent(
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.learning_source_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SettingChip(
+            PresetChip(
                 label = stringResource(R.string.learning_source_samples),
                 isSelected = source == LearningSource.SAMPLES,
                 onClick = { onSource(LearningSource.SAMPLES) },
                 modifier = Modifier.weight(1f)
             )
-            SettingChip(
+            PresetChip(
                 label = stringResource(R.string.learning_source_mine, custom.size),
                 isSelected = source == LearningSource.MINE,
                 onClick = { onSource(LearningSource.MINE) },
@@ -125,17 +121,15 @@ internal fun CustomSentencesContent(
         }
         AnimatedVisibility(
             visible = source == LearningSource.MINE,
-            enter = expandVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
-                fadeIn(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)),
-            exit = shrinkVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
-                fadeOut(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic))
+            enter = Motion.expandEnter,
+            exit = Motion.collapseExit
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Spacer(Modifier.height(10.dp))
                 OutlinedButton(
                     onClick = { showForm = true },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                    shape = MaterialTheme.shapes.medium,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
                     colors = ButtonDefaults.outlinedButtonColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
@@ -144,14 +138,14 @@ internal fun CustomSentencesContent(
                 ) {
                     Text(
                         text = stringResource(R.string.learning_custom_add),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
                 custom.forEach { entry ->
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
                     Surface(
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+                        shape = MaterialTheme.shapes.small,
                         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -224,7 +218,7 @@ private fun CustomSentenceDialog(
     var problems by remember { mutableStateOf(emptyList<CustomPhrase.Problem>()) }
     val language = languages.firstOrNull { it.tag == languageTag } ?: languages.first()
 
-    val fieldShape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+    val fieldShape = MaterialTheme.shapes.medium
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = MaterialTheme.colorScheme.primary,
         unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
@@ -232,38 +226,42 @@ private fun CustomSentenceDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
+        shape = MaterialTheme.shapes.large,
         title = {
             Text(
                 text = stringResource(R.string.learning_custom_add),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
         },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
             ) {
                 Text(
                     text = stringResource(R.string.learning_custom_form_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    languages.forEach { option ->
-                        SettingChip(
-                            label = localizedText(option.name, option.tag).text,
-                            isSelected = option.tag == languageTag,
-                            onClick = { languageTag = option.tag },
-                            modifier = Modifier.weight(1f)
-                        )
+                if (languages.size > 1) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        languages.forEach { option ->
+                            PresetChip(
+                                label = option.name,
+                                isSelected = option.tag == languageTag,
+                                onClick = { languageTag = option.tag },
+                                localeTag = option.tag,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
                     label = { Text(stringResource(R.string.learning_custom_field_text, language.name) + " *") },
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(localeList = LocaleList(language.tag)),
                     isError = CustomPhrase.Problem.TEXT in problems,
                     shape = fieldShape,
                     colors = fieldColors,
@@ -337,7 +335,7 @@ private fun CustomSentenceDialog(
             ) {
                 Text(
                     text = stringResource(R.string.learning_custom_save),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -346,11 +344,10 @@ private fun CustomSentenceDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.learning_custom_cancel),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold
                 )
             }
-        },
-        modifier = Modifier.padding(horizontal = 0.dp)
+        }
     )
 }

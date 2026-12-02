@@ -5,19 +5,21 @@ import android.os.SystemClock
 import com.oryvii.unscroll.data.TimePeriod
 
 /**
- * Reuses one [TimePeriodUtils.getBulkUsageStats] scan while it is fresh.
+ * Reuses [TimePeriodUtils.getBulkUsageStats] scans while they are fresh.
  *
  * Screens that show another app's usage refresh every few seconds, but while one of our own
  * screens is in front that usage cannot grow, so re-scanning the usage log each time only costs
- * battery. A new scan happens for another app, mode or period, after [maxAgeMs] (covers split
- * screen), or after [invalidate] (e.g. when the screen becomes visible again).
+ * battery. Keeping a small bounded map per (package, mode, period, day) also lets the dashboard
+ * reuse the scans performed while ranking apps when the user switches between them.
  */
 internal class BulkUsageCache(private val maxAgeMs: Long = DEFAULT_MAX_AGE_MS) {
     private data class Key(val packageName: String, val hourly: Boolean, val period: TimePeriod, val day: String)
+    private data class Entry(val value: Pair<Map<TimePeriod, Int>, Long>, val takenAtElapsed: Long)
 
-    private var key: Key? = null
-    private var value: Pair<Map<TimePeriod, Int>, Long>? = null
-    private var takenAtElapsed = 0L
+    private val entries = object : LinkedHashMap<Key, Entry>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, Entry>?): Boolean =
+            size > MAX_ENTRIES
+    }
 
     @Synchronized
     fun get(
@@ -30,22 +32,33 @@ internal class BulkUsageCache(private val maxAgeMs: Long = DEFAULT_MAX_AGE_MS) {
         // The day (with its time zone) is part of the key: a screen left open across midnight must not keep
         // showing yesterday's total as today's.
         val requested = Key(packageName, hourly, period, QuotaPolicy.dayKey(java.util.Calendar.getInstance()))
-        value?.let { cached ->
-            if (requested == key && nowElapsed - takenAtElapsed < maxAgeMs) return cached
+        entries[requested]?.let { cached ->
+            if (nowElapsed - cached.takenAtElapsed < maxAgeMs) return cached.value
         }
         return TimePeriodUtils.getBulkUsageStats(context, packageName, hourly).also {
-            key = requested
-            value = it
-            takenAtElapsed = nowElapsed
+            entries[requested] = Entry(it, nowElapsed)
         }
     }
 
     @Synchronized
+    fun put(
+        packageName: String,
+        hourly: Boolean,
+        period: TimePeriod,
+        value: Pair<Map<TimePeriod, Int>, Long>,
+        nowElapsed: Long = SystemClock.elapsedRealtime()
+    ) {
+        val key = Key(packageName, hourly, period, QuotaPolicy.dayKey(java.util.Calendar.getInstance()))
+        entries[key] = Entry(value, nowElapsed)
+    }
+
+    @Synchronized
     fun invalidate() {
-        value = null
+        entries.clear()
     }
 
     private companion object {
         const val DEFAULT_MAX_AGE_MS = 10 * 60_000L
+        const val MAX_ENTRIES = 32
     }
 }

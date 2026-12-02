@@ -119,6 +119,7 @@ class UsageMonitorService : Service() {
 
     override fun onDestroy() {
         unregisterScreenReceiver()
+        BonusBankStore(applicationContext).flush()
         monitoringJob?.cancel()
         serviceScope.cancel()
         super.onDestroy()
@@ -349,7 +350,24 @@ class UsageMonitorService : Service() {
         private var permissionsReady = true
         private var lastPermissionCheckElapsed = Long.MIN_VALUE / 2
         private var lastRewardSettleMs = 0L
+        private var lastRewardChangeSeq = RewardRepository.changes.value
         private var cachedReward = rewardRepository.snapshot()
+
+        private fun latestRewardSnapshot(): RewardSnapshot {
+            val seq = RewardRepository.changes.value
+            if (seq != lastRewardChangeSeq) {
+                lastRewardChangeSeq = seq
+                cachedReward = rewardRepository.snapshot()
+            }
+            return cachedReward
+        }
+
+        private fun stopBonusSpending() {
+            if (lastBonusSpendElapsed != null) {
+                lastBonusSpendElapsed = null
+                bonusBank.flush()
+            }
+        }
 
         fun applyLimits(limits: List<AppLimit>) {
             allLimits.value = limits.associateBy { it.packageName }
@@ -379,10 +397,10 @@ class UsageMonitorService : Service() {
             // Both sleeps come before the permission check: with nothing to enforce, or with the screen
             // off, there is nothing to poll for, and a missing permission must not keep waking the loop.
             // Nothing to enforce: sleep until a limit or the reward rule is switched on.
-            if (enabledLimits.value.isEmpty() && !rewardRepository.snapshot().config.enabled) {
+            if (enabledLimits.value.isEmpty() && !latestRewardSnapshot().config.enabled) {
                 forgetForeground(deep = true)
                 combine(enabledLimits, RewardRepository.changes) { limits, _ ->
-                    limits.isNotEmpty() || rewardRepository.snapshot().config.enabled
+                    limits.isNotEmpty() || latestRewardSnapshot().config.enabled
                 }.first { it }
                 return 0
             }
@@ -408,6 +426,7 @@ class UsageMonitorService : Service() {
             val reward = currentReward(now)
             val currentApp = resolveForegroundApp(now)
             if (currentApp.isNullOrBlank() || currentApp == applicationContext.packageName) {
+                stopBonusSpending()
                 // Our own screen in front means a block worked: forget earlier failed attempts.
                 if (currentApp == applicationContext.packageName) {
                     if (refusedNoticePosted) {
@@ -435,6 +454,7 @@ class UsageMonitorService : Service() {
 
             val limit = enabledLimits.value[currentApp]
             if (limit == null) {
+                stopBonusSpending()
                 if (lastAppPackage != null) {
                     Log.v(LimitConfigConstants.TAG_USAGE_MONITOR, String.format(LimitConfigConstants.MSG_SWITCHED_NON_LIMITED, currentApp))
                 }
@@ -473,6 +493,7 @@ class UsageMonitorService : Service() {
          * may have been opened long ago); otherwise only the events since the screen went off.
          */
         private fun forgetForeground(deep: Boolean) {
+            stopBonusSpending()
             lastAppPackage = null
             foregroundTracker.reset()
             scanWindow.reset(deep, screenOffAtMs)
@@ -524,13 +545,23 @@ class UsageMonitorService : Service() {
          * credits all of it.
          */
         private fun currentReward(now: Long): RewardSnapshot {
-            val snapshot = rewardRepository.snapshot()
-            if (!snapshot.config.enabled) return snapshot
+            val seq = RewardRepository.changes.value
+            val configChanged = seq != lastRewardChangeSeq
+            val snapshot = if (configChanged) {
+                lastRewardChangeSeq = seq
+                rewardRepository.snapshot()
+            } else {
+                cachedReward
+            }
+            if (!snapshot.config.enabled) {
+                cachedReward = snapshot
+                return snapshot
+            }
             val app = lastForegroundApp
             val inRewardApp = app != null && app in snapshot.config.targets
             val interval = if (inRewardApp) REWARD_SETTLE_ACTIVE_MS else REWARD_SETTLE_IDLE_MS
             // abs(): after the clock is set back, "now - last" would stay negative and freeze the ledger.
-            if (abs(now - lastRewardSettleMs) >= interval || cachedReward.config != snapshot.config) {
+            if (configChanged || abs(now - lastRewardSettleMs) >= interval || cachedReward.config != snapshot.config) {
                 lastRewardSettleMs = now
                 cachedReward = rewardRepository.settle()
             }
@@ -585,12 +616,13 @@ class UsageMonitorService : Service() {
         ): Long {
             val nowCal = Calendar.getInstance()
             val isHourly = limit.distributionMode == LimitDistributionMode.HOURLY
-            val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourly)
+            val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourly, nowCal)
             val dayOfWeek = nowCal.get(Calendar.DAY_OF_WEEK)
             val secondOfDay = nowCal.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
                 nowCal.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
                 nowCal.get(Calendar.SECOND)
             if (!QuotaPolicy.dayRules(limit, currentPeriod, dayOfWeek, secondOfDay).appliesNow) {
+                stopBonusSpending()
                 lastAppPackage = null
                 return LimitConfigConstants.USAGE_CHECK_DELAY_SAFE_APP_MS
             }
@@ -598,6 +630,7 @@ class UsageMonitorService : Service() {
             // inside a restricted session the app is blocked whatever was used, and a quota that was already used
             // up in this day and period stays used up, because usage cannot go down.
             if (limit.isRestrictedAt(dayOfWeek, secondOfDay)) {
+                stopBonusSpending()
                 return block(currentApp, limit, reward, QuotaDecision(LimitConfigConstants.REASON_RESTRICTED_SESSION, 0, 0, 0))
             }
             // The night period occurs twice on one calendar date (00:00-06:00 ends the previous night, 22:00-24:00
@@ -612,7 +645,7 @@ class UsageMonitorService : Service() {
             ) {
                 // A used-up quota stays used up, but bonus time in the shared bank pays for the time that is spent now.
                 if (bonusBankMs() > 0L) return spendBonus(currentApp, limit, reward, memo.decision)
-                lastBonusSpendElapsed = null
+                stopBonusSpending()
                 return block(currentApp, limit, reward, memo.decision)
             }
             syncUsageIfNeeded(currentApp, limit, currentPeriod, isHourly, nowCal, elapsed, clockChanged)
@@ -628,10 +661,10 @@ class UsageMonitorService : Service() {
                     decision.blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED
                 exhausted = if (usedUp) ExhaustedQuota(currentApp, limit, currentPeriod, cycleKey, decision) else null
                 if (usedUp && bonusBankMs() > 0L) return spendBonus(currentApp, limit, reward, decision)
-                lastBonusSpendElapsed = null
+                stopBonusSpending()
                 return block(currentApp, limit, reward, decision)
             }
-            lastBonusSpendElapsed = null
+            stopBonusSpending()
             exhausted = null
             val quotaDelay = MonitorTiming.quotaDelayMs(decision.minRemainingSeconds)
             nextQuotaCheckElapsed = elapsed + quotaDelay

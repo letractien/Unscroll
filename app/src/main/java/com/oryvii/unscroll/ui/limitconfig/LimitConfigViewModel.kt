@@ -2,6 +2,7 @@ package com.oryvii.unscroll.ui.limitconfig
 
 import com.oryvii.unscroll.util.launchGuarded
 import android.app.Application
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -34,13 +35,14 @@ import android.util.Log
 
 private const val LOAD_RETRY_MS = 3_000L
 
+@Immutable
 data class LimitConfigUiState(
     val appName: String = "",
     val packageName: String = "",
     val dailyLimitSeconds: Int = LimitConfigConstants.DEFAULT_DAILY_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE,
     val sessions: List<Session> = emptyList(),
     val distributionMode: LimitDistributionMode = LimitDistributionMode.SESSIONS,
-    val timePeriodLimits: List<TimePeriodLimit> = TimePeriod.values().map { 
+    val timePeriodLimits: List<TimePeriodLimit> = TimePeriod.entries.map {
         TimePeriodLimit(
             period = it,
             enabled = it.isSession(),
@@ -57,14 +59,9 @@ data class LimitConfigUiState(
     val autoResumeMinutes: Int = 5
 )
 
+@Immutable
 data class UsageState(
-    val usageSoFar: Int = 0,
     val totalUsageToday: Long = 0,
-    val timeUntilEnd: Int = 0,
-    val currentPeriod: TimePeriod = TimePeriod.MORNING,
-    val nextPeriodLimit: TimePeriodLimit? = null,
-    val nextPeriodStartTime: Int = 0,
-    val accumulatedCarryOver: Int = 0,
     /** The monitor's decision for the settings as they are on screen (Int.MAX_VALUE = nothing enforced). */
     val minRemainingSeconds: Int = Int.MAX_VALUE,
     val blockReason: String? = null,
@@ -145,27 +142,13 @@ class LimitConfigViewModel(
             val state = _uiState.value
             val context = getApplication<Application>()
             val isHourlyMode = state.distributionMode == LimitDistributionMode.HOURLY
-            
-            val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourlyMode)
-            
+
+            val now = java.util.Calendar.getInstance()
+            val currentPeriod = TimePeriodUtils.getCurrentPeriodForMode(isHourlyMode, now)
+
             // Read UsageEvents once (reused while fresh), then derive every value from it.
             val (usageByPeriod, totalUsageToday) = usageCache.get(context, packageName, isHourlyMode, currentPeriod)
 
-            val currentPeriodLimit = if (state.distributionMode == LimitDistributionMode.FULL_DAY) null
-            else state.timePeriodLimits.find { it.period == currentPeriod && it.enabled }
-            
-            val usageSoFar = if (currentPeriodLimit != null) {
-                usageByPeriod[currentPeriod] ?: 0
-            } else {
-                (totalUsageToday / LimitConfigConstants.MS_PER_SECOND).toInt()
-            }
-            val timeUntilEnd = TimePeriodUtils.getTimeRemainingInCurrentPeriod(isHourlyMode)
-            
-            val nextPeriodInfo = TimePeriodUtils.getNextEnabledPeriod(
-                state.timePeriodLimits,
-                isHourlyMode
-            )
-            
             val accumulatedCarryOver = if (state.distributionMode == LimitDistributionMode.FULL_DAY) 0
             else TimePeriodUtils.calculateCarryOverFromUsageMap(
                 currentPeriod,
@@ -175,7 +158,6 @@ class LimitConfigViewModel(
             )
 
             // The monitor's own decision function applied to the settings on screen (a preview of what a save enforces).
-            val now = java.util.Calendar.getInstance()
             val dayOfWeek = now.get(java.util.Calendar.DAY_OF_WEEK)
             val secondOfDay = now.get(java.util.Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
                 now.get(java.util.Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
@@ -197,18 +179,13 @@ class LimitConfigViewModel(
             )
             val progress = decision.progress
 
+            // StateFlow deduplicates identical UsageState values, so an idle screen does not recompose every 5 s.
             _usageState.value = UsageState(
+                totalUsageToday = totalUsageToday,
                 minRemainingSeconds = decision.minRemainingSeconds,
                 blockReason = decision.blockReason,
                 appliesNow = QuotaPolicy.dayRules(preview, currentPeriod, dayOfWeek, secondOfDay).appliesNow,
-                progress = progress,
-                usageSoFar = usageSoFar,
-                totalUsageToday = totalUsageToday,
-                timeUntilEnd = timeUntilEnd,
-                currentPeriod = currentPeriod,
-                nextPeriodLimit = nextPeriodInfo.first,
-                nextPeriodStartTime = nextPeriodInfo.second,
-                accumulatedCarryOver = accumulatedCarryOver
+                progress = progress
             )
         }
     }

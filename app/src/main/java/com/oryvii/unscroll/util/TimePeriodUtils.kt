@@ -14,48 +14,54 @@ import android.content.Context
  * Utility class to manage auto-skip logic for time periods
  */
 object TimePeriodUtils {
-    
+    private val SESSION_PERIODS: List<TimePeriod> = TimePeriod.entries.filter { it.isSession() }
+    private val HOURLY_PERIODS: List<TimePeriod> = TimePeriod.entries.filter { it.isHourly() }
+    private val HOURLY_BY_HOUR: Array<TimePeriod> = Array(24) { hour ->
+        HOURLY_PERIODS.firstOrNull { it.name == "HOUR_$hour" } ?: TimePeriod.HOUR_0
+    }
+    private val SORTED_SESSION_PERIODS: List<TimePeriod> =
+        SESSION_PERIODS.sortedBy { getTimePeriodRange(it).first }
+    private val SORTED_HOURLY_PERIODS: List<TimePeriod> =
+        HOURLY_PERIODS.sortedBy { getTimePeriodRange(it).first }
+
     /**
      * Get current TimePeriod based on current time
      */
-    fun getCurrentTimePeriod(): TimePeriod {
-        val calendar = Calendar.getInstance()
-        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR + 
-                           calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + 
-                           calendar.get(Calendar.SECOND)
-        
+    fun getCurrentTimePeriod(calendar: Calendar = Calendar.getInstance()): TimePeriod {
+        val currentSecond = calendar.get(Calendar.HOUR_OF_DAY) * LimitConfigConstants.SECONDS_PER_HOUR +
+            calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE +
+            calendar.get(Calendar.SECOND)
+
         return when {
-            currentSecond >= LimitConfigConstants.MORNING_START * LimitConfigConstants.SECONDS_PER_MINUTE && 
-            currentSecond < LimitConfigConstants.MORNING_END * LimitConfigConstants.SECONDS_PER_MINUTE -> TimePeriod.MORNING
-            
-            currentSecond >= LimitConfigConstants.AFTERNOON_START * LimitConfigConstants.SECONDS_PER_MINUTE && 
-            currentSecond < LimitConfigConstants.AFTERNOON_END * LimitConfigConstants.SECONDS_PER_MINUTE -> TimePeriod.AFTERNOON
-            
-            currentSecond >= LimitConfigConstants.EVENING_START * LimitConfigConstants.SECONDS_PER_MINUTE && 
-            currentSecond < LimitConfigConstants.EVENING_END * LimitConfigConstants.SECONDS_PER_MINUTE -> TimePeriod.EVENING
-            
+            currentSecond >= LimitConfigConstants.MORNING_START * LimitConfigConstants.SECONDS_PER_MINUTE &&
+                currentSecond < LimitConfigConstants.MORNING_END * LimitConfigConstants.SECONDS_PER_MINUTE -> TimePeriod.MORNING
+
+            currentSecond >= LimitConfigConstants.AFTERNOON_START * LimitConfigConstants.SECONDS_PER_MINUTE &&
+                currentSecond < LimitConfigConstants.AFTERNOON_END * LimitConfigConstants.SECONDS_PER_MINUTE -> TimePeriod.AFTERNOON
+
+            currentSecond >= LimitConfigConstants.EVENING_START * LimitConfigConstants.SECONDS_PER_MINUTE &&
+                currentSecond < LimitConfigConstants.EVENING_END * LimitConfigConstants.SECONDS_PER_MINUTE -> TimePeriod.EVENING
+
             else -> TimePeriod.NIGHT
         }
     }
-    
+
     /**
      * Get current hourly period based on current hour
      */
-    fun getCurrentHourlyPeriod(): TimePeriod {
-        val currentHour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        return TimePeriod.values().find { 
-            it.isHourly() && it.name == "HOUR_$currentHour" 
-        } ?: TimePeriod.HOUR_0
+    fun getCurrentHourlyPeriod(calendar: Calendar = Calendar.getInstance()): TimePeriod {
+        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
+        return HOURLY_BY_HOUR.getOrElse(currentHour) { TimePeriod.HOUR_0 }
     }
-    
+
     /**
      * Get current period based on mode (session or hourly)
      */
-    fun getCurrentPeriodForMode(isHourlyMode: Boolean): TimePeriod {
+    fun getCurrentPeriodForMode(isHourlyMode: Boolean, calendar: Calendar = Calendar.getInstance()): TimePeriod {
         return if (isHourlyMode) {
-            getCurrentHourlyPeriod()
+            getCurrentHourlyPeriod(calendar)
         } else {
-            getCurrentTimePeriod()
+            getCurrentTimePeriod(calendar)
         }
     }
     
@@ -193,9 +199,7 @@ object TimePeriodUtils {
                            calendar.get(Calendar.MINUTE) * LimitConfigConstants.SECONDS_PER_MINUTE + 
                            calendar.get(Calendar.SECOND)
         
-        val sortedPeriods = TimePeriod.values().filter { 
-            if (isHourlyMode) it.isHourly() else it.isSession() 
-        }
+        val sortedPeriods = if (isHourlyMode) HOURLY_PERIODS else SESSION_PERIODS
         
         // Find next enabled period after current time
         for (period in sortedPeriods) {
@@ -339,14 +343,7 @@ object TimePeriodUtils {
     ): Int {
         var accumulatedCarryOver = 0
         
-        val allPeriods = TimePeriod.values().filter { 
-            if (isHourlyMode) it.isHourly() else it.isSession() 
-        }
-        
-        val sortedPeriods = allPeriods.sortedBy { period ->
-             val (start, _) = getTimePeriodRange(period)
-             start
-        }
+        val sortedPeriods = if (isHourlyMode) SORTED_HOURLY_PERIODS else SORTED_SESSION_PERIODS
         
         for (period in sortedPeriods) {
             if (period == currentPeriod) break
@@ -394,7 +391,7 @@ object TimePeriodUtils {
         val startOfDay = calendar.timeInMillis
         
         // Define periods we care about
-        val periods = TimePeriod.values().filter { if (isHourlyMode) it.isHourly() else it.isSession() }
+        val periods = if (isHourlyMode) HOURLY_PERIODS else SESSION_PERIODS
         val periodRanges = getPeriodRanges(periods, startOfDay, currentHour, isHourlyMode)
 
         val analysisStart = minOf(

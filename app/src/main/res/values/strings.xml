@@ -170,7 +170,8 @@ Your usage data stays on your device and is never shared.</string>
     <string name="vocabulary_structure">Character structure</string>
     <string name="vocabulary_details">Character details</string>
     <string name="vocabulary_close">Close</string>
-    <string name="exercise_toggle_meaning">Meaning</string>
+    <string name="exercise_toggle_meaning">Mean</string>
+    <string name="exercise_toggle_reading">Pin</string>
     <string name="exercise_reveal_choices">I said it · show choices</string>
     <string name="exercise_listen_prompt">Listen</string>
     <string name="exercise_listen_synthesized">Synthesized audio</string>

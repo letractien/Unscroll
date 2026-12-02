@@ -2,13 +2,16 @@ package com.oryvii.unscroll.data.learning
 
 import android.content.Context
 import android.util.Log
+import androidx.compose.runtime.Immutable
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.Reader
+import java.lang.ref.SoftReference
 
+@Immutable
 data class VocabularyCharacter(
     val text: String,
     val hanViet: String,
@@ -17,6 +20,7 @@ data class VocabularyCharacter(
     val structure: List<String>
 )
 
+@Immutable
 data class VocabularyWord(
     val text: String,
     val pinyin: String,
@@ -25,9 +29,11 @@ data class VocabularyWord(
     val characters: List<VocabularyCharacter>
 )
 
+@Immutable
 data class VocabularyLesson(val number: Int, val words: List<VocabularyWord>)
 
 /** Full lesson word lists. Repeated words remain in every lesson where they appear. */
+@Immutable
 class VocabularyReference private constructor(
     val language: String,
     val meaningLanguage: String,
@@ -42,22 +48,36 @@ class VocabularyReference private constructor(
     companion object {
         const val FILE = "vocabulary.json"
         private val loadLock = Mutex()
-        private var attempted = false
-        private var cache: VocabularyReference? = null
+        // Held softly like PhraseCatalog: the process stays alive for the monitor service, so UI
+        // reference data must be reclaimable when the UI is hidden or memory is low.
+        @Volatile
+        private var cache = SoftReference<VocabularyReference>(null)
 
-        suspend fun load(context: Context): VocabularyReference? = loadLock.withLock {
-            if (!attempted) {
-                cache = withContext(Dispatchers.IO) {
+        @Volatile
+        private var missingAsset = false
+
+        suspend fun load(context: Context): VocabularyReference? {
+            cache.get()?.let { return it }
+            if (missingAsset) return null
+            return loadLock.withLock {
+                cache.get()?.let { return@withLock it }
+                if (missingAsset) return@withLock null
+                val loaded = withContext(Dispatchers.IO) {
                     try {
-                        context.assets.open("learning/$FILE").bufferedReader().use(::parse)
+                        context.applicationContext.assets.open("learning/$FILE").bufferedReader().use(::parse)
                     } catch (failure: Exception) {
                         Log.w("VocabularyReference", "Unable to read the vocabulary reference", failure)
+                        missingAsset = true
                         null
                     }
                 }
-                attempted = true
+                if (loaded != null) cache = SoftReference(loaded)
+                loaded
             }
-            cache
+        }
+
+        fun clearCache() {
+            cache = SoftReference(null)
         }
 
         internal fun parse(reader: Reader): VocabularyReference {

@@ -19,9 +19,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import android.util.Log
+import androidx.compose.runtime.Immutable
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 
 
+@Immutable
 data class AppSelectionUiState(
     val apps: List<InstalledApp> = emptyList(),
     val selectedPackageNames: Set<String> = emptySet(),

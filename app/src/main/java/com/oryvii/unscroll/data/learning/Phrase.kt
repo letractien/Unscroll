@@ -1,5 +1,7 @@
 package com.oryvii.unscroll.data.learning
 
+import androidx.compose.runtime.Immutable
+
 /** The CEFR scale is a closed, published standard, so it is the one vocabulary the code may name. */
 enum class Level { A1, A2, B1, B2, C1 }
 
@@ -7,6 +9,7 @@ enum class Level { A1, A2, B1, B2, C1 }
  * A group of categories sharing one selection weight. [weight] is the desired percentage of *new*
  * sentences drawn from the pool, not a share of study time.
  */
+@Immutable
 data class ContentPool(val id: String, val weight: Int)
 
 /**
@@ -16,6 +19,7 @@ data class ContentPool(val id: String, val weight: Int)
 enum class CategoryKind { SENTENCE, WORD, TYPING }
 
 /** A category from the manifest. Titles are keyed by UI language code (for example "en"). */
+@Immutable
 data class Category(
     val id: String,
     val idPrefix: String,
@@ -42,6 +46,7 @@ data class Category(
  * language. [id] is saved with the learner's progress and must never change or be reused.
  * [frequency] runs from 1 (rare) to 5 (said every day): common sentences are shown more often.
  */
+@Immutable
 data class Phrase(
     val id: String,
     val category: Category,

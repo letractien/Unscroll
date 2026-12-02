@@ -25,10 +25,12 @@ import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlin.random.Random
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Learning state of the block screen. It survives rotation, so the sentence being studied and the
@@ -38,14 +40,15 @@ import kotlinx.coroutines.launch
 class BlockViewModel(application: Application, private val saved: SavedStateHandle) : AndroidViewModel(application) {
     private val settingsStore = LearningSettingsStore(application)
     private val repository = createRepository(application, settingsStore)
+    private val learningEnabledAtInit = settingsStore.isEnabled()
 
     private val _card = MutableStateFlow<PhraseCardState?>(
-        if (settingsStore.isEnabled()) PhraseRepository.peekRecent()?.toCardState()?.withReadingSetting() else null
+        if (learningEnabledAtInit) PhraseRepository.peekRecent()?.toCardState()?.withReadingSetting() else null
     )
     val card: StateFlow<PhraseCardState?> = _card
 
     // True from the start until the first question is ready, so the screen never shows a half-built card.
-    private val _isLoading = MutableStateFlow(settingsStore.isEnabled())
+    private val _isLoading = MutableStateFlow(learningEnabledAtInit)
     val isLoading: StateFlow<Boolean> = _isLoading
 
     private var loadJob: Job? = null
@@ -177,98 +180,84 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     /** The multiple-choice question of the shown sentence: the meaning is the cue, the sentences are the options. */
     private suspend fun startExercise(card: PhraseCardState) {
         val catalog = PhraseCatalog.load(getApplication())
-        // The distractors come from the same track, so an English question has English-track sentences only.
-        // Built-in and custom sentences of the language alike, so even a few custom sentences get four options.
-        val track = catalog.phrases.filter { it.inTrackOf(card.language) }.ifEmpty { catalog.phrases.filter { it.supports(card.language) } }
-        val hasReading = card.language.hasReading
-        val chinese = card.language.readingSystem == "pinyin"
-        val semanticChoice = chinese && card.phrase.isSentence && !card.phrase.isCustom
-        val showReading = hasReading && settingsStore.showReading() && ExerciseEngine.readingVisible(card.reviewStage)
         val sentenceText = card.phrase.text(card.language)
-        val sentenceReading = card.phrase.reading(card.language)
         val vocabulary = if (card.phrase.isSentence) null else {
             VocabularyReference.load(getApplication())?.takeIf { it.language == card.language.tag }?.word(sentenceText)
         }
-
-        // A lead-in alone may fit several natural Chinese options. The translation specifies the target.
-        val canHideMeaning = !semanticChoice && card.phrase.leadIn(card.language) != null &&
-            card.phrase.distractors(card.language).isNotEmpty()
+        val showReadingPref = settingsStore.showReading()
         val meaningPreference = settingsStore.showMeaning(card.language.tag)
-        val showMeaningInChoices = !canHideMeaning || meaningPreference
+        val deviceLanguage = Locale.getDefault().language
 
-        // New and missed sentences are chosen; remembered ones take turns through the harder forms.
-        var cloze: ClozeQuestion? = null
-        var arrange: ArrangeQuestion? = null
-        val modes = if (card.phrase.isSentence) {
-            ExerciseEngine.modesFor(card.reviewStage, card.seenCount, chinese)
-        } else {
-            ExerciseEngine.wordModesFor(card.phrase.category.kind, card.reviewStage, card.seenCount)
-        }
-        // A word's wrong meanings come from other words, never from sentences.
-        val meaningPool = track.filter { it.isSentence == card.phrase.isSentence }
-        val mode = modes.first { candidate ->
-            when (candidate) {
-                ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE ->
-                    ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it }
-                        ?.let { candidate == ExerciseMode.HAN_CLOZE || it.options.size == ExerciseEngine.OPTION_COUNT } == true
-                // Tiles can often be put in two orders (two dates), so building needs the translation.
-                ExerciseMode.ARRANGE -> showMeaningInChoices &&
-                    ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
-                ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
-                ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
-                ExerciseMode.MEANING, ExerciseMode.LISTEN -> meaningPool.size >= ExerciseEngine.OPTION_COUNT
-                ExerciseMode.CHOOSE -> true
+        val (builtExercise, initialUsedReading) = withContext(Dispatchers.Default) {
+            // The distractors come from the same track, so an English question has English-track sentences only.
+            // Built-in and custom sentences of the language alike, so even a few custom sentences get four options.
+            val track = catalog.phrases.filter { it.inTrackOf(card.language) }
+                .ifEmpty { catalog.phrases.filter { it.supports(card.language) } }
+            val hasReading = card.language.hasReading
+            val chinese = card.language.readingSystem == "pinyin"
+            val semanticChoice = chinese && card.phrase.isSentence && !card.phrase.isCustom
+            val showReading = hasReading && showReadingPref && ExerciseEngine.readingVisible(card.reviewStage)
+            val sentenceReading = card.phrase.reading(card.language)
+
+            // A lead-in alone may fit several natural Chinese options. The translation specifies the target.
+            val canHideMeaning = !semanticChoice && card.phrase.leadIn(card.language) != null &&
+                card.phrase.distractors(card.language).isNotEmpty()
+            val showMeaningInChoices = !canHideMeaning || meaningPreference
+
+            // New and missed sentences are chosen; remembered ones take turns through the harder forms.
+            var cloze: ClozeQuestion? = null
+            var arrange: ArrangeQuestion? = null
+            val modes = if (card.phrase.isSentence) {
+                ExerciseEngine.modesFor(card.reviewStage, card.seenCount, chinese)
+            } else {
+                ExerciseEngine.wordModesFor(card.phrase.category.kind, card.reviewStage, card.seenCount)
             }
-        }
-        val options = when (mode) {
-            ExerciseMode.CLOZE -> cloze!!.options
-            ExerciseMode.ARRANGE -> arrange!!.tiles
-            ExerciseMode.PINYIN, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> emptyList()
-            ExerciseMode.MEANING, ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, meaningPool, Random.Default)
-            ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, track, card.language, hard = false, Random.Default)
-        }
-        val targetAnswer = when (mode) {
-            ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE -> cloze!!.answer
-            ExerciseMode.MEANING, ExerciseMode.LISTEN -> card.phrase.meaning
-            ExerciseMode.PINYIN -> sentenceReading.orEmpty()
-            ExerciseMode.ARRANGE, ExerciseMode.CHOOSE, ExerciseMode.HAN -> sentenceText
-        }
-        val optionTag = if (mode == ExerciseMode.LISTEN || mode == ExerciseMode.MEANING) card.phrase.meaningTag else card.language.tag
-        // Reading the sentence is the question itself here: a lead-in with its meaning would only give it away.
-        val showsLeadIn = mode != ExerciseMode.MEANING && !mode.usesTextInput && mode != ExerciseMode.LISTEN
+            // A word's wrong meanings come from other words, never from sentences.
+            val meaningPool = track.filter { it.isSentence == card.phrase.isSentence }
+            val mode = modes.first { candidate ->
+                when (candidate) {
+                    ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE ->
+                        ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it }
+                            ?.let { candidate == ExerciseMode.HAN_CLOZE || it.options.size == ExerciseEngine.OPTION_COUNT } == true
+                    // Tiles can often be put in two orders (two dates), so building needs the translation.
+                    ExerciseMode.ARRANGE -> showMeaningInChoices &&
+                        ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
+                    ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
+                    ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
+                    ExerciseMode.MEANING, ExerciseMode.LISTEN -> meaningPool.size >= ExerciseEngine.OPTION_COUNT
+                    ExerciseMode.CHOOSE -> true
+                }
+            }
+            val options = when (mode) {
+                ExerciseMode.CLOZE -> cloze!!.options
+                ExerciseMode.ARRANGE -> arrange!!.tiles
+                ExerciseMode.PINYIN, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> emptyList()
+                ExerciseMode.MEANING, ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, meaningPool, Random.Default)
+                ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, track, card.language, hard = false, Random.Default)
+            }
+            val targetAnswer = when (mode) {
+                ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE -> cloze!!.answer
+                ExerciseMode.MEANING, ExerciseMode.LISTEN -> card.phrase.meaning
+                ExerciseMode.PINYIN -> sentenceReading.orEmpty()
+                ExerciseMode.ARRANGE, ExerciseMode.CHOOSE, ExerciseMode.HAN -> sentenceText
+            }
+            val optionTag = if (mode == ExerciseMode.LISTEN || mode == ExerciseMode.MEANING) card.phrase.meaningTag else card.language.tag
+            // Reading the sentence is the question itself here: a lead-in with its meaning would only give it away.
+            val showsLeadIn = mode != ExerciseMode.MEANING && !mode.usesTextInput && mode != ExerciseMode.LISTEN
 
-        choicesShownAtMs = 0L
-        answered = false
-        val scenePhrases = track.filter { it.category.id == card.phrase.category.id }
-        val turnIndex = scenePhrases.indexOfFirst { it.id == card.phrase.id }
-        val sceneLabel = if (card.phrase.isSentence && turnIndex >= 0) {
-            "${card.phrase.category.title(Locale.getDefault().language)} · ${turnIndex + 1}/${scenePhrases.size}"
-        } else {
-            ""
-        }
-        // Only the sentence's own lead-in: the previous sentence of a lesson is not something it answers.
-        val leadInText = card.phrase.leadIn(card.language).takeIf { showsLeadIn }
-        val leadInReading = card.phrase.leadInReading(card.language)
-        val leadInMeaning = card.phrase.leadInMeaning
-        usedReading = showReading && leadInText != null && !leadInReading.isNullOrBlank()
-        _exercise.value = ExerciseUi(
-            mode = mode,
-            cue = card.phrase.meaning,
-            cueTag = card.phrase.meaningTag,
-            grammarHint = if (semanticChoice) "" else card.phrase.grammar(card.language),
-            applicationPrompt = card.phrase.note,
-            languageName = card.language.name,
-            optionTag = optionTag,
-            studyLanguageTag = card.language.tag,
-            target = targetAnswer,
-            fullSentence = sentenceText,
-            fullSentenceReading = sentenceReading,
-            vocabulary = vocabulary,
-            clozeSentence = cloze?.maskedSentence,
-            arrangeStart = arrange?.start,
-            arrangeAnswer = arrange?.answer.orEmpty(),
-            step = ExerciseStep.Recall(options),
-            optionReadings = if (hasReading && mode == ExerciseMode.CHOOSE) {
+            val scenePhrases = track.filter { it.category.id == card.phrase.category.id }
+            val turnIndex = scenePhrases.indexOfFirst { it.id == card.phrase.id }
+            val sceneLabel = if (card.phrase.isSentence && turnIndex >= 0) {
+                "${card.phrase.category.title(deviceLanguage)} · ${turnIndex + 1}/${scenePhrases.size}"
+            } else {
+                ""
+            }
+            // Only the sentence's own lead-in: the previous sentence of a lesson is not something it answers.
+            val leadInText = card.phrase.leadIn(card.language).takeIf { showsLeadIn }
+            val leadInReading = card.phrase.leadInReading(card.language)
+            val leadInMeaning = card.phrase.leadInMeaning
+            val initialReadingUsed = showReading && leadInText != null && !leadInReading.isNullOrBlank()
+            val optionReadings = if (hasReading && mode == ExerciseMode.CHOOSE) {
                 // Only resolve readings for the 4 shown options instead of hashing the entire catalog.
                 val known = HashMap<String, String>(options.size)
                 sentenceReading?.let { known[sentenceText] = it }
@@ -287,26 +276,53 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                     }
                 }
                 options.mapNotNull { option -> known[option]?.let { option to it } }.toMap()
-            } else emptyMap(),
-            readingShown = showReading,
-            readingUsedForQuestion = usedReading,
-            readingName = card.language.readingSystem.takeIf {
-                hasReading && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE || mode == ExerciseMode.ARRANGE)
-            },
-            choicesShownAtMs = 0L,
-            bonusMaxSeconds = null,
-            bonusCapLeftMs = 0L,
-            sceneLabel = sceneLabel,
-            previousTurnText = leadInText,
-            previousTurnReading = leadInReading,
-            previousTurnMeaning = leadInMeaning,
-            meaningShown = if (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE) {
-                meaningPreference
-            } else {
-                showMeaningInChoices
-            },
-            meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE)
-        )
+            } else emptyMap()
+
+            ExerciseUi(
+                mode = mode,
+                cue = card.phrase.meaning,
+                cueTag = card.phrase.meaningTag,
+                grammarHint = if (semanticChoice) "" else card.phrase.grammar(card.language),
+                applicationPrompt = card.phrase.note,
+                languageName = card.language.name,
+                optionTag = optionTag,
+                studyLanguageTag = card.language.tag,
+                target = targetAnswer,
+                fullSentence = sentenceText,
+                fullSentenceReading = sentenceReading,
+                vocabulary = vocabulary,
+                clozeSentence = cloze?.maskedSentence,
+                arrangeStart = arrange?.start,
+                arrangeAnswer = arrange?.answer.orEmpty(),
+                step = ExerciseStep.Recall(options),
+                optionReadings = optionReadings,
+                readingShown = showReading,
+                readingUsedForQuestion = initialReadingUsed,
+                readingName = card.language.readingSystem.takeIf {
+                    hasReading && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE || mode == ExerciseMode.ARRANGE)
+                },
+                choicesShownAtMs = 0L,
+                bonusMaxSeconds = null,
+                bonusCapLeftMs = 0L,
+                sceneLabel = sceneLabel,
+                previousTurnText = leadInText,
+                previousTurnReading = leadInReading,
+                previousTurnMeaning = leadInMeaning,
+                meaningShown = if (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE) {
+                    meaningPreference
+                } else {
+                    showMeaningInChoices
+                },
+                meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE),
+                wordCard = !card.phrase.isSentence
+            ) to initialReadingUsed
+        }
+
+        choicesShownAtMs = 0L
+        answered = false
+        usedReading = initialUsedReading
+        _exercise.value = builtExercise
+        val mode = builtExercise.mode
         // Reading, tiles and typing start at once; the others first ask to say the sentence unaided.
         if (mode == ExerciseMode.MEANING || mode == ExerciseMode.ARRANGE || mode.usesTextInput) revealChoices()
     }

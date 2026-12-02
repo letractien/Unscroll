@@ -24,6 +24,8 @@ class PhraseRepositoryTest {
         override fun observeFavorites(): Flow<List<PhraseProgress>> = flowOf(rows.values.filter { it.favorite })
         override fun observeSeenSince(sinceMs: Long): Flow<List<PhraseProgress>> =
             flowOf(rows.values.filter { it.lastSeenAt >= sinceMs })
+        override fun observeSeenKeys(): Flow<List<PhraseIdAndLanguage>> =
+            flowOf(rows.values.filter { it.seenCount > 0 }.map { PhraseIdAndLanguage(it.phraseId, it.language) })
         override suspend fun upsert(progress: PhraseProgress) {
             rows[progress.phraseId to progress.language] = progress
         }

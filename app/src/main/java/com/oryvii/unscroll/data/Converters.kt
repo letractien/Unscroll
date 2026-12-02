@@ -7,16 +7,6 @@ import com.google.gson.InstanceCreator
 import com.google.gson.reflect.TypeToken
 
 class Converters {
-    // Gson bypasses Kotlin constructors, so fields missing from older JSON would get
-    // JVM defaults (false/0) instead of the declared ones. Seed instances through the
-    // constructor so missing fields keep their Kotlin default values.
-    private val gson: Gson = GsonBuilder()
-        .registerTypeAdapter(
-            TimePeriodLimit::class.java,
-            InstanceCreator { TimePeriodLimit(period = TimePeriod.MORNING) }
-        )
-        .create()
-
     @TypeConverter
     fun fromSessionList(value: List<Session>): String {
         return gson.toJson(value)
@@ -26,9 +16,8 @@ class Converters {
     // every limit from being enforced. Garbage reads as an empty list and null elements are dropped.
     @TypeConverter
     fun toSessionList(value: String): List<Session> {
-        val listType = object : TypeToken<List<Session?>>() {}.type
         // A session with equal ends (or out of range) would read as "all day" and block the app round the clock.
-        return decode<Session?>(value, listType).filterNotNull().filter { it.isValid() }
+        return decode<Session?>(value, SESSION_LIST_TYPE).filterNotNull().filter { it.isValid() }
     }
 
     @TypeConverter
@@ -38,8 +27,7 @@ class Converters {
 
     @TypeConverter
     fun toIntList(value: String): List<Int> {
-        val listType = object : TypeToken<List<Int?>>() {}.type
-        return decode<Int?>(value, listType).filterNotNull()
+        return decode<Int?>(value, INT_LIST_TYPE).filterNotNull()
     }
 
     @TypeConverter
@@ -49,10 +37,9 @@ class Converters {
 
     @TypeConverter
     fun toTimePeriodLimitList(value: String): List<TimePeriodLimit> {
-        val listType = object : TypeToken<List<TimePeriodLimit?>>() {}.type
         // An unknown period name (written by another version) decodes to a null period.
         @Suppress("USELESS_CAST")
-        return decode<TimePeriodLimit?>(value, listType).filterNotNull()
+        return decode<TimePeriodLimit?>(value, TIME_PERIOD_LIMIT_LIST_TYPE).filterNotNull()
             .filter { (it.period as TimePeriod?) != null }
             .distinctBy { it.period } // a duplicated period would make the whole row fail validation on every save
     }
@@ -83,5 +70,19 @@ class Converters {
 
     private companion object {
         const val TAG = "Converters"
+
+        // Gson bypasses Kotlin constructors, so fields missing from older JSON would get
+        // JVM defaults (false/0) instead of the declared ones. Seed instances through the
+        // constructor so missing fields keep their Kotlin default values.
+        val gson: Gson = GsonBuilder()
+            .registerTypeAdapter(
+                TimePeriodLimit::class.java,
+                InstanceCreator { TimePeriodLimit(period = TimePeriod.MORNING) }
+            )
+            .create()
+
+        val SESSION_LIST_TYPE: java.lang.reflect.Type = object : TypeToken<List<Session?>>() {}.type
+        val INT_LIST_TYPE: java.lang.reflect.Type = object : TypeToken<List<Int?>>() {}.type
+        val TIME_PERIOD_LIMIT_LIST_TYPE: java.lang.reflect.Type = object : TypeToken<List<TimePeriodLimit?>>() {}.type
     }
 }

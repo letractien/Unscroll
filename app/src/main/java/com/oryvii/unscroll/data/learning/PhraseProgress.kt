@@ -24,6 +24,8 @@ data class PhraseProgress(
     val favorite: Boolean = false
 )
 
+data class PhraseIdAndLanguage(val phraseId: String, val language: String)
+
 @Dao
 interface PhraseProgressDao {
     @Query("SELECT * FROM phrase_progress WHERE language = :language")
@@ -37,6 +39,9 @@ interface PhraseProgressDao {
 
     @Query("SELECT * FROM phrase_progress WHERE lastSeenAt >= :sinceMs ORDER BY lastSeenAt DESC")
     fun observeSeenSince(sinceMs: Long): Flow<List<PhraseProgress>>
+
+    @Query("SELECT phraseId, language FROM phrase_progress")
+    fun observeSeenKeys(): Flow<List<PhraseIdAndLanguage>>
 
     @Upsert
     suspend fun upsert(progress: PhraseProgress)

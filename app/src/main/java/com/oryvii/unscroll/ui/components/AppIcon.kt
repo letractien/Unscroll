@@ -42,7 +42,15 @@ private object AppIconCache {
         val bitmap = context.packageManager.getApplicationIcon(packageName).toBitmap(ICON_SIZE_PX, ICON_SIZE_PX)
         // A hardware bitmap is already on the GPU, so the RenderThread never has to upload the
         // icon in the middle of a transition (e.g. when the dashboard slides back into view).
-        (bitmap.copy(Bitmap.Config.HARDWARE, false) ?: bitmap).asImageBitmap()
+        val hardware = bitmap.copy(Bitmap.Config.HARDWARE, false)
+        val result = if (hardware != null) {
+            // Reclaim the intermediate software copy right away instead of waiting for GC during picker scrolls.
+            bitmap.recycle()
+            hardware
+        } else {
+            bitmap
+        }
+        result.asImageBitmap()
     }.getOrNull()?.also { cache.put(packageName, it) }
 }
 

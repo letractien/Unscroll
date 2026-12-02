@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.data.learning
 
+import androidx.compose.runtime.Immutable
 import java.util.Locale
 
 /**
@@ -20,6 +21,7 @@ import java.util.Locale
  * @property readingSystem the transcription shown under the sentence (for example a romanisation),
  *   or null when the writing system needs none. Every phrase must then carry a reading.
  */
+@Immutable
 data class StudyLanguage(
     val tag: String,
     val name: String,

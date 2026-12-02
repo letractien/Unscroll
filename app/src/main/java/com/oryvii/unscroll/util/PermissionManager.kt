@@ -60,7 +60,10 @@ object PermissionManager {
 
     /** "Hide" lasts only while the denial lasts: once notifications work again the hint is forgotten. */
     fun forgetNotificationRowHidden(context: Context) {
-        context.getSharedPreferences(HINT_PREFS, Context.MODE_PRIVATE).edit { remove(KEY_NOTIFICATION_ROW_HIDDEN) }
+        val prefs = context.getSharedPreferences(HINT_PREFS, Context.MODE_PRIVATE)
+        if (prefs.contains(KEY_NOTIFICATION_ROW_HIDDEN)) {
+            prefs.edit { remove(KEY_NOTIFICATION_ROW_HIDDEN) }
+        }
     }
 
     fun hideNotificationRow(context: Context) {

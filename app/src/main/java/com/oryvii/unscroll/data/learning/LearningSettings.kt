@@ -1,9 +1,11 @@
 package com.oryvii.unscroll.data.learning
 
 import android.content.Context
+import androidx.compose.runtime.Immutable
 import androidx.core.content.edit
 
 /** The choices of one study language. */
+@Immutable
 data class LanguageSettings(
     /** New sentences per day; the same number of reviews is asked too. Small on purpose: little, every day. */
     val dailyNew: Int = LearningSettings.DEFAULT_DAILY_NEW,
@@ -15,6 +17,7 @@ data class LanguageSettings(
  * more than one, the block screen alternates between them. [enabled] and [languages] are about the whole
  * feature; how a language is studied is its own entry of [perLanguage].
  */
+@Immutable
 data class LearningSettings(
     val enabled: Boolean,
     val languages: Set<String>,

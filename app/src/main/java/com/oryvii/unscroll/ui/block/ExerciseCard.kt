@@ -1,59 +1,50 @@
 package com.oryvii.unscroll.ui.block
 
 import android.os.SystemClock
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Timer
-import androidx.compose.foundation.layout.size
-import com.oryvii.unscroll.data.learning.ExerciseEngine
-import com.oryvii.unscroll.data.learning.ExerciseMode
-import com.oryvii.unscroll.ui.learning.PhraseSpeaker
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -63,31 +54,44 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.data.learning.ExerciseEngine
+import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.VocabularyWord
 import com.oryvii.unscroll.ui.components.localizedText
+import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.VocabularyDetailsDialog
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.theme.ExercisePromptStyle
+import com.oryvii.unscroll.ui.theme.Motion
 import kotlinx.coroutines.delay
 
 /** What the exercise card shows now; the ViewModel decides, this file only draws. */
+@Immutable
 sealed interface ExerciseStep {
     /** The learner sees the situation and must produce the answer before recognition choices appear. */
+    @Immutable
     data class Recall(val options: List<String>) : ExerciseStep
 
     /** [picked] are the tiles placed so far, in order; [typed] is the reading typed so far. */
+    @Immutable
     data class Choosing(
         val options: List<String>,
         val selected: Int?,
@@ -101,6 +105,7 @@ sealed interface ExerciseStep {
     }
 
     /** [bonusMs] is the bonus time this answer earned; [capReached] when it earned nothing because the day's cap is full. */
+    @Immutable
     data class Result(
         val correct: Boolean,
         val bonusMs: Long = 0L,
@@ -120,6 +125,7 @@ sealed interface ExerciseStep {
  * One question on the block screen, in one of the forms of [ExerciseMode]; the harder ones open as sentences
  * are remembered ([ExerciseEngine.modesFor]).
  */
+@Immutable
 data class ExerciseUi(
     val mode: ExerciseMode = ExerciseMode.CHOOSE,
     val audioPlayed: Boolean = false,
@@ -163,7 +169,9 @@ data class ExerciseUi(
     val meaningShown: Boolean = true,
     /** Whether the translation can stay hidden once the options are visible. */
     val meaningSwitchable: Boolean = false,
-    val vocabulary: VocabularyWord? = null
+    val vocabulary: VocabularyWord? = null,
+    /** A single-word card: its meaning is the question itself, so the meaning can never be hidden. */
+    val wordCard: Boolean = false
 ) {
     val hasPreviousTurnReading: Boolean
         get() = previousTurnText != null && !previousTurnReading.isNullOrBlank()
@@ -173,7 +181,7 @@ data class ExerciseUi(
             (optionReadings.isNotEmpty() || hasPreviousTurnReading)
 
     val canToggleMeaning: Boolean
-        get() = when (step) {
+        get() = if (wordCard) false else when (step) {
             is ExerciseStep.Recall -> mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE
             is ExerciseStep.Choosing -> meaningSwitchable
             is ExerciseStep.Result -> false
@@ -221,12 +229,10 @@ fun ExerciseCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .animateContentSize(
-                animationSpec = tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)
-            ),
-        shape = RoundedCornerShape(BlockConstants.CARD_CORNER_RADIUS.dp),
+            .animateContentSize(animationSpec = Motion.sizeSpec),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
@@ -274,7 +280,7 @@ fun ExerciseCard(
                                 capLeftMs = exercise.bonusCapLeftMs
                             )
                         }
-                        if (step is ExerciseStep.Choosing) {
+                        if (step !is ExerciseStep.Result) {
                             ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
                         }
                     }
@@ -290,8 +296,8 @@ fun ExerciseCard(
                 val showsFormula = exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE
                 // With the translation hidden a chosen sentence has only its formula here; without one there is no box.
                 if (translated || exercise.mode != ExerciseMode.CHOOSE || showsFormula) Surface(
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f),
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = BlockConstants.CARD_INNER_ALPHA),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -328,15 +334,16 @@ fun ExerciseCard(
                             ExerciseMode.CHOOSE, ExerciseMode.ARRANGE, ExerciseMode.HAN -> {
                                 if (translated) Text(
                                     text = localizedText(exercise.cue, exercise.cueTag),
-                                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.cueTag)
-                                    ),
-                                    fontWeight = FontWeight.Bold,
+                                    style = questionTextStyle(exercise.cueTag),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 if (exercise.mode == ExerciseMode.HAN && step is ExerciseStep.Result) {
                                     Text(
                                         text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-                                        style = MaterialTheme.typography.headlineSmall,
+                                        style = MaterialTheme.typography.headlineSmall.copy(
+                                            localeList = LocaleList(exercise.studyLanguageTag)
+                                        ),
+                                        fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     exercise.fullSentenceReading?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
@@ -360,9 +367,7 @@ fun ExerciseCard(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = localizedText(displaySentence, exercise.studyLanguageTag),
-                                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)
-                                            ),
-                                            fontWeight = FontWeight.Bold,
+                                            style = questionTextStyle(exercise.studyLanguageTag),
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         if (isResult && !exercise.fullSentenceReading.isNullOrBlank()) {
@@ -378,7 +383,7 @@ fun ExerciseCard(
                                         val playing = speakingKey == PhraseSpeaker.keyOf(exercise.fullSentence, exercise.studyLanguageTag)
                                         FilledTonalIconButton(
                                             onClick = { onListenOption(exercise.fullSentence) },
-                                            modifier = Modifier.size(28.dp),
+                                            modifier = Modifier.size(32.dp),
                                             colors = IconButtonDefaults.filledTonalIconButtonColors(
                                                 containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                                                 contentColor = MaterialTheme.colorScheme.primary
@@ -387,7 +392,7 @@ fun ExerciseCard(
                                             Icon(
                                                 imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                                                 contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                                                modifier = Modifier.size(16.dp)
+                                                modifier = Modifier.size(18.dp)
                                             )
                                         }
                                     }
@@ -403,7 +408,7 @@ fun ExerciseCard(
                                 ) {
                                     FilledTonalIconButton(
                                         onClick = { onListenOption(exercise.fullSentence) },
-                                        modifier = Modifier.size(30.dp),
+                                        modifier = Modifier.size(34.dp),
                                         colors = IconButtonDefaults.filledTonalIconButtonColors(
                                             containerColor = MaterialTheme.colorScheme.primary,
                                             contentColor = MaterialTheme.colorScheme.onPrimary
@@ -412,16 +417,14 @@ fun ExerciseCard(
                                         Icon(
                                             imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                                             contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                                            modifier = Modifier.size(16.dp)
+                                            modifier = Modifier.size(18.dp)
                                         )
                                     }
                                     Column(modifier = Modifier.weight(1f)) {
                                         if (isResult) {
                                             Text(
                                                 text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-                                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)
-                                                ),
-                                                fontWeight = FontWeight.Bold,
+                                                style = questionTextStyle(exercise.studyLanguageTag),
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             if (!exercise.fullSentenceReading.isNullOrBlank()) {
@@ -449,10 +452,10 @@ fun ExerciseCard(
                                         ) {
                                             Text(
                                                 text = stringResource(R.string.exercise_show_text),
-                                                style = MaterialTheme.typography.bodyMedium,
+                                                style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                             )
                                         }
                                     }
@@ -509,7 +512,7 @@ fun ExerciseCard(
                             val playing = speakingKey == PhraseSpeaker.keyOf(option, exercise.optionTag)
                             FilledTonalIconButton(
                                 onClick = { onListenOption(option) },
-                                modifier = Modifier.size(30.dp),
+                                modifier = Modifier.size(34.dp),
                                 colors = IconButtonDefaults.filledTonalIconButtonColors(
                                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
                                     contentColor = MaterialTheme.colorScheme.primary
@@ -518,7 +521,7 @@ fun ExerciseCard(
                                 Icon(
                                     imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                                     contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -530,19 +533,11 @@ fun ExerciseCard(
                 is ExerciseStep.Recall -> Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    if (exercise.canToggleMeaning || exercise.canToggleReading) {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
-                        ) {
-                            ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
-                        }
-                    }
                     Button(
                         onClick = onRevealChoices,
                         enabled = exercise.mode != ExerciseMode.LISTEN || exercise.audioPlayed,
                         modifier = Modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                        shape = MaterialTheme.shapes.medium,
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
                     ) {
                         Text(
@@ -564,10 +559,10 @@ fun ExerciseCard(
                             .weight(1f)
                             .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                        shape = MaterialTheme.shapes.medium,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
                             contentColor = MaterialTheme.colorScheme.onSurface
                         )
                     ) {
@@ -586,7 +581,7 @@ fun ExerciseCard(
                             .weight(1f)
                             .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                        shape = MaterialTheme.shapes.medium,
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
@@ -652,12 +647,11 @@ private fun ArrangeArea(exercise: ExerciseUi, onToggleTile: (Int) -> Unit) {
             Tile(tiles[index], exercise.studyLanguageTag, filled = true, onClick = remove)
         }
     }
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
     if (step is ExerciseStep.Result) {
         Text(
             text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(exercise.studyLanguageTag)),
-            fontWeight = FontWeight.Bold,
+            style = questionTextStyle(exercise.studyLanguageTag),
             color = if (step.correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
         )
         exercise.fullSentenceReading?.let {
@@ -681,13 +675,13 @@ private fun Tile(text: String, tag: String, filled: Boolean, onClick: (() -> Uni
     Surface(
         onClick = { onClick?.invoke() },
         enabled = onClick != null,
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+        shape = MaterialTheme.shapes.small,
         color = if (filled) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Text(
             text = localizedText(text, tag),
-            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 26.sp, localeList = LocaleList(tag)),
+            style = questionTextStyle(tag).copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
         )
@@ -704,25 +698,39 @@ private fun AnswerInput(exercise: ExerciseUi, onType: (String) -> Unit, onCheck:
         is ExerciseStep.Recall -> return
     }
     val pinyin = exercise.mode == ExerciseMode.PINYIN
+    val inputTag = if (pinyin) "en" else exercise.studyLanguageTag
     OutlinedTextField(
         value = typed,
         onValueChange = onType,
         enabled = step is ExerciseStep.Choosing,
         isError = step is ExerciseStep.Result && !step.correct,
         singleLine = true,
-        textStyle = MaterialTheme.typography.titleMedium,
+        shape = MaterialTheme.shapes.medium,
+        textStyle = MaterialTheme.typography.titleMedium.copy(localeList = LocaleList(inputTag)),
         label = { Text(stringResource(if (pinyin) R.string.exercise_reading_input_hint else R.string.exercise_han_input_hint)) },
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            focusedContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)
+        ),
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
             autoCorrectEnabled = false,
             keyboardType = if (pinyin) KeyboardType.Ascii else KeyboardType.Text,
-            hintLocales = LocaleList(if (pinyin) "en" else exercise.studyLanguageTag),
+            hintLocales = LocaleList(inputTag),
             imeAction = ImeAction.Done
         ),
         keyboardActions = KeyboardActions(onDone = { onCheck() }),
         modifier = Modifier.fillMaxWidth()
     )
 }
+
+/** The one text style of a question: the canonical prompt style, tagged with the text's language. */
+@Composable
+private fun questionTextStyle(languageTag: String): TextStyle = ExercisePromptStyle.copy(
+    localeList = LocaleList(languageTag)
+)
 
 @Composable
 private fun ExerciseHintToggles(
@@ -735,26 +743,43 @@ private fun ExerciseHintToggles(
     }
     val readingName = exercise.readingName
     if (exercise.canToggleReading && readingName != null) {
-        ToggleChip(readingName.replaceFirstChar { it.uppercase() }, exercise.readingShown, onReadingToggle)
+        ToggleChip(stringResource(R.string.exercise_toggle_reading), exercise.readingShown, onReadingToggle)
     }
 }
 
 @Composable
 private fun ToggleChip(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    // A slim pill (about 26 dp high) instead of a 32 dp chip with a check mark: filled = on, outline = off.
+    // A slim pill instead of a 32 dp chip with a check mark: filled = on, outline = off. `selected` gives it the
+    // toggle role for screen readers.
+    val containerColor by animateColorAsState(
+        targetValue = if (checked) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        animationSpec = Motion.fastColorSpec,
+        label = "toggleChipBg"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = Motion.fastColorSpec,
+        label = "toggleChipFg"
+    )
     Surface(
+        selected = checked,
         onClick = { onChange(!checked) },
-        shape = RoundedCornerShape(50),
-        color = if (checked) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        shape = CircleShape,
+        color = containerColor,
         border = if (checked) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        modifier = Modifier.height(26.dp)
+        modifier = Modifier
+            .heightIn(min = dimensionResource(R.dimen.chip_height_compact))
+            .width(dimensionResource(R.dimen.chip_width_compact))
     ) {
-        Box(modifier = Modifier.padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
-                color = if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+                color = contentColor
             )
         }
     }
@@ -770,7 +795,7 @@ private fun DialogueContextBox(
     val turnText = exercise.previousTurnText ?: return
     val playing = speakingKey == PhraseSpeaker.keyOf(turnText, exercise.studyLanguageTag)
     Surface(
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -813,7 +838,7 @@ private fun DialogueContextBox(
             }
             FilledTonalIconButton(
                 onClick = { onListenOption(turnText) },
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(32.dp),
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
                     contentColor = MaterialTheme.colorScheme.primary
@@ -822,7 +847,7 @@ private fun DialogueContextBox(
                 Icon(
                     imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                     contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                    modifier = Modifier.size(15.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }
@@ -843,11 +868,27 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(choicesShownAtMs, maxSeconds, capLeftMs, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            // Rate at which bonus ms decay per elapsed ms: sleeping until the next 0.1 s step
+            // avoids waking Compose 7 times a second when a 4 s bonus only changes once per second.
+            val decayPerMs = (maxSeconds * 1000.0 * (1.0 - ExerciseEngine.SLOWEST_BONUS_SHARE)) /
+                ExerciseEngine.SLOWEST_BONUS_MS.toDouble()
             while (true) {
                 val elapsed = (SystemClock.elapsedRealtime() - choicesShownAtMs).coerceAtLeast(0L)
-                tenthsLeft = computeTenths(elapsed)
-                if (tenthsLeft <= 0 || elapsed > ExerciseEngine.SLOWEST_BONUS_MS + 500L) break
-                delay(150L)
+                val rawMs = ExerciseEngine.choiceBonusMsForSeconds(
+                    correct = true,
+                    thinkingMs = elapsed,
+                    maxSeconds = maxSeconds
+                )
+                val currentTenths = ((rawMs.coerceAtMost(capLeftMs) + 50L) / 100L).toInt()
+                tenthsLeft = currentTenths
+                if (currentTenths <= 0 || elapsed >= ExerciseEngine.SLOWEST_BONUS_MS) break
+                val nextThresholdMs = ((currentTenths * 100L) - 50L).coerceAtLeast(0L)
+                val msUntilChange = if (decayPerMs > 0.0) {
+                    ((rawMs - nextThresholdMs) / decayPerMs).toLong()
+                } else {
+                    1_000L
+                }
+                delay(msUntilChange.coerceIn(150L, 1_000L))
             }
         }
     }
@@ -896,28 +937,40 @@ private fun OptionButton(
     enabled: Boolean = true
 ) {
     val borderWidth = if (selected || revealState == OptionRevealState.CORRECT || revealState == OptionRevealState.WRONG) 1.5.dp else 1.dp
-    val borderColor = when (revealState) {
-        OptionRevealState.CORRECT -> MaterialTheme.colorScheme.primary
-        OptionRevealState.WRONG -> MaterialTheme.colorScheme.error
-        OptionRevealState.DIMMED -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-        OptionRevealState.NONE -> if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
-    }
-    val containerColor = when (revealState) {
-        OptionRevealState.CORRECT -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-        OptionRevealState.WRONG -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)
-        OptionRevealState.DIMMED -> MaterialTheme.colorScheme.surface.copy(alpha = 0.35f)
-        OptionRevealState.NONE -> if (selected) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-        } else {
-            MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)
-        }
-    }
-    val contentColor = when (revealState) {
-        OptionRevealState.CORRECT -> MaterialTheme.colorScheme.primary
-        OptionRevealState.WRONG -> MaterialTheme.colorScheme.error
-        OptionRevealState.DIMMED -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
-        OptionRevealState.NONE -> if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-    }
+    val borderColor by animateColorAsState(
+        targetValue = when (revealState) {
+            OptionRevealState.CORRECT -> MaterialTheme.colorScheme.primary
+            OptionRevealState.WRONG -> MaterialTheme.colorScheme.error
+            OptionRevealState.DIMMED -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
+            OptionRevealState.NONE -> if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "optionBorder"
+    )
+    val containerColor by animateColorAsState(
+        targetValue = when (revealState) {
+            OptionRevealState.CORRECT -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+            OptionRevealState.WRONG -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)
+            OptionRevealState.DIMMED -> MaterialTheme.colorScheme.surface.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+            OptionRevealState.NONE -> if (selected) {
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+            } else {
+                MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)
+            }
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "optionContainer"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = when (revealState) {
+            OptionRevealState.CORRECT -> MaterialTheme.colorScheme.primary
+            OptionRevealState.WRONG -> MaterialTheme.colorScheme.error
+            OptionRevealState.DIMMED -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
+            OptionRevealState.NONE -> if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "optionContent"
+    )
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
@@ -927,7 +980,7 @@ private fun OptionButton(
             // The choice is also colour only: tell a screen reader which option is picked.
             .semantics { this.selected = selected || revealState == OptionRevealState.CORRECT },
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         border = BorderStroke(borderWidth, borderColor),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = containerColor,
@@ -995,7 +1048,7 @@ fun ExerciseUseBonusButton(appName: String, balanceMs: Long, onClick: () -> Unit
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f),
@@ -1016,7 +1069,7 @@ fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primary,

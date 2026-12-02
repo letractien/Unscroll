@@ -20,8 +20,10 @@ object FocusPlan {
     const val MONTH_GROUPS_COUNT = 4
 
     /** The scenes (in the manifest's order) that can be a group of the week for a track: the ones with enough sentences in it. */
-    fun groupsOf(categories: List<Category>, track: List<Phrase>): List<Category> =
-        categories.filter { c -> track.count { it.category.id == c.id } >= MIN_GROUP_SIZE }
+    fun groupsOf(categories: List<Category>, track: List<Phrase>): List<Category> {
+        val counts = track.groupingBy { it.category.id }.eachCount()
+        return categories.filter { (counts[it.id] ?: 0) >= MIN_GROUP_SIZE }
+    }
 
     /** Number of whole weeks since [ANCHOR] (negative before it). */
     fun weekIndex(nowMillis: Long, zone: ZoneId = ZoneId.systemDefault()): Int {

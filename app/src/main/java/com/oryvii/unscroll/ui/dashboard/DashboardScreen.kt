@@ -1,5 +1,7 @@
 package com.oryvii.unscroll.ui.dashboard
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -12,11 +14,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronRight
@@ -35,6 +33,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.pluralStringResource
@@ -45,9 +44,9 @@ import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.AppLimit
 import com.oryvii.unscroll.ui.components.AppIcon
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.util.RecentApp
 import androidx.compose.ui.text.style.TextAlign
-import com.oryvii.unscroll.data.LimitDistributionMode
 import com.oryvii.unscroll.ui.components.MonitorPermissionWarning
 import com.oryvii.unscroll.ui.components.PauseRejectedToast
 import java.text.DateFormat
@@ -79,7 +78,7 @@ fun DashboardScreen(
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent
+                    containerColor = MaterialTheme.colorScheme.background
                 )
             )
         },
@@ -114,7 +113,7 @@ fun DashboardScreen(
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
                         ),
-                        shape = RoundedCornerShape(LimitConfigConstants.RADIUS_CARD.dp),
+                        shape = MaterialTheme.shapes.large,
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         border = null
                     ) {
@@ -155,7 +154,7 @@ fun DashboardScreen(
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
                         ),
-                        shape = RoundedCornerShape(LimitConfigConstants.RADIUS_CARD.dp),
+                        shape = MaterialTheme.shapes.large,
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         border = null
                     ) {
@@ -236,7 +235,7 @@ fun RecentAppsSection(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
         ),
-        shape = RoundedCornerShape(LimitConfigConstants.RADIUS_CARD.dp),
+        shape = MaterialTheme.shapes.large,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
@@ -305,13 +304,14 @@ fun RecentAppItem(
     onDelete: () -> Unit
 ) {
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
+    val timeFormatter = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
         color = Color.Transparent,
-        shape = RoundedCornerShape(LimitConfigConstants.RADIUS_MEDIUM.dp)
+        shape = MaterialTheme.shapes.medium
     ) {
         Row(
             modifier = Modifier
@@ -325,7 +325,7 @@ fun RecentAppItem(
                 contentDescription = null,
                 modifier = Modifier
                     .size(LimitConfigConstants.ICON_SIZE_LARGE.dp)
-                    .clip(RoundedCornerShape(LimitConfigConstants.RADIUS_ICON.dp))
+                    .clip(MaterialTheme.shapes.small)
             )
             Spacer(modifier = Modifier.width(LimitConfigConstants.PADDING_NORMAL.dp))
 
@@ -333,24 +333,29 @@ fun RecentAppItem(
                 Text(
                     text = recentApp.appName,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 if (!recentApp.isEnabled && recentApp.resumeAt != null) {
+                    val resumeText = remember(recentApp.resumeAt) {
+                        timeFormatter.format(Date(recentApp.resumeAt))
+                    }
                     Text(
-                        stringResource(
-                            R.string.resumes_at,
-                            DateFormat.getTimeInstance(DateFormat.SHORT)
-                                .format(Date(recentApp.resumeAt))
-                        ),
+                        stringResource(R.string.resumes_at, resumeText),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 } else if (recentApp.isEnabled && recentApp.pausesLeft != null) {
                     Text(
                         pluralStringResource(R.plurals.pauses_left_today, recentApp.pausesLeft, recentApp.pausesLeft),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (recentApp.pausesLeft == 0) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurfaceVariant
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -368,13 +373,13 @@ fun RecentAppItem(
             // Delete Button
             IconButton(
                 onClick = { showDeleteDialog = true },
-                modifier = Modifier.size(LimitConfigConstants.ICON_SIZE_MEDIUM.dp)
+                modifier = Modifier.size(40.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
                     contentDescription = stringResource(R.string.delete_schedule_button),
                     tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(dimensionResource(R.dimen.icon_size_small))
                 )
             }
         }
@@ -394,11 +399,15 @@ fun RecentAppItem(
             title = {
                 Text(
                     text = recentApp.appName,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
-                Text(stringResource(R.string.delete_app_confirm_message))
+                Text(
+                    stringResource(R.string.delete_app_confirm_message),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             },
             confirmButton = {
                 Button(
@@ -406,8 +415,11 @@ fun RecentAppItem(
                         onDelete()
                         showDeleteDialog = false
                     },
+                    shape = MaterialTheme.shapes.medium,
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
                     )
                 ) {
                     Text(stringResource(R.string.delete_confirm_button), fontWeight = FontWeight.Bold)
@@ -418,13 +430,18 @@ fun RecentAppItem(
                     Text(stringResource(R.string.cancel))
                 }
             },
-            shape = RoundedCornerShape(LimitConfigConstants.RADIUS_LARGE_CARD.dp)
+            shape = MaterialTheme.shapes.large
         )
     }
 }
 
 @Composable
 fun EmptyDashboard(onAddAppClick: () -> Unit) {
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
+    val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
+    val badgeBrush = remember(primaryContainer, secondaryContainer) {
+        Brush.linearGradient(colors = listOf(primaryContainer, secondaryContainer))
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -436,14 +453,7 @@ fun EmptyDashboard(onAddAppClick: () -> Unit) {
             modifier = Modifier
                 .size(LimitConfigConstants.EMPTY_STATE_BOX_SIZE.dp)
                 .clip(CircleShape)
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primaryContainer,
-                            MaterialTheme.colorScheme.secondaryContainer
-                        )
-                    )
-                ),
+                .background(badgeBrush),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -466,10 +476,19 @@ fun EmptyDashboard(onAddAppClick: () -> Unit) {
 
         Button(
             onClick = onAddAppClick,
-            shape = RoundedCornerShape(LimitConfigConstants.PADDING_DEFAULT.dp),
-            contentPadding = PaddingValues(horizontal = LimitConfigConstants.RADIUS_LARGE_CARD.dp, vertical = LimitConfigConstants.RADIUS_MEDIUM.dp)
+            modifier = Modifier.heightIn(min = dimensionResource(R.dimen.button_height_medium)),
+            shape = MaterialTheme.shapes.medium,
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+            contentPadding = PaddingValues(
+                horizontal = dimensionResource(R.dimen.spacing_large),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            )
         ) {
-            Text(stringResource(R.string.get_started))
+            Text(
+                stringResource(R.string.get_started),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }
@@ -486,7 +505,7 @@ fun DashboardCurrentPeriodCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
         ),
-        shape = RoundedCornerShape(LimitConfigConstants.RADIUS_CARD.dp),
+        shape = MaterialTheme.shapes.large,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
@@ -571,19 +590,21 @@ fun DashboardCurrentPeriodCard(
                                         contentDescription = app.appName,
                                         modifier = Modifier
                                             .size(LimitConfigConstants.SELECTOR_ICON_SIZE_INNER.dp)
-                                            .clip(RoundedCornerShape(LimitConfigConstants.PADDING_SMALL.dp))
+                                            .clip(MaterialTheme.shapes.small)
                                     )
 
                                     Spacer(modifier = Modifier.height(LimitConfigConstants.PADDING_VERY_SMALL.dp))
 
+                                    val indicatorColor by animateColorAsState(
+                                        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                        animationSpec = Motion.fastColorSpec,
+                                        label = "selectedAppDot"
+                                    )
                                     Box(
                                         modifier = Modifier
                                             .size(LimitConfigConstants.SELECTOR_INDICATOR_SIZE.dp)
                                             .clip(CircleShape)
-                                            .background(
-                                                if (isSelected) MaterialTheme.colorScheme.primary
-                                                else Color.Transparent
-                                            )
+                                            .background(indicatorColor)
                                     )
                                 }
                             }
@@ -633,7 +654,9 @@ fun DashboardCurrentPeriodCard(
                     ),
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Spacer(modifier = Modifier.height(LimitConfigConstants.PADDING_DEFAULT.dp))
             } else {
@@ -648,7 +671,11 @@ fun DashboardCurrentPeriodCard(
             }
 
             if (allEnabledApps.isNotEmpty()) {
-                val progress = usageState.progress
+                val animatedProgress by animateFloatAsState(
+                    targetValue = usageState.progress.coerceIn(0f, 1f),
+                    animationSpec = Motion.floatSpec,
+                    label = "dashboardUsageProgress"
+                )
 
                 Text(
                     text = stringResource(R.string.time_remaining_label),
@@ -667,13 +694,13 @@ fun DashboardCurrentPeriodCard(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineLarge.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold,
                     color = if (usageState.quotaExceeded) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.height(LimitConfigConstants.PADDING_DEFAULT.dp))
                 LinearProgressIndicator(
-                    progress = { progress },
+                    progress = { animatedProgress },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.progress_bar_height)),

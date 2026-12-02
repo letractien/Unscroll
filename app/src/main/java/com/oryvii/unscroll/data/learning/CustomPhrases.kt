@@ -1,10 +1,12 @@
 package com.oryvii.unscroll.data.learning
 
 import android.content.Context
+import androidx.compose.runtime.Immutable
 import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
 import com.google.gson.stream.JsonWriter
 import java.io.File
+import java.util.concurrent.atomic.AtomicLong
 
 /** Where the sentences of a break come from: the built-in ones, or the ones the learner added. */
 enum class LearningSource { SAMPLES, MINE }
@@ -17,6 +19,7 @@ enum class LearningSource { SAMPLES, MINE }
  * Everything else an entry has (level, frequency, the other languages) gets a fixed default, because a custom sentence
  * is studied in its own language and every one of them is shown.
  */
+@Immutable
 data class CustomPhrase(
     val id: String,
     val language: String,
@@ -86,6 +89,7 @@ class CustomPhraseStore(
         val added = phrase.copy(id = "${CustomPhrase.ID_PREFIX}_$next")
         write(current + added)
         File(file.parentFile, file.name + ".last").writeText(next.toString())
+        revisionCounter.incrementAndGet()
         return added
     }
 
@@ -98,7 +102,10 @@ class CustomPhraseStore(
     @Synchronized
     fun remove(id: String) {
         val current = read()
-        if (current.any { it.id == id }) write(current.filterNot { it.id == id })
+        if (current.any { it.id == id }) {
+            write(current.filterNot { it.id == id })
+            revisionCounter.incrementAndGet()
+        }
     }
 
     private fun CustomPhrase.idNumber(): Long = id.substringAfter('_', "").toLongOrNull() ?: 0L
@@ -164,8 +171,12 @@ class CustomPhraseStore(
     private fun JsonReader.stringOrNull(): String? =
         if (peek() == JsonToken.STRING) nextString() else { skipValue(); null }
 
-    private companion object {
-        const val FILE_NAME = "learning_custom_phrases.json"
+    companion object {
+        private const val FILE_NAME = "learning_custom_phrases.json"
+        private val revisionCounter = AtomicLong(0L)
+
+        /** Monotonic counter bumped whenever custom sentences change on disk, for O(1) cache validation. */
+        fun revision(): Long = revisionCounter.get()
     }
 }
 

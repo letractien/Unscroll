@@ -1,7 +1,6 @@
 package com.oryvii.unscroll.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -10,7 +9,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Close
@@ -29,9 +27,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.oryvii.unscroll.data.InstalledApp
 
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.ui.theme.CornerRadiusLarge
+import com.oryvii.unscroll.ui.theme.Motion
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -80,34 +79,10 @@ fun AppPickerScreen(
         },
         bottomBar = {
             if (onDone != null) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(horizontal = dimensionResource(R.dimen.spacing_normal))
-                        .padding(
-                            top = dimensionResource(R.dimen.spacing_small),
-                            bottom = dimensionResource(R.dimen.spacing_normal)
-                        )
-                ) {
-                    Button(
-                        onClick = onDone,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(dimensionResource(R.dimen.button_height_large)),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary
-                        ),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
-                    ) {
-                        Text(
-                            text = stringResource(R.string.done_with_count, selectedPackages.size),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                UnscrollBottomBar(
+                    label = stringResource(R.string.done_with_count, selectedPackages.size),
+                    onClick = onDone
+                )
             }
         },
         containerColor = MaterialTheme.colorScheme.background
@@ -123,7 +98,7 @@ fun AppPickerScreen(
                         Icon(Icons.Default.Close, stringResource(R.string.clear_search))
                     }
                 }) else null,
-                singleLine = true, shape = RoundedCornerShape(28.dp),
+                singleLine = true, shape = MaterialTheme.shapes.extraLarge,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus(); keyboard?.hide() }),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -181,14 +156,14 @@ private fun AppPickerRow(
     // Optimization: Animating state but we will read it only in draw phase
     val scaleState = animateFloatAsState(
         targetValue = if (isPressed) 0.97f else 1f,
-        animationSpec = tween(120),
+        animationSpec = Motion.fastFloatSpec,
         label = "card_scale"
     )
-    
+
     val selectedColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
     val unselectedColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
-    val cardCornerRadius = dimensionResource(R.dimen.corner_radius_large)
-    val iconCornerRadius = dimensionResource(R.dimen.corner_radius_small)
+    val cardShape = MaterialTheme.shapes.large
+    val iconShape = MaterialTheme.shapes.small
 
     Box(
         modifier = Modifier
@@ -199,14 +174,14 @@ private fun AppPickerRow(
                 val scale = scaleState.value
                 scaleX = scale
                 scaleY = scale
-                shape = RoundedCornerShape(cardCornerRadius)
+                shape = cardShape
                 clip = true
             }
             .drawBehind {
-                // Optimization: Draw background directly to canvas, faster than .background() 
+                // Optimization: Draw background directly to canvas, faster than .background()
                 drawRoundRect(
                     color = if (isSelected) selectedColor else unselectedColor,
-                    cornerRadius = CornerRadius(cardCornerRadius.toPx())
+                    cornerRadius = CornerRadius(CornerRadiusLarge.toPx())
                 )
             }
             .clickable(
@@ -226,7 +201,7 @@ private fun AppPickerRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(RoundedCornerShape(iconCornerRadius))
+                    .clip(iconShape)
             )
 
             Spacer(modifier = Modifier.width(16.dp))

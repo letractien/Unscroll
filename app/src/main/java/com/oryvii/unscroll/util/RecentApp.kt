@@ -1,5 +1,8 @@
 package com.oryvii.unscroll.util
 
+import androidx.compose.runtime.Immutable
+
+@Immutable
 data class RecentApp(
     val packageName: String,
     val appName: String,

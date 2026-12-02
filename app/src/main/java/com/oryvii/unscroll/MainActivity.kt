@@ -9,9 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.unit.IntOffset
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -59,16 +56,11 @@ import com.oryvii.unscroll.ui.limitconfig.LimitConfigViewModel
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigViewModelFactory
 import com.oryvii.unscroll.ui.components.RequestNotificationPermission
 import com.oryvii.unscroll.ui.reward.RewardScreen
+import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import com.oryvii.unscroll.util.NavigationConstants
 import com.oryvii.unscroll.util.PermissionManager
 import kotlinx.coroutines.launch
-
-/** Unhurried, eased slides: smoothness matters more here than speed. */
-private const val NAV_ANIMATION_DURATION_MS = 350
-
-/** How far the screen underneath moves while another one slides over it (parallax), as a fraction of the width. */
-private const val UNDERLAY_SHIFT_FRACTION = 4
 
 /**
  * Follows the host lifecycle but never goes above CREATED while [active] is false, so
@@ -103,10 +95,10 @@ private fun rememberCappedLifecycleOwner(active: Boolean): LifecycleOwner {
 class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
-        // Refresh the installed-app list whenever the user comes back (apps may have been installed
-        // meanwhile), so pickers can open straight from the cache instead of reloading on screen.
+        // Refresh the installed-app list when stale (apps may have been installed meanwhile),
+        // without repeating 100+ PackageManager IPCs on every quick dialog or notification bounce.
         lifecycleScope.launch {
-            runCatching { InstalledAppsRepository(applicationContext).getInstalledApps(forceRefresh = true) }
+            runCatching { InstalledAppsRepository(applicationContext).refreshIfStale() }
         }
         if (PermissionManager.hasUsageStatsPermission(this)) {
             runCatching {
@@ -128,7 +120,7 @@ class MainActivity : ComponentActivity() {
         val dashboardViewModelFactory = DashboardViewModelFactory(appLimitRepository, applicationContext)
         val selectionViewModelFactory = AppSelectionViewModelFactory(installedAppsRepository, appLimitRepository)
 
-        val slideSpec = tween<IntOffset>(NAV_ANIMATION_DURATION_MS, easing = EaseInOutCubic)
+        val slideSpec = Motion.slideSpec
         val left = AnimatedContentTransitionScope.SlideDirection.Left
         val right = AnimatedContentTransitionScope.SlideDirection.Right
 
@@ -137,9 +129,9 @@ class MainActivity : ComponentActivity() {
         val enter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
             { slideIntoContainer(left, animationSpec = slideSpec) }
         val exit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
-            { slideOutOfContainer(left, animationSpec = slideSpec, targetOffset = { it / UNDERLAY_SHIFT_FRACTION }) }
+            { slideOutOfContainer(left, animationSpec = slideSpec, targetOffset = { it / Motion.UNDERLAY_SHIFT_FRACTION }) }
         val popEnter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
-            { slideIntoContainer(right, animationSpec = slideSpec, initialOffset = { it / UNDERLAY_SHIFT_FRACTION }) }
+            { slideIntoContainer(right, animationSpec = slideSpec, initialOffset = { it / Motion.UNDERLAY_SHIFT_FRACTION }) }
         val popExit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
             { slideOutOfContainer(right, animationSpec = slideSpec) }
 
@@ -222,7 +214,9 @@ class MainActivity : ComponentActivity() {
                             val packageName = backStackEntry.arguments
                                 ?.getString(NavigationConstants.ARG_PACKAGE_NAME)
                                 ?: return@composable
-                            val factory = LimitConfigViewModelFactory(application, packageName, appLimitRepository)
+                            val factory = remember(packageName) {
+                                LimitConfigViewModelFactory(application, packageName, appLimitRepository)
+                            }
                             val viewModel: LimitConfigViewModel = viewModel(factory = factory)
                             LimitConfigScreen(
                                 viewModel = viewModel,
@@ -253,8 +247,8 @@ private fun DashboardLayer(navController: NavHostController, viewModelFactory: D
     // Kept as State and read only in the draw phase and in derivedStateOf: reading it
     // directly here would recompose this layer on every animation frame.
     val dashboardOffset = animateFloatAsState(
-        targetValue = if (onDashboard) 0f else -1f / UNDERLAY_SHIFT_FRACTION,
-        animationSpec = tween(NAV_ANIMATION_DURATION_MS, easing = EaseInOutCubic),
+        targetValue = if (onDashboard) 0f else -1f / Motion.UNDERLAY_SHIFT_FRACTION,
+        animationSpec = Motion.floatSpec,
         label = "dashboardOffset"
     )
     // Resume only once it has fully slid back, so it does not recompose mid-animation.

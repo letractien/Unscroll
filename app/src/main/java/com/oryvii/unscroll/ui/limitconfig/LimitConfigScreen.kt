@@ -1,20 +1,14 @@
 package com.oryvii.unscroll.ui.limitconfig
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
@@ -23,19 +17,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -46,12 +35,10 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -62,13 +49,12 @@ import com.oryvii.unscroll.data.TimePeriod
 import com.oryvii.unscroll.data.TimePeriodLimit
 import com.oryvii.unscroll.data.LimitDistributionMode
 import com.oryvii.unscroll.data.InstalledApp
+import com.oryvii.unscroll.ui.components.AnimatedExpandChevron
 import com.oryvii.unscroll.ui.components.AppIcon
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.ui.platform.LocalContext
-import com.oryvii.unscroll.util.QuotaPolicy
+import com.oryvii.unscroll.ui.components.PresetChip
+import com.oryvii.unscroll.ui.components.UnscrollBottomBar
+import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.util.TimePeriodUtils
-import kotlin.math.min
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,13 +101,25 @@ fun LimitConfigScreen(
     if (showUnsavedDialog) {
         AlertDialog(
             onDismissRequest = { showUnsavedDialog = false },
-            title = { Text(stringResource(R.string.unsaved_changes_title)) },
-            text = { Text(stringResource(R.string.unsaved_changes_message)) },
+            shape = MaterialTheme.shapes.large,
+            title = {
+                Text(
+                    stringResource(R.string.unsaved_changes_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    stringResource(R.string.unsaved_changes_message),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
                     showUnsavedDialog = false
                     save()
-                }) { Text(stringResource(R.string.save_button)) }
+                }) { Text(stringResource(R.string.save_button), fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
                 TextButton(onClick = {
@@ -187,40 +185,12 @@ fun LimitConfigScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.spacing_normal))
-                    .padding(top = dimensionResource(R.dimen.spacing_small), bottom = dimensionResource(R.dimen.spacing_normal))
-            ) {
-                Button(
-                    onClick = { save() },
-                    enabled = !uiState.isLoading && !uiState.isSaving &&
-                        (!uiState.autoResumeEnabled || uiState.autoResumeMinutes in 1..1440),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(dimensionResource(R.dimen.button_height_large)),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    ),
-                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
-                ) {
-                    if (uiState.isSaving) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary
-                        )
-                    } else {
-                        Text(
-                            stringResource(R.string.save_button),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
+            UnscrollBottomBar(
+                label = stringResource(R.string.save_button),
+                onClick = { save() },
+                enabled = !uiState.isLoading && (!uiState.autoResumeEnabled || uiState.autoResumeMinutes in 1..1440),
+                loading = uiState.isSaving
+            )
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
@@ -276,7 +246,7 @@ fun LimitConfigScreen(
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 0.dp
                     ),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+                    shape = MaterialTheme.shapes.large
                 ) {
                     Column(
                         modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))
@@ -289,7 +259,7 @@ fun LimitConfigScreen(
                             modifier = Modifier.fillMaxWidth().padding(bottom = dimensionResource(R.dimen.spacing_medium)),
                             textAlign = TextAlign.Start
                         )
-                        
+
                         // Mode Switch
                         Row(
                             modifier = Modifier
@@ -297,7 +267,7 @@ fun LimitConfigScreen(
                                 .padding(bottom = if (filteredLimits.isNotEmpty()) dimensionResource(R.dimen.spacing_normal) else 0.dp),
                             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
                         ) {
-                            QuickPresetChip(
+                            PresetChip(
                                 label = stringResource(R.string.mode_full_day),
                                 isSelected = uiState.distributionMode == LimitDistributionMode.FULL_DAY,
                                 onClick = {
@@ -306,7 +276,7 @@ fun LimitConfigScreen(
                                 },
                                 modifier = Modifier.weight(1f)
                             )
-                            QuickPresetChip(
+                            PresetChip(
                                 label = stringResource(R.string.mode_sessions),
                                 isSelected = uiState.distributionMode == LimitDistributionMode.SESSIONS,
                                 onClick = {
@@ -315,7 +285,7 @@ fun LimitConfigScreen(
                                 },
                                 modifier = Modifier.weight(1f)
                             )
-                            QuickPresetChip(
+                            PresetChip(
                                 label = stringResource(R.string.mode_hourly),
                                 isSelected = uiState.distributionMode == LimitDistributionMode.HOURLY,
                                 onClick = {
@@ -330,7 +300,7 @@ fun LimitConfigScreen(
                             OutlinedButton(
                                 onClick = { periodsExpanded = !periodsExpanded },
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+                                shape = MaterialTheme.shapes.medium
                             ) {
                                 Text(
                                     text = stringResource(
@@ -342,128 +312,128 @@ fun LimitConfigScreen(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Icon(
-                                    imageVector = if (periodsExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                    contentDescription = null
+                                AnimatedExpandChevron(
+                                    expanded = periodsExpanded,
+                                    tint = MaterialTheme.colorScheme.primary
                                 )
                             }
-                            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
                         }
-                         
-                        // Enable/Disable All Button
-                        if (filteredLimits.isNotEmpty() && periodsExpanded) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = dimensionResource(R.dimen.spacing_small)),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                val anyEnabled = filteredLimits.any { it.enabled }
 
-                                TextButton(
-                                    onClick = { viewModel.distributeTimeEvenly() },
-                                    enabled = anyEnabled,
-                                    contentPadding = PaddingValues(
-                                        horizontal = 0.dp,
-                                        vertical = 0.dp
-                                    ),
-                                    modifier = Modifier.heightIn(min = 32.dp)
+                        AnimatedVisibility(
+                            visible = filteredLimits.isNotEmpty() && periodsExpanded,
+                            enter = Motion.expandEnter,
+                            exit = Motion.collapseExit
+                        ) {
+                            Column(modifier = Modifier.padding(top = dimensionResource(R.dimen.spacing_small))) {
+                                // Enable/Disable All Button
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(bottom = dimensionResource(R.dimen.spacing_small)),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(
-                                        text = stringResource(R.string.distribute_time),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = if (anyEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                                    )
-                                }
+                                    val anyEnabled = enabledPeriodsForMode.isNotEmpty()
 
-                                TextButton(
-                                    onClick = { viewModel.toggleAllPeriods(!anyEnabled) },
-                                    contentPadding = PaddingValues(
-                                        horizontal = 0.dp,
-                                        vertical = 0.dp
-                                    ),
-                                    modifier = Modifier.heightIn(min = 32.dp)
-                                ) {
-                                    Text(
-                                        text = if (anyEnabled) stringResource(R.string.disable_all) else stringResource(R.string.enable_all),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-                        
-                        // Unused time of a period either rolls into the next one or is dropped.
-                        if (filteredLimits.isNotEmpty() && periodsExpanded) {
-                            val enabledPeriods = filteredLimits.filter { it.enabled }
-                            val carriesOver = enabledPeriods.isNotEmpty() && enabledPeriods.none { it.autoSkipIfNotUsed }
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .toggleable(
-                                        value = carriesOver,
-                                        enabled = enabledPeriods.isNotEmpty(),
-                                        role = Role.Switch,
-                                        onValueChange = { carry -> viewModel.toggleAllAutoSkip(!carry) }
-                                    )
-                                    .padding(bottom = dimensionResource(R.dimen.spacing_small)),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.carry_over_unused),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Switch(
-                                    checked = carriesOver,
-                                    enabled = enabledPeriods.isNotEmpty(),
-                                    onCheckedChange = null // the whole row toggles, and TalkBack reads it as one switch
-                                )
-                            }
-                        }
-
-                        // Limits List (Column based - optimized with keys)
-                        if (filteredLimits.isNotEmpty() && periodsExpanded) {
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
-                            ) {
-                                if (distributionMode == LimitDistributionMode.SESSIONS) {
-                                    filteredLimits.forEach { periodLimit ->
-                                        key(periodLimit.period) {
-                                            val otherPeriodsSum = if (periodLimit.enabled) totalUsedSeconds - periodLimit.limitSeconds else totalUsedSeconds
-                                            val safeMaxSeconds = LimitDistributionPolicy.periodCeilingSeconds(uiState.dailyLimitSeconds, otherPeriodsSum.toLong(), false)
-                                            
-                                            TimePeriodCard(
-                                                periodLimit = periodLimit,
-                                                maxSecondsPerPeriod = safeMaxSeconds,
-                                                onUpdate = { viewModel.updateTimePeriodLimit(it) }
-                                            )
-                                        }
+                                    TextButton(
+                                        onClick = { viewModel.distributeTimeEvenly() },
+                                        enabled = anyEnabled,
+                                        contentPadding = PaddingValues(
+                                            horizontal = 0.dp,
+                                            vertical = 0.dp
+                                        ),
+                                        modifier = Modifier.heightIn(min = 32.dp)
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.distribute_time),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = if (anyEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                        )
                                     }
-                                } else if (distributionMode == LimitDistributionMode.HOURLY) {
-                                    // Use chunked loop for manual grid
-                                    chunks.forEach { rowLimits ->
-                                        key(rowLimits.first().period.ordinal) {
-                                            Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))) {
-                                                rowLimits.forEach { periodLimit ->
-                                                    val otherHourlySum = if (periodLimit.enabled) totalUsedSeconds - periodLimit.limitSeconds else totalUsedSeconds
-                                                    val safeMaxHourlySeconds = LimitDistributionPolicy.periodCeilingSeconds(
-                                                        uiState.dailyLimitSeconds, otherHourlySum.toLong(), true
-                                                    )
-                                                    
-                                                    Box(modifier = Modifier.weight(1f)) {
-                                                        HourlyPeriodCard(
-                                                            periodLimit = periodLimit,
-                                                            maxSecondsPerPeriod = safeMaxHourlySeconds,
-                                                            onUpdate = { viewModel.updateTimePeriodLimit(it) }
+
+                                    TextButton(
+                                        onClick = { viewModel.toggleAllPeriods(!anyEnabled) },
+                                        contentPadding = PaddingValues(
+                                            horizontal = 0.dp,
+                                            vertical = 0.dp
+                                        ),
+                                        modifier = Modifier.heightIn(min = 32.dp)
+                                    ) {
+                                        Text(
+                                            text = if (anyEnabled) stringResource(R.string.disable_all) else stringResource(R.string.enable_all),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+
+                                // Unused time of a period either rolls into the next one or is dropped.
+                                val carriesOver = enabledPeriodsForMode.isNotEmpty() && enabledPeriodsForMode.none { it.autoSkipIfNotUsed }
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .toggleable(
+                                            value = carriesOver,
+                                            enabled = enabledPeriodsForMode.isNotEmpty(),
+                                            role = Role.Switch,
+                                            onValueChange = { carry -> viewModel.toggleAllAutoSkip(!carry) }
+                                        )
+                                        .padding(bottom = dimensionResource(R.dimen.spacing_small)),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.carry_over_unused),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Switch(
+                                        checked = carriesOver,
+                                        enabled = enabledPeriodsForMode.isNotEmpty(),
+                                        onCheckedChange = null // the whole row toggles, and TalkBack reads it as one switch
+                                    )
+                                }
+
+                                // Limits List (Column based - optimized with keys)
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+                                ) {
+                                    if (distributionMode == LimitDistributionMode.SESSIONS) {
+                                        filteredLimits.forEach { periodLimit ->
+                                            key(periodLimit.period) {
+                                                val otherPeriodsSum = if (periodLimit.enabled) totalUsedSeconds - periodLimit.limitSeconds else totalUsedSeconds
+                                                val safeMaxSeconds = LimitDistributionPolicy.periodCeilingSeconds(uiState.dailyLimitSeconds, otherPeriodsSum.toLong(), false)
+
+                                                TimePeriodCard(
+                                                    periodLimit = periodLimit,
+                                                    maxSecondsPerPeriod = safeMaxSeconds,
+                                                    onUpdate = { viewModel.updateTimePeriodLimit(it) }
+                                                )
+                                            }
+                                        }
+                                    } else if (distributionMode == LimitDistributionMode.HOURLY) {
+                                        // Use chunked loop for manual grid
+                                        chunks.forEach { rowLimits ->
+                                            key(rowLimits.first().period.ordinal) {
+                                                Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))) {
+                                                    rowLimits.forEach { periodLimit ->
+                                                        val otherHourlySum = if (periodLimit.enabled) totalUsedSeconds - periodLimit.limitSeconds else totalUsedSeconds
+                                                        val safeMaxHourlySeconds = LimitDistributionPolicy.periodCeilingSeconds(
+                                                            uiState.dailyLimitSeconds, otherHourlySum.toLong(), true
                                                         )
+
+                                                        Box(modifier = Modifier.weight(1f)) {
+                                                            HourlyPeriodCard(
+                                                                periodLimit = periodLimit,
+                                                                maxSecondsPerPeriod = safeMaxHourlySeconds,
+                                                                onUpdate = { viewModel.updateTimePeriodLimit(it) }
+                                                            )
+                                                        }
                                                     }
-                                                }
-                                                if (rowLimits.size < 2) {
-                                                    Spacer(modifier = Modifier.weight(1f))
+                                                    if (rowLimits.size < 2) {
+                                                        Spacer(modifier = Modifier.weight(1f))
+                                                    }
                                                 }
                                             }
                                         }
@@ -474,7 +444,7 @@ fun LimitConfigScreen(
                     }
                 }
             }
-            
+
             // Weekly schedule - which days to apply limit
             item(key = "weekly_schedule_card", contentType = "weekly_schedule_card") {
                 WeeklyScheduleCard(
@@ -495,7 +465,7 @@ fun LimitConfigScreen(
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 0.dp
                     ),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+                    shape = MaterialTheme.shapes.large
                 ) {
                     Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
                         Row(
@@ -527,33 +497,38 @@ fun LimitConfigScreen(
                                 }
                                 Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_small)))
                             }
-                            Icon(
-                                imageVector = if (blockedTimesExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                contentDescription = null,
+                            AnimatedExpandChevron(
+                                expanded = blockedTimesExpanded,
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
 
-                        if (blockedTimesExpanded) {
-                            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
+                        AnimatedVisibility(
+                            visible = blockedTimesExpanded,
+                            enter = Motion.expandEnter,
+                            exit = Motion.collapseExit
+                        ) {
+                            Column {
+                                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
 
-                            if (uiState.sessions.isNotEmpty()) {
-                                uiState.sessions.forEach { session ->
-                                    key("${session.startTime}_${session.endTime}") {
-                                        BlockScheduleItem(
-                                            session = session,
-                                            onDelete = { viewModel.removeSession(session) }
-                                        )
-                                        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+                                if (uiState.sessions.isNotEmpty()) {
+                                    uiState.sessions.forEach { session ->
+                                        key("${session.startTime}_${session.endTime}") {
+                                            BlockScheduleItem(
+                                                session = session,
+                                                onDelete = { viewModel.removeSession(session) }
+                                            )
+                                            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+                                        }
                                     }
+                                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
                                 }
-                                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                            }
 
-                            AddBlockScheduleCard(
-                                existingSessions = uiState.sessions,
-                                onAdd = { start, end -> viewModel.addSession(start, end) }
-                            )
+                                AddBlockScheduleCard(
+                                    existingSessions = uiState.sessions,
+                                    onAdd = { start, end -> viewModel.addSession(start, end) }
+                                )
+                            }
                         }
                     }
                 }
@@ -576,7 +551,7 @@ fun LimitConfigScreen(
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 0.dp
                     ),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -626,10 +601,8 @@ fun LimitConfigScreen(
 
                         AnimatedVisibility(
                             visible = uiState.autoResumeEnabled,
-                            enter = expandVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
-                                fadeIn(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)),
-                            exit = shrinkVertically(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)) +
-                                fadeOut(tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic))
+                            enter = Motion.expandEnter,
+                            exit = Motion.collapseExit
                         ) {
                             Column(
                                 modifier = Modifier.padding(top = dimensionResource(R.dimen.spacing_normal)),
@@ -659,7 +632,7 @@ fun LimitConfigScreen(
                                     }
                                     Text(
                                         text = displayDuration,
-                                        style = MaterialTheme.typography.titleMedium,
+                                        style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
                                     )
@@ -680,7 +653,7 @@ fun LimitConfigScreen(
                                 ) {
                                     listOf(5, 15, 30, 60).forEach { preset ->
                                         val label = if (preset >= 60) "${preset / 60}h" else "${preset}m"
-                                        QuickPresetChip(
+                                        PresetChip(
                                             label = label,
                                             isSelected = uiState.autoResumeMinutes == preset,
                                             onClick = { viewModel.updateAutoResume(true, preset) },
@@ -714,13 +687,18 @@ private fun AppLimitSummaryCard(
     val hasLimit = usageState.minRemainingSeconds != Int.MAX_VALUE || exceeded
     val remainingSeconds = usageState.minRemainingSeconds.coerceAtLeast(0)
     val progress = if (exceeded) 1f else usageState.progress
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = Motion.floatSpec,
+        label = "limitSummaryProgress"
+    )
 
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+        shape = MaterialTheme.shapes.large
     ) {
         Column(
             modifier = Modifier
@@ -733,7 +711,7 @@ private fun AppLimitSummaryCard(
                     contentDescription = appName,
                     modifier = Modifier
                         .size(56.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(MaterialTheme.shapes.medium)
                 )
                 Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_normal)))
                 Column(modifier = Modifier.weight(1f)) {
@@ -766,7 +744,7 @@ private fun AppLimitSummaryCard(
 
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
             LinearProgressIndicator(
-                progress = { progress },
+                progress = { animatedProgress },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dimensionResource(R.dimen.progress_bar_height)),
@@ -804,7 +782,7 @@ private fun RedirectAppCard(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+        shape = MaterialTheme.shapes.large
     ) {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -929,7 +907,7 @@ private fun RedirectAppPickerDialog(
                         }
                     }) else null,
                     singleLine = true,
-                    shape = RoundedCornerShape(28.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color.Transparent,
                         focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
@@ -946,7 +924,7 @@ private fun RedirectAppPickerDialog(
                         val isSelected = app.packageName == selectedPackageName
                         Surface(
                             onClick = { onSelect(app.packageName) },
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.medium,
                             color = if (isSelected) {
                                 MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
                             } else {
@@ -964,7 +942,7 @@ private fun RedirectAppPickerDialog(
                                     contentDescription = null,
                                     modifier = Modifier
                                         .size(40.dp)
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(MaterialTheme.shapes.small)
                                 )
                                 Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_medium)))
                                 Text(
@@ -990,7 +968,7 @@ private fun RedirectAppPickerDialog(
                 Text(stringResource(R.string.cancel))
             }
         },
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+        shape = MaterialTheme.shapes.large
     )
 }
 
@@ -1006,7 +984,7 @@ fun DailyLimitCard(
     needsDistribute: Boolean = false
 ) {
     var showNoPeriodWarning by rememberSaveable { mutableStateOf(false) }
-    
+
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
@@ -1014,7 +992,7 @@ fun DailyLimitCard(
         elevation = CardDefaults.cardElevation(
             defaultElevation = 0.dp
         ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+        shape = MaterialTheme.shapes.large
     ) {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
             // Header
@@ -1026,16 +1004,16 @@ fun DailyLimitCard(
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Start
             )
-            
+
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
-            
+
             // Time display with presets on same line
             Card(
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+                shape = MaterialTheme.shapes.medium
             ) {
                 Column(
                     modifier = Modifier
@@ -1048,9 +1026,14 @@ fun DailyLimitCard(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.Bottom
                     ) {
+                        val timeBaseStyle = if (dailyLimitSeconds <= 0) {
+                            MaterialTheme.typography.headlineMedium
+                        } else {
+                            MaterialTheme.typography.displayMedium
+                        }
                         Text(
                             text = if (dailyLimitSeconds <= 0) stringResource(R.string.no_daily_limit) else formatDuration(dailyLimitSeconds),
-                            style = if (dailyLimitSeconds <= 0) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium,
+                            style = timeBaseStyle.copy(fontFeatureSettings = "tnum"),
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -1062,33 +1045,33 @@ fun DailyLimitCard(
                             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_tiny))
                         )
                     }
-                    
+
                     Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                    
+
                     // Quick preset buttons
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
                     ) {
-                        QuickPresetChip(
+                        PresetChip(
                             label = stringResource(R.string.preset_30m),
                             isSelected = dailyLimitSeconds == LimitConfigConstants.PRESET_30_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE,
                             onClick = { onLimitChange(LimitConfigConstants.PRESET_30_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE) },
                             modifier = Modifier.weight(1f)
                         )
-                        QuickPresetChip(
+                        PresetChip(
                             label = stringResource(R.string.preset_1h),
                             isSelected = dailyLimitSeconds == LimitConfigConstants.PRESET_1_HOUR * LimitConfigConstants.SECONDS_PER_MINUTE,
                             onClick = { onLimitChange(LimitConfigConstants.PRESET_1_HOUR * LimitConfigConstants.SECONDS_PER_MINUTE) },
                             modifier = Modifier.weight(1f)
                         )
-                        QuickPresetChip(
+                        PresetChip(
                             label = stringResource(R.string.preset_2h),
                             isSelected = dailyLimitSeconds == LimitConfigConstants.PRESET_2_HOURS * LimitConfigConstants.SECONDS_PER_MINUTE,
                             onClick = { onLimitChange(LimitConfigConstants.PRESET_2_HOURS * LimitConfigConstants.SECONDS_PER_MINUTE) },
                             modifier = Modifier.weight(1f)
                         )
-                        QuickPresetChip(
+                        PresetChip(
                             label = stringResource(R.string.preset_3h),
                             isSelected = dailyLimitSeconds == LimitConfigConstants.PRESET_3_HOURS * LimitConfigConstants.SECONDS_PER_MINUTE,
                             onClick = { onLimitChange(LimitConfigConstants.PRESET_3_HOURS * LimitConfigConstants.SECONDS_PER_MINUTE) },
@@ -1097,9 +1080,9 @@ fun DailyLimitCard(
                     }
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
-            
+
             Slider(
                 value = (dailyLimitSeconds.toFloat() / LimitConfigConstants.SECONDS_PER_MINUTE)
                     .coerceIn(
@@ -1120,7 +1103,7 @@ fun DailyLimitCard(
                     activeTrackColor = MaterialTheme.colorScheme.primary
                 )
             )
-            
+
             if (showDistributeAction) {
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
 
@@ -1135,7 +1118,7 @@ fun DailyLimitCard(
                     enabled = true,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(dimensionResource(R.dimen.button_height_medium)),
+                        .heightIn(min = dimensionResource(R.dimen.button_height_medium)),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (needsDistribute) {
                             MaterialTheme.colorScheme.primaryContainer
@@ -1150,7 +1133,8 @@ fun DailyLimitCard(
                         disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                         disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     ),
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                    shape = MaterialTheme.shapes.medium
                 ) {
                     Icon(
                         Icons.Default.Schedule,
@@ -1186,7 +1170,7 @@ fun DailyLimitCard(
             }
         }
     }
-    
+
     // Warning dialog for no enabled periods
     if (showNoPeriodWarning) {
         AlertDialog(
@@ -1201,19 +1185,22 @@ fun DailyLimitCard(
             title = {
                 Text(
                     stringResource(R.string.enable_periods_first),
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
-                Text(stringResource(R.string.no_period_warning_message))
+                Text(
+                    stringResource(R.string.no_period_warning_message),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             },
             confirmButton = {
                 TextButton(onClick = { showNoPeriodWarning = false }) {
                     Text(stringResource(R.string.ok), fontWeight = FontWeight.SemiBold)
                 }
             },
-            containerColor = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+            shape = MaterialTheme.shapes.large
         )
     }
 
@@ -1248,7 +1235,7 @@ fun WeeklyScheduleCard(
         elevation = CardDefaults.cardElevation(
             defaultElevation = 0.dp
         ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+        shape = MaterialTheme.shapes.large
     ) {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_large))) {
             Text(
@@ -1259,36 +1246,36 @@ fun WeeklyScheduleCard(
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Start
             )
-            
+
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
-            
+
             // Presets
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
             ) {
-                QuickPresetChip(
+                PresetChip(
                     label = stringResource(R.string.apply_all_days),
                     isSelected = isAllDays,
                     onClick = onPresetAllDays,
                     modifier = Modifier.weight(1f)
                 )
-                QuickPresetChip(
+                PresetChip(
                     label = stringResource(R.string.apply_weekdays),
                     isSelected = !isAllDays && enabledDays == setOf(2, 3, 4, 5, 6),
                     onClick = onPresetWeekdays,
                     modifier = Modifier.weight(1f)
                 )
-                QuickPresetChip(
+                PresetChip(
                     label = stringResource(R.string.apply_weekends),
                     isSelected = !isAllDays && enabledDays == setOf(1, 7),
                     onClick = onPresetWeekends,
                     modifier = Modifier.weight(1f)
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
-            
+
             // Days Row
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1314,16 +1301,25 @@ private fun DayToggle(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val backgroundColor = if (isSelected) 
-        MaterialTheme.colorScheme.primary 
-    else 
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_MEDIUM)
-    
-    val contentColor = if (isSelected) 
-        MaterialTheme.colorScheme.onPrimary 
-    else 
-        MaterialTheme.colorScheme.onSurfaceVariant
-        
+    val backgroundColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_MEDIUM)
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "dayToggleBackground"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.onPrimary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "dayToggleContent"
+    )
+
     Box(
         modifier = modifier
             .size(LimitConfigConstants.DAY_TOGGLE_SIZE.dp)
@@ -1340,56 +1336,10 @@ private fun DayToggle(
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = contentColor,
+            maxLines = 1,
+            softWrap = false,
             textAlign = TextAlign.Center
         )
-    }
-}
-
-
-
-@Composable
-fun QuickPresetChip(
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
-        color = if (isSelected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-        },
-        contentColor = if (isSelected) {
-            MaterialTheme.colorScheme.onPrimary
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        },
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (isSelected) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
-            }
-        ),
-        modifier = modifier.height(34.dp)
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                maxLines = 1,
-                softWrap = false,
-                textAlign = TextAlign.Center
-            )
-        }
     }
 }
 
@@ -1428,7 +1378,7 @@ fun TimePeriodCard(
         elevation = CardDefaults.cardElevation(
             defaultElevation = LimitConfigConstants.CARD_ELEVATION_NONE.dp
         ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.toggleable(
             value = periodLimit.enabled,
             role = Role.Switch,
@@ -1467,7 +1417,7 @@ fun TimePeriodCard(
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
                 Surface(
                     onClick = { showDialog = true },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = MaterialTheme.shapes.small,
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -1524,10 +1474,10 @@ fun TimePeriodLimitDialog(
     onConfirm: (Int) -> Unit
 ) {
     val maxSeconds = maxOf(maxSecondsPerPeriod, LimitConfigConstants.MIN_PERIOD_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE)
-    var totalSeconds by rememberSaveable(currentLimitSeconds, maxSeconds) { 
+    var totalSeconds by rememberSaveable(currentLimitSeconds, maxSeconds) {
         mutableIntStateOf(currentLimitSeconds.coerceIn(LimitConfigConstants.MIN_PERIOD_LIMIT_MINUTES * LimitConfigConstants.SECONDS_PER_MINUTE, maxSeconds))
     }
-    
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -1544,11 +1494,11 @@ fun TimePeriodLimitDialog(
             ) {
                 Text(
                     text = formatDuration(totalSeconds),
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold,
                     color = textColor
                 )
-                
+
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
                 // Quick preset chips for period duration (clamped to maxSeconds)
@@ -1559,7 +1509,7 @@ fun TimePeriodLimitDialog(
                     listOf(15, 30, 45, 60).forEach { mins ->
                         val presetSec = mins * LimitConfigConstants.SECONDS_PER_MINUTE
                         if (presetSec <= maxSeconds) {
-                            QuickPresetChip(
+                            PresetChip(
                                 label = if (mins == 60) "1h" else "${mins}m",
                                 isSelected = totalSeconds == presetSec,
                                 onClick = { totalSeconds = presetSec },
@@ -1570,7 +1520,7 @@ fun TimePeriodLimitDialog(
                 }
 
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                
+
                 HoursMinutesDurationSlider(
                     totalSeconds = totalSeconds,
                     minSeconds = 0,
@@ -1578,7 +1528,7 @@ fun TimePeriodLimitDialog(
                     onSecondsChange = { totalSeconds = it },
                     sliderColor = textColor
                 )
-                
+
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = dimensionResource(R.dimen.spacing_small)),
                     horizontalArrangement = Arrangement.Center
@@ -1594,9 +1544,11 @@ fun TimePeriodLimitDialog(
         confirmButton = {
             Button(
                 onClick = { onConfirm(totalSeconds) },
+                shape = MaterialTheme.shapes.medium,
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = textColor)
             ) {
-                Text(stringResource(R.string.apply))
+                Text(stringResource(R.string.apply), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -1604,7 +1556,7 @@ fun TimePeriodLimitDialog(
                 Text(stringResource(R.string.cancel), color = textColor)
             }
         },
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large))
+        shape = MaterialTheme.shapes.large
     )
 }
 
@@ -1799,7 +1751,8 @@ fun AddBlockScheduleCard(
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+            shape = MaterialTheme.shapes.medium
         ) {
             Icon(
                 Icons.Default.Add,
@@ -1821,7 +1774,7 @@ fun BlockScheduleItem(session: Session, onDelete: () -> Unit) {
         elevation = CardDefaults.cardElevation(
             defaultElevation = 0.dp
         ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium))
+        shape = MaterialTheme.shapes.medium
     ) {
         Row(
             modifier = Modifier
@@ -1914,7 +1867,7 @@ fun HourlyPeriodCard(
         elevation = CardDefaults.cardElevation(
             defaultElevation = LimitConfigConstants.CARD_ELEVATION_NONE.dp
         ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.toggleable(
             value = periodLimit.enabled,
             role = Role.Switch,

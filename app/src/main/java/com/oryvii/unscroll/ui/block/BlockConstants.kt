@@ -18,6 +18,12 @@ object BlockConstants {
     const val CONTENT_MAX_WIDTH = 560
     const val VERTICAL_SPACING_SMALL = 6
     const val VERTICAL_SPACING_LARGE = 20
-    const val BUTTON_MIN_HEIGHT = 36
+    const val BUTTON_MIN_HEIGHT = 42
     const val CARD_CORNER_RADIUS = 20
+
+    // Question text: one size for every sentence and option the learner reads (the theme has no 18 sp step).
+    const val QUESTION_TEXT_SP = 18
+    const val QUESTION_LINE_HEIGHT_SP = 26
+    const val CARD_SURFACE_ALPHA = 0.35f
+    const val CARD_INNER_ALPHA = 0.22f
 }

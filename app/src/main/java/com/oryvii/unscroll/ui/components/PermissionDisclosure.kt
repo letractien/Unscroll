@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -17,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.ContextCompat
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.util.PermissionManager
@@ -38,11 +40,19 @@ fun rememberPermissionRequester(): (MonitorPermission) -> Unit {
         val usage = permission == MonitorPermission.USAGE_ACCESS
         AlertDialog(
             onDismissRequest = { pending = null },
+            shape = MaterialTheme.shapes.large,
             title = {
-                Text(stringResource(if (usage) R.string.disclosure_usage_title else R.string.disclosure_overlay_title))
+                Text(
+                    stringResource(if (usage) R.string.disclosure_usage_title else R.string.disclosure_overlay_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
             },
             text = {
-                Text(stringResource(if (usage) R.string.disclosure_usage_body else R.string.disclosure_overlay_body))
+                Text(
+                    stringResource(if (usage) R.string.disclosure_usage_body else R.string.disclosure_overlay_body),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -52,7 +62,7 @@ fun rememberPermissionRequester(): (MonitorPermission) -> Unit {
                     } else {
                         PermissionManager.requestOverlayPermission(context)
                     }
-                }) { Text(stringResource(R.string.disclosure_continue)) }
+                }) { Text(stringResource(R.string.disclosure_continue), fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
                 TextButton(onClick = { pending = null }) { Text(stringResource(R.string.disclosure_not_now)) }

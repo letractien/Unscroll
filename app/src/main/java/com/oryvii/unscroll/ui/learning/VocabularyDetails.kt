@@ -7,10 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
@@ -26,24 +25,34 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.VocabularyWord
 import com.oryvii.unscroll.ui.components.localizedText
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 
 @Composable
-internal fun VocabularyWordRow(word: VocabularyWord, languageTag: String, onOpen: () -> Unit) {
+internal fun VocabularyWordRow(
+    word: VocabularyWord,
+    languageTag: String,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Surface(
         onClick = onOpen,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
     ) {
         Row(
-            Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.padding(
+                horizontal = dimensionResource(R.dimen.spacing_normal),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(
@@ -52,18 +61,32 @@ internal fun VocabularyWordRow(word: VocabularyWord, languageTag: String, onOpen
                 ) {
                     Text(
                         localizedText(word.text, languageTag),
-                        style = MaterialTheme.typography.titleLarge.copy(localeList = LocaleList(languageTag))
+                        style = MaterialTheme.typography.titleLarge.copy(localeList = LocaleList(languageTag)),
+                        color = MaterialTheme.colorScheme.onSurface
                     )
-                    Text(word.pinyin, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        word.pinyin,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
-                Text(word.meaning, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    word.meaning,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
                 Text(
                     stringResource(R.string.vocabulary_han_viet, word.hanViet),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            Icon(
+                Icons.Default.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -79,18 +102,21 @@ internal fun VocabularyDetailsDialog(
     val chinese = LocaleList(languageTag)
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.large,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     localizedText(word.text, languageTag),
                     style = MaterialTheme.typography.headlineMedium.copy(localeList = chinese),
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
                 onListen?.let {
                     IconButton(onClick = it) {
                         Icon(
                             if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                            contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option)
+                            contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -98,16 +124,21 @@ internal fun VocabularyDetailsDialog(
         },
         text = {
             Column(
-                modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier
+                    .heightIn(max = dimensionResource(R.dimen.dialog_content_max_height))
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(word.pinyin, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.vocabulary_han_viet, word.hanViet))
-                    Text(word.meaning)
+                    Text(
+                        stringResource(R.string.vocabulary_han_viet, word.hanViet),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(word.meaning, style = MaterialTheme.typography.bodyMedium)
                 }
                 word.characters.forEach { entry ->
-                    HorizontalDivider()
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (word.characters.size > 1) {
                             Text(
@@ -127,6 +158,10 @@ internal fun VocabularyDetailsDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.vocabulary_close)) } }
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.vocabulary_close), fontWeight = FontWeight.Bold)
+            }
+        }
     )
 }

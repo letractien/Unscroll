@@ -1,6 +1,7 @@
 package com.oryvii.unscroll.ui.learning
 
 import android.widget.Toast
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -9,15 +10,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,13 +36,17 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.data.learning.BonusSettings
 import com.oryvii.unscroll.data.learning.Category
 import com.oryvii.unscroll.data.learning.CategoryKind
 import com.oryvii.unscroll.data.learning.FocusPlan
 import com.oryvii.unscroll.data.learning.LearningSource
 import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import com.oryvii.unscroll.ui.components.AnimatedExpandChevron
 import com.oryvii.unscroll.ui.components.localizedText
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.theme.Motion
 import kotlinx.coroutines.delay
 
 private const val LIBRARY_PAGE_SIZE = 10
@@ -74,12 +76,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
     var vocabularyExpanded by rememberSaveable { mutableStateOf(false) }
     var vocabularyLesson by rememberSaveable { mutableIntStateOf(1) }
     var vocabularyWord by rememberSaveable { mutableStateOf<String?>(null) }
-    // Listen tapped while the engine is still starting: speak as soon as it is ready, or explain why it cannot.
-    LaunchedEffect(speakerState, pending) {
-        val request = pending ?: return@LaunchedEffect
-        if (speakerState == SpeakerState.STARTING || speakerState == SpeakerState.IDLE) return@LaunchedEffect
-        pending = null
-        when (speaker.toggle(request.phrase.text(request.language), request.language)) {
+    fun reportSpeakResult(result: SpeakResult, language: StudyLanguage) {
+        when (result) {
             SpeakResult.SPOKEN -> Unit
             SpeakResult.ENGINE_STARTING ->
                 Toast.makeText(context, R.string.phrase_voice_not_ready, Toast.LENGTH_SHORT).show()
@@ -88,10 +86,30 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             SpeakResult.VOICE_MISSING ->
                 Toast.makeText(
                     context,
-                    resources.getString(R.string.phrase_voice_missing, request.language.name),
+                    resources.getString(R.string.phrase_voice_missing, language.name),
                     Toast.LENGTH_LONG
                 ).show()
         }
+    }
+
+    // Bundled offline recordings play immediately without binding Android's TextToSpeech engine.
+    fun playPhrase(phrase: Phrase, language: StudyLanguage) {
+        val text = phrase.text(language)
+        if (speaker.hasRecording(text, language)) {
+            pending = null
+            reportSpeakResult(speaker.toggle(text, language), language)
+        } else {
+            speaker.start()
+            pending = SavedPhrase(phrase, language)
+        }
+    }
+
+    // Listen tapped while the TTS engine is still starting: speak as soon as it is ready, or explain why it cannot.
+    LaunchedEffect(speakerState, pending) {
+        val request = pending ?: return@LaunchedEffect
+        if (speakerState == SpeakerState.STARTING || speakerState == SpeakerState.IDLE) return@LaunchedEffect
+        pending = null
+        reportSpeakResult(speaker.toggle(request.phrase.text(request.language), request.language), request.language)
     }
 
     Scaffold(
@@ -191,9 +209,24 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             visiblePhrases.take(libraryLimit)
         }
         val hasMoreLibrary = libraryLimit < visiblePhrases.size
-        val vocabulary = ui.vocabulary?.takeIf { it.language == selectedLanguage.tag }
-        val lesson = vocabulary?.lessons?.firstOrNull { it.number == vocabularyLesson }
-        val definition = lesson?.words?.firstOrNull { it.text == vocabularyWord }
+        val enabledLanguageNames = remember(ui.languages, ui.settings.languages) {
+            ui.languages.filter { it.tag in ui.settings.languages }.joinToString(", ") { it.name }
+        }
+        val customForLanguage = remember(ui.custom, selectedLanguage.tag) {
+            ui.custom.filter { it.language == selectedLanguage.tag }
+        }
+        val vocabulary = remember(ui.vocabulary, selectedLanguage.tag) {
+            ui.vocabulary?.takeIf { it.language == selectedLanguage.tag }
+        }
+        val vocabularyCount = remember(vocabulary) {
+            vocabulary?.lessons?.sumOf { it.words.size } ?: 0
+        }
+        val lesson = remember(vocabulary, vocabularyLesson) {
+            vocabulary?.lessons?.firstOrNull { it.number == vocabularyLesson }
+        }
+        val definition = remember(lesson, vocabularyWord) {
+            lesson?.words?.firstOrNull { it.text == vocabularyWord }
+        }
         if (definition != null) {
             val card = remember(definition.text, ui.phrases, selectedLanguage) {
                 ui.phrases.firstOrNull {
@@ -206,12 +239,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 languageTag = selectedLanguage.tag,
                 playing = speakingKey == PhraseSpeaker.keyOf(definition.text, selectedLanguage),
                 onDismiss = { vocabularyWord = null },
-                onListen = card?.let { entry ->
-                    {
-                        speaker.start()
-                        pending = SavedPhrase(entry, selectedLanguage)
-                    }
-                }
+                onListen = card?.let { entry -> { playPhrase(entry, selectedLanguage) } }
             )
         }
 
@@ -225,44 +253,46 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 top = dimensionResource(R.dimen.spacing_small),
                 bottom = dimensionResource(R.dimen.spacing_large)
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_normal))
         ) {
             item(key = "enable_card", contentType = "section_card") {
                 SectionCard(highlighted = true) {
                     Row(
-                        modifier = Modifier.toggleable(
-                            value = ui.settings.enabled,
-                            role = Role.Switch,
-                            onValueChange = model::setEnabled
-                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .toggleable(
+                                value = ui.settings.enabled,
+                                role = Role.Switch,
+                                onValueChange = model::setEnabled
+                            ),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = stringResource(R.string.learning_enable_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                text = run {
-                                    // Say which languages take turns, so a language that was switched off is not a surprise.
-                                    val names = ui.languages.filter { it.tag in ui.settings.languages }.joinToString(", ") { it.name }
-                                    if (ui.settings.languages.size > 1) stringResource(R.string.learning_enable_turns, names)
-                                    else stringResource(R.string.learning_enable_only, names)
+                                text = if (ui.settings.languages.size > 1) {
+                                    stringResource(R.string.learning_enable_turns, enabledLanguageNames)
+                                } else {
+                                    stringResource(R.string.learning_enable_only, enabledLanguageNames)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
                             )
                         }
-                        Spacer(Modifier.width(12.dp))
+                        Spacer(Modifier.width(dimensionResource(R.dimen.spacing_medium)))
                         Switch(checked = ui.settings.enabled, onCheckedChange = null) // the row toggles
                     }
                 }
             }
 
-            // TACH BIET 2 TAB LO TRINH HOC (ENGLISH vs TRADITIONAL CHINESE)
+            // Separate study language tabs
             item(key = "track_tabs", contentType = "track_tabs") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -271,22 +301,42 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     ui.languages.forEach { language ->
                         val isSelectedTab = language.tag == selectedLanguage.tag
                         val isEnabledInSettings = language.tag in ui.settings.languages
+                        val tabContainer by animateColorAsState(
+                            targetValue = if (isSelectedTab) {
+                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
+                            },
+                            animationSpec = Motion.fastColorSpec,
+                            label = "languageTabContainer"
+                        )
+                        val tabBorder by animateColorAsState(
+                            targetValue = if (isSelectedTab) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                            },
+                            animationSpec = Motion.fastColorSpec,
+                            label = "languageTabBorder"
+                        )
+                        val tabTextColor by animateColorAsState(
+                            targetValue = if (isSelectedTab) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                            animationSpec = Motion.fastColorSpec,
+                            label = "languageTabText"
+                        )
 
                         Surface(
                             onClick = {
                                 selectedLanguageTag = language.tag
                                 categoryFilter = null
                             },
-                            shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
-                            color = if (isSelectedTab) {
-                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
-                            } else {
-                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
-                            },
-                            border = BorderStroke(
-                                if (isSelectedTab) 1.5.dp else 1.dp,
-                                if (isSelectedTab) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-                            ),
+                            shape = MaterialTheme.shapes.medium,
+                            color = tabContainer,
+                            border = BorderStroke(if (isSelectedTab) 1.5.dp else 1.dp, tabBorder),
                             modifier = Modifier.weight(1f)
                         ) {
                             Row(
@@ -302,7 +352,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                                         localeList = LocaleList(language.tag)
                                     ),
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isSelectedTab) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                    color = tabTextColor,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false)
@@ -323,7 +373,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 }
             }
 
-            // Thẻ gộp: Bật/tắt ngôn ngữ + Kế hoạch tập trung (1 Ngày · 1 Tuần · 1 Tháng) gọn gàng
+            // Combined card: toggle language + focus plan (Day / Week / Month)
             item(key = "focus_plan_${selectedLanguage.tag}", contentType = "focus_plan") {
                 val isTrackEnabled = selectedLanguage.tag in ui.settings.languages
                 val canToggleTrack = !(isTrackEnabled && ui.settings.languages.size <= 1)
@@ -343,7 +393,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 )
             }
 
-            // Studied today section (chỉ của ngôn ngữ đang chọn)
+            // Studied today section (for the selected language only)
             item(key = "today_header_${selectedLanguage.tag}", contentType = "collapsible_header") {
                 CollapsibleSectionHeader(
                     title = stringResource(R.string.learning_today_title),
@@ -374,26 +424,31 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 if (languageToday.isEmpty()) {
                     item(key = "today_empty_${selectedLanguage.tag}", contentType = "empty_card") {
                         EmptyInfoCard(
-                            message = stringResource(R.string.learning_today_empty)
+                            message = stringResource(R.string.learning_today_empty),
+                            modifier = Modifier.animateItem()
                         )
                     }
                 } else {
                     items(languageToday, key = { "today:${it.phrase.id}:${it.language.tag}" }, contentType = { "today_phrase" }) { item ->
-                        TodayPhraseRow(
-                            item = item,
+                        LearningPhraseCard(
+                            phrase = item.phrase,
+                            language = item.language,
                             uiLanguage = uiLanguage,
                             speakingKey = speakingKey,
-                            onListen = {
-                                speaker.start()
-                                pending = SavedPhrase(item.phrase, item.language)
-                            },
-                            onToggleFavorite = { model.toggleTodayFavorite(item) }
+                            favorite = item.favorite,
+                            statusText = stringResource(
+                                if (item.isNewToday) R.string.learning_today_new else R.string.learning_today_review
+                            ),
+                            statusHighlighted = item.isNewToday,
+                            onListen = { playPhrase(item.phrase, item.language) },
+                            onBookmarkClick = { model.toggleTodayFavorite(item) },
+                            modifier = Modifier.animateItem()
                         )
                     }
                 }
             }
 
-            // Saved sentences section (chỉ của ngôn ngữ đang chọn)
+            // Saved sentences section (for the selected language only)
             item(key = "saved_header_${selectedLanguage.tag}", contentType = "collapsible_header") {
                 CollapsibleSectionHeader(
                     title = stringResource(R.string.learning_saved_title),
@@ -406,53 +461,58 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 if (languageSaved.isEmpty()) {
                     item(key = "saved_empty_${selectedLanguage.tag}", contentType = "empty_card") {
                         EmptyInfoCard(
-                            message = stringResource(R.string.learning_saved_empty)
+                            message = stringResource(R.string.learning_saved_empty),
+                            modifier = Modifier.animateItem()
                         )
                     }
                 } else {
                     items(languageSaved, key = { "${it.phrase.id}:${it.language.tag}" }, contentType = { "saved_phrase" }) { item ->
-                        SavedPhraseRow(
-                            item = item,
+                        LearningPhraseCard(
+                            phrase = item.phrase,
+                            language = item.language,
                             uiLanguage = uiLanguage,
                             speakingKey = speakingKey,
-                            onListen = {
-                                speaker.start()
-                                pending = item
-                            },
-                            onRemove = { model.remove(item) }
+                            favorite = true,
+                            onListen = { playPhrase(item.phrase, item.language) },
+                            onBookmarkClick = { model.remove(item) },
+                            modifier = Modifier.animateItem()
                         )
                     }
                 }
             }
 
-            // Gom gọn các tùy chọn cài đặt vào 1 card duy nhất
+            // Combined settings card for the selected language
             item(key = "learning_settings_card_${selectedLanguage.tag}", contentType = "section_card") {
                 val own = ui.settings.of(selectedLanguage.tag)
+                val bonus = ui.bonusByLanguage[selectedLanguage.tag] ?: BonusSettings()
                 SectionCard {
                     // The card changes the language of the selected tab only, and says which one.
                     Text(
                         text = localizedText(selectedLanguage.name, selectedLanguage.tag),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleMedium.copy(localeList = LocaleList(selectedLanguage.tag)),
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spacing_medium)))
                     DailyAmountContent(dailyNew = own.dailyNew, onSelect = { model.setDailyNew(selectedLanguage, it) })
-                    Spacer(Modifier.height(14.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spacing_normal)))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spacing_normal)))
                     CustomSentencesContent(
                         language = selectedLanguage,
                         source = own.source,
-                        custom = ui.custom.filter { it.language == selectedLanguage.tag },
+                        custom = customForLanguage,
                         onSource = { model.setSource(selectedLanguage, it) },
                         onAdd = model::addCustom,
                         onRemove = model::removeCustom
                     )
-                    Spacer(Modifier.height(14.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-                    Spacer(Modifier.height(14.dp))
-                    BonusTimeContent(languageTag = selectedLanguage.tag, allTags = ui.languages.map { it.tag })
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spacing_normal)))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spacing_normal)))
+                    BonusTimeContent(
+                        settings = bonus,
+                        onUpdate = { model.setBonusSettings(selectedLanguage.tag, it) }
+                    )
                 }
             }
 
@@ -460,7 +520,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 item(key = "vocabulary_header", contentType = "collapsible_header") {
                     CollapsibleSectionHeader(
                         title = stringResource(R.string.vocabulary_title),
-                        count = vocabulary.lessons.sumOf { it.words.size },
+                        count = vocabularyCount,
                         expanded = vocabularyExpanded,
                         onToggle = { vocabularyExpanded = !vocabularyExpanded }
                     )
@@ -482,12 +542,17 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                         key = { "vocab:${lesson.number}:${it.text}" },
                         contentType = { "vocabulary_word" }
                     ) { word ->
-                        VocabularyWordRow(word, selectedLanguage.tag, onOpen = { vocabularyWord = word.text })
+                        VocabularyWordRow(
+                            word = word,
+                            languageTag = selectedLanguage.tag,
+                            onOpen = { vocabularyWord = word.text },
+                            modifier = Modifier.animateItem()
+                        )
                     }
                 }
             }
 
-            // Library: câu của ngôn ngữ đang chọn, hiện 10 câu đầu và tự động nạp thêm khi cuộn gần cuối
+            // Library: sentences of the selected language, paged 10 at a time
             if (visiblePhrases.isNotEmpty()) {
                 item(key = "library_header_${selectedLanguage.tag}", contentType = "collapsible_header") {
                     CollapsibleSectionHeader(
@@ -529,10 +594,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                             language = selectedLanguage,
                             uiLanguage = uiLanguage,
                             speakingKey = speakingKey,
-                            onListen = {
-                                speaker.start()
-                                pending = SavedPhrase(phrase, selectedLanguage)
-                            }
+                            onListen = { playPhrase(phrase, selectedLanguage) },
+                            modifier = Modifier.animateItem()
                         )
                     }
                     if (hasMoreLibrary) {
@@ -572,9 +635,9 @@ internal fun SectionCard(
     Card(
         colors = CardDefaults.cardColors(
             containerColor = if (highlighted) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
             } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT)
             },
             contentColor = if (highlighted) {
                 MaterialTheme.colorScheme.onPrimaryContainer
@@ -583,10 +646,10 @@ internal fun SectionCard(
             }
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
+        shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_normal)), content = content)
+        Column(modifier = Modifier.padding(LimitConfigConstants.PADDING_MEDIUM.dp), content = content)
     }
 }
 
@@ -601,21 +664,25 @@ private fun CollapsibleSectionHeader(
 ) {
     Surface(
         onClick = onToggle,
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
         modifier = modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .heightIn(min = 52.dp)
+                .padding(horizontal = LimitConfigConstants.PADDING_MEDIUM.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
             )
             if (count != null) {
                 Spacer(modifier = Modifier.width(8.dp))
@@ -637,9 +704,8 @@ private fun CollapsibleSectionHeader(
                 trailing()
                 Spacer(modifier = Modifier.width(8.dp))
             }
-            Icon(
-                imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                contentDescription = null,
+            AnimatedExpandChevron(
+                expanded = expanded,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(22.dp)
             )
@@ -666,6 +732,7 @@ private fun StatusMiniChip(text: String, highlighted: Boolean) {
             } else {
                 MaterialTheme.colorScheme.onSurfaceVariant
             },
+            maxLines = 1,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
         )
     }
@@ -678,14 +745,28 @@ private fun TealFilterPill(
     label: String,
     localeTag: String? = null
 ) {
-    Surface(
-        onClick = onClick,
-        shape = CircleShape,
-        color = if (selected) {
+    val containerColor by animateColorAsState(
+        targetValue = if (selected) {
             MaterialTheme.colorScheme.primary
         } else {
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
         },
+        animationSpec = Motion.fastColorSpec,
+        label = "filterPillContainer"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) {
+            MaterialTheme.colorScheme.onPrimary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        animationSpec = Motion.fastColorSpec,
+        label = "filterPillContent"
+    )
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = containerColor,
         border = if (selected) {
             null
         } else {
@@ -693,18 +774,14 @@ private fun TealFilterPill(
         }
     ) {
         val baseStyle = MaterialTheme.typography.labelMedium
-        val styledColor = if (selected) {
-            MaterialTheme.colorScheme.onPrimary
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        }
         if (localeTag != null) {
             Text(
                 text = localizedText(label, localeTag),
                 style = baseStyle.copy(localeList = LocaleList(localeTag)),
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = styledColor,
+                color = contentColor,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
             )
         } else {
@@ -712,8 +789,9 @@ private fun TealFilterPill(
                 text = label,
                 style = baseStyle,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = styledColor,
+                color = contentColor,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
             )
         }
@@ -721,11 +799,11 @@ private fun TealFilterPill(
 }
 
 @Composable
-private fun EmptyInfoCard(message: String) {
+private fun EmptyInfoCard(message: String, modifier: Modifier = Modifier) {
     Surface(
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         Text(
             text = message,
@@ -733,33 +811,37 @@ private fun EmptyInfoCard(message: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp)
+                .padding(horizontal = dimensionResource(R.dimen.spacing_normal), vertical = 14.dp)
         )
     }
 }
 
 @Composable
-private fun TodayPhraseRow(
-    item: TodayPhrase,
+private fun LearningPhraseCard(
+    phrase: Phrase,
+    language: StudyLanguage,
     uiLanguage: String,
     speakingKey: String?,
+    favorite: Boolean,
     onListen: () -> Unit,
-    onToggleFavorite: () -> Unit
+    onBookmarkClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    statusText: String? = null,
+    statusHighlighted: Boolean = false
 ) {
-    val phrase = item.phrase
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
-        modifier = Modifier.fillMaxWidth()
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp)
+                .padding(horizontal = dimensionResource(R.dimen.spacing_normal), vertical = dimensionResource(R.dimen.spacing_medium))
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -771,44 +853,41 @@ private fun TodayPhraseRow(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    StatusMiniChip(
-                        text = stringResource(
-                            if (item.isNewToday) R.string.learning_today_new else R.string.learning_today_review
-                        ),
-                        highlighted = item.isNewToday
-                    )
+                    if (statusText != null) {
+                        StatusMiniChip(text = statusText, highlighted = statusHighlighted)
+                    }
                     PhraseBadge(
                         text = stringResource(
                             R.string.phrase_card_label,
-                            phrase.level(item.language).name,
+                            phrase.level(language).name,
                             phrase.category.title(uiLanguage)
                         )
                     )
                 }
                 IconButton(
-                    onClick = onToggleFavorite,
-                    modifier = Modifier.size(32.dp)
+                    onClick = onBookmarkClick,
+                    modifier = Modifier.size(40.dp)
                 ) {
                     Icon(
-                        imageVector = if (item.favorite) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                        imageVector = if (favorite) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                         contentDescription = stringResource(
-                            if (item.favorite) R.string.learning_remove_saved else R.string.learning_save_sentence
+                            if (favorite) R.string.learning_remove_saved else R.string.learning_save_sentence
                         ),
-                        tint = if (item.favorite) {
+                        tint = if (favorite) {
                             MaterialTheme.colorScheme.primary
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(dimensionResource(R.dimen.icon_size_small))
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
             PhraseLanguageLine(
                 phrase = phrase,
-                language = item.language,
+                language = language,
                 showLanguageLabel = false,
                 speakingKey = speakingKey,
                 onListen = onListen
@@ -816,88 +895,7 @@ private fun TodayPhraseRow(
 
             Spacer(modifier = Modifier.height(6.dp))
             Surface(
-                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = localizedText(phrase.meaning, phrase.meaningTag),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SavedPhraseRow(
-    item: SavedPhrase,
-    uiLanguage: String,
-    speakingKey: String?,
-    onListen: () -> Unit,
-    onRemove: () -> Unit
-) {
-    val phrase = item.phrase
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-            contentColor = MaterialTheme.colorScheme.onSurface
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    PhraseBadge(
-                        text = stringResource(
-                            R.string.phrase_card_label,
-                            phrase.level(item.language).name,
-                            phrase.category.title(uiLanguage)
-                        )
-                    )
-                }
-                IconButton(
-                    onClick = onRemove,
-                    modifier = Modifier.size(32.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Bookmark,
-                        contentDescription = stringResource(R.string.learning_remove_saved),
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            PhraseLanguageLine(
-                phrase = phrase,
-                language = item.language,
-                showLanguageLabel = false,
-                speakingKey = speakingKey,
-                onListen = onListen
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-            Surface(
-                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+                shape = MaterialTheme.shapes.small,
                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -936,6 +934,9 @@ private fun FocusPlanCard(
     val monthGroups = remember(categories, nowMs) {
         FocusPlan.currentMonthGroups(categories, nowMs)
     }
+    val monthRows = remember(monthGroups) {
+        monthGroups.withIndex().toList().chunked(2)
+    }
     val levelRange = remember(language.levels) {
         val ordered = language.levels.sortedBy { it.ordinal }
         when {
@@ -947,10 +948,10 @@ private fun FocusPlanCard(
     val inStarterPhase = starterSeen != null && starterTotal != null && starterSeen < starterTotal
 
     SectionCard {
-        // Header: Cấp độ + Switch bật/tắt gọn trên 1 hàng (không lặp tên ngôn ngữ đã có ở Tab)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 48.dp)
                 .toggleable(
                     value = enabled,
                     enabled = canToggle,
@@ -965,12 +966,12 @@ private fun FocusPlanCard(
                     else R.string.learning_track_complex_subtitle,
                     levelRange
                 ),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(dimensionResource(R.dimen.spacing_medium)))
             Switch(
                 checked = enabled,
                 enabled = canToggle,
@@ -979,10 +980,10 @@ private fun FocusPlanCard(
         }
 
         Spacer(Modifier.height(10.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
         Spacer(Modifier.height(10.dp))
 
-        // 1 Day: 1 dòng gọn (nhãn trái · tiến độ phải)
+        // 1 Day
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1001,15 +1002,15 @@ private fun FocusPlanCard(
                     dailyNew,
                     reviewCountToday
                 ),
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
-        // 1 Week (hoặc Lesson): 1 dòng gọn
+        // 1 Week (or starter lesson)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1042,7 +1043,7 @@ private fun FocusPlanCard(
                     )
                 }
             }
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
             Text(
                 text = if (inStarterPhase) {
                     starterTitle ?: stringResource(R.string.learning_focus_lesson_mixed)
@@ -1057,8 +1058,8 @@ private fun FocusPlanCard(
             )
         }
 
-        // 1 Month: Nhãn + lưới 2×2 gọn gàng, không đoạn văn dài
-        if (monthGroups.isNotEmpty()) {
+        // 1 Month: compact 2x2 grid
+        if (monthRows.isNotEmpty()) {
             Spacer(Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.learning_focus_month_title),
@@ -1068,7 +1069,7 @@ private fun FocusPlanCard(
             )
             Spacer(Modifier.height(6.dp))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                monthGroups.withIndex().toList().chunked(2).forEach { rowItems ->
+                monthRows.forEach { rowItems ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -1076,7 +1077,7 @@ private fun FocusPlanCard(
                         rowItems.forEach { (idx, cat) ->
                             val isCurrentWeek = (idx + 1) == weekNum
                             Surface(
-                                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+                                shape = MaterialTheme.shapes.small,
                                 color = if (isCurrentWeek) {
                                     MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
                                 } else {
@@ -1122,22 +1123,23 @@ private fun LibraryPhraseCard(
     language: StudyLanguage,
     uiLanguage: String,
     speakingKey: String?,
-    onListen: () -> Unit
+    onListen: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_large)),
-        modifier = Modifier.fillMaxWidth()
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(horizontal = dimensionResource(R.dimen.spacing_normal), vertical = dimensionResource(R.dimen.spacing_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             PhraseBadge(
                 text = stringResource(
@@ -1156,7 +1158,7 @@ private fun LibraryPhraseCard(
             )
 
             Surface(
-                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+                shape = MaterialTheme.shapes.small,
                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.16f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -1190,12 +1192,12 @@ private fun PhraseBadge(text: String) {
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.primary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
         )
     }
 }
@@ -1246,7 +1248,7 @@ private fun PhraseLanguageLine(
         }
         FilledTonalIconButton(
             onClick = onListen,
-            modifier = Modifier.size(34.dp),
+            modifier = Modifier.size(40.dp),
             colors = IconButtonDefaults.filledTonalIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
                 contentColor = MaterialTheme.colorScheme.primary
@@ -1255,7 +1257,7 @@ private fun PhraseLanguageLine(
             Icon(
                 imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                 contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.learning_listen),
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.icon_size_small))
             )
         }
     }

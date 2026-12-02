@@ -6,18 +6,16 @@
     <dimen name="spacing_medium">12dp</dimen>
     <dimen name="spacing_normal">16dp</dimen>
     <dimen name="spacing_large">24dp</dimen>
-    
-    <!-- Corner Radius -->
-    <dimen name="corner_radius_small">10dp</dimen>
-    <dimen name="corner_radius_medium">14dp</dimen>
-    <dimen name="corner_radius_large">20dp</dimen>
-    
-    <!-- Card Elevation -->
-    
+
     <!-- Icon Size -->
     <dimen name="icon_size_small">20dp</dimen>
     <dimen name="icon_size_medium">24dp</dimen>
     
+    <!-- Slim switches in the header of a question (Pinyin, Meaning) -->
+    <dimen name="chip_height_compact">26dp</dimen>
+    <dimen name="chip_width_compact">48dp</dimen>
+    <dimen name="dialog_content_max_height">420dp</dimen>
+
     <!-- Button -->
     <dimen name="button_height_medium">48dp</dimen>
     <dimen name="button_height_large">56dp</dimen>

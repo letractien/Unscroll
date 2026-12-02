@@ -1,13 +1,11 @@
 package com.oryvii.unscroll.ui.block
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -19,10 +17,11 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -34,8 +33,10 @@ import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.StudyLanguage
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import com.oryvii.unscroll.ui.theme.Motion
 
-/** Trạng thái thẻ học do [BlockViewModel] giữ; chỉ hiển thị 1 ngôn ngữ duy nhất; [rating] = null khi chưa tự đánh giá. */
+/** Phrase card state held by [BlockViewModel]; shows one language; [rating] is null before rating. */
+@Immutable
 data class PhraseCardState(
     val phrase: Phrase,
     val language: StudyLanguage,
@@ -66,12 +67,10 @@ fun PhraseCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .animateContentSize(
-                animationSpec = tween(LimitConfigConstants.ANIM_DURATION_TWEEN, easing = EaseInOutCubic)
-            ),
-        shape = RoundedCornerShape(BlockConstants.CARD_CORNER_RADIUS.dp),
+            .animateContentSize(animationSpec = Motion.sizeSpec),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LimitConfigConstants.ALPHA_LIGHT),
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
@@ -101,7 +100,7 @@ fun PhraseCard(
                                 phrase.level(state.language).name,
                                 phrase.category.title(LocalConfiguration.current.locales[0].language)
                             ),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             maxLines = 1,
@@ -118,7 +117,6 @@ fun PhraseCard(
                     )
                 }
 
-                // Chỉ hiển thị duy nhất 1 ngôn ngữ đang học, tập trung cao độ
                 LanguageSection(
                     phrase = phrase,
                     language = state.language,
@@ -127,9 +125,8 @@ fun PhraseCard(
                     onListen = { onListen(state.language) }
                 )
 
-                // Khối Nghĩa tiếng Việt & Cách dùng
                 Surface(
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                    shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -189,7 +186,7 @@ private fun LanguageSection(
     onListen: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -214,7 +211,7 @@ private fun LanguageSection(
             }
             FilledTonalIconButton(
                 onClick = onListen,
-                modifier = Modifier.size(34.dp),
+                modifier = Modifier.size(38.dp),
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                     contentColor = MaterialTheme.colorScheme.primary
@@ -232,14 +229,24 @@ private fun LanguageSection(
 
 @Composable
 private fun SaveChip(favorite: Boolean, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        shape = CircleShape,
-        color = if (favorite) {
+    val containerColor by animateColorAsState(
+        targetValue = if (favorite) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
         },
+        animationSpec = Motion.fastColorSpec,
+        label = "saveChipContainer"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = Motion.fastColorSpec,
+        label = "saveChipContent"
+    )
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = containerColor,
         border = if (favorite) {
             null
         } else {
@@ -253,16 +260,16 @@ private fun SaveChip(favorite: Boolean, onClick: () -> Unit) {
             Icon(
                 imageVector = if (favorite) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                 contentDescription = null,
-                tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = contentColor,
                 modifier = Modifier.size(14.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = stringResource(if (favorite) R.string.phrase_card_saved else R.string.phrase_card_save),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
-                color = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                color = contentColor
             )
         }
     }
@@ -296,7 +303,7 @@ private fun SentenceText(phrase: Phrase, language: StudyLanguage, showReading: B
 @Composable
 private fun RatingResult(text: String, remembered: Boolean) {
     Surface(
-        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
+        shape = MaterialTheme.shapes.small,
         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
         modifier = Modifier.fillMaxWidth()
     ) {

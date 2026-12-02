@@ -2,6 +2,7 @@ package com.oryvii.unscroll.ui.dashboard
 
 import com.oryvii.unscroll.util.launchGuarded
 import android.content.Context
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -26,6 +27,7 @@ import java.util.Calendar
 import java.util.Locale
 import kotlin.math.min
 
+@Immutable
 data class UsageState(
     val usageSoFar: Int = 0,
     val totalUsageToday: Long = 0,
@@ -47,6 +49,7 @@ data class UsageState(
     val selectedAppPackage: String? = null
 )
 
+@Immutable
 data class DashboardUiState(
     val limitedApps: List<AppLimit> = emptyList(),
     val recentApps: List<RecentApp> = emptyList(),
@@ -114,11 +117,13 @@ class DashboardViewModel(
             calendar.get(Calendar.MINUTE) * 60 + calendar.get(Calendar.SECOND)
         if (limit.restrictedSessions.any { it.containsSecond(second) }) return 0
         val hourly = limit.distributionMode == LimitDistributionMode.HOURLY
-        val (usage, dailyMs) = TimePeriodUtils.getBulkUsageStats(appContext, limit.packageName, hourly)
+        val period = TimePeriodUtils.getCurrentPeriodForMode(hourly, calendar)
+        val bulk = TimePeriodUtils.getBulkUsageStats(appContext, limit.packageName, hourly)
+        usageCache.put(limit.packageName, hourly, period, bulk)
+        val (usage, dailyMs) = bulk
         val dailySeconds = (limit.dailyLimitDuration / 1000L).toInt()
         var remaining = if (dailySeconds > 0) (dailySeconds - dailyMs / 1000L).coerceAtLeast(0).toInt() else Int.MAX_VALUE
         if (limit.distributionMode != LimitDistributionMode.FULL_DAY) {
-            val period = TimePeriodUtils.getCurrentPeriodForMode(hourly)
             limit.timePeriodLimits.find { it.period == period && it.enabled }?.let {
                 val carry = TimePeriodUtils.calculateCarryOverFromUsageMap(period, limit.timePeriodLimits, usage, hourly)
                 remaining = minOf(remaining, (it.limitSeconds + carry - (usage[period] ?: 0)).coerceAtLeast(0))
@@ -172,39 +177,35 @@ class DashboardViewModel(
 
     init {
         startUsageMonitoring()
-        observeSelectedPackage()
     }
 
     private fun startUsageMonitoring() {
         launchGuarded {
-            _usageState.subscriptionCount
-                .map { it > 0 }
-                .distinctUntilChanged()
-                .collectLatest { isObserved ->
-                    if (isObserved) {
+            var wasObserved = false
+            combine(
+                _usageState.subscriptionCount.map { it > 0 }.distinctUntilChanged(),
+                _selectedPackage
+            ) { isObserved, selected -> isObserved to selected }
+                .collectLatest { (isObserved, _) ->
+                    if (!isObserved) {
+                        wasObserved = false
+                        return@collectLatest
+                    }
+                    if (!wasObserved) {
                         // Usage may have grown while the dashboard was not shown.
                         usageCache.invalidate()
-                        while (currentCoroutineContext().isActive) {
-                            try {
-                                updateUsageStats()
-                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                                throw cancelled
-                            } catch (error: Exception) {
-                                Log.e(LimitConfigConstants.TAG_DASHBOARD, "Could not read usage; trying again", error)
-                            }
-                            delay(LimitConfigConstants.REALTIME_UPDATE_INTERVAL_MS)
-                        }
+                        wasObserved = true
                     }
-                }
-            }
-    }
-
-    /** Trigger cập nhật stats ngay khi app được auto-select (không chờ polling 5s) */
-    private fun observeSelectedPackage() {
-        launchGuarded {
-            _selectedPackage
-                .collect {
-                    updateUsageStats()
+                    while (currentCoroutineContext().isActive) {
+                        try {
+                            updateUsageStats()
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (error: Exception) {
+                            Log.e(LimitConfigConstants.TAG_DASHBOARD, "Could not read usage; trying again", error)
+                        }
+                        delay(LimitConfigConstants.REALTIME_UPDATE_INTERVAL_MS)
+                    }
                 }
         }
     }
@@ -306,9 +307,6 @@ class DashboardViewModel(
     
     fun selectApp(packageName: String) {
         _selectedPackage.value = packageName
-        launchGuarded {
-            updateUsageStats()
-        }
     }
 
     /** Emits the app name when a pause is refused because today's pauses are used up. */

@@ -3,9 +3,12 @@ package com.oryvii.unscroll.ui.learning
 import com.oryvii.unscroll.util.launchGuarded
 import android.app.Application
 import android.util.Log
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.oryvii.unscroll.data.AppDatabase
+import com.oryvii.unscroll.data.learning.BonusSettings
+import com.oryvii.unscroll.data.learning.BonusSettingsStore
 import com.oryvii.unscroll.data.learning.Category
 import com.oryvii.unscroll.data.learning.CustomPhrase
 import com.oryvii.unscroll.data.learning.CustomPhraseStore
@@ -29,9 +32,11 @@ import kotlinx.coroutines.withContext
 import java.util.Calendar
 
 /** A sentence the learner saved, in the language they saved it in. */
+@Immutable
 data class SavedPhrase(val phrase: Phrase, val language: StudyLanguage)
 
 /** A sentence shown to the learner today, with its study status and bookmark state. */
+@Immutable
 data class TodayPhrase(
     val phrase: Phrase,
     val language: StudyLanguage,
@@ -40,6 +45,7 @@ data class TodayPhrase(
 )
 
 /** The languages on offer (from the content registry) and the learner's current choices. */
+@Immutable
 data class LearningUiState(
     val languages: List<StudyLanguage>,
     val settings: LearningSettings,
@@ -48,11 +54,13 @@ data class LearningUiState(
     val categories: List<Category> = emptyList(),
     /** The sentences the learner added, oldest first. */
     val custom: List<CustomPhrase> = emptyList(),
-    val vocabulary: VocabularyReference? = null
+    val vocabulary: VocabularyReference? = null,
+    val bonusByLanguage: Map<String, BonusSettings> = emptyMap()
 )
 
 class LearningViewModel(application: Application) : AndroidViewModel(application) {
     private val store = LearningSettingsStore(application)
+    private val bonusStore = BonusSettingsStore(application)
     private val dao = AppDatabase.getDatabase(application).phraseProgressDao()
     private val dayStartMs = startOfTodayMs()
 
@@ -92,7 +100,7 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
     /** The ids of the sentences ever seen, by language tag: the card of the first lessons shows which lesson is open. */
-    val seenIds: StateFlow<Map<String, Set<String>>> = dao.observeSeenSince(0L)
+    val seenIds: StateFlow<Map<String, Set<String>>> = dao.observeSeenKeys()
         .map { rows -> rows.groupBy({ it.language }, { it.phraseId }).mapValues { it.value.toSet() } }
         .catch { error ->
             Log.e(TAG, "Could not load the sentences seen", error)
@@ -123,12 +131,17 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         launchGuarded {
             try {
                 val catalog = PhraseCatalog.load(application)
-                val settings = withContext(Dispatchers.IO) { store.read(catalog.languages) }
+                val (settings, bonusByLanguage) = withContext(Dispatchers.IO) {
+                    val s = store.read(catalog.languages)
+                    val bonus = catalog.languages.associate { it.tag to bonusStore.read(it.tag) }
+                    s to bonus
+                }
                 customStore = CustomPhraseStore(application, catalog.meaningLanguage)
                 _state.value = LearningUiState(
                     catalog.languages, settings, catalog.phrases, catalog.categories, readCustom(),
-                    VocabularyReference.load(application)
+                    VocabularyReference.load(application), bonusByLanguage
                 )
+                PhraseSpeaker.preloadRecordings(application)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -136,6 +149,13 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
                 _loadFailed.value = true
             }
         }
+    }
+
+    fun setBonusSettings(languageTag: String, next: BonusSettings) {
+        val current = _state.value ?: return
+        if (current.bonusByLanguage[languageTag] == next) return
+        _state.value = current.copy(bonusByLanguage = current.bonusByLanguage + (languageTag to next))
+        bonusStore.write(languageTag, next, current.languages.map { it.tag })
     }
 
     private var customStore: CustomPhraseStore? = null

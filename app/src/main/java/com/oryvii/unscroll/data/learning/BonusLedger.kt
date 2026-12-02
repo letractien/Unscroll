@@ -1,9 +1,12 @@
 package com.oryvii.unscroll.data.learning
 
 import android.content.Context
+import android.content.SharedPreferences
+import android.os.SystemClock
 import androidx.core.content.edit
 import com.oryvii.unscroll.util.QuotaPolicy
 import java.util.Calendar
+import kotlin.math.abs
 
 /**
  * The bonus time earned by answering questions, in milliseconds: one **bank shared by all limited apps** that carries
@@ -57,33 +60,76 @@ class BonusBankStore(
     /** Puts [ms] in under the daily [capMs]; returns what was really added. */
     fun credit(ms: Long, capMs: Long): Long = synchronized(lock) {
         val (updated, added) = load().forDay(today()).credit(ms, capMs)
-        if (added > 0L) store(updated)
+        if (added > 0L) persistNow(updated)
         added
     }
 
-    /** Takes [ms] out and returns what is left. */
+    /**
+     * Takes [ms] out and returns what is left.
+     *
+     * Spending ticks every second while a limited app runs past its quota: rewriting and syncing the XML
+     * file on every tick burns flash & battery, so writes are coalesced to [PERSIST_INTERVAL_MS] and
+     * flushed right away when the balance hits 0, on day change, or via [flush].
+     */
     fun spend(ms: Long): Long = synchronized(lock) {
-        val updated = load().forDay(today()).spend(ms)
-        if (ms > 0L) store(updated)
+        val loaded = load()
+        val before = loaded.forDay(today())
+        val updated = before.spend(ms)
+        if (ms > 0L) {
+            cachedPrefs = prefs
+            cachedBank = updated
+            dirty = true
+            val nowElapsed = SystemClock.elapsedRealtime()
+            val mustFlush = updated.balanceMs == 0L ||
+                updated.day != loaded.day ||
+                abs(nowElapsed - lastPersistElapsed) >= PERSIST_INTERVAL_MS
+            if (mustFlush) persistNow(updated, nowElapsed)
+        }
         updated.balanceMs
     }
 
-    private fun load() = BonusBank(
-        day = prefs.getString(KEY_DAY, "").orEmpty(),
-        earnedTodayMs = prefs.getLong(KEY_EARNED, 0L),
-        balanceMs = prefs.getLong(KEY_BALANCE, 0L)
-    )
+    /** Writes any throttled spend updates to disk (call when leaving a bonus session or turning screen off). */
+    fun flush() = synchronized(lock) {
+        val pending = cachedBank
+        if (dirty && cachedPrefs === prefs && pending != null) {
+            persistNow(pending)
+        }
+    }
 
-    private fun store(bank: BonusBank) = prefs.edit {
-        putString(KEY_DAY, bank.day)
-        putLong(KEY_EARNED, bank.earnedTodayMs)
-        putLong(KEY_BALANCE, bank.balanceMs)
+    private fun load(): BonusBank {
+        if (cachedPrefs === prefs) cachedBank?.let { return it }
+        return BonusBank(
+            day = prefs.getString(KEY_DAY, "").orEmpty(),
+            earnedTodayMs = prefs.getLong(KEY_EARNED, 0L),
+            balanceMs = prefs.getLong(KEY_BALANCE, 0L)
+        ).also {
+            cachedPrefs = prefs
+            cachedBank = it
+            dirty = false
+        }
+    }
+
+    private fun persistNow(bank: BonusBank, nowElapsed: Long = SystemClock.elapsedRealtime()) {
+        cachedPrefs = prefs
+        cachedBank = bank
+        dirty = false
+        lastPersistElapsed = nowElapsed
+        prefs.edit {
+            putString(KEY_DAY, bank.day)
+            putLong(KEY_EARNED, bank.earnedTodayMs)
+            putLong(KEY_BALANCE, bank.balanceMs)
+        }
     }
 
     private companion object {
         const val KEY_DAY = "day"
         const val KEY_EARNED = "earned_today_ms"
         const val KEY_BALANCE = "balance_ms"
+        const val PERSIST_INTERVAL_MS = 15_000L
         val lock = Any()
+        var cachedPrefs: SharedPreferences? = null
+        var cachedBank: BonusBank? = null
+        var dirty = false
+        var lastPersistElapsed = 0L
     }
 }
