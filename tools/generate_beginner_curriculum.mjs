@@ -821,8 +821,8 @@ const manifest = {
   ],
   levelPools: {},
   categories: [
-    ...categories.map(({ id, prefix, pool, title }) => ({ id, idPrefix: prefix, pool, title })),
-    ...wordCategories.map(({ id, prefix, kind, title }) => ({ id, idPrefix: prefix, pool: "reflex", title, kind, languages: ["zh-Hant-TW"] })),
+    ...categories.map(({ id, prefix, pool, title }) => ({ id, idPrefix: prefix, pool, title: { en: title.en } })),
+    ...wordCategories.map(({ id, prefix, kind, title }) => ({ id, idPrefix: prefix, pool: "reflex", title: { en: title.en }, kind, languages: ["zh-Hant-TW"] })),
   ],
 };
 

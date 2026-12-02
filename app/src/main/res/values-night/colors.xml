@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Unified calm teal palette for time period cards on a dark surface -->
-    <color name="morning_color">#FF59DAC7</color>
-    <color name="afternoon_color">#FF59DAC7</color>
-    <color name="evening_color">#FF59DAC7</color>
-    <color name="night_color">#FF59DAC7</color>
-</resources>

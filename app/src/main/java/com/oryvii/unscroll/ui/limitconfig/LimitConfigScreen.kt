@@ -1677,8 +1677,8 @@ fun AddBlockScheduleCard(
     existingSessions: List<Session> = emptyList(),
     onAdd: (Int, Int) -> Unit
 ) {
-    var startMinutes by rememberSaveable { mutableStateOf(LimitConfigConstants.DEFAULT_BLOCK_START_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_START_MINUTE.toInt()) }
-    var endMinutes by rememberSaveable { mutableStateOf(LimitConfigConstants.DEFAULT_BLOCK_END_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_END_MINUTE.toInt()) }
+    var startMinutes by rememberSaveable { mutableIntStateOf(LimitConfigConstants.DEFAULT_BLOCK_START_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_START_MINUTE.toInt()) }
+    var endMinutes by rememberSaveable { mutableIntStateOf(LimitConfigConstants.DEFAULT_BLOCK_END_HOUR.toInt() * 60 + LimitConfigConstants.DEFAULT_BLOCK_END_MINUTE.toInt()) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val invalidTimeError = stringResource(R.string.invalid_time_error)
     val duplicateError = stringResource(R.string.duplicate_schedule_error)

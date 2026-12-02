@@ -30,7 +30,7 @@ All files are UTF-8, Unicode NFC, LF line endings. `.vscode/settings.json` maps 
   "pools": [{"id": "everyday", "weight": 60}, {"id": "situations", "weight": 40}],
   "levelPools": {},
   "categories": [{"id": "cafe_order", "idPrefix": "cafe", "pool": "everyday",
-                  "title": {"en": "At the Café", "vi": "Ở quán cà phê"}}, ...] }
+                  "title": {"en": "At the Café"}}, ...] }
 ```
 
 | Field | Meaning |

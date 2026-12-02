@@ -73,8 +73,7 @@
       "idPrefix": "react",
       "pool": "reflex",
       "title": {
-        "en": "Quick responses",
-        "vi": "Phản xạ tức thì"
+        "en": "Quick responses"
       }
     },
     {
@@ -82,8 +81,7 @@
       "idPrefix": "person",
       "pool": "reflex",
       "title": {
-        "en": "People and identity",
-        "vi": "Người và thân phận"
+        "en": "People and identity"
       }
     },
     {
@@ -91,8 +89,7 @@
       "idPrefix": "country",
       "pool": "reflex",
       "title": {
-        "en": "Countries and people",
-        "vi": "Quốc gia và con người"
+        "en": "Countries and people"
       }
     },
     {
@@ -100,8 +97,7 @@
       "idPrefix": "thing",
       "pool": "reflex",
       "title": {
-        "en": "Things and questions",
-        "vi": "Đồ vật và câu hỏi"
+        "en": "Things and questions"
       }
     },
     {
@@ -109,8 +105,7 @@
       "idPrefix": "count",
       "pool": "application",
       "title": {
-        "en": "Counting objects",
-        "vi": "Đếm đồ vật"
+        "en": "Counting objects"
       }
     },
     {
@@ -118,8 +113,7 @@
       "idPrefix": "date",
       "pool": "application",
       "title": {
-        "en": "Dates and phone numbers",
-        "vi": "Ngày và điện thoại"
+        "en": "Dates and phone numbers"
       }
     },
     {
@@ -127,8 +121,7 @@
       "idPrefix": "measure",
       "pool": "application",
       "title": {
-        "en": "Measure words",
-        "vi": "Lượng từ trong đời sống"
+        "en": "Measure words"
       }
     },
     {
@@ -136,8 +129,7 @@
       "idPrefix": "have",
       "pool": "thinking",
       "title": {
-        "en": "Have and do not have",
-        "vi": "Có và không có"
+        "en": "Have and do not have"
       }
     },
     {
@@ -145,8 +137,7 @@
       "idPrefix": "ask",
       "pool": "application",
       "title": {
-        "en": "Asking and correcting",
-        "vi": "Hỏi lại và đính chính"
+        "en": "Asking and correcting"
       }
     },
     {
@@ -154,8 +145,7 @@
       "idPrefix": "num",
       "pool": "thinking",
       "title": {
-        "en": "Large numbers",
-        "vi": "Số lớn"
+        "en": "Large numbers"
       }
     },
     {
@@ -163,8 +153,7 @@
       "idPrefix": "word",
       "pool": "reflex",
       "title": {
-        "en": "More everyday words",
-        "vi": "Từ bổ sung"
+        "en": "More everyday words"
       }
     },
     {
@@ -172,8 +161,7 @@
       "idPrefix": "title",
       "pool": "reflex",
       "title": {
-        "en": "Titles and family",
-        "vi": "Xưng hô và người thân"
+        "en": "Titles and family"
       }
     },
     {
@@ -181,8 +169,7 @@
       "idPrefix": "name",
       "pool": "reflex",
       "title": {
-        "en": "Names and places",
-        "vi": "Tên người và nơi chốn"
+        "en": "Names and places"
       }
     },
     {
@@ -190,8 +177,7 @@
       "idPrefix": "object",
       "pool": "thinking",
       "title": {
-        "en": "Things, places and big numbers",
-        "vi": "Đồ vật, nơi chốn và số lớn"
+        "en": "Things, places and big numbers"
       }
     },
     {
@@ -199,8 +185,7 @@
       "idPrefix": "adj",
       "pool": "application",
       "title": {
-        "en": "Adjective sentences",
-        "vi": "Câu tính từ và mức độ"
+        "en": "Adjective sentences"
       }
     },
     {
@@ -208,8 +193,7 @@
       "idPrefix": "adjq",
       "pool": "application",
       "title": {
-        "en": "Adjective questions",
-        "vi": "Câu hỏi với tính từ"
+        "en": "Adjective questions"
       }
     },
     {
@@ -217,8 +201,7 @@
       "idPrefix": "room",
       "pool": "application",
       "title": {
-        "en": "Room and things",
-        "vi": "Căn phòng và đồ đạc"
+        "en": "Room and things"
       }
     },
     {
@@ -226,8 +209,7 @@
       "idPrefix": "meet",
       "pool": "reflex",
       "title": {
-        "en": "Meeting people",
-        "vi": "Làm quen và tả người"
+        "en": "Meeting people"
       }
     },
     {
@@ -235,8 +217,7 @@
       "idPrefix": "verb",
       "pool": "application",
       "title": {
-        "en": "Verb sentences",
-        "vi": "Câu động từ vị ngữ"
+        "en": "Verb sentences"
       }
     },
     {
@@ -244,8 +225,7 @@
       "idPrefix": "verbq",
       "pool": "application",
       "title": {
-        "en": "Verb questions",
-        "vi": "Câu hỏi với động từ"
+        "en": "Verb questions"
       }
     },
     {
@@ -253,8 +233,7 @@
       "idPrefix": "verbp",
       "pool": "thinking",
       "title": {
-        "en": "Objects, goals and places",
-        "vi": "Hai tân ngữ, liên động, ở đâu"
+        "en": "Objects, goals and places"
       }
     },
     {
@@ -262,8 +241,7 @@
       "idPrefix": "life",
       "pool": "reflex",
       "title": {
-        "en": "Daily life and phone calls",
-        "vi": "Đời sống và điện thoại"
+        "en": "Daily life and phone calls"
       }
     },
     {
@@ -271,8 +249,7 @@
       "idPrefix": "qty",
       "pool": "application",
       "title": {
-        "en": "How many and how much",
-        "vi": "Hỏi số lượng: 幾 và 多少"
+        "en": "How many and how much"
       }
     },
     {
@@ -280,8 +257,7 @@
       "idPrefix": "time",
       "pool": "application",
       "title": {
-        "en": "Time, dates and days",
-        "vi": "Giờ, ngày, thứ"
+        "en": "Time, dates and days"
       }
     },
     {
@@ -289,8 +265,7 @@
       "idPrefix": "cost",
       "pool": "thinking",
       "title": {
-        "en": "Age and price",
-        "vi": "Tuổi và giá cả"
+        "en": "Age and price"
       }
     },
     {
@@ -298,8 +273,7 @@
       "idPrefix": "sched",
       "pool": "reflex",
       "title": {
-        "en": "Daily schedule",
-        "vi": "Lịch sinh hoạt hằng ngày"
+        "en": "Daily schedule"
       }
     },
     {
@@ -307,8 +281,7 @@
       "idPrefix": "b03e",
       "pool": "application",
       "title": {
-        "en": "Clothes and preferences",
-        "vi": "Thử đồ và nhận xét"
+        "en": "Clothes and preferences"
       }
     },
     {
@@ -316,8 +289,7 @@
       "idPrefix": "b04e",
       "pool": "application",
       "title": {
-        "en": "Gifts, calls and daily actions",
-        "vi": "Quà tặng, gọi điện và sinh hoạt"
+        "en": "Gifts, calls and daily actions"
       }
     },
     {
@@ -325,8 +297,7 @@
       "idPrefix": "b05e",
       "pool": "application",
       "title": {
-        "en": "Making plans and shopping",
-        "vi": "Hẹn gặp và đi chợ"
+        "en": "Making plans and shopping"
       }
     },
     {
@@ -334,8 +305,7 @@
       "idPrefix": "vocaba",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 1 words",
-        "vi": "Từ vựng bài 1"
+        "en": "Lesson 1 words"
       },
       "kind": "word",
       "languages": [
@@ -347,8 +317,7 @@
       "idPrefix": "spella",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 1 readings",
-        "vi": "Gõ pinyin bài 1"
+        "en": "Lesson 1 readings"
       },
       "kind": "typing",
       "languages": [
@@ -360,8 +329,7 @@
       "idPrefix": "vocabb",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 2 words",
-        "vi": "Từ vựng bài 2"
+        "en": "Lesson 2 words"
       },
       "kind": "word",
       "languages": [
@@ -373,8 +341,7 @@
       "idPrefix": "spellb",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 2 readings",
-        "vi": "Gõ pinyin bài 2"
+        "en": "Lesson 2 readings"
       },
       "kind": "typing",
       "languages": [
@@ -386,8 +353,7 @@
       "idPrefix": "vocabc",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 3 words",
-        "vi": "Từ vựng bài 3"
+        "en": "Lesson 3 words"
       },
       "kind": "word",
       "languages": [
@@ -399,8 +365,7 @@
       "idPrefix": "spellc",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 3 readings",
-        "vi": "Gõ pinyin bài 3"
+        "en": "Lesson 3 readings"
       },
       "kind": "typing",
       "languages": [
@@ -412,8 +377,7 @@
       "idPrefix": "vocabd",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 4 words",
-        "vi": "Từ vựng bài 4"
+        "en": "Lesson 4 words"
       },
       "kind": "word",
       "languages": [
@@ -425,8 +389,7 @@
       "idPrefix": "spelld",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 4 readings",
-        "vi": "Gõ pinyin bài 4"
+        "en": "Lesson 4 readings"
       },
       "kind": "typing",
       "languages": [
@@ -438,8 +401,7 @@
       "idPrefix": "vocabe",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 5 words",
-        "vi": "Từ vựng bài 5"
+        "en": "Lesson 5 words"
       },
       "kind": "word",
       "languages": [
@@ -451,8 +413,7 @@
       "idPrefix": "spelle",
       "pool": "reflex",
       "title": {
-        "en": "Lesson 5 readings",
-        "vi": "Gõ pinyin bài 5"
+        "en": "Lesson 5 readings"
       },
       "kind": "typing",
       "languages": [

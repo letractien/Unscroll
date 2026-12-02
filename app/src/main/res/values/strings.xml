@@ -123,7 +123,6 @@ Your usage data stays on your device and is never shared.</string>
 
     <!-- Language learning: sentence card on the block screen -->
     <string name="phrase_card_label">%1$s · %2$s</string>
-    <string name="phrase_card_usage">When to use</string>
     <string name="phrase_card_listen">Listen</string>
     <string name="phrase_card_save">Save</string>
     <string name="phrase_card_saved">Saved</string>
@@ -141,13 +140,10 @@ Your usage data stays on your device and is never shared.</string>
     <string name="learning_enable_title">Practice on break</string>
     <string name="learning_enable_turns">Alternating: %1$s</string>
     <string name="learning_enable_only">%1$s only</string>
-    <string name="learning_enable_description">1 sentence per break</string>
-    <string name="learning_languages_title">Study languages</string>
-    <string name="learning_languages_description">Choose languages to study.</string>
     <string name="learning_track_complex_subtitle">%1$s · Complex</string>
     <string name="learning_track_beginner_subtitle">%1$s · Basics</string>
     <string name="learning_focus_daily_title">Today</string>
-    <string name="learning_focus_daily_desc">%1$d/%2$d new · %3$d rev</string>
+    <string name="learning_focus_daily_desc">New %1$d/%2$d · Review %3$d</string>
     <string name="learning_focus_week_title">This week</string>
     <string name="learning_focus_lesson_badge">Basics %1$d/%2$d</string>
     <string name="learning_focus_lesson_mixed">Mixed grammar</string>
@@ -157,8 +153,6 @@ Your usage data stays on your device and is never shared.</string>
     <string name="learning_load_failed">Unable to load sentences. Please reinstall the app.</string>
     <string name="exercise_check">Check</string>
     <string name="exercise_dont_know">Skip</string>
-    <string name="exercise_correct">Correct</string>
-    <string name="exercise_wrong">Not this time · asked again next</string>
     <string name="exercise_prompt">Say this</string>
     <string name="exercise_prompt_cloze">Fill the blank</string>
     <string name="exercise_prompt_meaning">What does it mean?</string>
@@ -169,7 +163,7 @@ Your usage data stays on your device and is never shared.</string>
     <string name="exercise_prompt_han_cloze">Type the missing Chinese characters</string>
     <string name="exercise_han_input_hint">Traditional Chinese</string>
     <string name="vocabulary_title">Vocabulary by lesson</string>
-    <string name="vocabulary_lesson">Lesson %1$d · %2$d words</string>
+    <string name="vocabulary_lesson">Lesson %1$d (words: %2$d)</string>
     <string name="vocabulary_han_viet">Hán Việt · %1$s</string>
     <string name="vocabulary_character_reading">%1$s · %2$s</string>
     <string name="vocabulary_radical">Radical · %1$s (%2$s)</string>
@@ -182,13 +176,8 @@ Your usage data stays on your device and is never shared.</string>
     <string name="exercise_listen_synthesized">Synthesized audio</string>
     <string name="exercise_listen_choices">Show choices</string>
     <string name="exercise_show_text">Text</string>
-    <string name="exercise_dialogue_recap">Recap</string>
-    <string name="exercise_grammar_label">Grammar</string>
-    <string name="exercise_reading_no_bonus">%1$s</string>
     <string name="exercise_use_bonus">Open %1$s (%2$s)</string>
     <string name="exercise_next">Next</string>
-    <string name="exercise_correct_bonus">Correct · +%1$s s of bonus time</string>
-    <string name="exercise_correct_cap_reached">Correct · today’s bonus limit is reached</string>
     <string name="bonus_title">Bonus time</string>
     <string name="bonus_description">Up to %1$d min/day · shared bank</string>
     <string name="bonus_ratio">Per answer</string>
@@ -205,8 +194,6 @@ Your usage data stays on your device and is never shared.</string>
     <string name="learning_today_review">Review</string>
     <string name="learning_library_header">Library</string>
     <string name="learning_daily_amount_title">New sentences per day</string>
-    <string name="learning_show_reading_title">Show %1$s</string>
-    <string name="learning_show_reading_hint">Show under sentences</string>
     <string name="exercise_listen_option">Listen to this sentence</string>
     <string name="learning_daily_amount_value">%1$d / day</string>
     <string name="learning_source_title">Source</string>
@@ -240,7 +227,6 @@ Your usage data stays on your device and is never shared.</string>
     <string name="customize_periods">Customize periods</string>
     <string name="hide_period_details">Hide periods</string>
     <string name="hour_range_format">%1$d:00 - %2$d:00</string>
-    <string name="full_day_period">Full day</string>
     <string name="enable_all">Enable all</string>
     <string name="carry_over_unused">Carry over unused time</string>
     <string name="disable_all">Disable all</string>

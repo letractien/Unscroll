@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Unified calm teal palette for time period cards on a light surface -->
-    <color name="morning_color">#FF006B5E</color>
-    <color name="morning_background">#267EF8E0</color>
-    <color name="afternoon_color">#FF006B5E</color>
-    <color name="afternoon_background">#267EF8E0</color>
-    <color name="evening_color">#FF006B5E</color>
-    <color name="evening_background">#267EF8E0</color>
-    <color name="night_color">#FF006B5E</color>
-    <color name="night_background">#267EF8E0</color>
 </resources>

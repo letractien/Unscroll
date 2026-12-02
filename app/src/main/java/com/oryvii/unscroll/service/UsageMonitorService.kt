@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.service
 
+import androidx.core.net.toUri
 import android.annotation.SuppressLint
 import android.app.KeyguardManager
 import android.app.Notification
@@ -176,7 +177,7 @@ class UsageMonitorService : Service() {
         runCatching {
             val details = PendingIntent.getActivity(
                 this, 1,
-                Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$packageName")),
+                Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val notice = NotificationCompat.Builder(this, alertChannel())

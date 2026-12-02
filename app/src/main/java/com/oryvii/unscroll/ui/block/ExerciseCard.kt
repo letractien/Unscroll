@@ -18,6 +18,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -45,6 +47,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -188,6 +192,7 @@ fun ExerciseCard(
     onSelect: (Int) -> Unit,
     onCheck: () -> Unit,
     onGiveUp: () -> Unit,
+    modifier: Modifier = Modifier,
     onNextQuestion: () -> Unit = {},
     blockedAppName: String? = null,
     onUseBonus: () -> Unit = {},
@@ -198,8 +203,7 @@ fun ExerciseCard(
     speakingKey: String? = null,
     onListenOption: (String) -> Unit = {},
     onToggleTile: (Int) -> Unit = {},
-    onType: (String) -> Unit = {},
-    modifier: Modifier = Modifier
+    onType: (String) -> Unit = {}
 ) {
     val step = exercise.step
     var showVocabulary by rememberSaveable(exercise.fullSentence, step is ExerciseStep.Result) { mutableStateOf(false) }
@@ -235,12 +239,16 @@ fun ExerciseCard(
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    itemVerticalAlignment = Alignment.CenterVertically,
+                // One slim row: the prompt takes what is left, the small switches sit at its end and never wrap to a second line.
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         text = when (exercise.mode) {
                             ExerciseMode.CLOZE -> stringResource(R.string.exercise_prompt_cloze)
                             ExerciseMode.MEANING -> stringResource(R.string.exercise_prompt_meaning)
@@ -733,14 +741,23 @@ private fun ExerciseHintToggles(
 
 @Composable
 private fun ToggleChip(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    FilterChip(
-        selected = checked,
+    // A slim pill (about 26 dp high) instead of a 32 dp chip with a check mark: filled = on, outline = off.
+    Surface(
         onClick = { onChange(!checked) },
-        label = { Text(text = label, style = MaterialTheme.typography.labelLarge, maxLines = 1) },
-        leadingIcon = if (checked) {
-            { Icon(imageVector = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(14.dp)) }
-        } else null
-    )
+        shape = RoundedCornerShape(50),
+        color = if (checked) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        border = if (checked) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.height(26.dp)
+    ) {
+        Box(modifier = Modifier.padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                color = if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }
 
 @Composable
@@ -873,10 +890,10 @@ private fun OptionButton(
     optionTag: String,
     reading: String?,
     selected: Boolean,
-    revealState: OptionRevealState = OptionRevealState.NONE,
-    enabled: Boolean = true,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    revealState: OptionRevealState = OptionRevealState.NONE,
+    enabled: Boolean = true
 ) {
     val borderWidth = if (selected || revealState == OptionRevealState.CORRECT || revealState == OptionRevealState.WRONG) 1.5.dp else 1.dp
     val borderColor = when (revealState) {
