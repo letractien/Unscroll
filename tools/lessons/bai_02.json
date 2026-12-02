@@ -472,9 +472,9 @@
         "num_005",
         "num_006",
         "num_007",
+        "num_008",
         "num_009",
-        "num_010",
-        "num_011"
+        "num_010"
       ]
     },
     {
@@ -501,16 +501,16 @@
       "name": "Đồ vật, việc và số lớn",
       "source": "Từ mới: 河內, 刀, 事情, 十萬, 億",
       "items": [
+        "object_001",
         "object_002",
         "object_003",
         "object_004",
         "object_005",
         "object_006",
+        "object_007",
         "object_008",
         "object_009",
-        "object_010",
-        "object_011",
-        "object_012"
+        "object_010"
       ]
     }
   ],

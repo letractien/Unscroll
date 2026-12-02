@@ -49,7 +49,9 @@ class PhraseSelector(
         }
         val candidates = rested.ifEmpty { phrases }
 
-        val newToday = rows.values.count { it.firstSeenAt >= dayStart }
+        // The daily amount of new cards counts sentences only: the word cards have their own, unlimited turns.
+        val quotaIds = phrases.filter { it.isSentence }.mapTo(HashSet()) { it.id }.ifEmpty { ids }
+        val newToday = rows.entries.count { (id, row) -> id in quotaIds && row.firstSeenAt >= dayStart }
         // Only count a review toward today's quota once the learner actually answered it (which moves nextReviewAt into the future).
         val reviewsToday = rows.values.count { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart && it.nextReviewAt > now }
 

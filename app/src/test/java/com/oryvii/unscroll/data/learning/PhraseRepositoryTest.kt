@@ -66,23 +66,24 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun firstSessionAlternatesVocabularyAndSentencesWithSeparateDailyQuota() = runBlocking {
+    fun everyWordThenEveryReadingThenTheSentencesAndWordsIgnoreTheDailyAmount() = runBlocking {
         val full = TestCatalog.full
         val chinese = full.languages.first { it.readingSystem == "pinyin" }
         val repo = PhraseRepository(dao, { full }, { LearningSettings(true, setOf(chinese.tag)) }, Random(7), { now })
-        val shown = List(12) {
+        val words = full.phrases.count { it.category.kind == CategoryKind.WORD }
+        val shown = List(words * 2 + 3) {
             val phrase = checkNotNull(repo.next()).phrase
             repo.rate(phrase.id, chinese.tag, true)
-            now++
+            PhraseRepository.forgetRecent()
+            now += 1_000L // all within the first days: nothing is due for review yet
             phrase
         }
-        assertEquals(CategoryKind.WORD, shown[0].category.kind)
-        assertEquals(CategoryKind.SENTENCE, shown[1].category.kind)
-        assertEquals(CategoryKind.TYPING, shown[2].category.kind)
-        assertEquals(shown[0].text(chinese), shown[2].text(chinese))
-        assertTrue(shown.filterIndexed { index, _ -> index % 2 == 1 }.all { it.isSentence })
-        assertEquals(5, shown.filter { it.isSentence }.distinctBy { it.id }.size)
-        assertEquals(6, shown.filter { !it.isSentence }.distinctBy { it.id }.size)
+        // Far more cards than a day's amount of new sentences, and not one sentence among them.
+        assertTrue(shown.take(words).all { it.category.kind == CategoryKind.WORD })
+        assertEquals(words, shown.take(words).distinctBy { it.id }.size)
+        assertTrue(shown.drop(words).take(words).all { it.category.kind == CategoryKind.TYPING })
+        assertEquals(words, shown.drop(words).take(words).distinctBy { it.id }.size)
+        assertTrue(shown.drop(words * 2).any { it.isSentence })
     }
 
     @Test

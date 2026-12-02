@@ -1,6 +1,6 @@
 [
   {
-    "id": "object_002",
+    "id": "object_001",
     "level": "A1",
     "frequency": 5,
     "text": {
@@ -34,7 +34,7 @@
     }
   },
   {
-    "id": "object_003",
+    "id": "object_002",
     "level": "A1",
     "frequency": 5,
     "text": {
@@ -68,7 +68,7 @@
     }
   },
   {
-    "id": "object_004",
+    "id": "object_003",
     "level": "A1",
     "frequency": 5,
     "text": {
@@ -102,9 +102,9 @@
     }
   },
   {
-    "id": "object_005",
+    "id": "object_004",
     "level": "A1",
-    "frequency": 4,
+    "frequency": 5,
     "text": {
       "en-US": "This book has one hundred sheets of paper.",
       "vi": "Quyển sách này có một trăm tờ giấy."
@@ -136,7 +136,7 @@
     }
   },
   {
-    "id": "object_006",
+    "id": "object_005",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -170,7 +170,7 @@
     }
   },
   {
-    "id": "object_008",
+    "id": "object_006",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -204,7 +204,7 @@
     }
   },
   {
-    "id": "object_009",
+    "id": "object_007",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -223,7 +223,7 @@
     }
   },
   {
-    "id": "object_010",
+    "id": "object_008",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -242,7 +242,7 @@
     }
   },
   {
-    "id": "object_011",
+    "id": "object_009",
     "level": "A1",
     "frequency": 4,
     "text": {
@@ -261,7 +261,7 @@
     }
   },
   {
-    "id": "object_012",
+    "id": "object_010",
     "level": "A1",
     "frequency": 4,
     "text": {

@@ -25,7 +25,7 @@
 
 Data stays on your device and is never shared.</string>
     <string name="disclosure_overlay_title">Show over apps</string>
-    <string name="disclosure_overlay_body">Needed to show the break screen when a limit is reached.</string>
+    <string name="disclosure_overlay_body">Needed to show the break screen at the limit.</string>
     <string name="disclosure_continue">Continue</string>
     <string name="disclosure_not_now">Not now</string>
     
@@ -131,7 +131,7 @@ Data stays on your device and is never shared.</string>
         <item quantity="one">Review in %1$d day</item>
         <item quantity="other">Review in %1$d days</item>
     </plurals>
-    <string name="phrase_voice_missing">No %1$s voice. Add one in system text-to-speech settings.</string>
+    <string name="phrase_voice_missing">No %1$s voice. Install one in TTS settings.</string>
     <string name="phrase_voice_not_ready">Voice starting. Retry shortly.</string>
     <string name="phrase_voice_unavailable">No text-to-speech on this device.</string>
 
@@ -246,7 +246,7 @@ Data stays on your device and is never shared.</string>
     <!-- Usage Monitor Service -->
     <string name="notification_channel_name">Usage monitor</string>
     <string name="notification_title">Unscroll</string>
-    <string name="notification_block_refused">Can’t show break screen. Allow background pop-ups in settings.</string>
+    <string name="notification_block_refused">Can’t show break screen. Allow pop-ups in settings.</string>
     <string name="notification_alert_channel_name">Limit warnings</string>
     <string name="notification_stopped">Paused — tap to resume</string>
     <string name="notification_content">Monitoring usage…</string>
@@ -283,10 +283,10 @@ Data stays on your device and is never shared.</string>
     <string name="reward_count_towards_daily_on">Counts toward each app’s daily limit</string>
     <string name="reward_count_towards_daily_off">Added on top of daily limits</string>
     <string name="reward_help_title">How it works</string>
-    <string name="reward_help_earn">Use focus apps to earn time for reward apps. With no earned time, reward apps are blocked.</string>
-    <string name="reward_help_modes">Percentage earns continuously. Milestone pays minutes after each focus goal.</string>
-    <string name="reward_help_persistence">Balance and progress carry over days. Changing focus apps or milestones resets progress.</string>
-    <string name="reward_help_schedules">Earned time lets reward apps skip their schedules.</string>
+    <string name="reward_help_earn">Use focus apps to earn time for reward apps.</string>
+    <string name="reward_help_modes">Percentage: earn continuously. Milestone: earn minutes per goal.</string>
+    <string name="reward_help_persistence">Balance and progress carry over days.</string>
+    <string name="reward_help_schedules">Earned time skips schedules.</string>
     <string name="got_it">Got it</string>
     <string name="resumes_at">Resumes at %1$s</string>
     <string name="resume_after">Resume after</string>

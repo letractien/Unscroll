@@ -660,25 +660,25 @@ export const questions = {
     e: ["It is alright, we are classmates all.", "It is alright, we are all classmate.", "It is alright, we is all classmates."],
     ec: ["we are all classmates", "we are classmates all", "we are all classmate", "are we all classmates"],
   },
-  object_002: {
+  object_001: {
     lead: ["你家有刀嗎？", "Nhà bạn có dao không?", "Does your home have a knife?"],
     c: ["一把刀"],
     e: ["Yes, my home have a knife.", "Yes, my home has a knifes.", "Yes, my home is a knife."],
     ec: ["has a knife", "have a knife", "has a knifes", "is a knife"],
   },
-  object_003: {
+  object_002: {
     lead: ["你知道這件事情嗎？", "Bạn có biết việc này không?", "Do you know about this matter?"],
     c: ["這件事情"],
     e: ["I do not know about these matter.", "I not know about this matter.", "I does not know about this matter."],
     ec: ["do not know about", "not do know about", "does not know about", "do not knows about"],
   },
-  object_004: {
+  object_003: {
     lead: ["你在河內的家前面有什麼？", "Phía trước nhà bạn ở Hà Nội có gì?", "What is in front of your home in Hanoi?"],
     c: ["一條河"],
     e: ["There are a river in front of my home.", "There have a river in front of my home.", "There is river a in front of my home."],
     ec: ["There is a river", "There are a river", "There have a river", "Is there a river"],
   },
-  object_005: {
+  object_004: {
     lead: ["這本書有多少張紙？", "Quyển sách này có bao nhiêu tờ giấy?", "How many sheets of paper does this book have?"],
     c: ["一百張紙"],
     e: ["This book have one hundred sheets of paper.", "This book has one hundred sheet of paper.", "This book is one hundred sheets of paper."],
@@ -714,13 +714,13 @@ export const questions = {
     e: ["Taiwan have twenty-three million people.", "Taiwan has twenty-three million person.", "Taiwan has million twenty-three people."],
     ec: ["twenty-three million people", "twenty-three million person", "million twenty-three people", "twenty-three millions people"],
   },
-  object_006: {
+  object_005: {
     lead: ["你們學校有多少老師？", "Trường các bạn có bao nhiêu giáo viên?", "How many teachers does your school have?"],
     c: ["三百位老師"],
     e: ["Our school have three hundred teachers.", "Our school has three hundred teacher.", "Our school has hundred three teachers."],
     ec: ["three hundred teachers", "three hundred teacher", "hundred three teachers", "three hundreds teachers"],
   },
-  object_008: {
+  object_006: {
     lead: ["那個學校有多少學生？", "Trường kia có bao nhiêu học sinh?", "How many students does that school have?"],
     c: ["五千零二個學生"],
     e: ["That school have five thousand and two students.", "That school has five thousand and two student.", "That school has five thousand two and students."],
@@ -1299,13 +1299,13 @@ export const questions = {
   sched_008: {lead: ["你喜歡和我在一起嗎？", "Bạn có thích ở bên tôi không?", "Do you like being with me?"], c: ["每分每秒都很開心"]},
   ask_009: {lead: ["這是報紙嗎？", "Đây có phải là báo không?", "Is this a newspaper?"], c: ["而是中文書"]},
   date_010: {lead: ["你的電話號碼是多少？", "Số điện thoại của bạn là bao nhiêu?", "What is your phone number?"], c: ["電話號碼"]},
-  num_009: {lead: ["你有多少張紙？", "Bạn có bao nhiêu tờ giấy?", "How many sheets of paper do you have?"], c: ["一百零二張紙"]},
-  num_010: {lead: ["三千五百還可以怎麼說？", "Ba nghìn năm trăm còn nói thế nào?", "What is another way to say three thousand five hundred?"], c: ["三千五"]},
-  num_011: {lead: ["十萬有五個零。那一千萬是一億嗎？", "Một trăm nghìn có năm số 0. Vậy mười triệu có phải một trăm triệu không?", "One hundred thousand has five zeros. Is ten million the same as one hundred million?"], c: ["不是一億"]},
-  object_009: {lead: ["桌子上有你的紙。你有多少張？", "Trên bàn có giấy của bạn. Bạn có bao nhiêu tờ?", "Your paper is on the table. How many sheets do you have?"], c: ["一百一十二張紙"]},
-  object_010: {lead: ["你家有很多書嗎？", "Nhà bạn có nhiều sách không?", "Do you have many books at home?"], c: ["兩百一十五本書"]},
-  object_011: {lead: ["你的紙有三百五十張嗎？", "Bạn có ba trăm năm mươi tờ giấy à?", "Do you have three hundred and fifty sheets of paper?"], c: ["三百五張紙"]},
-  object_012: {lead: ["一千萬有七個零，十萬呢？", "Mười triệu có bảy số 0, còn một trăm nghìn thì sao?", "Ten million has seven zeros. What about one hundred thousand?"], c: ["五個零"]},
+  num_008: {lead: ["你有多少張紙？", "Bạn có bao nhiêu tờ giấy?", "How many sheets of paper do you have?"], c: ["一百零二張紙"]},
+  num_009: {lead: ["三千五百還可以怎麼說？", "Ba nghìn năm trăm còn nói thế nào?", "What is another way to say three thousand five hundred?"], c: ["三千五"]},
+  num_010: {lead: ["十萬有五個零。那一千萬是一億嗎？", "Một trăm nghìn có năm số 0. Vậy mười triệu có phải một trăm triệu không?", "One hundred thousand has five zeros. Is ten million the same as one hundred million?"], c: ["不是一億"]},
+  object_007: {lead: ["桌子上有你的紙。你有多少張？", "Trên bàn có giấy của bạn. Bạn có bao nhiêu tờ?", "Your paper is on the table. How many sheets do you have?"], c: ["一百一十二張紙"]},
+  object_008: {lead: ["你家有很多書嗎？", "Nhà bạn có nhiều sách không?", "Do you have many books at home?"], c: ["兩百一十五本書"]},
+  object_009: {lead: ["你的紙有三百五十張嗎？", "Bạn có ba trăm năm mươi tờ giấy à?", "Do you have three hundred and fifty sheets of paper?"], c: ["三百五張紙"]},
+  object_010: {lead: ["一千萬有七個零，十萬呢？", "Mười triệu có bảy số 0, còn một trăm nghìn thì sao?", "Ten million has seven zeros. What about one hundred thousand?"], c: ["五個零"]},
   b03e_001: {lead: ["這件衣服怎麼樣？", "Chiếc áo này thế nào?", "How is this shirt?"], c: ["有點小"]},
   b03e_002: {lead: ["那件衣服呢？", "Còn chiếc áo kia thì sao?", "How about that shirt?"], c: ["太長了"]},
   b03e_003: {lead: ["你喜歡什麼樣的衣服？", "Bạn thích quần áo kiểu nào?", "What kind of clothes do you like?"], c: ["紅色的衣服"]},

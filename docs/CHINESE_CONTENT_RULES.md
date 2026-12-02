@@ -20,6 +20,7 @@ Trong `bai_NN.json`:
 * `situations`: mỗi hội thoại hoặc hoạt động của PDF, kèm id các câu luyện nó.
 * `teaches`: id trong `laterStructures` mà từ bài này được phép dùng.
 * `supportVocabulary`: cụm bổ trợ ngoài bảng 生詞, dùng trong câu và câu dẫn.
+* `cardOnlyVocabulary` và `cardOnlyReason`: từ chỉ học bằng thẻ từ (xem mục 3b), không đòi câu.
 
 ## 2. Rule
 
@@ -40,7 +41,8 @@ Trong `bai_NN.json`:
 ### 3. Tình huống
 * Mỗi hội thoại, bài khóa, hoạt động của PDF là một tình huống với ít nhất **3 câu**.
 * Mỗi câu thuộc ít nhất một tình huống.
-* Câu phải là câu người Đài Loan nói được trong tình huống đó. Bài tập tính toán hay đọc số chỉ dùng khi không còn cách nào khác để luyện ngữ pháp, và ghi lại trong hồ sơ.
+* Câu phải là câu người Đài Loan nói được trong tình huống đó.
+* **Không dùng câu tính toán** (cộng, trừ, nhân, chia) và **không dùng dãy số điện thoại dài**: người học thấy không hữu ích. Số lớn chỉ luyện bằng câu đọc số trong ngữ cảnh (dân số, số học sinh, giá tiền, số ngày).
 
 ### Ngôn ngữ Đài Loan
 * Phồn thể theo cách dùng Đài Loan, kể cả khi PDF viết khác: `辭典` (không `詞典`), `沒關係`, `號`, `豬`, `河內`.
@@ -51,14 +53,16 @@ Trong `bai_NN.json`:
 
 ### Câu hỏi trên màn hình khóa
 * Mỗi câu có một câu dẫn riêng, và câu đó **đáp lại** câu dẫn. Câu dẫn là lời người đối diện, không phải mệnh lệnh làm bài.
+* **Dạng ẩn nghĩa** (câu tiếng Anh và câu tự soạn, nơi nút Meaning còn dùng được): đáp án sai phải **sai về hình thức** (đảo trật tự, thừa hoặc thiếu 嗎/的/了, sai lượng từ, sai động từ), không bao giờ là một lời đáp khác hợp lý. Ví dụ đổi 您好 ↔ 再見 sau "我是阮先生", hay 謝謝你 ↔ 沒關係 sau "對不起", đều không được: khi không thấy nghĩa vẫn có hai đáp án.
 * Cho tiếng Hoa mẫu, hiện nghĩa tiếng Việt làm gợi ý. Ba lựa chọn còn lại là câu tự nhiên của cùng bài, khác ý và phù hợp về loại câu. Loại các cách nói tương đương với đáp án.
 * Chỗ điền tiếng Hoa được gõ bằng chữ phồn thể. Chọn một cụm có nghĩa hoàn chỉnh như cụm danh từ, động từ và tân ngữ, hoặc mệnh đề. Giữ nguyên ranh giới từ.
 * Nghĩa tiếng Việt và câu tiếng Anh nói đúng cùng một ý, không thêm không bớt; tiếng Anh tự nhiên, không dịch sát kiểu Trung.
 * Mỗi câu có một nhiệm vụ chuyển đổi bằng tiếng Việt.
+* Câu sai không đứng một mình: sau khi sửa phải chạy lại bộ kiểm tra và đọc lại cả bốn lựa chọn.
+* Ghi chú cách dùng ngắn, không chứa ký hiệu mẫu câu (`+`, `…`).
 
 ### Không được đổi
-* `id` của câu đã phát hành không đổi, không dùng lại: tiến độ học lưu theo `id`.
-* Ngoại lệ một lần (2026-12-02, theo yêu cầu chủ dự án): các id bị bỏ trống do xóa câu đã được đánh số lại liên tục; bảng cũ → mới nằm ở `docs/id_renumbering_2026-12.json`. Tiến độ học lưu theo id nên tiến độ của 16 câu đó lệch sang câu khác nếu không xóa dữ liệu học.
+* **`id` luôn liên tục** trong mỗi nhóm (`xxx_001`, `xxx_002`, …, không có chỗ trống). Mỗi lần thêm hoặc xóa câu, đánh số lại ngay (xóa dòng câu khỏi script sinh, không để `null`) và đổi theo cả khóa trong `tools/curriculum_questions.mjs` và `situations` của hồ sơ bài. Chủ dự án đã nói không cần giữ tiến độ học của các câu đổi id: đúng và chính xác quan trọng hơn. Lưu bảng cũ → mới vào `docs/id_renumbering_<ngày>.json` khi có thay đổi lớn.
 * Nhóm mới đặt tiền tố riêng theo bài, ví dụ `b03a`, `b03b`.
 
 ## 3. Quy trình thêm một bài
@@ -76,12 +80,23 @@ Lưu ý khi test: không quá 7% câu có cùng một liên từ (`所以`, `但
 
 ## 3b. Thẻ từ (tự sinh)
 
-Mọi từ trong `vocabulary` của `bai_NN.json` tự thành **thẻ từ** khi chạy `node tools/generate_beginner_curriculum.mjs`, không cần soạn tay: nhóm `words_lessonN` (thấy nghĩa, chọn chữ) và `typing_lessonN` (gõ pinyin). Ứng dụng xen kẽ thẻ từ và câu. Thẻ pinyin của mỗi từ mở sau lần làm đúng thẻ nhận diện tương ứng. Hạn mức ngày chỉ tính câu (xem `WordPractice.kt`). Khi thêm bài mới:
+Mọi từ trong `vocabulary` của `bai_NN.json` tự thành **thẻ từ** khi chạy `node tools/generate_beginner_curriculum.mjs`, không cần soạn tay: nhóm `words_lessonN` (thấy nghĩa, chọn chữ) và `typing_lessonN` (gõ pinyin). Ứng dụng học theo thứ tự **mọi từ (nhận mặt chữ) → mọi thẻ gõ pinyin → câu hội thoại**: câu chỉ mở khi mỗi thẻ ở hai bước đầu đã làm đúng một lần, và một lần sai về sau không đưa người học lùi bước (xem `WordPractice.kt`). Thẻ từ không bị giới hạn bởi hạn mức ngày; hạn mức ngày chỉ tính câu. Khi thêm bài mới:
 
 * Từ nào có hai nghĩa dễ nhầm (二/兩, 日/天) thì thêm nghĩa phân biệt vào `MEANING` và cặp đó vào `TWINS` trong script sinh.
 * Từ chỉ đứng cạnh từ cùng loại: thêm từ mới vào nhóm của nó trong `CLASSES`.
 * Nghĩa của hai từ cùng bài không được trùng nhau (có test).
+* Thẻ nhận mặt chữ **luôn hiện nghĩa tiếng Việt** của từ (đó là câu hỏi), đề là "Pick the word", không hiện nhãn loại; nút Meaning không có, chỉ có nút Pin. Nghĩa viết gọn, một từ hoặc cụm ngắn.
+* Đáp án sai của thẻ từ là từ cùng loại, không phải từ đồng nghĩa với đáp án.
 * Từ nào không có đủ chỗ trong câu thì ghi vào `cardOnlyVocabulary` của bài (kèm `cardOnlyReason`): chỉ học bằng thẻ, bộ kiểm tra không đòi câu cho từ đó.
+
+## 3c. Giao diện (áp dụng khi sửa màn hình học)
+
+* Giao diện chỉ có **tiếng Anh**: không thêm `values-vi` hay bản dịch giao diện nào khác, không đặt khóa `vi` trong tiêu đề nhóm của manifest. Tiếng Việt chỉ là nghĩa và ghi chú của nội dung học.
+* Chữ trên giao diện **càng ngắn càng dễ hiểu**: ví dụ "3 pauses left", không "3 pauses left today". Không đặt một nhãn mà người học không biết nó chỉ cái gì.
+* Hai nút gợi ý nằm ở **hàng đầu** của thẻ, ở góc phải, nhãn "Mean" và "Pin", cùng chiều rộng cố định. Nút Pinyin có ở mọi dạng hiện chữ Hán trừ dạng gõ pinyin và nghe (sẽ lộ đáp án).
+* Tiêu đề của một mục không được bị cắt bằng "…".
+* Chữ, khoảng cách, bo góc, độ mờ lấy từ theme, `dimens.xml` và các `*Constants`, không đặt số rời.
+* Sửa giao diện xong phải chạy lint và đọc kết quả thật; mọi cảnh báo phải được sửa, không tắt bằng `tools:ignore`. Chỉ các cảnh báo "có bản thư viện mới hơn" được để lại, vì nâng cấp cần kiểm tra riêng.
 
 ## 4. Mức độ bảo đảm
 
