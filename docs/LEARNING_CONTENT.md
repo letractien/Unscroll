@@ -182,9 +182,9 @@ A new or missed sentence uses `CHOOSE`. After the second spaced success the avai
 
 ## 12. Daily amount, the two languages, pinyin and your own sentences
 
-**Per language.** The card under the language tabs sets only the language of the selected tab: *Daily card limit*, *Which sentences* (and the own sentences listed and added there) and *Bonus time* (switch and seconds per answer). The feature switch, the language switches, the bonus cap and the bonus bank are shared. A language without its own value yet keeps what an older build stored for all.
+**Per language.** The card under the language tabs sets only the language of the selected tab: *New items per day*, *Which sentences* (and the own sentences listed and added there) and *Bonus time* (switch and seconds per answer). The feature switch, the language switches, the bonus cap and the bonus bank are shared. A language without its own value yet keeps what an older build stored for all.
 
-**Little, every day.** The Language learning screen has a **Daily card limit** (3, 5, 8, 10, 15, 20, 25 or 30, with 5 by default). Each distinct sentence, vocabulary or pinyin card shown today counts toward the language's limit, including reviews. When the limit is reached, the block screen stops starting new cards for that language until local midnight.
+**Little, every day.** The Language learning screen limits how many new words and sentences are introduced per language (3, 5, 8, 10, 15, 20, 25 or 30, with 5 by default). Practice of previously introduced words and sentences continues after the daily allowance is used, including pinyin cards for known words. The allowance resets at local midnight.
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).
 
@@ -210,4 +210,4 @@ The built-in track contains 262 A1 items in 29 sentence categories. The lesson c
 
 ## Word cards
 
-The generator creates two cards per distinct vocabulary entry, 784 cards for 392 words. Recognition introduces a word through its meaning. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. Vocabulary and dialogue turns alternate and count toward the same daily card limit.
+The generator creates two cards per distinct vocabulary entry, 784 cards for 392 words. Recognition introduces a word through its meaning and uses one place in the daily allowance. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. New vocabulary and new sentences share the same daily allowance.

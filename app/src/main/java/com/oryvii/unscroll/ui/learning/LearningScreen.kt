@@ -381,7 +381,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
                     categories = trackCategories,
-                    studiedToday = languageToday.size,
+                    newToday = languageNewCount,
+                    reviewsToday = languageReviewCount,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
                     activeLesson = activeLesson
@@ -912,7 +913,8 @@ private fun FocusPlanCard(
     canToggle: Boolean,
     onToggle: (Boolean) -> Unit,
     categories: List<Category>,
-    studiedToday: Int,
+    newToday: Int,
+    reviewsToday: Int,
     dailyNew: Int,
     uiLanguage: String,
     activeLesson: CourseLesson?,
@@ -988,8 +990,9 @@ private fun FocusPlanCard(
             Text(
                 text = stringResource(
                     R.string.learning_focus_daily_desc,
-                    studiedToday,
-                    dailyNew
+                    newToday,
+                    dailyNew,
+                    reviewsToday
                 ),
                 style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.SemiBold,

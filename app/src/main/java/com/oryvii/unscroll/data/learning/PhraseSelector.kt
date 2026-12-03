@@ -53,14 +53,16 @@ class PhraseSelector(
         fun inActiveLesson(phrase: Phrase) = activeLesson == null || phrase.category.lesson == activeLesson
 
         // These counts balance new cards and reviews within the selected track.
-        val quotaIds = phrases.filter { it.isSentence }.mapTo(HashSet()) { it.id }.ifEmpty { ids }
+        val quotaIds = phrases.filter { it.introducesStudyItem }.mapTo(HashSet()) { it.id }
         val newToday = rows.entries.count { (id, row) -> id in quotaIds && row.firstSeenAt >= dayStart }
         // Only count a review toward today's quota once the learner actually answered it (which moves nextReviewAt into the future).
         val reviewsToday = rows.values.count { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart && it.nextReviewAt > now }
 
         val due = candidates.filter { phrase -> rows[phrase.id]?.let { it.nextReviewAt <= now } == true }
-        val unseen = candidates.filter { inActiveLesson(it) && it.id !in rows }
-        val newQuotaLeft = unseen.isNotEmpty() && newToday < dailyNew
+        val unseen = candidates.filter {
+            inActiveLesson(it) && it.id !in rows && (newToday < dailyNew || !it.introducesStudyItem)
+        }
+        val newQuotaLeft = unseen.isNotEmpty()
 
         val reviewTurn = due.isNotEmpty() &&
             (!newQuotaLeft || (reviewsToday < dailyNew && reviewsToday <= newToday))

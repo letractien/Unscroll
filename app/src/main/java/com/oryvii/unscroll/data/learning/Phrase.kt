@@ -84,6 +84,9 @@ data class Phrase(
     /** A sentence, as opposed to a single word card. */
     val isSentence: Boolean get() = category.kind == CategoryKind.SENTENCE
 
+    /** A typing card practises a word already introduced by its recognition card. */
+    internal val introducesStudyItem: Boolean get() = category.kind != CategoryKind.TYPING
+
     fun text(language: StudyLanguage): String = texts.getValue(language.tag)
 
     fun alternativeReadings(language: StudyLanguage): List<String> = readingAlternatives[language.tag].orEmpty()

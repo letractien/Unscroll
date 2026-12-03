@@ -7,7 +7,7 @@ import androidx.core.content.edit
 /** The choices of one study language. */
 @Immutable
 data class LanguageSettings(
-    /** Daily limit of distinct cards studied, including reviews and pinyin cards. */
+    /** How many new words and sentences can be introduced per day in this language. */
     val dailyNew: Int = LearningSettings.DEFAULT_DAILY_NEW,
     val source: LearningSource = LearningSource.SAMPLES
 )

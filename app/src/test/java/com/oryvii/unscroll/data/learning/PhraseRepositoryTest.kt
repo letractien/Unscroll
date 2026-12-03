@@ -122,7 +122,7 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun wordsReadingsSentencesAndReviewsShareTheThirtyCardLimitUntilMidnight() = runBlocking {
+    fun thirtyNewItemsPerDayStillAllowsPracticeAndDueReviews() = runBlocking {
         val full = TestCatalog.full
         val chinese = full.languages.first { it.readingSystem == "pinyin" }
         val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
@@ -137,24 +137,62 @@ class PhraseRepositoryTest {
         val today = day.timeInMillis
         now = today + 60_000L
         val review = full.studyTrack(chinese, LearningSource.SAMPLES).first { it.isSentence }
-        dao.upsert(ReviewSchedule.firstSeen(review.id, chinese.tag, today - ReviewSchedule.intervalMs(1)))
+        dao.upsert(ReviewSchedule.firstSeen(review.id, chinese.tag, today - ReviewSchedule.intervalMs(1)).copy(
+            nextReviewAt = today + 2 * 60 * 60 * 1000L
+        ))
 
-        val shown = List(30) {
+        suspend fun pick(): Phrase {
             val card = checkNotNull(repo.next()).phrase
-            assertEquals(card.id, checkNotNull(repo.next()).phrase.id)
             repo.rate(card.id, chinese.tag, true)
             now += 1_000L
-            card
+            return card
         }
-        assertEquals(30, shown.map { it.id }.toSet().size)
+
+        fun introductionsSince(start: Long) = dao.rows.values.filter {
+            it.firstSeenAt >= start && full.phrase(it.phraseId)?.introducesStudyItem == true
+        }.mapTo(HashSet()) { it.phraseId }
+
+        val shown = mutableListOf<Phrase>()
+        while (introductionsSince(today).size < 30 && shown.size < 90) shown += pick()
+        assertEquals(30, introductionsSince(today).size)
         assertEquals(CategoryKind.entries.toSet(), shown.map { it.category.kind }.toSet())
-        assertTrue(review in shown)
-        assertNull(repo.next())
-        assertEquals(30, dao.rows.values.count { it.lastSeenAt >= today })
+        val earlier = shown.mapTo(HashSet()) { it.id }
+
+        // An old sentence becomes due after the learner has used the whole allowance.
+        now = today + 3 * 60 * 60 * 1000L
+        val afterLimit = List(20) { pick() }
+        assertTrue(review in afterLimit)
+        assertTrue(afterLimit.any { !it.isSentence && it.id in earlier })
+        assertEquals(30, introductionsSince(today).size)
 
         day.add(Calendar.DAY_OF_YEAR, 1)
         now = day.timeInMillis
+        repeat(10) { pick() }
+        assertTrue(introductionsSince(day.timeInMillis).isNotEmpty())
+    }
+
+    @Test
+    fun theReadingOfAnIntroducedWordCanStartAfterTheNewItemLimit() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val course = full.studyTrack(chinese, LearningSource.SAMPLES)
+        val word = course.first { it.category.kind == CategoryKind.WORD }
+        val reading = course.first { it.category.kind == CategoryKind.TYPING && it.text(chinese) == word.text(chinese) }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 3) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+        val today = Calendar.getInstance().apply { timeInMillis = now; set(Calendar.HOUR_OF_DAY, 0) }.timeInMillis
+        now = today + 120_000L
+        (listOf(word) + course.filter { it.isSentence }.take(2)).forEachIndexed { index, card ->
+            dao.upsert(ReviewSchedule.firstSeen(card.id, chinese.tag, today + index).copy(
+                reviewStage = 1,
+                nextReviewAt = Long.MAX_VALUE
+            ))
+        }
+
+        assertEquals(reading.id, checkNotNull(repo.next()).phrase.id)
+        repo.rate(reading.id, chinese.tag, true)
         assertNotNull(repo.next())
+        assertEquals(3, dao.rows.values.count { full.phrase(it.phraseId)?.introducesStudyItem == true })
     }
 
     @Test

@@ -41,8 +41,7 @@ class PhraseRepository(
     private val clock: () -> Long = System::currentTimeMillis
 ) {
     /**
-     * Picks the next card and records it as seen. Returns null when learning is off or all study languages
-     * have reached their daily limit.
+     * Picks the next card and records it as seen. Returns null when learning is off or no track has eligible cards.
      * Reopening the block screen within [REUSE_WINDOW_MS] (the learner retries the blocked app) keeps the
      * same sentence: no extra database work and none of the daily target is spent. The kept sentence is
      * dropped as soon as its language is switched off or the feature is disabled.
@@ -77,45 +76,53 @@ class PhraseRepository(
         val rowsByLanguage = loads.mapValues { (language, load) ->
             load.await().filter { data.phrase(it.phraseId)?.supports(language) == true }
         }
-        // Each progress row is one distinct card, including previously studied cards reviewed today.
-        val available = enabled.filter { language ->
-            rowsByLanguage.getValue(language).count { it.lastSeenAt >= dayStart } < config.of(language.tag).dailyNew
-        }
-        if (available.isEmpty()) return@coroutineScope null
-
         val (language, rows, phrase) = withContext(Dispatchers.Default) {
+            val available = enabled.associateWith { language ->
+                val progress = rowsByLanguage.getValue(language).associateBy { it.phraseId }
+                val own = config.of(language.tag)
+                val course = data.studyTrack(language, own.source)
+                val activeLesson = CourseLesson.active(course, progress.keys)?.number
+                val unlocked = if (activeLesson == null) course else course.filter {
+                    (it.category.lesson ?: Int.MAX_VALUE) <= activeLesson
+                }
+                val newToday = progress.values.count {
+                    it.firstSeenAt >= dayStart && data.phrase(it.phraseId)?.introducesStudyItem == true
+                }
+                val canIntroduce = newToday < own.dailyNew
+                val (sentences, vocabulary) = unlocked.partition { it.isSentence }
+                val eligibleSentences = if (canIntroduce) sentences else sentences.filter { it.id in progress }
+                // A typing card practices a word introduced by its recognition card.
+                val words = WordPractice.cards(vocabulary, language, progress).filter {
+                    canIntroduce || it.id in progress || !it.introducesStudyItem
+                }
+                val wordTurn = words.isNotEmpty() &&
+                    (eligibleSentences.isEmpty() || WordPractice.wordTurn(words, eligibleSentences, progress))
+                StudyTrack(progress, if (wordTurn) words else eligibleSentences, activeLesson, wordTurn)
+            }.filterValues { it.cards.isNotEmpty() }
+            if (available.isEmpty()) return@withContext null
+
             val chosenLanguage = TrackChooser.choose(
-                available,
+                available.keys.toList(),
                 rowsByLanguage.entries.associate { (lang, langRows) -> lang.tag to (langRows.maxOfOrNull { it.lastSeenAt } ?: 0L) },
                 random
             )
-            val chosenRows = rowsByLanguage.getValue(chosenLanguage).associateBy { it.phraseId }
-            // Each language studies its own track (its levels), one group a week; the card shows that language only.
+            val track = available.getValue(chosenLanguage)
             val own = config.of(chosenLanguage.tag)
-            val course = data.studyTrack(chosenLanguage, own.source)
-            val activeLesson = CourseLesson.active(course, chosenRows.keys)?.number
-            val unlocked = if (activeLesson == null) course else course.filter {
-                (it.category.lesson ?: Int.MAX_VALUE) <= activeLesson
-            }
-            val (sentences, vocabulary) = unlocked.partition { it.isSentence }
-            val words = WordPractice.cards(vocabulary, chosenLanguage, chosenRows)
-            val wordTurn = words.isNotEmpty() && (sentences.isEmpty() || WordPractice.wordTurn(words, sentences, chosenRows))
-            val track = if (wordTurn) words else sentences
             val group = FocusPlan.groupOfTheWeek(
-                FocusPlan.groupsOf(data.categories.filter { it.kind == CategoryKind.SENTENCE }, track), now
+                FocusPlan.groupsOf(data.categories.filter { it.kind == CategoryKind.SENTENCE }, track.cards), now
             )
             val picked = PhraseSelector(data.poolWeights, random).pick(
-                track, chosenRows, now, dayStart, chosenLanguage.levels, group?.id,
-                inOrder = wordTurn,
+                track.cards, track.progress, now, dayStart, chosenLanguage.levels, group?.id,
+                inOrder = track.inOrder,
                 complexityOf = if (chosenLanguage.simplestFirst) { p -> ExerciseEngine.units(p.text(chosenLanguage)).size } else null,
                 levelOf = { it.level(chosenLanguage) },
                 dailyNew = own.dailyNew,
                 lessonOrder = if (own.source == LearningSource.SAMPLES) chosenLanguage.startWith else emptyList(),
                 grammarOf = { it.grammar(chosenLanguage) },
-                activeLesson = activeLesson
+                activeLesson = track.activeLesson
             )
-            Triple(chosenLanguage, chosenRows, picked)
-        }
+            Triple(chosenLanguage, track.progress, picked)
+        } ?: return@coroutineScope null
         val updated = rows[phrase.id]?.let { ReviewSchedule.seenAgain(it, now) }
             ?: ReviewSchedule.firstSeen(phrase.id, language.tag, now)
         dao.upsert(updated)
@@ -155,6 +162,13 @@ class PhraseRepository(
         set(Calendar.MILLISECOND, 0)
         timeInMillis
     }
+
+    private data class StudyTrack(
+        val progress: Map<String, PhraseProgress>,
+        val cards: List<Phrase>,
+        val activeLesson: Int?,
+        val inOrder: Boolean
+    )
 
     private data class Recent(val shown: ShownPhrase, val shownAt: Long)
 

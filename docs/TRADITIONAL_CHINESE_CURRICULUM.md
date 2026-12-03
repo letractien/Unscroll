@@ -15,7 +15,7 @@ Bài 2 gộp việc luyện sở hữu và vật nuôi vào các nhóm có cùng
 
 ## Một lượt học
 
-- Thẻ từ xen kẽ với câu ngay từ buổi đầu. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin. Sau khi khử trùng lặp có 392 từ với 784 thẻ. Giới hạn theo ngày tính cả thẻ từ, pinyin, câu hội thoại và thẻ ôn.
+- Thẻ từ xen kẽ với câu ngay từ buổi đầu. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin. Sau khi khử trùng lặp có 392 từ với 784 thẻ. Giới hạn theo ngày tính từ và câu mới. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
 - Từ, thẻ pinyin và câu mới cùng đi theo bài đang học. Bài tiếp theo mở khi tất cả thẻ của bài hiện tại đã xuất hiện. Thẻ đến hạn ở bài đã mở vẫn có thể xuất hiện để ôn.
 - Khi chọn câu tiếng Hoa, người học dựa vào nghĩa tiếng Việt và câu dẫn. Cả bốn lựa chọn đều là câu có thể dùng được. Khi gõ chữ, gợi ý yêu cầu cách diễn đạt đã học và hiện câu mẫu sau khi kiểm tra.
 - Một câu được xác nhận sau lần trả lời đúng thứ hai, ở lần ôn đến hạn ít nhất một ngày sau lần đúng đầu. Sau đó app luân phiên gõ chữ phồn thể, gõ cụm bị khuyết, xếp chữ, gõ pinyin, đọc hiểu và nghe. Khi trả lời sai, câu quay về dạng dễ.

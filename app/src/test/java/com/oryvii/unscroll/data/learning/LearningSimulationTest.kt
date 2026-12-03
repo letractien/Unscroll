@@ -69,16 +69,18 @@ class LearningSimulationTest {
     fun reset() = PhraseRepository.forgetRecent()
 
     @Test
-    fun newSentencesComeLessonByLessonAndAllCardsShareTheDailyLimit() {
+    fun newItemsComeLessonByLessonAndOnlyIntroductionsUseTheDailyAllowance() {
         val lessonOf = catalog.categories.associate { it.id to (it.lesson ?: Int.MAX_VALUE) }
         val newSentences = steps.filter { it.firstTime && it.phrase.isSentence }
         val lessons = newSentences.map { lessonOf.getValue(it.phrase.category.id) }
         assertEquals("lesson order of new sentences", lessons.sorted(), lessons)
         steps.groupBy { it.day }.forEach { (day, list) ->
-            val distinctCards = list.distinctBy { it.phrase.id }.size
-            assertTrue("day $day brought $distinctCards cards", distinctCards <= dailyLimit)
+            val introductions = list.count { it.firstTime && it.phrase.introducesStudyItem }
+            assertTrue("day $day introduced $introductions new items", introductions <= dailyLimit)
         }
-        assertEquals(dailyLimit, steps.filter { it.day == 0 }.distinctBy { it.phrase.id }.size)
+        val firstDay = steps.filter { it.day == 0 }
+        assertEquals(dailyLimit, firstDay.count { it.firstTime && it.phrase.introducesStudyItem })
+        assertEquals(blocksPerDay, firstDay.size)
     }
 
     @Test

@@ -82,11 +82,11 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
             rows.filter { it.lastSeenAt >= start }.mapNotNull { row ->
                 val phrase = catalog.phrase(row.phraseId)
                 val language = catalog.language(row.language)
-                if (phrase != null && language != null) {
+                if (phrase != null && language != null && phrase.supports(language)) {
                     TodayPhrase(
                         phrase = phrase,
                         language = language,
-                        isNewToday = row.firstSeenAt >= start,
+                        isNewToday = phrase.introducesStudyItem && row.firstSeenAt >= start,
                         favorite = row.favorite
                     )
                 } else null
