@@ -158,8 +158,8 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_prompt_cloze">Fill the blank</string>
     <string name="exercise_prompt_meaning">Meaning?</string>
     <string name="exercise_prompt_arrange">Build sentence</string>
-    <string name="exercise_prompt_pinyin">Type pinyin</string>
-    <string name="exercise_reading_input_hint">e.g. nǐ or ni3</string>
+    <string name="exercise_prompt_pinyin">Pinyin + tones</string>
+    <string name="exercise_reading_input_hint">lǎo shī  or  lao3 shi1</string>
     <string name="exercise_prompt_han">Type in Chinese</string>
     <string name="exercise_prompt_han_cloze">Type the missing characters</string>
     <string name="exercise_han_input_hint">Traditional Chinese</string>
