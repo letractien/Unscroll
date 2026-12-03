@@ -221,10 +221,13 @@ object ExerciseEngine {
     }
 
     /**
-     * Four meaning options for [ExerciseMode.LISTEN]: the target meaning plus three other meanings from the same
-     * scene first, then the rest of [pool].
+     * Four meaning options for reading or listening. Built-in material has reviewed alternatives;
+     * other cards use distinct meanings from the same scene first, then the rest of [pool].
      */
     fun meaningOptions(target: Phrase, pool: List<Phrase>, random: Random): List<String> {
+        if (target.meaningDistractors.isNotEmpty()) {
+            return (listOf(target.meaning) + target.meaningDistractors).shuffled(random)
+        }
         val chosen = LinkedHashMap<String, String>()
         chosen[target.meaning.lowercase()] = target.meaning
         val others = pool.filter { it.id != target.id && it.meaning.isNotBlank() }

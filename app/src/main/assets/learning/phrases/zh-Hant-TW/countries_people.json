@@ -37,6 +37,11 @@
         "Dà wèi shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy là người Trung Quốc.",
+      "Cô ấy là người Đài Loan.",
+      "David là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "越南人"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他們都是中國人。",
         "我是越南人。",
-        "她是臺灣人。"
+        "她是臺灣人。",
+        "大衛是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā men dōu shì Zhōng guó rén.",
         "Wǒ shì Yuè nán rén.",
-        "Tā shì Tái wān rén."
+        "Tā shì Tái wān rén.",
+        "Dà wèi shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Tôi là người Việt Nam.",
+      "Cô ấy là người Đài Loan.",
+      "David là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是中國人"
@@ -125,6 +135,11 @@
         "Dà wèi shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Tôi là người Việt Nam.",
+      "Anh ấy là người Trung Quốc.",
+      "David là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "臺灣人"
@@ -157,18 +172,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
+        "她是臺灣人。",
         "瑪麗是英國人。",
-        "他是中國人。",
         "他們都是中國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "Tā shì Tái wān rén.",
         "Mǎ lì shì Yīng guó rén.",
-        "Tā shì Zhōng guó rén.",
         "Tā men dōu shì Zhōng guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy là người Đài Loan.",
+      "Mary là người Anh.",
+      "Họ đều là người Trung Quốc."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是美國人"
@@ -201,18 +221,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
+        "我是越南人。",
         "大衛是美國人。",
-        "他是中國人。",
         "他們都是中國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "Wǒ shì Yuè nán rén.",
         "Dà wèi shì Měi guó rén.",
-        "Tā shì Zhōng guó rén.",
         "Tā men dōu shì Zhōng guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Tôi là người Việt Nam.",
+      "David là người Mỹ.",
+      "Họ đều là người Trung Quốc."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "英國人"
@@ -257,6 +282,11 @@
         "Zhè shì nǎ běn shū?"
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy có phải là thầy Nguyễn không?",
+      "Các bạn có phải là bạn học không?",
+      "Đây là quyển sách nào?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是哪國人"
@@ -301,6 +331,11 @@
         "Dà wèi shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Tôi là người Việt Nam.",
+      "Họ đều là người Trung Quốc.",
+      "David là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "也是越南人"
@@ -345,6 +380,11 @@
         "Mǎ lì shì Yīng guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy là người Trung Quốc.",
+      "David là người Mỹ.",
+      "Mary là người Anh."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "都是中國人"

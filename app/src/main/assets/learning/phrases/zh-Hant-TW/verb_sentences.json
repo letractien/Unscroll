@@ -37,6 +37,11 @@
         "Tā méi qù xué xiào."
       ]
     },
+    "meaningDistractors": [
+      "Chúng tôi học tiếng Trung.",
+      "Tôi rất yêu Việt Nam.",
+      "Anh ấy đã không đến trường."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "教中文"
@@ -81,6 +86,11 @@
         "Wǒ hěn ài Yuè nán."
       ]
     },
+    "meaningDistractors": [
+      "Thầy giáo dạy tiếng Trung.",
+      "Hôm qua tôi đã không ngủ.",
+      "Tôi rất yêu Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "學習中文"
@@ -125,6 +135,11 @@
         "Tā méi qù xué xiào."
       ]
     },
+    "meaningDistractors": [
+      "Thầy giáo dạy tiếng Trung.",
+      "Chúng tôi học tiếng Trung.",
+      "Anh ấy đã không đến trường."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "愛越南"
@@ -169,6 +184,11 @@
         "Zuó tiān wǒ méi shuì jiào."
       ]
     },
+    "meaningDistractors": [
+      "Chúng tôi học tiếng Trung.",
+      "Hôm nay Tiểu Lan không đi học.",
+      "Hôm qua tôi đã không ngủ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不喜歡狗"
@@ -193,11 +213,11 @@
       "zh-Hant-TW": "S + 今天 + 不 + V。"
     },
     "leadIn": {
-      "zh-Hant-TW": "小蘭今天來學校嗎？",
-      "vi": "Hôm nay Tiểu Lan có đến trường không?"
+      "zh-Hant-TW": "小蘭今天上不上課？",
+      "vi": "Hôm nay Tiểu Lan có đi học không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo lán jīn tiān lái xué xiào ma?"
+      "zh-Hant-TW": "Xiǎo lán jīn tiān shàng bú shàng kè?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -213,6 +233,11 @@
         "Wǒ men xué xí zhōng wén."
       ]
     },
+    "meaningDistractors": [
+      "Bố không thích chó.",
+      "Hôm qua tôi đã không ngủ.",
+      "Chúng tôi học tiếng Trung."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不上課"
@@ -257,6 +282,11 @@
         "Wǒ hěn ài Yuè nán."
       ]
     },
+    "meaningDistractors": [
+      "Thầy giáo dạy tiếng Trung.",
+      "Chúng tôi học tiếng Trung.",
+      "Tôi rất yêu Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒去學校"
@@ -301,6 +331,11 @@
         "Bà ba bù xǐ huān gǒu."
       ]
     },
+    "meaningDistractors": [
+      "Chúng tôi học tiếng Trung.",
+      "Tôi rất yêu Việt Nam.",
+      "Bố không thích chó."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒睡覺"
@@ -345,6 +380,11 @@
         "Wǒ men xué xí zhōng wén."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay Tiểu Lan không đi học.",
+      "Chị mua quần áo, em gái đi học.",
+      "Chúng tôi học tiếng Trung."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "小王讀書"
@@ -389,6 +429,11 @@
         "Wǒ men xué xí zhōng wén."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu Minh xem tivi, Tiểu Vương học bài.",
+      "Anh ấy đã không đến trường.",
+      "Chúng tôi học tiếng Trung."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "妹妹去學校"

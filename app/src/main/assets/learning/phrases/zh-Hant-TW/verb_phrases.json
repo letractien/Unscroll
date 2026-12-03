@@ -37,6 +37,11 @@
         "Tā qù Hé nèi kàn Wáng xiān shēng."
       ]
     },
+    "meaningDistractors": [
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Anh ấy đi Hà Nội thăm ông Vương."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我沒錢"
@@ -81,6 +86,11 @@
         "Wǒ gěi nǐ kàn zhào piàn."
       ]
     },
+    "meaningDistractors": [
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Anh ấy có tiền, tôi không có tiền.",
+      "Tôi cho bạn xem ảnh nhé."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "借給他一本書"
@@ -125,6 +135,11 @@
         "Tā yǒu qián, wǒ méi qián."
       ]
     },
+    "meaningDistractors": [
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Bố tôi làm việc ở bệnh viện.",
+      "Anh ấy có tiền, tôi không có tiền."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "送她一本中文書"
@@ -169,6 +184,11 @@
         "Tā měi tiān qí zì xíng chē qù shàng bān."
       ]
     },
+    "meaningDistractors": [
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Mỗi ngày cô ấy đạp xe đi làm."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "買了一件衣服"
@@ -213,6 +233,11 @@
         "Wǒ sòng tā yì běn zhōng wén shū."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy có tiền, tôi không có tiền.",
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Tôi tặng cô ấy một quyển sách tiếng Trung."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "去河內看王先生"
@@ -257,6 +282,11 @@
         "Tā qù Hé nèi kàn Wáng xiān shēng."
       ]
     },
+    "meaningDistractors": [
+      "Mẹ đã mua cho tôi một chiếc áo.",
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Anh ấy đi Hà Nội thăm ông Vương."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "騎自行車去上班"
@@ -301,6 +331,11 @@
         "Wǒ jiè gěi tā yì běn shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Anh ấy có tiền, tôi không có tiền.",
+      "Tôi cho anh ấy mượn một quyển sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "在醫院工作"
@@ -333,18 +368,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我給你看照片。",
         "他有錢，我沒錢。",
-        "我借給他一本書。"
+        "我借給他一本書。",
+        "我爸爸在醫院工作。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ gěi nǐ kàn zhào piàn.",
         "Tā yǒu qián, wǒ méi qián.",
-        "Wǒ jiè gěi tā yì běn shū."
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Wǒ bà ba zài yī yuàn gōng zuò."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy có tiền, tôi không có tiền.",
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Bố tôi làm việc ở bệnh viện."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "在看電影"
@@ -389,6 +429,11 @@
         "Tā yǒu qián, wǒ méi qián."
       ]
     },
+    "meaningDistractors": [
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Tôi đang xem phim.",
+      "Anh ấy có tiền, tôi không có tiền."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "給你看照片"

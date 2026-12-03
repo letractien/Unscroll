@@ -214,7 +214,7 @@ class PhraseContentTest {
 
     /** Chinese options are complete course utterances. English can use authored near misses. */
     @Test
-    fun distractorsAreNearMissesThatFollowTheRulesOfSentences() = report("distractors") { p ->
+    fun distractorsFollowTheRulesOfSentences() = report("distractors") { p ->
         catalog.languages.flatMap { language ->
             val target = p.text(language)
             val wrong = p.distractors(language)
@@ -234,11 +234,14 @@ class PhraseContentTest {
                         if (edits > MAX_WORD_EDITS) add("$label is $edits edits away, more than $MAX_WORD_EDITS")
                     }
                     if (text.trim() != text || text.contains("  ")) add("$label has stray spaces")
-                    if (text.last() != target.last()) add("$label does not end with the mark of the sentence")
                     if (code(language) == LATIN_RULES_LANGUAGE) {
+                        if (text.last() != target.last()) add("$label does not end with the mark of the sentence")
                         if (!text.first().isUpperCase()) add("$label does not start with a capital letter")
                         if (Regex("""…|\.\.\.|[+/()\[\]_<>]|\s[,.?!]""").containsMatchIn(text)) add("$label contains a placeholder or pattern symbol")
                     } else {
+                        if (text.last() !in "。？！" || text.endsWith('？') != target.endsWith('？')) {
+                            add("$label has incorrect punctuation for the question or statement")
+                        }
                         if (text.any { !isHan(it) && it !in rules.chinesePunctuation }) add("$label contains a character that is neither Han nor allowed punctuation")
                         if (text.any { it in rules.simplifiedOnly }) add("$label contains simplified characters")
                         if (text.count(::isHan) < 4) add("$label has fewer than 4 Han characters")

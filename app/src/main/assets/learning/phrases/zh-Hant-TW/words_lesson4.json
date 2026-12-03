@@ -29,7 +29,12 @@
         "shuō",
         "xiǎng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "muộn",
+      "nói",
+      "muốn, nghĩ"
+    ]
   },
   {
     "id": "vocabd_011",
@@ -61,7 +66,12 @@
         "ài",
         "jiāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đến đây, tới chỗ người nói",
+      "yêu",
+      "dạy"
+    ]
   },
   {
     "id": "vocabd_010",
@@ -93,7 +103,12 @@
         "qù",
         "jiāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "yêu",
+      "đi",
+      "dạy"
+    ]
   },
   {
     "id": "vocabd_020",
@@ -125,7 +140,12 @@
         "shuǐ",
         "tīng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Trần (họ)",
+      "nước",
+      "nghe"
+    ]
   },
   {
     "id": "vocabd_004",
@@ -157,7 +177,12 @@
         "mǎi",
         "mài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cho, đưa",
+      "mua",
+      "bán"
+    ]
   },
   {
     "id": "vocabd_006",
@@ -189,7 +214,12 @@
         "mài",
         "chī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cho, đưa",
+      "bán",
+      "ăn"
+    ]
   },
   {
     "id": "vocabd_110",
@@ -221,7 +251,12 @@
         "jiē",
         "cài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tặng",
+      "đón",
+      "món ăn"
+    ]
   },
   {
     "id": "vocabd_024",
@@ -253,7 +288,12 @@
         "zuò",
         "fàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chơi",
+      "làm",
+      "cơm"
+    ]
   },
   {
     "id": "vocabd_058",
@@ -285,7 +325,12 @@
         "zài",
         "xiě"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "muốn, nghĩ",
+      "ở, đang",
+      "viết"
+    ]
   },
   {
     "id": "vocabd_056",
@@ -317,7 +362,12 @@
         "shuō",
         "shǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "viết",
+      "nói",
+      "bài (lượng từ cho bài hát, bài thơ)"
+    ]
   },
   {
     "id": "vocabd_105",
@@ -349,7 +399,12 @@
         "chēng hū",
         "bà ba"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Nhật Bản",
+      "xưng hô",
+      "bố"
+    ]
   },
   {
     "id": "vocabd_089",
@@ -381,7 +436,12 @@
         "qì chē",
         "zěn me"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đi bộ",
+      "xe hơi",
+      "làm sao"
+    ]
   },
   {
     "id": "vocabd_092",
@@ -413,7 +473,12 @@
         "xià yǔ",
         "zhào piàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xe hơi",
+      "trời mưa",
+      "tấm ảnh"
+    ]
   },
   {
     "id": "vocabd_050",
@@ -445,7 +510,12 @@
         "kā fēi",
         "kāi chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giới thiệu",
+      "cà phê",
+      "lái xe"
+    ]
   },
   {
     "id": "vocabd_001",
@@ -477,7 +547,12 @@
         "shuì jiào",
         "xué xiào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "làm việc",
+      "ngủ",
+      "trường học"
+    ]
   },
   {
     "id": "vocabd_002",
@@ -509,7 +584,12 @@
         "shuì jiào",
         "xué xiào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "học tập",
+      "ngủ",
+      "trường học"
+    ]
   },
   {
     "id": "vocabd_079",
@@ -541,7 +621,12 @@
         "méi shì",
         "cān tīng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "công ty",
+      "không có việc gì, không sao",
+      "nhà hàng"
+    ]
   },
   {
     "id": "vocabd_037",
@@ -573,7 +658,12 @@
         "huí jiā",
         "dú shū"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Bắc Kinh",
+      "về nhà",
+      "đọc sách, học"
+    ]
   },
   {
     "id": "vocabd_039",
@@ -605,7 +695,12 @@
         "Běi jīng",
         "diàn yǐng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đi học, vào tiết học",
+      "Bắc Kinh",
+      "phim"
+    ]
   },
   {
     "id": "vocabd_012",
@@ -637,7 +732,12 @@
         "míng tiān",
         "chàng gē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hôm qua",
+      "ngày mai",
+      "hát"
+    ]
   },
   {
     "id": "vocabd_013",
@@ -669,7 +769,12 @@
         "míng tiān",
         "chàng gē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trường học",
+      "ngày mai",
+      "hát"
+    ]
   },
   {
     "id": "vocabd_014",
@@ -701,7 +806,12 @@
         "xué xiào",
         "chàng gē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hôm qua",
+      "trường học",
+      "hát"
+    ]
   },
   {
     "id": "vocabd_096",
@@ -733,7 +843,12 @@
         "dōng xi",
         "zhào piàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngon (đồ ăn)",
+      "đồ vật",
+      "tấm ảnh"
+    ]
   },
   {
     "id": "vocabd_005",
@@ -765,7 +880,12 @@
         "mǎi",
         "mài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ăn",
+      "mua",
+      "bán"
+    ]
   },
   {
     "id": "vocabd_103",
@@ -797,7 +917,12 @@
         "qǐng",
         "hái"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "a lô, này (tiếng gọi)",
+      "mời",
+      "vẫn"
+    ]
   },
   {
     "id": "vocabd_104",
@@ -829,7 +954,12 @@
         "wèi",
         "cài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tìm",
+      "a lô, này (tiếng gọi)",
+      "món ăn"
+    ]
   },
   {
     "id": "vocabd_051",
@@ -861,7 +991,12 @@
         "dǎ yóu xì",
         "mó tuō chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không giống nhau",
+      "chơi game",
+      "xe máy"
+    ]
   },
   {
     "id": "vocabd_027",
@@ -893,7 +1028,12 @@
         "liáo tiān",
         "xiǎo shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "âm nhạc",
+      "trò chuyện",
+      "nhỏ tiếng, khẽ"
+    ]
   },
   {
     "id": "vocabd_015",
@@ -925,7 +1065,12 @@
         "Chén",
         "qù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nước",
+      "Trần (họ)",
+      "đi"
+    ]
   },
   {
     "id": "vocabd_044",
@@ -957,7 +1102,12 @@
         "chá",
         "mén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bộ, chiếc (lượng từ cho phim, máy móc)",
+      "trà",
+      "cửa"
+    ]
   },
   {
     "id": "vocabd_097",
@@ -989,7 +1139,12 @@
         "guì xìng",
         "hǎo chī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bây giờ",
+      "họ gì (cách hỏi lịch sự)",
+      "ngon (đồ ăn)"
+    ]
   },
   {
     "id": "vocabd_003",
@@ -1021,7 +1176,12 @@
         "xué xí",
         "xué xiào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "làm việc",
+      "học tập",
+      "trường học"
+    ]
   },
   {
     "id": "vocabd_007",
@@ -1053,7 +1213,12 @@
         "jiāo",
         "gěi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mua",
+      "dạy",
+      "cho, đưa"
+    ]
   },
   {
     "id": "vocabd_008",
@@ -1085,7 +1250,12 @@
         "ài",
         "mǎi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bán",
+      "yêu",
+      "mua"
+    ]
   },
   {
     "id": "vocabd_009",
@@ -1117,7 +1287,12 @@
         "lái",
         "mài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dạy",
+      "đến đây, tới chỗ người nói",
+      "bán"
+    ]
   },
   {
     "id": "vocabd_016",
@@ -1149,7 +1324,12 @@
         "Chén",
         "zuò"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cùng, với",
+      "Trần (họ)",
+      "làm"
+    ]
   },
   {
     "id": "vocabd_017",
@@ -1181,7 +1361,12 @@
         "gēn",
         "zuò"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nước",
+      "cùng, với",
+      "làm"
+    ]
   },
   {
     "id": "vocabd_018",
@@ -1213,7 +1398,12 @@
         "zuò yè",
         "míng tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhảy múa",
+      "bài tập",
+      "ngày mai"
+    ]
   },
   {
     "id": "vocabd_019",
@@ -1245,7 +1435,12 @@
         "zuò yè",
         "yùn dòng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hát",
+      "bài tập",
+      "tập thể dục, chơi thể thao"
+    ]
   },
   {
     "id": "vocabd_021",
@@ -1277,7 +1472,12 @@
         "tiào wǔ",
         "chàng gē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tập thể dục, chơi thể thao",
+      "nhảy múa",
+      "hát"
+    ]
   },
   {
     "id": "vocabd_022",
@@ -1309,7 +1509,12 @@
         "tiào wǔ",
         "yīn yuè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bài tập",
+      "nhảy múa",
+      "âm nhạc"
+    ]
   },
   {
     "id": "vocabd_023",
@@ -1341,7 +1546,12 @@
         "bù yī yàng",
         "mó tuō chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "gọi điện thoại",
+      "không giống nhau",
+      "xe máy"
+    ]
   },
   {
     "id": "vocabd_025",
@@ -1373,7 +1583,12 @@
         "yùn dòng",
         "zuò yè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "điện thoại di động",
+      "tập thể dục, chơi thể thao",
+      "bài tập"
+    ]
   },
   {
     "id": "vocabd_026",
@@ -1405,7 +1620,12 @@
         "fàn",
         "zuò"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nghe",
+      "cơm",
+      "làm"
+    ]
   },
   {
     "id": "vocabd_028",
@@ -1437,7 +1657,12 @@
         "tīng",
         "zuò"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chơi",
+      "nghe",
+      "làm"
+    ]
   },
   {
     "id": "vocabd_029",
@@ -1469,7 +1694,12 @@
         "shǒu jī",
         "nǎi nai"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhỏ tiếng, khẽ",
+      "điện thoại di động",
+      "bà nội"
+    ]
   },
   {
     "id": "vocabd_030",
@@ -1501,7 +1731,12 @@
         "nǎi nai",
         "tóng yì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trò chuyện",
+      "bà nội",
+      "đồng ý"
+    ]
   },
   {
     "id": "vocabd_031",
@@ -1533,7 +1768,12 @@
         "tóng yì",
         "liáo tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhỏ tiếng, khẽ",
+      "đồng ý",
+      "trò chuyện"
+    ]
   },
   {
     "id": "vocabd_032",
@@ -1565,7 +1805,12 @@
         "lǚ xíng",
         "xiǎo shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bà nội",
+      "du lịch",
+      "nhỏ tiếng, khẽ"
+    ]
   },
   {
     "id": "vocabd_033",
@@ -1597,7 +1842,12 @@
         "dú shū",
         "nǎi nai"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đồng ý",
+      "đọc sách, học",
+      "bà nội"
+    ]
   },
   {
     "id": "vocabd_034",
@@ -1629,7 +1879,12 @@
         "Běi jīng",
         "tóng yì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "du lịch",
+      "Bắc Kinh",
+      "đồng ý"
+    ]
   },
   {
     "id": "vocabd_035",
@@ -1661,7 +1916,12 @@
         "lǚ xíng",
         "shàng kè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đọc sách, học",
+      "du lịch",
+      "đi học, vào tiết học"
+    ]
   },
   {
     "id": "vocabd_036",
@@ -1693,7 +1953,12 @@
         "kāi",
         "mén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mưa",
+      "mở",
+      "cửa"
+    ]
   },
   {
     "id": "vocabd_038",
@@ -1725,7 +1990,12 @@
         "kāi",
         "mén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hoa",
+      "mở",
+      "cửa"
+    ]
   },
   {
     "id": "vocabd_040",
@@ -1757,7 +2027,12 @@
         "yǔ",
         "bù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cửa",
+      "mưa",
+      "bộ, chiếc (lượng từ cho phim, máy móc)"
+    ]
   },
   {
     "id": "vocabd_041",
@@ -1789,7 +2064,12 @@
         "bù",
         "yǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mở",
+      "bộ, chiếc (lượng từ cho phim, máy móc)",
+      "mưa"
+    ]
   },
   {
     "id": "vocabd_042",
@@ -1821,7 +2101,12 @@
         "kāi",
         "cháng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cửa",
+      "mở",
+      "thường"
+    ]
   },
   {
     "id": "vocabd_043",
@@ -1853,7 +2138,12 @@
         "huí jiā",
         "kā fēi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lái xe",
+      "về nhà",
+      "cà phê"
+    ]
   },
   {
     "id": "vocabd_045",
@@ -1885,7 +2175,12 @@
         "kā fēi",
         "hái shì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "phim",
+      "cà phê",
+      "hay là"
+    ]
   },
   {
     "id": "vocabd_046",
@@ -1917,7 +2212,12 @@
         "jiǔ",
         "bēi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thường",
+      "rượu",
+      "ly, cốc (vật đựng hoặc lượng từ)"
+    ]
   },
   {
     "id": "vocabd_047",
@@ -1949,7 +2249,12 @@
         "hái shì",
         "diàn yǐng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lái xe",
+      "hay là",
+      "phim"
+    ]
   },
   {
     "id": "vocabd_048",
@@ -1981,7 +2286,12 @@
         "chá",
         "cháng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ly, cốc (vật đựng hoặc lượng từ)",
+      "trà",
+      "thường"
+    ]
   },
   {
     "id": "vocabd_049",
@@ -2013,7 +2323,12 @@
         "chá",
         "shǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "rượu",
+      "trà",
+      "bài (lượng từ cho bài hát, bài thơ)"
+    ]
   },
   {
     "id": "vocabd_052",
@@ -2045,7 +2360,12 @@
         "hàn zì",
         "kā fēi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hay là",
+      "chữ Hán",
+      "cà phê"
+    ]
   },
   {
     "id": "vocabd_053",
@@ -2077,7 +2397,12 @@
         "xiǎng",
         "bēi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "viết",
+      "muốn, nghĩ",
+      "ly, cốc (vật đựng hoặc lượng từ)"
+    ]
   },
   {
     "id": "vocabd_054",
@@ -2109,7 +2434,12 @@
         "xiǎng",
         "shuō"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bài (lượng từ cho bài hát, bài thơ)",
+      "muốn, nghĩ",
+      "nói"
+    ]
   },
   {
     "id": "vocabd_055",
@@ -2141,7 +2471,12 @@
         "jiè shào",
         "nǎi chá"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "quà",
+      "giới thiệu",
+      "trà sữa"
+    ]
   },
   {
     "id": "vocabd_057",
@@ -2173,7 +2508,12 @@
         "nǎi chá",
         "hǎo hē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chữ Hán",
+      "trà sữa",
+      "ngon (đồ uống)"
+    ]
   },
   {
     "id": "vocabd_059",
@@ -2205,7 +2545,12 @@
         "lǐ wù",
         "yī yuàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngon (đồ uống)",
+      "quà",
+      "bệnh viện"
+    ]
   },
   {
     "id": "vocabd_060",
@@ -2237,7 +2582,12 @@
         "yī yuàn",
         "lǐ wù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trà sữa",
+      "bệnh viện",
+      "quà"
+    ]
   },
   {
     "id": "vocabd_062",
@@ -2269,7 +2619,12 @@
         "dà xué",
         "nǎi chá"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngon (đồ uống)",
+      "đại học",
+      "trà sữa"
+    ]
   },
   {
     "id": "vocabd_063",
@@ -2301,7 +2656,12 @@
         "shuō",
         "xiǎng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ở, đang",
+      "nói",
+      "muốn, nghĩ"
+    ]
   },
   {
     "id": "vocabd_064",
@@ -2333,7 +2693,12 @@
         "yī yuàn",
         "huò zhě"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cuối tuần",
+      "bệnh viện",
+      "hoặc là"
+    ]
   },
   {
     "id": "vocabd_065",
@@ -2365,7 +2730,12 @@
         "huò zhě",
         "suī rán"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đại học",
+      "hoặc là",
+      "tuy"
+    ]
   },
   {
     "id": "vocabd_066",
@@ -2397,7 +2767,12 @@
         "suī rán",
         "dà xué"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cuối tuần",
+      "tuy",
+      "đại học"
+    ]
   },
   {
     "id": "vocabd_067",
@@ -2429,7 +2804,12 @@
         "ài hào",
         "zhōu mò"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hoặc là",
+      "ưa thích, ham thích",
+      "cuối tuần"
+    ]
   },
   {
     "id": "vocabd_068",
@@ -2461,7 +2841,12 @@
         "huò zhě",
         "yǒu qián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tuy",
+      "hoặc là",
+      "có tiền, giàu có"
+    ]
   },
   {
     "id": "vocabd_069",
@@ -2498,7 +2883,12 @@
         "dǎ diàn huà",
         "zì xíng chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xe máy",
+      "gọi điện thoại",
+      "xe đạp"
+    ]
   },
   {
     "id": "vocabd_070",
@@ -2530,7 +2920,12 @@
         "suī rán",
         "lǎo bǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ưa thích, ham thích",
+      "tuy",
+      "ông chủ"
+    ]
   },
   {
     "id": "vocabd_071",
@@ -2562,7 +2957,12 @@
         "jiè",
         "wǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tiền",
+      "mượn, cho mượn",
+      "muộn"
+    ]
   },
   {
     "id": "vocabd_072",
@@ -2594,7 +2994,12 @@
         "jiè",
         "wǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhà, phòng",
+      "mượn, cho mượn",
+      "muộn"
+    ]
   },
   {
     "id": "vocabd_073",
@@ -2626,7 +3031,12 @@
         "yǒu shì",
         "yǒu qián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "công nhân",
+      "có việc",
+      "có tiền, giàu có"
+    ]
   },
   {
     "id": "vocabd_074",
@@ -2658,7 +3068,12 @@
         "yǒu shì",
         "yǒu kòng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ông chủ",
+      "có việc",
+      "rảnh"
+    ]
   },
   {
     "id": "vocabd_075",
@@ -2690,7 +3105,12 @@
         "yǒu kòng",
         "lǎo bǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "công nhân",
+      "rảnh",
+      "ông chủ"
+    ]
   },
   {
     "id": "vocabd_076",
@@ -2722,7 +3142,12 @@
         "méi shì",
         "gōng rén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "có việc",
+      "không có việc gì, không sao",
+      "công nhân"
+    ]
   },
   {
     "id": "vocabd_077",
@@ -2754,7 +3179,12 @@
         "yǒu shì",
         "shàng bān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "rảnh",
+      "có việc",
+      "đi làm"
+    ]
   },
   {
     "id": "vocabd_078",
@@ -2786,7 +3216,12 @@
         "qián",
         "fáng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đi (xe)",
+      "tiền",
+      "nhà, phòng"
+    ]
   },
   {
     "id": "vocabd_080",
@@ -2818,7 +3253,12 @@
         "cān tīng",
         "chāo shì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đi làm",
+      "nhà hàng",
+      "siêu thị"
+    ]
   },
   {
     "id": "vocabd_081",
@@ -2850,7 +3290,12 @@
         "chāo shì",
         "shàng bān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "công ty",
+      "siêu thị",
+      "đi làm"
+    ]
   },
   {
     "id": "vocabd_082",
@@ -2882,7 +3327,12 @@
         "gōng sī",
         "gōng chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhà hàng",
+      "công ty",
+      "xe buýt"
+    ]
   },
   {
     "id": "vocabd_083",
@@ -2914,7 +3364,12 @@
         "yuǎn",
         "qián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mượn, cho mượn",
+      "xa",
+      "tiền"
+    ]
   },
   {
     "id": "vocabd_084",
@@ -2946,7 +3401,12 @@
         "chāo shì",
         "cān tīng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đi xe đạp hoặc xe máy",
+      "siêu thị",
+      "nhà hàng"
+    ]
   },
   {
     "id": "vocabd_085",
@@ -2978,7 +3438,12 @@
         "chāo shì",
         "zǒu lù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xe buýt",
+      "siêu thị",
+      "đi bộ"
+    ]
   },
   {
     "id": "vocabd_086",
@@ -3010,7 +3475,12 @@
         "bù yī yàng",
         "dǎ diàn huà"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xe đạp",
+      "không giống nhau",
+      "gọi điện thoại"
+    ]
   },
   {
     "id": "vocabd_087",
@@ -3042,7 +3512,12 @@
         "bù yī yàng",
         "dǎ diàn huà"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xe máy",
+      "không giống nhau",
+      "gọi điện thoại"
+    ]
   },
   {
     "id": "vocabd_088",
@@ -3074,7 +3549,12 @@
         "qí chē",
         "qì chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ở đâu",
+      "đi xe đạp hoặc xe máy",
+      "xe hơi"
+    ]
   },
   {
     "id": "vocabd_090",
@@ -3106,7 +3586,12 @@
         "xìng",
         "hái"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đi (xe)",
+      "họ, mang họ",
+      "vẫn"
+    ]
   },
   {
     "id": "vocabd_091",
@@ -3138,7 +3623,12 @@
         "nǎ lǐ",
         "xià yǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "làm sao",
+      "ở đâu",
+      "trời mưa"
+    ]
   },
   {
     "id": "vocabd_093",
@@ -3170,7 +3660,12 @@
         "zhào piàn",
         "qì chē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "làm sao",
+      "tấm ảnh",
+      "xe hơi"
+    ]
   },
   {
     "id": "vocabd_094",
@@ -3202,7 +3697,12 @@
         "hǎo chī",
         "zěn me"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trời mưa",
+      "ngon (đồ ăn)",
+      "làm sao"
+    ]
   },
   {
     "id": "vocabd_095",
@@ -3234,7 +3734,12 @@
         "xiàn zài",
         "xià yǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tấm ảnh",
+      "bây giờ",
+      "trời mưa"
+    ]
   },
   {
     "id": "vocabd_098",
@@ -3266,7 +3771,12 @@
         "xiàn zài",
         "chēng hū"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đồ vật",
+      "bây giờ",
+      "xưng hô"
+    ]
   },
   {
     "id": "vocabd_099",
@@ -3298,7 +3808,12 @@
         "wèi",
         "zhǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vẫn",
+      "a lô, này (tiếng gọi)",
+      "tìm"
+    ]
   },
   {
     "id": "vocabd_100",
@@ -3330,7 +3845,12 @@
         "dōng xi",
         "xiàn zài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "họ gì (cách hỏi lịch sự)",
+      "đồ vật",
+      "bây giờ"
+    ]
   },
   {
     "id": "vocabd_101",
@@ -3362,7 +3882,12 @@
         "xìng",
         "zhǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "a lô, này (tiếng gọi)",
+      "họ, mang họ",
+      "tìm"
+    ]
   },
   {
     "id": "vocabd_102",
@@ -3394,7 +3919,12 @@
         "zhǎo",
         "qǐng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vẫn",
+      "tìm",
+      "mời"
+    ]
   },
   {
     "id": "vocabd_106",
@@ -3426,7 +3956,12 @@
         "qǐng",
         "zhǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đón",
+      "mời",
+      "tìm"
+    ]
   },
   {
     "id": "vocabd_107",
@@ -3458,7 +3993,12 @@
         "sòng",
         "qǐng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "món ăn",
+      "tặng",
+      "mời"
+    ]
   },
   {
     "id": "vocabd_108",
@@ -3490,7 +4030,12 @@
         "bà ba",
         "chēng hū"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "có thể",
+      "bố",
+      "xưng hô"
+    ]
   },
   {
     "id": "vocabd_109",
@@ -3522,7 +4067,12 @@
         "jiē",
         "cài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xem",
+      "đón",
+      "món ăn"
+    ]
   },
   {
     "id": "vocabd_111",
@@ -3554,6 +4104,11 @@
         "kě yǐ",
         "chēng hū"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Nhật Bản",
+      "có thể",
+      "xưng hô"
+    ]
   }
 ]

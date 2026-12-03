@@ -25,18 +25,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那是我朋友阿南。",
         "前面是一條路。",
+        "這是第二課。",
         "今天是星期二。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà shì wǒ péng yǒu Ā nán.",
         "Qián miàn shì yì tiáo lù.",
+        "Zhè shì dì èr kè.",
         "Jīn tiān shì xīng qí èr."
       ]
     },
+    "meaningDistractors": [
+      "Phía trước là một con đường.",
+      "Đây là bài thứ hai.",
+      "Hôm nay là thứ Ba."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "王小姐"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那頭羊不是我的。",
-        "那位是王小姐。",
-        "對不起，我不知道。"
+        "前面是一條路。",
+        "這是第二課。",
+        "今天是星期二。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà tóu yáng bú shì wǒ de.",
-        "Nà wèi shì Wáng xiǎo jiě.",
-        "Duì bù qǐ, wǒ bù zhī dào."
+        "Qián miàn shì yì tiáo lù.",
+        "Zhè shì dì èr kè.",
+        "Jīn tiān shì xīng qí èr."
       ]
     },
+    "meaningDistractors": [
+      "Phía trước là một con đường.",
+      "Đây là bài thứ hai.",
+      "Hôm nay là thứ Ba."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我朋友阿南"
@@ -125,6 +135,11 @@
         "Wǒ yǒu yí jiàn shì qíng yào wèn nǐ."
       ]
     },
+    "meaningDistractors": [
+      "Con dê kia không phải của tôi.",
+      "Đó là bạn của tôi, A Nam.",
+      "Tôi có một việc muốn hỏi bạn."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不知道"
@@ -169,6 +184,11 @@
         "Nà wèi shì Wáng xiǎo jiě."
       ]
     },
+    "meaningDistractors": [
+      "Nhà tôi không nuôi cá.",
+      "Phía trước là một con đường.",
+      "Người kia là cô Vương."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一張床"
@@ -213,6 +233,11 @@
         "Jīn tiān shì xīng qí èr."
       ]
     },
+    "meaningDistractors": [
+      "Người kia là cô Vương.",
+      "Nhà tôi có một cái giường.",
+      "Hôm nay là thứ Ba."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一條路"
@@ -245,18 +270,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "對不起，我不知道。",
         "我家有一張床。",
-        "那是我朋友阿南。"
+        "前面是一條路。",
+        "那頭羊不是我的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Duì bù qǐ, wǒ bù zhī dào.",
         "Wǒ jiā yǒu yì zhāng chuáng.",
-        "Nà shì wǒ péng yǒu Ā nán."
+        "Qián miàn shì yì tiáo lù.",
+        "Nà tóu yáng bú shì wǒ de."
       ]
     },
+    "meaningDistractors": [
+      "Nhà tôi có một cái giường.",
+      "Phía trước là một con đường.",
+      "Con dê kia không phải của tôi."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一件事情"
@@ -301,6 +331,11 @@
         "Qián miàn shì yì tiáo lù."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay là thứ Ba.",
+      "Người kia là cô Vương.",
+      "Phía trước là một con đường."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "第二課"
@@ -345,6 +380,11 @@
         "Zhè shì dì èr kè."
       ]
     },
+    "meaningDistractors": [
+      "Người kia là cô Vương.",
+      "Phía trước là một con đường.",
+      "Đây là bài thứ hai."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "星期二"
@@ -379,16 +419,21 @@
       "zh-Hant-TW": [
         "那是我朋友阿南。",
         "那位是王小姐。",
-        "對不起，我不知道。"
+        "前面是一條路。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà shì wǒ péng yǒu Ā nán.",
         "Nà wèi shì Wáng xiǎo jiě.",
-        "Duì bù qǐ, wǒ bù zhī dào."
+        "Qián miàn shì yì tiáo lù."
       ]
     },
+    "meaningDistractors": [
+      "Đó là bạn của tôi, A Nam.",
+      "Người kia là cô Vương.",
+      "Phía trước là một con đường."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不是我的"
@@ -433,6 +478,11 @@
         "Nà wèi shì Wáng xiǎo jiě."
       ]
     },
+    "meaningDistractors": [
+      "Nhà tôi có một cái giường.",
+      "Đây là bài thứ hai.",
+      "Người kia là cô Vương."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒有魚"

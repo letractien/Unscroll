@@ -87,7 +87,7 @@
     },
     "distractors": {
       "en-US": [
-        "This piece of clothing so is pretty!",
+        "This piece of clothing has so pretty!",
         "This piece of clothing is pretty so!",
         "This pieces of clothing is so pretty!"
       ]
@@ -95,7 +95,7 @@
     "cloze": {
       "en-US": [
         "is so pretty",
-        "so is pretty",
+        "has so pretty",
         "is pretty so",
         "are so pretty"
       ]
@@ -194,7 +194,7 @@
     "distractors": {
       "en-US": [
         "This person not is too good.",
-        "This person is not good too.",
+        "This person does not too good.",
         "This person is too not good."
       ]
     },
@@ -202,7 +202,7 @@
       "en-US": [
         "is not too good",
         "not is too good",
-        "is not good too",
+        "does not too good",
         "is too not good"
       ]
     }

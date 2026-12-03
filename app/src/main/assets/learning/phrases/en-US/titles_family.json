@@ -82,8 +82,8 @@
       "en-US": "Miss, + be + S + N?"
     },
     "leadIn": {
-      "en-US": "Hello, I am Xiao Wang.",
-      "vi": "Chào bạn, mình là Tiểu Vương."
+      "en-US": "Hello, I am Xiao Wang. I study Chinese in Taiwan.",
+      "vi": "Xin chào, tôi là Tiểu Vương. Tôi học tiếng Trung ở Đài Loan."
     },
     "distractors": {
       "en-US": [

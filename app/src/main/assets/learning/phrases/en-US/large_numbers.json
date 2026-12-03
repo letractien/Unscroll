@@ -116,8 +116,8 @@
       "en-US": "S + have + Num + N."
     },
     "leadIn": {
-      "en-US": "How many students does your school have?",
-      "vi": "Trường các bạn có bao nhiêu học sinh?"
+      "en-US": "Does your school have over a thousand students?",
+      "vi": "Trường các bạn có hơn một nghìn học sinh phải không?"
     },
     "distractors": {
       "en-US": [
@@ -150,8 +150,8 @@
       "en-US": "S + have + Num + N."
     },
     "leadIn": {
-      "en-US": "How many books do you have at home?",
-      "vi": "Nhà bạn có bao nhiêu sách?"
+      "en-US": "Do you have over a hundred books at home?",
+      "vi": "Nhà bạn có hơn một trăm quyển sách phải không?"
     },
     "distractors": {
       "en-US": [

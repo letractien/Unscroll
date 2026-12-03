@@ -37,6 +37,11 @@
         "Yì qiān wàn bú shì yí yì."
       ]
     },
+    "meaningDistractors": [
+      "Cũng có thể nói gọn là ba nghìn rưỡi.",
+      "Tôi có một trăm linh hai tờ giấy.",
+      "Mười triệu không phải một trăm triệu."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一百二"
@@ -74,18 +79,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們學校有一千兩百個學生。",
+        "我家有三百零七本書。",
         "臺灣有兩千三百萬人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng.",
+        "Wǒ jiā yǒu sān bǎi líng qī běn shū.",
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Nhà tôi có ba trăm linh bảy quyển sách.",
+      "Đài Loan có hai mươi ba triệu người.",
+      "Tôi có một trăm linh hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "兩千個學生"
@@ -118,18 +128,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有一百一十本書。",
+        "我們學校有兩千個學生。",
         "臺灣有兩千三百萬人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
+        "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Trường chúng tôi có hai nghìn học sinh.",
+      "Đài Loan có hai mươi ba triệu người.",
+      "Tôi có một trăm linh hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三百零七本書"
@@ -159,26 +174,31 @@
       "zh-Hant-TW": "S + 有 + 一千兩百 + M + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你們學校有多少學生？",
-      "vi": "Trường các bạn có bao nhiêu học sinh?"
+      "zh-Hant-TW": "你們學校有一千多個學生嗎？",
+      "vi": "Trường các bạn có hơn một nghìn học sinh phải không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ men xué xiào yǒu duō shǎo xué shēng?"
+      "zh-Hant-TW": "Nǐ men xué xiào yǒu yì qiān duō gè xué shēng ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們學校有兩千個學生。",
         "我家有一百一十本書。",
-        "臺灣有兩千三百萬人。"
+        "臺灣有兩千三百萬人。",
+        "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
         "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Nhà tôi có một trăm mười quyển sách.",
+      "Đài Loan có hai mươi ba triệu người.",
+      "Tôi có một trăm linh hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一千兩百個學生"
@@ -203,26 +223,31 @@
       "zh-Hant-TW": "S + 有 + 一百一十 + M + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你家的書有多少？",
-      "vi": "Nhà bạn có bao nhiêu sách?"
+      "zh-Hant-TW": "你家有一百多本書嗎？",
+      "vi": "Nhà bạn có hơn một trăm quyển sách phải không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jiā de shū yǒu duō shǎo?"
+      "zh-Hant-TW": "Nǐ jiā yǒu yì bǎi duō běn shū ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有三百零七本書。",
-        "我有一百零二張紙。",
-        "我們學校有一千兩百個學生。"
+        "我們學校有一千兩百個學生。",
+        "臺灣有兩千三百萬人。",
+        "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu sān bǎi líng qī běn shū.",
-        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng."
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng.",
+        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Trường chúng tôi có một nghìn hai trăm học sinh.",
+      "Đài Loan có hai mươi ba triệu người.",
+      "Tôi có một trăm linh hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一百一十本書"
@@ -267,6 +292,11 @@
         "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một trăm linh hai tờ giấy.",
+      "Đài Loan có hai mươi ba triệu người.",
+      "Trường chúng tôi có hai nghìn học sinh."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一億人"
@@ -311,6 +341,11 @@
         "Yuè nán yǒu yí yì rén."
       ]
     },
+    "meaningDistractors": [
+      "Trường chúng tôi có hai nghìn học sinh.",
+      "Tôi có một trăm linh hai tờ giấy.",
+      "Việt Nam có một trăm triệu người."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "兩千三百萬人"
@@ -355,6 +390,11 @@
         "Yuè nán yǒu yí yì rén."
       ]
     },
+    "meaningDistractors": [
+      "Đài Loan có hai mươi ba triệu người.",
+      "Trường chúng tôi có hai nghìn học sinh.",
+      "Việt Nam có một trăm triệu người."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一百零二張紙"
@@ -399,6 +439,11 @@
         "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
       ]
     },
+    "meaningDistractors": [
+      "Cũng có thể nói gọn là “một trăm hai”.",
+      "Mười triệu không phải một trăm triệu.",
+      "Đài Loan có hai mươi ba triệu người."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三千五"
@@ -443,6 +488,11 @@
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Cũng có thể nói gọn là “một trăm hai”.",
+      "Việt Nam có một trăm triệu người.",
+      "Tôi có một trăm linh hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不是一億"

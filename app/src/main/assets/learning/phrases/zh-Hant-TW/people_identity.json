@@ -37,6 +37,11 @@
         "Tā shì wǒ gē ge."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy không phải bác sĩ.",
+      "Cô ấy là y tá.",
+      "Anh ấy là anh trai tôi."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是學生"
@@ -81,6 +86,11 @@
         "Zhè shì shū ma?"
       ]
     },
+    "meaningDistractors": [
+      "Đây là sách của ai?",
+      "Đây là quyển sách nào?",
+      "Đây có phải là sách không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是老師嗎"
@@ -113,18 +123,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他是我哥哥。",
         "我是學生。",
-        "她是我妹妹。"
+        "她是我妹妹。",
+        "老師，謝謝你！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì wǒ gē ge.",
         "Wǒ shì xué shēng.",
-        "Tā shì wǒ mèi mei."
+        "Tā shì wǒ mèi mei.",
+        "Lǎo shī, xiè xie nǐ!"
       ]
     },
+    "meaningDistractors": [
+      "Tôi là học sinh.",
+      "Cô ấy là em gái tôi.",
+      "Cảm ơn thầy/cô!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不是醫生"
@@ -169,6 +184,11 @@
         "Tā bú shì yī shēng."
       ]
     },
+    "meaningDistractors": [
+      "Tôi là học sinh.",
+      "Cô ấy là em gái tôi.",
+      "Anh ấy không phải bác sĩ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是護士"
@@ -213,6 +233,11 @@
         "Tā shì wǒ gē ge."
       ]
     },
+    "meaningDistractors": [
+      "Vương Tiểu Minh là bạn học của tôi.",
+      "Anh ấy không phải bác sĩ.",
+      "Anh ấy là anh trai tôi."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是工程師"
@@ -247,16 +272,21 @@
       "zh-Hant-TW": [
         "小安是工程師。",
         "我是學生。",
-        "他是我哥哥。"
+        "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiǎo ān shì gōng chéng shī.",
         "Wǒ shì xué shēng.",
-        "Tā shì wǒ gē ge."
+        "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu An là kỹ sư.",
+      "Tôi là học sinh.",
+      "Vương Tiểu Minh có một cây bút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是我同學"
@@ -289,18 +319,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他不是醫生。",
         "她是我妹妹。",
-        "我是學生。"
+        "我是學生。",
+        "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì yī shēng.",
         "Tā shì wǒ mèi mei.",
-        "Wǒ shì xué shēng."
+        "Wǒ shì xué shēng.",
+        "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy là em gái tôi.",
+      "Tôi là học sinh.",
+      "Vương Tiểu Minh có một cây bút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是我哥哥"
@@ -345,6 +380,11 @@
         "Tā bú shì yī shēng."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy là anh trai tôi.",
+      "Tôi là học sinh.",
+      "Anh ấy không phải bác sĩ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是我妹妹"

@@ -25,18 +25,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "不是，我是越南人！",
-        "他不是醫生，而是工程師！",
-        "那不是辭典，而是中文書！"
+        "不是，我是越南人。",
+        "他不是醫生，而是工程師。",
+        "那不是辭典，而是中文書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Bú shì, wǒ shì Yuè nán rén!",
-        "Tā bú shì yī shēng, ér shì gōng chéng shī!",
-        "Nà bú shì cí diǎn, ér shì zhōng wén shū!"
+        "Bú shì, wǒ shì Yuè nán rén.",
+        "Tā bú shì yī shēng, ér shì gōng chéng shī.",
+        "Nà bú shì cí diǎn, ér shì zhōng wén shū."
       ]
     },
+    "meaningDistractors": [
+      "Không phải, tôi là người Việt Nam.",
+      "Anh ấy không phải bác sĩ mà là kỹ sư.",
+      "Đó không phải từ điển mà là sách tiếng Trung."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "您好"
@@ -61,26 +66,31 @@
       "zh-Hant-TW": "S + 是不是 + N？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我每天在學校上課。",
-      "vi": "Ngày nào mình cũng học ở trường."
+      "zh-Hant-TW": "我每天在學校上課。我不是老師。",
+      "vi": "Tôi đi học ở trường mỗi ngày. Tôi không phải giáo viên."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ měi tiān zài xué xiào shàng kè."
+      "zh-Hant-TW": "Wǒ měi tiān zài xué xiào shàng kè. Wǒ bú shì lǎo shī."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你們是不是同學？",
         "他是不是阮老師？",
-        "你是老師嗎？"
+        "阮文日是哪國人？",
+        "這是哪本書？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ men shì bú shì tóng xué?",
         "Tā shì bú shì Ruǎn lǎo shī?",
-        "Nǐ shì lǎo shī ma?"
+        "Ruǎn Wén rì shì nǎ guó rén?",
+        "Zhè shì nǎ běn shū?"
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy có phải là thầy Nguyễn không?",
+      "Nguyễn Văn Nhật là người nước nào?",
+      "Đây là quyển sách nào?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是不是學生"
@@ -125,6 +135,11 @@
         "Ruǎn Wén rì shì nǎ guó rén?"
       ]
     },
+    "meaningDistractors": [
+      "Các bạn có phải là bạn học không?",
+      "Bạn có phải là học sinh không?",
+      "Nguyễn Văn Nhật là người nước nào?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是不是阮老師"
@@ -157,18 +172,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們兩個人也都是越南人。",
         "那不是辭典，而是中文書。",
-        "他不是醫生，而是工程師。"
+        "他不是醫生，而是工程師。",
+        "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén.",
         "Nà bú shì cí diǎn, ér shì zhōng wén shū.",
-        "Tā bú shì yī shēng, ér shì gōng chéng shī."
+        "Tā bú shì yī shēng, ér shì gōng chéng shī.",
+        "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
+    "meaningDistractors": [
+      "Đó không phải từ điển mà là sách tiếng Trung.",
+      "Anh ấy không phải bác sĩ mà là kỹ sư.",
+      "Vương Tiểu Minh có một cây bút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我是越南人"
@@ -202,17 +222,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "他不是醫生，而是工程師。",
-        "這不是報紙，而是中文書。",
-        "我們兩個人也都是越南人。"
+        "我是越南人。",
+        "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā bú shì yī shēng, ér shì gōng chéng shī.",
-        "Zhè bú shì bào zhǐ, ér shì zhōng wén shū.",
-        "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
+        "Wǒ shì Yuè nán rén.",
+        "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy không phải bác sĩ mà là kỹ sư.",
+      "Tôi là người Việt Nam.",
+      "Vương Tiểu Minh có một cây bút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "而是中文書"
@@ -257,6 +282,11 @@
         "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
       ]
     },
+    "meaningDistractors": [
+      "Đó không phải từ điển mà là sách tiếng Trung.",
+      "Đây không phải báo mà là sách tiếng Trung.",
+      "Hai chúng tôi cũng đều là người Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "而是工程師"
@@ -306,6 +336,11 @@
         "Tā bú shì yī shēng, ér shì gōng chéng shī."
       ]
     },
+    "meaningDistractors": [
+      "Không phải, tôi là người Việt Nam.",
+      "Đó không phải từ điển mà là sách tiếng Trung.",
+      "Anh ấy không phải bác sĩ mà là kỹ sư."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "兩個人"
@@ -350,6 +385,11 @@
         "Ruǎn Wén rì shì nǎ guó rén?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có phải là học sinh không?",
+      "Anh ấy có phải là thầy Nguyễn không?",
+      "Nguyễn Văn Nhật là người nước nào?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是不是同學"
@@ -394,6 +434,11 @@
         "Wǒ men liǎng gè rén yě dōu shì Yuè nán rén."
       ]
     },
+    "meaningDistractors": [
+      "Đó không phải từ điển mà là sách tiếng Trung.",
+      "Anh ấy không phải bác sĩ mà là kỹ sư.",
+      "Hai chúng tôi cũng đều là người Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "而是中文書"

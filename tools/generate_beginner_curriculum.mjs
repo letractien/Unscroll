@@ -640,6 +640,7 @@ function writeWordCards() {
   for (const category of wordCategories) {
     // Assign IDs and distractors in source order so changing study priority preserves existing progress.
     const originalWords = category.words.filter(({ supplemental }) => !supplemental);
+    const meanings = new Map(category.words.map(({ word, meaning }) => [word, meaning]));
     const phrases = category.words.map(({ word, meaning, supplemental }, index) => {
       const wrong = wrongWords(word, supplemental ? category.words : originalWords);
       const reading = readingOf(word);
@@ -654,6 +655,7 @@ function writeWordCards() {
         grammar: { "zh-Hant-TW": category.kind === "word" ? "Từ vựng" : "Gõ pinyin" },
         distractors: { "zh-Hant-TW": wrong },
         distractorReadings: { "zh-Hant-TW": wrong.map(readingOf) },
+        ...(category.kind === "word" ? { meaningDistractors: wrong.map(text => meanings.get(text)) } : {}),
       };
     });
     const rank = ({ text }) => category.priority.get(text["zh-Hant-TW"]) ?? category.priority.size;
@@ -684,6 +686,7 @@ const equivalentCues = [
   ["adjq_001", "adjq_003"],
   ["qty_007", "cost_004"],
 ];
+const dialogueChoices = JSON.parse(readFileSync(join(root, "tools", "dialogue_choices.json"), "utf8"));
 const byCategory = new Map(categories.map((category) => [category.id, category]));
 const choicesByLesson = new Map(lessons.flatMap(({ categories: groupIds }) => {
   const replies = groupIds.flatMap((group) => {
@@ -693,43 +696,48 @@ const choicesByLesson = new Map(lessons.flatMap(({ categories: groupIds }) => {
       const id = idOf(category, index);
       const [text, meaning] = questionOf(id).lead;
       return [
-        { group, id, text: row[0], meaning: row[2], formula: row[5] },
-        { group, id: `${id}:lead`, text, meaning, lead: true },
+        [id, { text: row[0], meaning: row[2] }],
+        [`${id}:lead`, { text, meaning }],
       ];
     });
   });
-  return groupIds.map((group) => [group, replies]);
+  const byId = new Map(replies);
+  return groupIds.map((group) => [group, byId]);
 }));
+const answerIds = new Set(categories.flatMap(category => category.items.flatMap((row, index) => row ? [idOf(category, index)] : [])));
+for (const id of Object.keys(dialogueChoices)) {
+  if (!answerIds.has(id)) throw new Error(`${id}: choice set has no corresponding question`);
+}
 const meaningKey = (text) => text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
 
 function chineseChoices(categoryId, id) {
   const replies = choicesByLesson.get(categoryId);
-  const answer = replies.find((reply) => reply.id === id);
+  const answer = replies.get(id);
   const equivalents = equivalentCues.find((ids) => ids.includes(id)) ?? [];
-  const overlap = (reply) => [...answer.text].filter((ch) => /\p{Script=Han}/u.test(ch) && reply.text.includes(ch)).length;
-  const isQuestion = (reply) => reply.text.endsWith("？");
-  const rank = (reply) =>
-    30 * Number(!reply.lead) +
-    12 * Number(reply.group === answer.group) +
-    6 * Number(!!answer.formula && reply.formula === answer.formula) +
-    overlap(reply) - Math.abs(reply.text.length - answer.text.length);
-  const usedTexts = new Set([meaningKey(answer.text)]);
+  const lead = replies.get(`${id}:lead`);
+  const usedTexts = new Set([meaningKey(answer.text), meaningKey(lead.text)]);
   const usedMeanings = new Set([meaningKey(answer.meaning)]);
-  const wrong = [];
-  for (const reply of replies.filter((reply) =>
-    reply.id !== id && reply.id !== `${id}:lead` && !equivalents.includes(reply.id) &&
-    isQuestion(reply) === isQuestion(answer) && [...reply.text].filter((ch) => /\p{Script=Han}/u.test(ch)).length >= 4
-  )
-    .sort((a, b) => rank(b) - rank(a))) {
+  const selected = dialogueChoices[id];
+  if (!Array.isArray(selected) || selected.length !== 3) {
+    throw new Error(`${id}: needs three reviewed dialogue choices`);
+  }
+  return selected.map(otherId => {
+    const reply = replies.get(otherId);
+    if (!reply || equivalents.includes(otherId)) {
+      throw new Error(`${id}: invalid dialogue choice ${otherId}`);
+    }
+    if (reply.text.endsWith("？") !== answer.text.endsWith("？")) {
+      throw new Error(`${id}: dialogue choice ${otherId} has a different question form`);
+    }
     const text = meaningKey(reply.text);
     const meaning = meaningKey(reply.meaning);
-    if (usedTexts.has(text) || usedMeanings.has(meaning)) continue;
+    if (usedTexts.has(text) || usedMeanings.has(meaning)) {
+      throw new Error(`${id}: dialogue choice ${otherId} repeats the answer, the lead-in or another choice`);
+    }
     usedTexts.add(text);
     usedMeanings.add(meaning);
-    wrong.push(reply.text.slice(0, -1) + answer.text.at(-1));
-    if (wrong.length === 3) return wrong;
-  }
-  throw new Error(`${id}: needs three different replies from the same lesson`);
+    return reply;
+  });
 }
 
 function questionOf(id) {
@@ -795,8 +803,9 @@ writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note, formula], index
     grammar: { "zh-Hant-TW": formula ?? chineseGrammar(zh) },
     leadIn: { "zh-Hant-TW": lead[0], vi: lead[1] },
     leadInReading: { "zh-Hant-TW": pinyin(lead[0]) },
-    distractors: { "zh-Hant-TW": d },
-    distractorReadings: { "zh-Hant-TW": d.map((text) => pinyin(text)) },
+    distractors: { "zh-Hant-TW": d.map(({ text }) => text) },
+    distractorReadings: { "zh-Hant-TW": d.map(({ text }) => pinyin(text)) },
+    meaningDistractors: d.map(({ meaning }) => meaning),
     cloze: { "zh-Hant-TW": [c[0]] },
   };
 });

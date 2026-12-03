@@ -25,18 +25,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你明天有空嗎？",
-        "你喝茶還是咖啡？",
-        "你去不去中國？"
+        "你喝不喝茶？",
+        "你認識她嗎？",
+        "你有沒有姐姐？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān yǒu kòng ma?",
-        "Nǐ hē chá hái shì kā fēi?",
-        "Nǐ qù bú qù Zhōng guó?"
+        "Nǐ hē bù hē chá?",
+        "Nǐ rèn shì tā ma?",
+        "Nǐ yǒu méi yǒu jiě jie?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có uống trà không?",
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "去北京嗎"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你去不去中國？",
-        "你喝茶還是咖啡？",
-        "你認識她嗎？"
+        "你認識她嗎？",
+        "你有沒有姐姐？",
+        "你去不去中國？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ qù bú qù Zhōng guó?",
-        "Nǐ hē chá hái shì kā fēi?",
-        "Nǐ rèn shì tā ma?"
+        "Nǐ rèn shì tā ma?",
+        "Nǐ yǒu méi yǒu jiě jie?",
+        "Nǐ qù bú qù Zhōng guó?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?",
+      "Bạn có đi Trung Quốc không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "喝不喝茶"
@@ -125,6 +135,11 @@
         "Nǐ míng tiān qù Běi jīng ma?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có uống trà không?",
+      "Ngày mai bạn có rảnh không?",
+      "Ngày mai bạn đi Bắc Kinh à?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "認識她嗎"
@@ -169,6 +184,11 @@
         "Nǐ míng tiān qù Běi jīng ma?"
       ]
     },
+    "meaningDistractors": [
+      "Ngày mai bạn có rảnh không?",
+      "Bạn có đi Trung Quốc không?",
+      "Ngày mai bạn đi Bắc Kinh à?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有沒有姐姐"
@@ -201,18 +221,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你明天去北京嗎？",
-        "你喝不喝茶？",
-        "你有沒有姐姐？"
+        "你認識她嗎？",
+        "你有沒有姐姐？",
+        "你去不去中國？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān qù Běi jīng ma?",
-        "Nǐ hē bù hē chá?",
-        "Nǐ yǒu méi yǒu jiě jie?"
+        "Nǐ rèn shì tā ma?",
+        "Nǐ yǒu méi yǒu jiě jie?",
+        "Nǐ qù bú qù Zhōng guó?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?",
+      "Bạn có đi Trung Quốc không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "茶還是咖啡"
@@ -246,17 +271,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "你喝不喝茶？",
-        "你明天去北京嗎？",
+        "你認識她嗎？",
         "你有沒有姐姐？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ hē bù hē chá?",
-        "Nǐ míng tiān qù Běi jīng ma?",
+        "Nǐ rèn shì tā ma?",
         "Nǐ yǒu méi yǒu jiě jie?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có uống trà không?",
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "去不去中國"
@@ -289,18 +319,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你明天去北京嗎？",
-        "你有沒有姐姐？",
-        "你認識她嗎？"
+        "你喝不喝茶？",
+        "你認識她嗎？",
+        "你有沒有姐姐？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān qù Běi jīng ma?",
-        "Nǐ yǒu méi yǒu jiě jie?",
-        "Nǐ rèn shì tā ma?"
+        "Nǐ hē bù hē chá?",
+        "Nǐ rèn shì tā ma?",
+        "Nǐ yǒu méi yǒu jiě jie?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có uống trà không?",
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有空嗎"
@@ -325,26 +360,31 @@
       "zh-Hant-TW": "S + 都 + V + O， + 是嗎？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我們明天去旅行。",
-      "vi": "Ngày mai chúng mình đi du lịch."
+      "zh-Hant-TW": "我們明天要去日本旅行。",
+      "vi": "Ngày mai chúng tôi sẽ đi du lịch Nhật Bản."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ men míng tiān qù lǚ xíng."
+      "zh-Hant-TW": "Wǒ men míng tiān yào qù Rì běn lǚ xíng."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你明天去北京嗎？",
-        "你喝茶還是咖啡？",
-        "你喜歡不喜歡這部電影？"
+        "你喝不喝茶？",
+        "你認識她嗎？",
+        "你有沒有姐姐？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ míng tiān qù Běi jīng ma?",
-        "Nǐ hē chá hái shì kā fēi?",
-        "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
+        "Nǐ hē bù hē chá?",
+        "Nǐ rèn shì tā ma?",
+        "Nǐ yǒu méi yǒu jiě jie?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có uống trà không?",
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是嗎"
@@ -369,11 +409,11 @@
       "zh-Hant-TW": "S + V + 不 + V + 這 + 部 + N？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我想看電影。",
-      "vi": "Mình muốn xem phim."
+      "zh-Hant-TW": "我想看這部電影。",
+      "vi": "Tôi muốn xem bộ phim này."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ xiǎng kàn diàn yǐng."
+      "zh-Hant-TW": "Wǒ xiǎng kàn zhè bù diàn yǐng."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -389,6 +429,11 @@
         "Nǐ hē chá hái shì kā fēi?"
       ]
     },
+    "meaningDistractors": [
+      "Các bạn đều đi Nhật Bản, phải không?",
+      "Ngày mai bạn đi Bắc Kinh à?",
+      "Bạn uống trà hay cà phê?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這部電影"

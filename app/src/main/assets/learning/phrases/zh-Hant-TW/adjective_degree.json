@@ -37,6 +37,11 @@
         "Zhè gè rén bú tài hǎo."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy rất không vui.",
+      "Cái giường này hơi cũ.",
+      "Người này không tốt lắm."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "很新"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件衣服太漂亮了。",
+        "這件衣服太漂亮了！",
         "那張桌子不大，其實很小。",
         "小明很聰明，也很認真。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú tài piào liàng le.",
+        "Zhè jiàn yī fú tài piào liàng le!",
         "Nà zhāng zhuō zi bú dà, qí shí hěn xiǎo.",
         "Xiǎo míng hěn cōng míng, yě hěn rèn zhēn."
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này đẹp quá!",
+      "Cái bàn kia không to, thật ra rất nhỏ.",
+      "Tiểu Minh rất thông minh, cũng rất chăm chỉ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "非常漂亮"
@@ -113,18 +123,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那兩位小姐非常漂亮！",
-        "這個人不太好！",
-        "這張床有點舊！"
+        "那兩位小姐非常漂亮。",
+        "這個人不太好。",
+        "這張床有點舊。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng!",
-        "Zhè gè rén bú tài hǎo!",
-        "Zhè zhāng chuáng yǒu diǎn jiù!"
+        "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng.",
+        "Zhè gè rén bú tài hǎo.",
+        "Zhè zhāng chuáng yǒu diǎn jiù."
       ]
     },
+    "meaningDistractors": [
+      "Hai cô kia vô cùng xinh đẹp.",
+      "Người này không tốt lắm.",
+      "Cái giường này hơi cũ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "太漂亮了"
@@ -159,16 +174,21 @@
       "zh-Hant-TW": [
         "這個人不太好。",
         "這本書很新。",
-        "這件衣服太漂亮了。"
+        "這件衣服太漂亮了！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè gè rén bú tài hǎo.",
         "Zhè běn shū hěn xīn.",
-        "Zhè jiàn yī fú tài piào liàng le."
+        "Zhè jiàn yī fú tài piào liàng le!"
       ]
     },
+    "meaningDistractors": [
+      "Người này không tốt lắm.",
+      "Quyển sách này rất mới.",
+      "Chiếc áo này đẹp quá!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有點舊"
@@ -213,6 +233,11 @@
         "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
       ]
     },
+    "meaningDistractors": [
+      "Tôi thấy tiếng Trung không khó, rất dễ.",
+      "Tiểu Minh rất thông minh, cũng rất chăm chỉ.",
+      "Hai cô kia vô cùng xinh đẹp."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "其實很小"
@@ -257,6 +282,11 @@
         "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
       ]
     },
+    "meaningDistractors": [
+      "Cái bàn kia không to, thật ra rất nhỏ.",
+      "Tiểu Minh rất thông minh, cũng rất chăm chỉ.",
+      "Hai cô kia vô cùng xinh đẹp."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不難，很容易"
@@ -296,16 +326,21 @@
       "zh-Hant-TW": [
         "這張床有點舊。",
         "這本書很新。",
-        "這件衣服太漂亮了。"
+        "這件衣服太漂亮了！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè zhāng chuáng yǒu diǎn jiù.",
         "Zhè běn shū hěn xīn.",
-        "Zhè jiàn yī fú tài piào liàng le."
+        "Zhè jiàn yī fú tài piào liàng le!"
       ]
     },
+    "meaningDistractors": [
+      "Cái giường này hơi cũ.",
+      "Quyển sách này rất mới.",
+      "Chiếc áo này đẹp quá!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不太好"
@@ -339,17 +374,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "這本書很新。",
-        "這個人不太好。",
-        "這張床有點舊。"
+        "這張床有點舊。",
+        "這件衣服太漂亮了！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè běn shū hěn xīn.",
-        "Zhè gè rén bú tài hǎo.",
-        "Zhè zhāng chuáng yǒu diǎn jiù."
+        "Zhè zhāng chuáng yǒu diǎn jiù.",
+        "Zhè jiàn yī fú tài piào liàng le!"
       ]
     },
+    "meaningDistractors": [
+      "Quyển sách này rất mới.",
+      "Cái giường này hơi cũ.",
+      "Chiếc áo này đẹp quá!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "很不開心"
@@ -394,6 +434,11 @@
         "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
       ]
     },
+    "meaningDistractors": [
+      "Cái bàn kia không to, thật ra rất nhỏ.",
+      "Tôi thấy tiếng Trung không khó, rất dễ.",
+      "Hai cô kia vô cùng xinh đẹp."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "也很認真"

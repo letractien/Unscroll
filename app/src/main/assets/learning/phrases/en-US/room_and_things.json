@@ -14,8 +14,8 @@
       "en-US": "S + be + very + Adj, + and + S + be + very + Adj."
     },
     "leadIn": {
-      "en-US": "What do you think of this room?",
-      "vi": "Bạn thấy căn phòng này thế nào?"
+      "en-US": "What do you think of this room and its window?",
+      "vi": "Bạn thấy căn phòng và cửa sổ này thế nào?"
     },
     "distractors": {
       "en-US": [
@@ -48,13 +48,13 @@
       "en-US": "S + think + S + be + too + Adj."
     },
     "leadIn": {
-      "en-US": "The room has a bed.",
-      "vi": "Trong phòng có một cái giường."
+      "en-US": "There is a bed in the room. What do you think of it?",
+      "vi": "Trong phòng có một cái giường. Bạn thấy giường này thế nào?"
     },
     "distractors": {
       "en-US": [
         "I think this bed are too old.",
-        "I think this bed is old too.",
+        "I think this bed is too olds.",
         "I thinks this bed is too old."
       ]
     },
@@ -62,7 +62,7 @@
       "en-US": [
         "this bed is too old",
         "this bed are too old",
-        "this bed is old too",
+        "this bed is too olds",
         "this beds is too old"
       ]
     }
@@ -82,8 +82,8 @@
       "en-US": "The + N + be + a + little + Adj, + but + it + be + Adj + to + V + in."
     },
     "leadIn": {
-      "en-US": "This bed isn't very new.",
-      "vi": "Cái giường này không mới lắm."
+      "en-US": "This bed is not very new, but is it comfortable to sleep on?",
+      "vi": "Giường này không mới lắm, nhưng nằm ngủ có thoải mái không?"
     }
   },
   {
@@ -140,7 +140,7 @@
     },
     "distractors": {
       "en-US": [
-        "My computer is very new, but the air conditioner is old a little.",
+        "My computer is very new, but the air conditioner is a little olds.",
         "My computer is very new, but the air conditioner have a little old.",
         "My computer is very new, but the air conditioners is a little old."
       ]
@@ -148,7 +148,7 @@
     "cloze": {
       "en-US": [
         "is a little old",
-        "is old a little",
+        "is a little olds",
         "have a little old",
         "are a little old"
       ]
@@ -174,7 +174,7 @@
     },
     "distractors": {
       "en-US": [
-        "This TV is very big, but old too.",
+        "This TV is very big, but too oldly.",
         "This TV are very big, but too old.",
         "This TV is very big, but too olds."
       ]
@@ -182,7 +182,7 @@
     "cloze": {
       "en-US": [
         "too old",
-        "old too",
+        "too oldly",
         "too olds",
         "to old"
       ]
@@ -209,7 +209,7 @@
     "distractors": {
       "en-US": [
         "This one is too small, and that one are too long.",
-        "This one is too small, and that one is long too.",
+        "This one is too small, and that one is too longs.",
         "This one is too small, and that ones is too long."
       ]
     },
@@ -217,7 +217,7 @@
       "en-US": [
         "that one is too long",
         "that one are too long",
-        "that one is long too",
+        "that one is too longs",
         "that ones is too long"
       ]
     }
@@ -256,8 +256,8 @@
       "en-US": "S + have + Num + N, + and + they + be + all + very + Adj."
     },
     "leadIn": {
-      "en-US": "What does your home have?",
-      "vi": "Nhà bạn có gì?"
+      "en-US": "What animals do you have at home?",
+      "vi": "Nhà bạn có nuôi con vật gì?"
     },
     "distractors": {
       "en-US": [

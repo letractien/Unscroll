@@ -176,7 +176,10 @@ object PhraseCatalog {
                 leadIns = leadIns,
                 leadInReadings = leadInReadings,
                 clozes = clozes,
-                readingAlternatives = readingAlternatives
+                readingAlternatives = readingAlternatives,
+                meaningDistractors = byLanguage.values.firstNotNullOfOrNull { list ->
+                    list[idx].meaningDistractors.takeIf { it.isNotEmpty() }
+                }.orEmpty()
             )
         }
     }
@@ -366,6 +369,7 @@ object PhraseCatalog {
         var levelNames: Map<String, String>? = null
         var distractors: Map<String, List<String>>? = null
         var distractorReadings: Map<String, List<String>>? = null
+        var meaningDistractors: List<String>? = null
         var leadIn: Map<String, String>? = null
         var leadInReading: Map<String, String>? = null
         var cloze: Map<String, List<String>>? = null
@@ -375,6 +379,7 @@ object PhraseCatalog {
             when (val field = reader.nextName().also { require(seen.add(it)) { "duplicate field '$it'" } }) {
                 "distractors" -> distractors = readStringListMap(reader, path)
                 "distractorReadings" -> distractorReadings = readStringListMap(reader, path)
+                "meaningDistractors" -> meaningDistractors = readArray(reader) { reader.strictString() }
                 "leadIn" -> leadIn = readStringMap(reader, path)
                 "leadInReading" -> leadInReading = readStringMap(reader, path)
                 "cloze" -> cloze = readStringListMap(reader, path)
@@ -400,6 +405,13 @@ object PhraseCatalog {
         val texts = text ?: throw IllegalArgumentException("$path: $id has no 'text'")
         val expectedTexts = manifest.languageTags + manifest.meaningLanguage
         require(texts.keys == expectedTexts) { "$path: $id has text for ${texts.keys}, expected exactly $expectedTexts" }
+        meaningDistractors?.let { choices ->
+            val keys = choices.map { it.trim().lowercase() }
+            require(keys.size == DISTRACTOR_COUNT && keys.toSet().size == keys.size &&
+                keys.none { it.isEmpty() || it == texts.getValue(manifest.meaningLanguage).trim().lowercase() }) {
+                "$path: $id needs three distinct wrong meanings"
+            }
+        }
         val readings = reading.orEmpty()
         require(readings.keys == manifest.readingTags) {
             "$path: $id has readings for ${readings.keys}, expected exactly ${manifest.readingTags}"
@@ -460,7 +472,8 @@ object PhraseCatalog {
         val poolId = manifest.levelPools[level] ?: category.poolId
         return Phrase(
             id, category, level, frequency, poolId, texts, readings, notes, grammars, manifest.meaningLanguage,
-            overrides, wrong, wrongReadings, leadIns, leadInReadings, clozes, readingAlternatives = alternatives
+            overrides, wrong, wrongReadings, leadIns, leadInReadings, clozes, readingAlternatives = alternatives,
+            meaningDistractors = meaningDistractors.orEmpty()
         )
     }
 

@@ -168,7 +168,7 @@ data class ExerciseUi(
     val previousTurnMeaning: String? = null,
     /** Whether the translation is shown now. */
     val meaningShown: Boolean = true,
-    /** Whether the translation can stay hidden once the options are visible. */
+    /** A sentence choice with a lead-in and choices authored for it. */
     val meaningSwitchable: Boolean = false,
     /** The learner has already answered this item correctly in an earlier session. */
     val reviewing: Boolean = false,
@@ -198,11 +198,18 @@ data class ExerciseUi(
     val canToggleReading: Boolean
         get() = showsReadingToggle && !hintsLocked
 
+    private val needsMeaningPrompt: Boolean
+        get() = step !is ExerciseStep.Result && when (mode) {
+            ExerciseMode.CHOOSE -> wordCard || !meaningSwitchable
+            ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> true
+            ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
+        }
+
     val canToggleMeaning: Boolean
-        get() = showsMeaningToggle && !hintsLocked
+        get() = showsMeaningToggle && !hintsLocked && !needsMeaningPrompt
 
     val translationVisible: Boolean
-        get() = meaningShown || !reviewing && wordCard && step !is ExerciseStep.Result
+        get() = meaningShown || needsMeaningPrompt
 
     fun withResult(result: ExerciseStep.Result): ExerciseUi = copy(
         meaningShown = true,
@@ -798,7 +805,7 @@ private fun ExerciseHintToggles(
     onReadingToggle: (Boolean) -> Unit
 ) {
     if (exercise.showsMeaningToggle) {
-        ToggleChip(stringResource(R.string.exercise_toggle_meaning), exercise.meaningShown, exercise.canToggleMeaning, onMeaningToggle)
+        ToggleChip(stringResource(R.string.exercise_toggle_meaning), exercise.translationVisible, exercise.canToggleMeaning, onMeaningToggle)
     }
     if (exercise.showsReadingToggle) {
         ToggleChip(stringResource(R.string.exercise_toggle_reading), exercise.readingShown, exercise.canToggleReading, onReadingToggle)

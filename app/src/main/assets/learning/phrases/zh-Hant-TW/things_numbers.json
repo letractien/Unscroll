@@ -37,6 +37,11 @@
         "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Phía trước nhà tôi có một con sông.",
+      "Quyển sách này có một trăm tờ giấy.",
+      "Tôi có một trăm mười hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一把刀"
@@ -81,6 +86,11 @@
         "Zhè běn shū yǒu yì bǎi zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Có, nhà tôi có một con dao.",
+      "Phía trước nhà tôi có một con sông.",
+      "Quyển sách này có một trăm tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這件事情"
@@ -125,6 +135,11 @@
         "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Có, nhà tôi có một con dao.",
+      "Quyển sách này có một trăm tờ giấy.",
+      "Tôi có một trăm mười hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一條河"
@@ -169,6 +184,11 @@
         "Wǒ yǒu sān bǎi wǔ zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một trăm mười hai tờ giấy.",
+      "Nhà tôi có hai trăm mười lăm quyển sách.",
+      "Tôi có ba trăm năm mươi tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一百張紙"
@@ -213,6 +233,11 @@
         "Wǒ jiā yǒu liǎng bǎi yī shí wǔ běn shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một trăm mười hai tờ giấy.",
+      "Tôi có ba trăm năm mươi tờ giấy.",
+      "Nhà tôi có hai trăm mười lăm quyển sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三百位老師"
@@ -264,6 +289,11 @@
         "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ."
       ]
     },
+    "meaningDistractors": [
+      "Trường chúng tôi có ba trăm giáo viên.",
+      "Nhà tôi có hai trăm mười lăm quyển sách.",
+      "Tôi có một trăm mười hai tờ giấy."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "五千零二個學生"
@@ -296,18 +326,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有三百五張紙。",
+        "這本書有一百張紙。",
         "我們學校有三百位老師。",
-        "這本書有一百張紙。"
+        "我家有兩百一十五本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu sān bǎi wǔ zhāng zhǐ.",
+        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
         "Wǒ men xué xiào yǒu sān bǎi wèi lǎo shī.",
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ."
+        "Wǒ jiā yǒu liǎng bǎi yī shí wǔ běn shū."
       ]
     },
+    "meaningDistractors": [
+      "Quyển sách này có một trăm tờ giấy.",
+      "Trường chúng tôi có ba trăm giáo viên.",
+      "Nhà tôi có hai trăm mười lăm quyển sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一百一十二張紙"
@@ -352,6 +387,11 @@
         "Wǒ men xué xiào yǒu sān bǎi wèi lǎo shī."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một trăm mười hai tờ giấy.",
+      "Quyển sách này có một trăm tờ giấy.",
+      "Trường chúng tôi có ba trăm giáo viên."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "兩百一十五本書"
@@ -384,18 +424,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一百一十二張紙。",
+        "這本書有一百張紙。",
         "我們學校有三百位老師。",
-        "這本書有一百張紙。"
+        "我家有兩百一十五本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ.",
+        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
         "Wǒ men xué xiào yǒu sān bǎi wèi lǎo shī.",
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ."
+        "Wǒ jiā yǒu liǎng bǎi yī shí wǔ běn shū."
       ]
     },
+    "meaningDistractors": [
+      "Quyển sách này có một trăm tờ giấy.",
+      "Trường chúng tôi có ba trăm giáo viên.",
+      "Nhà tôi có hai trăm mười lăm quyển sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三百五張紙"
@@ -445,6 +490,11 @@
         "Wǒ jiā qián miàn yǒu yì tiáo hé."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có ba trăm năm mươi tờ giấy.",
+      "Có, nhà tôi có một con dao.",
+      "Phía trước nhà tôi có một con sông."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "五個零"

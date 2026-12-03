@@ -17,26 +17,31 @@
       "zh-Hant-TW": "S + 想 + 送 + O + Num+M + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "瑪麗明天生日，你有什麼想法？",
-      "vi": "Ngày mai là sinh nhật Mary, bạn có ý tưởng gì không?"
+      "zh-Hant-TW": "瑪麗明天生日。你想送她禮物嗎？",
+      "vi": "Ngày mai là sinh nhật Mary. Bạn có muốn tặng quà cho cô ấy không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Mǎ lì míng tiān shēng rì, nǐ yǒu shén me xiǎng fǎ?"
+      "zh-Hant-TW": "Mǎ lì míng tiān shēng rì. Nǐ xiǎng sòng tā lǐ wù ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我送她一件新衣服。",
-        "我給她買一杯奶茶。",
-        "我想打電話給老師。"
+        "我在家做飯。",
+        "他每天很晚回家。",
+        "我爸爸在醫院工作。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ sòng tā yí jiàn xīn yī fú.",
-        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
-        "Wǒ xiǎng dǎ diàn huà gěi lǎo shī."
+        "Wǒ zài jiā zuò fàn.",
+        "Tā měi tiān hěn wǎn huí jiā.",
+        "Wǒ bà ba zài yī yuàn gōng zuò."
       ]
     },
+    "meaningDistractors": [
+      "Tôi nấu ăn ở nhà.",
+      "Ngày nào anh ấy cũng về nhà rất muộn.",
+      "Bố tôi làm việc ở bệnh viện."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "送她一件禮物"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我想送她一件禮物。",
-        "我給她買一杯奶茶。",
+        "我在家做飯。",
+        "他每天很晚回家。",
         "我明天去書店買書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
-        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
+        "Wǒ zài jiā zuò fàn.",
+        "Tā měi tiān hěn wǎn huí jiā.",
         "Wǒ míng tiān qù shū diàn mǎi shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi nấu ăn ở nhà.",
+      "Ngày nào anh ấy cũng về nhà rất muộn.",
+      "Ngày mai tôi đi nhà sách mua sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一件新衣服"
@@ -113,18 +123,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我想送她一件禮物。",
-        "我送她一件新衣服。",
+        "我在家做飯。",
+        "他每天很晚回家。",
         "我明天去書店買書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ xiǎng sòng tā yí jiàn lǐ wù.",
-        "Wǒ sòng tā yí jiàn xīn yī fú.",
+        "Wǒ zài jiā zuò fàn.",
+        "Tā měi tiān hěn wǎn huí jiā.",
         "Wǒ míng tiān qù shū diàn mǎi shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi nấu ăn ở nhà.",
+      "Ngày nào anh ấy cũng về nhà rất muộn.",
+      "Ngày mai tôi đi nhà sách mua sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一杯奶茶"
@@ -157,18 +172,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我給她買一杯奶茶。",
         "我在家做飯。",
-        "我想送她一件禮物。"
+        "他每天很晚回家。",
+        "我明天去書店買書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ gěi tā mǎi yì bēi nǎi chá.",
         "Wǒ zài jiā zuò fàn.",
-        "Wǒ xiǎng sòng tā yí jiàn lǐ wù."
+        "Tā měi tiān hěn wǎn huí jiā.",
+        "Wǒ míng tiān qù shū diàn mǎi shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi nấu ăn ở nhà.",
+      "Ngày nào anh ấy cũng về nhà rất muộn.",
+      "Ngày mai tôi đi nhà sách mua sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不喝奶茶"
@@ -213,6 +233,11 @@
         "Wǒ xiǎng sòng tā yí jiàn lǐ wù."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy không uống trà sữa.",
+      "Ngày nào anh ấy cũng về nhà rất muộn.",
+      "Tôi muốn tặng cô ấy một món quà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "在家做飯"
@@ -257,6 +282,11 @@
         "Wǒ sòng tā yí jiàn xīn yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Ngày mai tôi đi nhà sách mua sách.",
+      "Tôi muốn tặng cô ấy một món quà.",
+      "Tôi tặng cô ấy một chiếc áo mới."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "很晚回家"
@@ -301,6 +331,11 @@
         "Wǒ sòng tā yí jiàn xīn yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Tôi mua cho cô ấy một ly trà sữa.",
+      "Tôi muốn tặng cô ấy một món quà.",
+      "Tôi tặng cô ấy một chiếc áo mới."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "去書店買書"
@@ -345,6 +380,11 @@
         "Wǒ sòng tā yí jiàn xīn yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Tôi muốn tặng cô ấy một món quà.",
+      "Tôi mua cho cô ấy một ly trà sữa.",
+      "Tôi tặng cô ấy một chiếc áo mới."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "打電話給老師"
@@ -389,6 +429,11 @@
         "Wǒ gěi tā mǎi yì bēi nǎi chá."
       ]
     },
+    "meaningDistractors": [
+      "Tôi muốn tặng cô ấy một món quà.",
+      "Tôi tặng cô ấy một chiếc áo mới.",
+      "Tôi mua cho cô ấy một ly trà sữa."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "在學校上課"
@@ -413,26 +458,31 @@
       "zh-Hant-TW": "S + 想 + 喝 + N + 還是 + N？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我想喝點東西。",
-      "vi": "Tôi muốn uống chút gì đó."
+      "zh-Hant-TW": "我想喝點東西。這裡有咖啡和奶茶。",
+      "vi": "Tôi muốn uống gì đó. Ở đây có cà phê và trà sữa."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ xiǎng hē diǎn dōng xi."
+      "zh-Hant-TW": "Wǒ xiǎng hē diǎn dōng xi. Zhè lǐ yǒu kā fēi hàn nǎi chá."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你喝茶還是咖啡？",
-        "你們都去日本，是嗎？",
-        "你喜歡不喜歡這部電影？"
+        "你認識她嗎？",
+        "你有沒有姐姐？",
+        "你去不去中國？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ hē chá hái shì kā fēi?",
-        "Nǐ men dōu qù Rì běn, shì ma?",
-        "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
+        "Nǐ rèn shì tā ma?",
+        "Nǐ yǒu méi yǒu jiě jie?",
+        "Nǐ qù bú qù Zhōng guó?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có quen cô ấy không?",
+      "Bạn có chị gái không?",
+      "Bạn có đi Trung Quốc không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "咖啡還是奶茶"

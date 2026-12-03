@@ -37,6 +37,11 @@
         "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu An không có mèo.",
+      "Tôi không có chó.",
+      "Tiểu Minh có hai con gà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一隻貓"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一隻貓。",
-        "小安沒有貓。",
-        "小明有兩隻雞。"
+        "小麗有三隻鴨。",
+        "妹妹有四條魚。",
+        "那位太太是老師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì zhī māo.",
-        "Xiǎo ān méi yǒu māo.",
-        "Xiǎo míng yǒu liǎng zhī jī."
+        "Xiǎo lì yǒu sān zhī yā.",
+        "Mèi mei yǒu sì tiáo yú.",
+        "Nà wèi tài tai shì lǎo shī."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu Lệ có ba con vịt.",
+      "Em gái có bốn con cá.",
+      "Người phụ nữ kia là giáo viên."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒有狗"
@@ -125,6 +135,11 @@
         "Mèi mei yǒu sì tiáo yú."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu Lệ có ba con vịt.",
+      "Tôi có một con mèo.",
+      "Em gái có bốn con cá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "兩隻雞"
@@ -149,11 +164,11 @@
       "zh-Hant-TW": "S + 有 + N。"
     },
     "leadIn": {
-      "zh-Hant-TW": "小明家有兩隻雞。小麗，你有幾隻鴨？",
+      "zh-Hant-TW": "小明家有兩隻雞。小麗有幾隻鴨？",
       "vi": "Nhà Tiểu Minh có hai con gà. Tiểu Lệ có mấy con vịt?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo míng jiā yǒu liǎng zhī jī. Xiǎo lì, nǐ yǒu jǐ zhī yā?"
+      "zh-Hant-TW": "Xiǎo míng jiā yǒu liǎng zhī jī. Xiǎo lì yǒu jǐ zhī yā?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -169,6 +184,11 @@
         "Mèi mei yǒu sì tiáo yú."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu Minh có hai con gà.",
+      "Tôi có một con mèo.",
+      "Em gái có bốn con cá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有三隻鴨"
@@ -213,6 +233,11 @@
         "Xiǎo lì yǒu sān zhī yā."
       ]
     },
+    "meaningDistractors": [
+      "Em trai có một con rắn.",
+      "Tiểu Minh có hai con gà.",
+      "Tiểu Lệ có ba con vịt."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "四條魚"
@@ -257,6 +282,11 @@
         "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
+    "meaningDistractors": [
+      "Bà Nguyễn có sáu con heo.",
+      "Mẹ có bảy con cừu.",
+      "Tiểu Minh có hai con gà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "五頭牛"
@@ -301,6 +331,11 @@
         "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
+    "meaningDistractors": [
+      "Ông Vương có năm con bò.",
+      "Mẹ có bảy con cừu.",
+      "Tiểu Minh có hai con gà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有六頭豬"
@@ -345,6 +380,11 @@
         "Mèi mei yǒu sì tiáo yú."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu Minh có hai con gà.",
+      "Tiểu Lệ có ba con vịt.",
+      "Em gái có bốn con cá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "七頭羊"
@@ -389,6 +429,11 @@
         "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
+    "meaningDistractors": [
+      "Em gái có bốn con cá.",
+      "Tôi có một con mèo.",
+      "Tiểu Minh có hai con gà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有一條蛇"
@@ -433,6 +478,11 @@
         "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một con mèo.",
+      "Tôi không có chó.",
+      "Tiểu Minh có hai con gà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒有貓"

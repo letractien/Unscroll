@@ -27,6 +27,37 @@ class LeadInReadingTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
+    fun hidingMeaningKeepsTheTeacherContextAndTheSameReviewedChoices() {
+        val question = question("react_001").copy(meaningShown = true)
+        val exercise = mutableStateOf(question)
+        val translation = compose.onNodeWithText(question.cue)
+        val leadIn = compose.onNodeWithText(checkNotNull(question.previousTurnText))
+        val localizedOptions = (question.step as ExerciseStep.Choosing).options.map { compose.onNodeWithText(it) }
+        showExercise(exercise)
+
+        translation.assertExists()
+        compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning)).assertIsEnabled().performClick()
+        translation.assertDoesNotExist()
+        leadIn.assertExists()
+        localizedOptions.forEach { it.assertExists() }
+    }
+
+    @Test
+    fun aWordChoiceKeepsItsOnlyPromptWhenTheSavedMeaningPreferenceIsOff() {
+        val question = question("vocaba_050").copy(meaningShown = false, reviewing = true)
+        val exercise = mutableStateOf(question)
+        val translation = compose.onNodeWithText(question.cue)
+        val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
+        showExercise(exercise)
+
+        translation.assertExists()
+        mean.assertIsSelected().assertIsNotEnabled()
+        compose.runOnIdle { exercise.value = question.afterAnswer() }
+        mean.assertIsEnabled().performClick()
+        translation.assertDoesNotExist()
+    }
+
+    @Test
     fun freshChoiceResultRevealsEveryReadingAndLetsBothHintsBeToggled() {
         val question = question().copy(meaningShown = false)
         val exercise = mutableStateOf(question)
@@ -133,10 +164,10 @@ class LeadInReadingTest {
         }
     }
 
-    private fun question(): ExerciseUi = runBlocking {
+    private fun question(id: String = "react_005"): ExerciseUi = runBlocking {
         val catalog = PhraseCatalog.loadBuiltIn(compose.activity)
         val language = checkNotNull(catalog.language("zh-Hant-TW"))
-        val phrase = checkNotNull(catalog.phrase("react_005"))
+        val phrase = checkNotNull(catalog.phrase(id))
         val answer = phrase.text(language)
         val distractors = phrase.distractors(language)
         val answerReading = checkNotNull(phrase.reading(language))
@@ -154,7 +185,9 @@ class LeadInReadingTest {
             readingName = language.readingSystem,
             previousTurnText = phrase.leadIn(language),
             previousTurnReading = phrase.leadInReading(language),
-            previousTurnMeaning = phrase.leadInMeaning
+            previousTurnMeaning = phrase.leadInMeaning,
+            meaningSwitchable = phrase.isSentence,
+            wordCard = !phrase.isSentence
         )
     }
 

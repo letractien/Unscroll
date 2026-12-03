@@ -14,8 +14,8 @@
       "en-US": "S + want + to + give + O + N."
     },
     "leadIn": {
-      "en-US": "Tomorrow is Mary's birthday. What do you have in mind?",
-      "vi": "Ngày mai là sinh nhật Mary, bạn có ý tưởng gì không?"
+      "en-US": "It is Mary’s birthday tomorrow. Do you want to give her a present?",
+      "vi": "Ngày mai là sinh nhật Mary. Bạn có muốn tặng quà cho cô ấy không?"
     }
   },
   {
@@ -185,8 +185,8 @@
       "en-US": "Would + S + like + N + or + N?"
     },
     "leadIn": {
-      "en-US": "I would like something to drink.",
-      "vi": "Tôi muốn uống chút gì đó."
+      "en-US": "I would like something to drink. There is coffee and milk tea here.",
+      "vi": "Tôi muốn uống gì đó. Ở đây có cà phê và trà sữa."
     }
   }
 ]

@@ -252,8 +252,8 @@
       "en-US": "S + be + all + V + O, + right?"
     },
     "leadIn": {
-      "en-US": "We are going on a trip tomorrow.",
-      "vi": "Ngày mai chúng mình đi du lịch."
+      "en-US": "We are traveling to Japan tomorrow.",
+      "vi": "Ngày mai chúng tôi sẽ đi du lịch Nhật Bản."
     },
     "distractors": {
       "en-US": [
@@ -286,8 +286,8 @@
       "en-US": "Do + S + like + this + N?"
     },
     "leadIn": {
-      "en-US": "I want to watch a movie.",
-      "vi": "Mình muốn xem phim."
+      "en-US": "I want to see this movie.",
+      "vi": "Tôi muốn xem bộ phim này."
     },
     "distractors": {
       "en-US": [

@@ -37,6 +37,11 @@
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
+    "meaningDistractors": [
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Một ngày bạn uống mấy ly nước?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "跟我們一起吃飯"
@@ -86,6 +91,11 @@
         "Lín xiān shēng hěn máng, zuó tiān qù Shàng hǎi, jīn tiān qù Běi jīng."
       ]
     },
+    "meaningDistractors": [
+      "Ở bên bạn, từng phút từng giây tôi đều thấy vui.",
+      "Buổi sáng mẹ làm ở bệnh viện, buổi tối dạy tiếng Trung.",
+      "Ông Lâm rất bận, hôm qua đi Thượng Hải, hôm nay đi Bắc Kinh."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "都一起去上課"
@@ -130,6 +140,11 @@
         "Hàn nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn."
       ]
     },
+    "meaningDistractors": [
+      "Sáng nào tôi và em gái cũng cùng nhau đi học.",
+      "Buổi sáng mẹ làm ở bệnh viện, buổi tối dạy tiếng Trung.",
+      "Ở bên bạn, từng phút từng giây tôi đều thấy vui."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "昨天去上海"
@@ -174,6 +189,11 @@
         "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò."
       ]
     },
+    "meaningDistractors": [
+      "Sáng nào tôi và em gái cũng cùng nhau đi học.",
+      "Ông Lâm rất bận, hôm qua đi Thượng Hải, hôm nay đi Bắc Kinh.",
+      "Tiểu Hoa buổi sáng học, buổi chiều làm việc."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "晚上教中文"
@@ -218,6 +238,11 @@
         "Wǒ shí yuè èr shí yī hào shēng rì."
       ]
     },
+    "meaningDistractors": [
+      "Sáng nào tôi và em gái cũng cùng nhau đi học.",
+      "Buổi sáng mẹ làm ở bệnh viện, buổi tối dạy tiếng Trung.",
+      "Sinh nhật tôi là ngày hai mươi mốt tháng mười."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "下午工作"
@@ -250,18 +275,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我十月二十一號生日！",
-        "小花早上學習，下午工作！",
-        "我和妹妹每天早上都一起去上課！"
+        "我十月二十一號生日。",
+        "小花早上學習，下午工作。",
+        "我和妹妹每天早上都一起去上課。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ shí yuè èr shí yī hào shēng rì!",
-        "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò!",
-        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè!"
+        "Wǒ shí yuè èr shí yī hào shēng rì.",
+        "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò.",
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè."
       ]
     },
+    "meaningDistractors": [
+      "Sinh nhật tôi là ngày hai mươi mốt tháng mười.",
+      "Tiểu Hoa buổi sáng học, buổi chiều làm việc.",
+      "Sáng nào tôi và em gái cũng cùng nhau đi học."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "晚上八點見"
@@ -295,17 +325,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "小花早上學習，下午工作。",
-        "明天晚上八點見。",
+        "明天晚上八點見！",
         "我和妹妹每天早上都一起去上課。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò.",
-        "Míng tiān wǎn shàng bā diǎn jiàn.",
+        "Míng tiān wǎn shàng bā diǎn jiàn!",
         "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu Hoa buổi sáng học, buổi chiều làm việc.",
+      "Hẹn tám giờ tối mai gặp!",
+      "Sáng nào tôi và em gái cũng cùng nhau đi học."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十月二十一號"
@@ -355,6 +390,11 @@
         "Lín xiān shēng hěn máng, zuó tiān qù Shàng hǎi, jīn tiān qù Běi jīng."
       ]
     },
+    "meaningDistractors": [
+      "Sáng nào tôi và em gái cũng cùng nhau đi học.",
+      "Buổi sáng mẹ làm ở bệnh viện, buổi tối dạy tiếng Trung.",
+      "Ông Lâm rất bận, hôm qua đi Thượng Hải, hôm nay đi Bắc Kinh."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "每分每秒都很開心"

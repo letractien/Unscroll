@@ -42,6 +42,11 @@
         "Nǐ yào jǐ bēi kā fēi?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn đến Bắc Kinh bao nhiêu năm rồi?",
+      "Một ngày bạn uống mấy ly nước?",
+      "Bạn muốn mấy ly cà phê?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "幾個中國朋友"
@@ -91,6 +96,11 @@
         "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu."
       ]
     },
+    "meaningDistractors": [
+      "Mấy ngày nay tôi rất mệt.",
+      "Không có bao nhiêu người biết anh ấy.",
+      "Anh ấy quen mười mấy người bạn Trung Quốc."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "只認識一個"
@@ -135,6 +145,11 @@
         "Nǐ lái Běi jīng duō shǎo nián le?"
       ]
     },
+    "meaningDistractors": [
+      "Một ngày bạn uống mấy ly nước?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "幾杯咖啡"
@@ -159,26 +174,31 @@
       "zh-Hant-TW": "S + 來 + Place + 多少 + 年 + 了？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我在北京學中文。",
-      "vi": "Mình học tiếng Trung ở Bắc Kinh."
+      "zh-Hant-TW": "我在北京學中文，來這裡很久了。",
+      "vi": "Tôi học tiếng Trung ở Bắc Kinh. Tôi đến đây lâu rồi."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ zài Běi jīng xué zhōng wén."
+      "zh-Hant-TW": "Wǒ zài Běi jīng xué zhōng wén, lái zhè lǐ hěn jiǔ le."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你有幾個中國朋友？",
+        "你要幾杯咖啡？",
         "請問，這個多少？",
         "你一天喝幾杯水？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Nǐ yào jǐ bēi kā fēi?",
         "Qǐng wèn, zhè gè duō shǎo?",
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn muốn mấy ly cà phê?",
+      "Xin hỏi, cái này bao nhiêu?",
+      "Một ngày bạn uống mấy ly nước?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "多少年"
@@ -223,6 +243,11 @@
         "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu."
       ]
     },
+    "meaningDistractors": [
+      "Tôi chỉ quen một người.",
+      "Không có bao nhiêu người biết anh ấy.",
+      "Anh ấy quen mười mấy người bạn Trung Quốc."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這幾天"
@@ -272,6 +297,11 @@
         "Zhè jǐ tiān wǒ hěn lèi."
       ]
     },
+    "meaningDistractors": [
+      "Không có bao nhiêu người biết anh ấy.",
+      "Tôi chỉ quen một người.",
+      "Mấy ngày nay tôi rất mệt."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十幾個中國朋友"
@@ -321,6 +351,11 @@
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn đến Bắc Kinh bao nhiêu năm rồi?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Một ngày bạn uống mấy ly nước?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這個多少"
@@ -353,18 +388,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他認識十幾個中國朋友。",
         "我只認識一個。",
-        "這幾天我很累。"
+        "這幾天我很累。",
+        "今天是五月二十號。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā rèn shì shí jǐ gè Zhōng guó péng yǒu.",
         "Wǒ zhǐ rèn shì yí gè.",
-        "Zhè jǐ tiān wǒ hěn lèi."
+        "Zhè jǐ tiān wǒ hěn lèi.",
+        "Jīn tiān shì wǔ yuè èr shí hào."
       ]
     },
+    "meaningDistractors": [
+      "Tôi chỉ quen một người.",
+      "Mấy ngày nay tôi rất mệt.",
+      "Hôm nay là ngày hai mươi tháng năm."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒有多少人"
@@ -409,6 +449,11 @@
         "Nǐ lái Běi jīng duō shǎo nián le?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn muốn mấy ly cà phê?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "喝幾杯水"

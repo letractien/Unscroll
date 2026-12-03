@@ -17,26 +17,31 @@
       "zh-Hant-TW": "N + 你好！"
     },
     "leadIn": {
-      "zh-Hant-TW": "同學們好！",
-      "vi": "Chào các em!"
+      "zh-Hant-TW": "同學們好！我是你們的老師。",
+      "vi": "Chào các em! Tôi là giáo viên của các em."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tóng xué men hǎo!"
+      "zh-Hant-TW": "Tóng xué men hǎo! Wǒ shì nǐ men de lǎo shī."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "同學，你好！",
         "老師，謝謝你！",
+        "老師，對不起！",
         "老師，再見！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tóng xué, nǐ hǎo!",
         "Lǎo shī, xiè xie nǐ!",
+        "Lǎo shī, duì bù qǐ!",
         "Lǎo shī, zài jiàn!"
       ]
     },
+    "meaningDistractors": [
+      "Cảm ơn thầy/cô!",
+      "Thưa thầy/cô, em xin lỗi!",
+      "Tạm biệt thầy/cô!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "你好"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "老師，你好！",
         "同學，不客氣！",
-        "同學，沒關係！"
+        "同學，沒關係！",
+        "老師，再見！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Lǎo shī, nǐ hǎo!",
         "Tóng xué, bú kè qì!",
-        "Tóng xué, méi guān xì!"
+        "Tóng xué, méi guān xì!",
+        "Lǎo shī, zài jiàn!"
       ]
     },
+    "meaningDistractors": [
+      "Bạn học, không có gì!",
+      "Bạn học, không sao đâu!",
+      "Tạm biệt thầy/cô!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "你好"
@@ -113,18 +123,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "老師，你好！",
-        "同學，你好！",
-        "老師，謝謝你！"
+        "老師，謝謝你！",
+        "老師，對不起！",
+        "老師，再見！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Lǎo shī, nǐ hǎo!",
-        "Tóng xué, nǐ hǎo!",
-        "Lǎo shī, xiè xie nǐ!"
+        "Lǎo shī, xiè xie nǐ!",
+        "Lǎo shī, duì bù qǐ!",
+        "Lǎo shī, zài jiàn!"
       ]
     },
+    "meaningDistractors": [
+      "Cảm ơn thầy/cô!",
+      "Thưa thầy/cô, em xin lỗi!",
+      "Tạm biệt thầy/cô!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "大家好"
@@ -169,6 +184,11 @@
         "Lǎo shī, zài jiàn!"
       ]
     },
+    "meaningDistractors": [
+      "Chào thầy/cô!",
+      "Thưa thầy/cô, em xin lỗi!",
+      "Tạm biệt thầy/cô!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "謝謝你"
@@ -201,18 +221,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "同學，沒關係！",
         "同學，你好！",
-        "老師，對不起！"
+        "老師，對不起！",
+        "老師，再見！"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tóng xué, méi guān xì!",
         "Tóng xué, nǐ hǎo!",
-        "Lǎo shī, duì bù qǐ!"
+        "Lǎo shī, duì bù qǐ!",
+        "Lǎo shī, zài jiàn!"
       ]
     },
+    "meaningDistractors": [
+      "Chào bạn học!",
+      "Thưa thầy/cô, em xin lỗi!",
+      "Tạm biệt thầy/cô!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不客氣"
@@ -257,6 +282,11 @@
         "Tóng xué, bú kè qì!"
       ]
     },
+    "meaningDistractors": [
+      "Cảm ơn thầy/cô!",
+      "Chào thầy/cô!",
+      "Bạn học, không có gì!"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "對不起"
@@ -289,18 +319,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "同學，不客氣！",
-        "同學，你好！",
-        "老師，謝謝你！"
+        "老師，謝謝你！",
+        "老師，再見！",
+        "我是越南人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tóng xué, bú kè qì!",
-        "Tóng xué, nǐ hǎo!",
-        "Lǎo shī, xiè xie nǐ!"
+        "Lǎo shī, xiè xie nǐ!",
+        "Lǎo shī, zài jiàn!",
+        "Wǒ shì Yuè nán rén."
       ]
     },
+    "meaningDistractors": [
+      "Cảm ơn thầy/cô!",
+      "Tạm biệt thầy/cô!",
+      "Tôi là người Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒關係"
@@ -333,18 +368,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "老師，你好！",
-        "老師，謝謝你！",
-        "老師，對不起！"
+        "同學，你好！",
+        "同學，不客氣！",
+        "大衛是美國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Lǎo shī, nǐ hǎo!",
-        "Lǎo shī, xiè xie nǐ!",
-        "Lǎo shī, duì bù qǐ!"
+        "Tóng xué, nǐ hǎo!",
+        "Tóng xué, bú kè qì!",
+        "Dà wèi shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Chào bạn học!",
+      "Bạn học, không có gì!",
+      "David là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "再見"

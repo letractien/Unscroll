@@ -150,8 +150,8 @@
       "en-US": "S + do + not + V + today."
     },
     "leadIn": {
-      "en-US": "Is Xiaolan coming to school today?",
-      "vi": "Hôm nay Tiểu Lan có đến trường không?"
+      "en-US": "Is Xiaolan going to class today?",
+      "vi": "Hôm nay Tiểu Lan có đi học không?"
     },
     "distractors": {
       "en-US": [

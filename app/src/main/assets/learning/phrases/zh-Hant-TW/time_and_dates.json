@@ -25,18 +25,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "現在差十分就九點了。",
         "今天是五月二十號。",
+        "明天是星期五。",
         "我昨天晚上九點睡覺。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiàn zài chā shí fēn jiù jiǔ diǎn le.",
         "Jīn tiān shì wǔ yuè èr shí hào.",
+        "Míng tiān shì xīng qí wǔ.",
         "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay là ngày hai mươi tháng năm.",
+      "Ngày mai là thứ Sáu.",
+      "Tối qua chín giờ tôi đi ngủ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十點二十五分"
@@ -81,6 +86,11 @@
         "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
       ]
     },
+    "meaningDistractors": [
+      "Bây giờ là mười giờ hai mươi lăm phút.",
+      "Ngày mai là thứ Sáu.",
+      "Tối qua chín giờ tôi đi ngủ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "五月二十號"
@@ -125,6 +135,11 @@
         "Xiàn zài shì shí diǎn èr shí wǔ fēn."
       ]
     },
+    "meaningDistractors": [
+      "Ngày kia là thứ Bảy.",
+      "Hôm nay là ngày hai mươi tháng năm.",
+      "Bây giờ là mười giờ hai mươi lăm phút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "星期五"
@@ -169,6 +184,11 @@
         "Nǐ yì tiān hē jǐ bēi shuǐ?"
       ]
     },
+    "meaningDistractors": [
+      "Khi nào bạn đi Trung Quốc?",
+      "Bạn muốn mấy ly cà phê?",
+      "Một ngày bạn uống mấy ly nước?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "幾點見"
@@ -213,6 +233,11 @@
         "Xiàn zài shì shí diǎn èr shí wǔ fēn."
       ]
     },
+    "meaningDistractors": [
+      "Mỗi sáng tám giờ rưỡi cô ấy đi làm.",
+      "Bây giờ còn mười phút nữa là chín giờ.",
+      "Bây giờ là mười giờ hai mươi lăm phút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "晚上九點睡覺"
@@ -257,6 +282,11 @@
         "Xiàn zài chā shí fēn jiù jiǔ diǎn le."
       ]
     },
+    "meaningDistractors": [
+      "Tối qua chín giờ tôi đi ngủ.",
+      "Bây giờ là mười giờ hai mươi lăm phút.",
+      "Bây giờ còn mười phút nữa là chín giờ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "早上八點半上班"
@@ -281,26 +311,31 @@
       "zh-Hant-TW": "現在 + 差 + Num + 分 + 就 + Num + 點 + 了。"
     },
     "leadIn": {
-      "zh-Hant-TW": "現在已經八點半了嗎？",
-      "vi": "Bây giờ đã tám giờ rưỡi rồi à?"
+      "zh-Hant-TW": "現在已經八點半了嗎？還差幾分到九點？",
+      "vi": "Đã tám giờ rưỡi rồi à? Còn mấy phút nữa tới chín giờ?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiàn zài yǐ jīng bā diǎn bàn le ma?"
+      "zh-Hant-TW": "Xiàn zài yǐ jīng bā diǎn bàn le ma? Hái chā jǐ fēn dào jiǔ diǎn?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "現在是十點二十五分。",
-        "我昨天晚上九點睡覺。",
-        "今天是五月二十號。"
+        "今天是五月二十號。",
+        "明天是星期五。",
+        "我昨天晚上九點睡覺。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
-        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
-        "Jīn tiān shì wǔ yuè èr shí hào."
+        "Jīn tiān shì wǔ yuè èr shí hào.",
+        "Míng tiān shì xīng qí wǔ.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay là ngày hai mươi tháng năm.",
+      "Ngày mai là thứ Sáu.",
+      "Tối qua chín giờ tôi đi ngủ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "差十分就九點"
@@ -325,26 +360,31 @@
       "zh-Hant-TW": "S + 什麼時候 + V + O？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我想去旅行。",
-      "vi": "Mình muốn đi du lịch."
+      "zh-Hant-TW": "我想去中國旅行。",
+      "vi": "Tôi muốn đi du lịch Trung Quốc."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ xiǎng qù lǚ xíng."
+      "zh-Hant-TW": "Wǒ xiǎng qù Zhōng guó lǚ xíng."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我們幾點見？",
         "你有幾個中國朋友？",
-        "你來北京多少年了？"
+        "你要幾杯咖啡？",
+        "這臺電視多少錢？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ men jǐ diǎn jiàn?",
         "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
-        "Nǐ lái Běi jīng duō shǎo nián le?"
+        "Nǐ yào jǐ bēi kā fēi?",
+        "Zhè tái diàn shì duō shǎo qián?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Bạn muốn mấy ly cà phê?",
+      "Cái tivi này giá bao nhiêu?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "什麼時候"
@@ -389,6 +429,11 @@
         "Xiàn zài shì shí diǎn èr shí wǔ fēn."
       ]
     },
+    "meaningDistractors": [
+      "Ngày mai là thứ Sáu.",
+      "Hôm nay là ngày hai mươi tháng năm.",
+      "Bây giờ là mười giờ hai mươi lăm phút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "星期六"

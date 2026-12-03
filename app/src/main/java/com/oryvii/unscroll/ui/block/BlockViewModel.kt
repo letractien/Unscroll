@@ -203,11 +203,6 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val lockHintsUntilAnswered = !ExerciseEngine.readingVisible(card.reviewStage)
             val sentenceReading = card.phrase.reading(card.language)
 
-            val canHideMeaning = !card.phrase.leadIn(card.language).isNullOrBlank() &&
-                card.phrase.distractors(card.language).isNotEmpty()
-            // The other formats still need their translation to specify the intended Chinese sentence.
-            val showMeaningOutsideChoices = semanticChoice || !canHideMeaning || meaningPreference
-
             // New and missed sentences are chosen; remembered ones take turns through the harder forms.
             var cloze: ClozeQuestion? = null
             var arrange: ArrangeQuestion? = null
@@ -225,8 +220,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                     ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE ->
                         ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it }
                             ?.let { candidate == ExerciseMode.HAN_CLOZE || it.options.size == ExerciseEngine.OPTION_COUNT } == true
-                    // Tiles can often be put in two orders (two dates), so building needs the translation.
-                    ExerciseMode.ARRANGE -> showMeaningOutsideChoices &&
+                    ExerciseMode.ARRANGE ->
                         ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
                     ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
                     ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
@@ -247,7 +241,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 ExerciseMode.PINYIN -> sentenceReading.orEmpty()
                 ExerciseMode.ARRANGE, ExerciseMode.CHOOSE, ExerciseMode.HAN -> sentenceText
             }
-            val meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE)
+            val meaningSwitchable = mode == ExerciseMode.CHOOSE && card.phrase.isSentence &&
+                !card.phrase.isCustom && !card.phrase.leadIn(card.language).isNullOrBlank() &&
+                card.phrase.distractors(card.language).size == ExerciseEngine.OPTION_COUNT - 1
             val optionTag = if (mode == ExerciseMode.LISTEN || mode == ExerciseMode.MEANING) card.phrase.meaningTag else card.language.tag
             // Reading the sentence is the question itself here: a lead-in with its meaning would only give it away.
             val showsLeadIn = mode != ExerciseMode.MEANING && !mode.usesTextInput && mode != ExerciseMode.LISTEN
@@ -317,15 +313,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 previousTurnText = leadInText,
                 previousTurnReading = leadInReading,
                 previousTurnMeaning = leadInMeaning,
-                meaningShown = when (mode) {
-                    ExerciseMode.CHOOSE, ExerciseMode.CLOZE -> when {
-                        !card.phrase.isSentence -> true
-                        lockHintsUntilAnswered -> !meaningSwitchable
-                        else -> meaningPreference
-                    }
-                    ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
-                    else -> showMeaningOutsideChoices
-                },
+                meaningShown = meaningSwitchable && meaningPreference && !lockHintsUntilAnswered,
                 meaningSwitchable = meaningSwitchable,
                 reviewing = reviewing,
                 lockHintsUntilAnswered = lockHintsUntilAnswered,
@@ -352,8 +340,6 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         val (bonusMaxSeconds, bonusCapLeftMs) = currentBonusPreviewConfig()
         _exercise.value = current.copy(
             step = ExerciseStep.Choosing(recall.options, selected = null),
-            // A translation identifies one correct option when the lead-in alone fits several.
-            meaningShown = current.meaningShown || (!current.reviewing && !current.meaningSwitchable),
             readingUsedForQuestion = usedReading,
             choicesShownAtMs = choicesShownAtMs,
             bonusMaxSeconds = bonusMaxSeconds,

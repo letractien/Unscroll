@@ -42,6 +42,11 @@
         "Bú shì, Xiǎo ān shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Không sao, chúng ta đều là bạn học.",
+      "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan.",
+      "Không phải, Tiểu An là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "大衛和瑪麗"
@@ -86,6 +91,11 @@
         "Méi guān xì, wǒ men dōu shì tóng xué."
       ]
     },
+    "meaningDistractors": [
+      "David và Mary là bạn học.",
+      "Không phải, Tiểu An là người Mỹ.",
+      "Không sao, chúng ta đều là bạn học."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "在臺灣"
@@ -130,6 +140,11 @@
         "Tā shì hù shì, yě shì wǒ mèi mei."
       ]
     },
+    "meaningDistractors": [
+      "David và Mary là bạn học.",
+      "Không phải, đó là tờ báo.",
+      "Cô ấy là y tá, cũng là em gái tôi."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "小安是美國人"
@@ -163,17 +178,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "大衛和瑪麗是同學。",
-        "不是，小安是美國人。",
+        "阮文日在臺灣學中文。",
         "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Dà wèi hàn Mǎ lì shì tóng xué.",
-        "Bú shì, Xiǎo ān shì Měi guó rén.",
+        "Ruǎn Wén rì zài Tái wān xué zhōng wén.",
         "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
+    "meaningDistractors": [
+      "David và Mary là bạn học.",
+      "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan.",
+      "Vương Tiểu Minh có một cây bút."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "那是報紙"
@@ -218,6 +238,11 @@
         "Bú shì, Xiǎo ān shì Měi guó rén."
       ]
     },
+    "meaningDistractors": [
+      "Không phải, đó là tờ báo.",
+      "David và Mary là bạn học.",
+      "Không phải, Tiểu An là người Mỹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一支筆"
@@ -262,6 +287,11 @@
         "Dà wèi hàn Mǎ lì shì tóng xué."
       ]
     },
+    "meaningDistractors": [
+      "Không sao, chúng ta đều là bạn học.",
+      "Không phải, Tiểu An là người Mỹ.",
+      "David và Mary là bạn học."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "也是我妹妹"
@@ -294,18 +324,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "不是，那是報紙！",
-        "王小明有一支筆！",
-        "大衛和瑪麗是同學！"
+        "不是，那是報紙。",
+        "王小明有一支筆。",
+        "大衛和瑪麗是同學。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Bú shì, nà shì bào zhǐ!",
-        "Wáng Xiǎo míng yǒu yì zhī bǐ!",
-        "Dà wèi hàn Mǎ lì shì tóng xué!"
+        "Bú shì, nà shì bào zhǐ.",
+        "Wáng Xiǎo míng yǒu yì zhī bǐ.",
+        "Dà wèi hàn Mǎ lì shì tóng xué."
       ]
     },
+    "meaningDistractors": [
+      "Không phải, đó là tờ báo.",
+      "Vương Tiểu Minh có một cây bút.",
+      "David và Mary là bạn học."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不客氣"
@@ -350,6 +385,11 @@
         "Ruǎn Wén rì zài Tái wān xué zhōng wén."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy là y tá, cũng là em gái tôi.",
+      "David và Mary là bạn học.",
+      "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我們都是同學"

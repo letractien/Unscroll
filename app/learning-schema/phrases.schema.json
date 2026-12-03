@@ -64,7 +64,7 @@
           "additionalProperties": { "enum": ["A1", "A2", "B1", "B2", "C1"] }
         },
         "distractors": {
-          "description": "Optional: for a study language, exactly three wrong options for the multiple-choice question of this sentence. Each differs from the sentence by one tiny thing (a tense, a word, a number, a negation, a measure word, a particle) so that it is clearly wrong or means something else, never a different sentence. The question then uses these instead of other sentences.",
+          "description": "Optional: for a study language, three reviewed wrong options for the multiple-choice question. A sentence choice must be wrong in the visible conversation context.",
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/languageTag" },
           "additionalProperties": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } }
@@ -74,6 +74,14 @@
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/languageTag" },
           "additionalProperties": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } }
+        },
+        "meaningDistractors": {
+          "description": "Three reviewed wrong translations in the meaning language for reading and listening questions.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
         },
         "grammar": {
           "description": "For every study language, the formula of that language's sentence, parts joined by ' + ', for example 'Could you + V + O + because + S + have to + V?'. Fixed words stay as they are, the rest are slots (S, V, O, N, Adj, Adv, Time, Place). Each language has its own, as each has its own grammar.",

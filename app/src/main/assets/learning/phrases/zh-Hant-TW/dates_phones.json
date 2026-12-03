@@ -37,6 +37,11 @@
         "Mā ma de shēng rì shì qī yuè jiǔ rì."
       ]
     },
+    "meaningDistractors": [
+      "Sinh nhật tôi là ngày 8 tháng 6.",
+      "Số này là 315.",
+      "Sinh nhật mẹ là ngày 9 tháng 7."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "五月二日"
@@ -81,6 +86,11 @@
         "Jīn tiān shì wǔ yuè èr rì."
       ]
     },
+    "meaningDistractors": [
+      "Sinh nhật mẹ là ngày 9 tháng 7.",
+      "Sinh nhật em gái là ngày 10 tháng 10.",
+      "Hôm nay là ngày 2 tháng 5."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "六月八日"
@@ -125,6 +135,11 @@
         "Jīn tiān shì wǔ yuè èr rì."
       ]
     },
+    "meaningDistractors": [
+      "Sinh nhật em gái là ngày 10 tháng 10.",
+      "Sinh nhật tôi là ngày 8 tháng 6.",
+      "Hôm nay là ngày 2 tháng 5."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "七月九日"
@@ -169,6 +184,11 @@
         "Jīn tiān shì wǔ yuè èr rì."
       ]
     },
+    "meaningDistractors": [
+      "Sinh nhật mẹ là ngày 9 tháng 7.",
+      "Sinh nhật tôi là ngày 8 tháng 6.",
+      "Hôm nay là ngày 2 tháng 5."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十月十日"
@@ -213,6 +233,11 @@
         "Mèi mei de shēng rì shì jǐ yuè jǐ rì?"
       ]
     },
+    "meaningDistractors": [
+      "Số điện thoại của anh ấy là bao nhiêu?",
+      "Sinh nhật mẹ là ngày mấy tháng mấy?",
+      "Sinh nhật em gái là ngày mấy tháng mấy?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "幾月幾日"
@@ -246,17 +271,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "你的生日是幾月幾日？",
-        "你的電話號碼是多少？",
-        "這個號碼是多少？"
+        "平年有多少天？",
+        "你弟弟在路上看到蛇，他家也有蛇嗎？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ de shēng rì shì jǐ yuè jǐ rì?",
-        "Nǐ de diàn huà hào mǎ shì duō shǎo?",
-        "Zhè gè hào mǎ shì duō shǎo?"
+        "Píng nián yǒu duō shǎo tiān?",
+        "Nǐ dì di zài lù shàng kàn dào shé, tā jiā yě yǒu shé ma?"
       ]
     },
+    "meaningDistractors": [
+      "Sinh nhật bạn là ngày mấy tháng mấy?",
+      "Một năm không nhuận có bao nhiêu ngày?",
+      "Em trai bạn thấy rắn trên đường. Em ấy cũng nuôi rắn à?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "電話號碼"
@@ -306,6 +336,11 @@
         "Wǒ de shēng rì shì liù yuè bā rì."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay là ngày 2 tháng 5.",
+      "Một năm không nhuận có 365 ngày.",
+      "Sinh nhật tôi là ngày 8 tháng 6."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這個號碼"
@@ -338,18 +373,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "二零二六年有三百六十五天。",
-        "我的生日是六月八日。",
-        "這個號碼是三一五。"
+        "今天是五月二日。",
+        "這個號碼是三一五。",
+        "媽媽的生日是七月九日。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Èr líng èr liù nián yǒu sān bǎi liù shí wǔ tiān.",
-        "Wǒ de shēng rì shì liù yuè bā rì.",
-        "Zhè gè hào mǎ shì sān yī wǔ."
+        "Jīn tiān shì wǔ yuè èr rì.",
+        "Zhè gè hào mǎ shì sān yī wǔ.",
+        "Mā ma de shēng rì shì qī yuè jiǔ rì."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay là ngày 2 tháng 5.",
+      "Số này là 315.",
+      "Sinh nhật mẹ là ngày 9 tháng 7."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三百六十五天"
@@ -382,18 +422,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "平年有三百六十五天。",
         "我的電話號碼是零九一二、三四五、六七八。",
-        "今天是五月二日。"
+        "今天是五月二日。",
+        "這個號碼是三一五。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Píng nián yǒu sān bǎi liù shí wǔ tiān.",
         "Wǒ de diàn huà hào mǎ shì líng jiǔ yī èr, sān sì wǔ, liù qī bā.",
-        "Jīn tiān shì wǔ yuè èr rì."
+        "Jīn tiān shì wǔ yuè èr rì.",
+        "Zhè gè hào mǎ shì sān yī wǔ."
       ]
     },
+    "meaningDistractors": [
+      "Số điện thoại của tôi là 0912 345 678.",
+      "Hôm nay là ngày 2 tháng 5.",
+      "Số này là 315."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "二零二六年"
@@ -438,6 +483,11 @@
         "Mā ma de shēng rì shì qī yuè jiǔ rì."
       ]
     },
+    "meaningDistractors": [
+      "Năm 2026 có 365 ngày.",
+      "Sinh nhật tôi là ngày 8 tháng 6.",
+      "Sinh nhật mẹ là ngày 9 tháng 7."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "電話號碼"

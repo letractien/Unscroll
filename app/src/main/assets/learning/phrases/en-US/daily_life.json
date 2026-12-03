@@ -82,8 +82,8 @@
       "en-US": "S + walk + to + work + every + day."
     },
     "leadIn": {
-      "en-US": "How does your father get to work?",
-      "vi": "Bố bạn đi làm bằng gì?"
+      "en-US": "How does your dad get to work when it is not raining?",
+      "vi": "Khi trời không mưa, bố bạn đi làm bằng cách nào?"
     },
     "distractors": {
       "en-US": [
@@ -222,8 +222,8 @@
       "en-US": "Shall + we + go + V + together + Time?"
     },
     "leadIn": {
-      "en-US": "Are you free tomorrow?",
-      "vi": "Ngày mai bạn rảnh không?"
+      "en-US": "I am free tomorrow. What shall we do together?",
+      "vi": "Ngày mai tôi rảnh. Chúng ta cùng làm gì?"
     },
     "distractors": {
       "en-US": [

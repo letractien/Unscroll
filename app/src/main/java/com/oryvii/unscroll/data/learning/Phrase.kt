@@ -67,7 +67,7 @@ data class Phrase(
     val meaningTag: String,
     /** Levels that differ from [level] for one study language, by tag: a sentence can be easy in one language and hard in another. */
     private val levelOverrides: Map<String, Level> = emptyMap(),
-    /** Wrong options for the question of this sentence, by language tag: each differs from the sentence by one tiny thing. */
+    /** Wrong options for this question, by language tag. */
     private val distractors: Map<String, List<String>> = emptyMap(),
     /** The reading of each distractor, in the same order, for a language with a reading system. */
     private val distractorReadings: Map<String, List<String>> = emptyMap(),
@@ -79,7 +79,8 @@ data class Phrase(
     private val clozes: Map<String, List<String>> = emptyMap(),
     /** True for a sentence the learner added: it has the one study language it was written in, and its notes and hints are optional. */
     val isCustom: Boolean = false,
-    private val readingAlternatives: Map<String, List<String>> = emptyMap()
+    private val readingAlternatives: Map<String, List<String>> = emptyMap(),
+    internal val meaningDistractors: List<String> = emptyList()
 ) {
     /** A sentence, as opposed to a single word card. */
     val isSentence: Boolean get() = category.kind == CategoryKind.SENTENCE

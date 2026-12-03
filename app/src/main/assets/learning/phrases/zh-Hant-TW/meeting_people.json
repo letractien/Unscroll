@@ -25,18 +25,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她不是很高，頭髮很長！",
-        "我家有四口人和一隻狗！",
-        "她穿紅色的衣服！"
+        "她不是很高，頭髮很長。",
+        "我家有四口人和一隻狗。",
+        "她穿紅色的衣服。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì hěn gāo, tóu fǎ hěn cháng!",
-        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu!",
-        "Tā chuān hóng sè de yī fú!"
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng.",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu.",
+        "Tā chuān hóng sè de yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy không cao lắm, tóc rất dài.",
+      "Nhà tôi có bốn người và một con chó.",
+      "Cô bé mặc áo màu đỏ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "很高興認識你"
@@ -81,6 +86,11 @@
         "Wǒ hěn hǎo, nǐ ne?"
       ]
     },
+    "meaningDistractors": [
+      "Năm nay bạn mấy tuổi rồi?",
+      "Xin lỗi, xin hỏi năm nay bác bao nhiêu tuổi rồi?",
+      "Tôi rất khỏe, còn bạn?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我叫瑪麗"
@@ -113,18 +123,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我叫瑪麗，你呢？",
-        "不好意思，請問您今年多大了？",
-        "你今天忙不忙？"
+        "這件衣服漂亮嗎？",
+        "這是什麼樣的書？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiào Mǎ lì, nǐ ne?",
-        "Bù hǎo yì si, qǐng wèn nín jīn nián duō dà le?",
-        "Nǐ jīn tiān máng bù máng?"
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè shì shén me yàng de shū?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Đây là loại sách thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "今年幾歲了"
@@ -158,17 +173,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "她穿紅色的衣服。",
-        "你好，很高興認識你。",
+        "你好，很高興認識你！",
         "我家有四口人和一隻狗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā chuān hóng sè de yī fú.",
-        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
         "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu."
       ]
     },
+    "meaningDistractors": [
+      "Cô bé mặc áo màu đỏ.",
+      "Chào bạn, rất vui được làm quen!",
+      "Nhà tôi có bốn người và một con chó."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十歲了"
@@ -207,17 +227,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "她不是很高，頭髮很長。",
-        "你好，很高興認識你。",
+        "你好，很高興認識你！",
         "我今年十歲了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā bú shì hěn gāo, tóu fǎ hěn cháng.",
-        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
         "Wǒ jīn nián shí suì le."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy không cao lắm, tóc rất dài.",
+      "Chào bạn, rất vui được làm quen!",
+      "Năm nay tôi mười tuổi rồi."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "四口人"
@@ -250,18 +275,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你好，很高興認識你。",
+        "你好，很高興認識你！",
         "我家有四口人和一隻狗。",
         "她穿紅色的衣服。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
         "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu.",
         "Tā chuān hóng sè de yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Chào bạn, rất vui được làm quen!",
+      "Nhà tôi có bốn người và một con chó.",
+      "Cô bé mặc áo màu đỏ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "頭髮很長"
@@ -295,17 +325,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "我今年十歲了。",
-        "你好，很高興認識你。",
+        "你好，很高興認識你！",
         "她不是很高，頭髮很長。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ jīn nián shí suì le.",
-        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ.",
+        "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
         "Tā bú shì hěn gāo, tóu fǎ hěn cháng."
       ]
     },
+    "meaningDistractors": [
+      "Năm nay tôi mười tuổi rồi.",
+      "Chào bạn, rất vui được làm quen!",
+      "Cô ấy không cao lắm, tóc rất dài."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "紅色的衣服"
@@ -338,18 +373,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "她不是很高，頭髮很長！",
+        "她不是很高，頭髮很長。",
         "你好，很高興認識你！",
-        "我家有四口人和一隻狗！"
+        "我家有四口人和一隻狗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā bú shì hěn gāo, tóu fǎ hěn cháng!",
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng.",
         "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!",
-        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu!"
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu."
       ]
     },
+    "meaningDistractors": [
+      "Cô ấy không cao lắm, tóc rất dài.",
+      "Chào bạn, rất vui được làm quen!",
+      "Nhà tôi có bốn người và một con chó."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "別客氣"
@@ -374,26 +414,31 @@
       "zh-Hant-TW": "不好意思，請問 + 您 + 多大 + 了？"
     },
     "leadIn": {
-      "zh-Hant-TW": "請問，有什麼事嗎？",
-      "vi": "Xin hỏi, có việc gì không ạ?"
+      "zh-Hant-TW": "你是不是想知道我今年幾歲？",
+      "vi": "Bạn muốn biết năm nay tôi bao nhiêu tuổi phải không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Qǐng wèn, yǒu shén me shì ma?"
+      "zh-Hant-TW": "Nǐ shì bú shì xiǎng zhī dào wǒ jīn nián jǐ suì?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你今年幾歲了？",
-        "我叫瑪麗，你呢？",
-        "好久不見，你好嗎？"
+        "這件衣服漂亮嗎？",
+        "這是什麼樣的書？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ jīn nián jǐ suì le?",
-        "Wǒ jiào Mǎ lì, nǐ ne?",
-        "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè shì shén me yàng de shū?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Đây là loại sách thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "多大了"

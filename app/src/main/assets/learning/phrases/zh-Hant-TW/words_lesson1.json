@@ -29,7 +29,12 @@
         "tā",
         "tā"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bạn (ngôi thứ hai)",
+      "anh ấy",
+      "cô ấy"
+    ]
   },
   {
     "id": "vocaba_051",
@@ -61,7 +66,12 @@
         "tā",
         "tā"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tôi, mình",
+      "anh ấy",
+      "cô ấy"
+    ]
   },
   {
     "id": "vocaba_052",
@@ -93,7 +103,12 @@
         "tā",
         "wǒ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bạn (ngôi thứ hai)",
+      "cô ấy",
+      "tôi, mình"
+    ]
   },
   {
     "id": "vocaba_053",
@@ -125,7 +140,12 @@
         "nǐ",
         "wǒ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "anh ấy",
+      "bạn (ngôi thứ hai)",
+      "tôi, mình"
+    ]
   },
   {
     "id": "vocaba_011",
@@ -157,7 +177,12 @@
         "nà",
         "bù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "này, đây",
+      "kia, đó",
+      "không"
+    ]
   },
   {
     "id": "vocaba_054",
@@ -194,7 +219,12 @@
         "hàn",
         "hǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "A… (tiền tố thân mật)",
+      "và (liên từ)",
+      "tốt"
+    ]
   },
   {
     "id": "vocaba_026",
@@ -226,7 +256,12 @@
         "shéi",
         "bù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mà, còn (liên từ)",
+      "ai",
+      "không"
+    ]
   },
   {
     "id": "vocaba_012",
@@ -258,7 +293,12 @@
         "nà",
         "bù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "là",
+      "kia, đó",
+      "không"
+    ]
   },
   {
     "id": "vocaba_013",
@@ -290,7 +330,12 @@
         "shì",
         "bù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "này, đây",
+      "là",
+      "không"
+    ]
   },
   {
     "id": "vocaba_027",
@@ -322,7 +367,12 @@
         "nǎ",
         "ér"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "…à? (trợ từ hỏi)",
+      "nào",
+      "mà, còn (liên từ)"
+    ]
   },
   {
     "id": "vocaba_028",
@@ -354,7 +404,12 @@
         "shén me",
         "ma"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ai",
+      "gì",
+      "…à? (trợ từ hỏi)"
+    ]
   },
   {
     "id": "vocaba_029",
@@ -386,7 +441,12 @@
         "shéi",
         "ma"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nào",
+      "ai",
+      "…à? (trợ từ hỏi)"
+    ]
   },
   {
     "id": "vocaba_024",
@@ -418,7 +478,12 @@
         "ma",
         "shéi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mà, còn (liên từ)",
+      "…à? (trợ từ hỏi)",
+      "ai"
+    ]
   },
   {
     "id": "vocaba_001",
@@ -450,7 +515,12 @@
         "yī shēng",
         "rén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "học sinh, sinh viên",
+      "bác sĩ",
+      "người"
+    ]
   },
   {
     "id": "vocaba_002",
@@ -482,7 +552,12 @@
         "yī shēng",
         "rén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giáo viên",
+      "bác sĩ",
+      "người"
+    ]
   },
   {
     "id": "vocaba_007",
@@ -514,7 +589,12 @@
         "xué shēng",
         "lǎo shī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bác sĩ",
+      "học sinh, sinh viên",
+      "giáo viên"
+    ]
   },
   {
     "id": "vocaba_006",
@@ -546,7 +626,12 @@
         "dà jiā",
         "xiè xie"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tiếng Trung",
+      "mọi người",
+      "cảm ơn"
+    ]
   },
   {
     "id": "vocaba_019",
@@ -578,7 +663,12 @@
         "Měi guó",
         "Mǎ lì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Tiểu An",
+      "Mỹ",
+      "Mary"
+    ]
   },
   {
     "id": "vocaba_004",
@@ -610,7 +700,12 @@
         "Ruǎn Wén rì",
         "Wáng Xiǎo míng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Trung Quốc",
+      "Nguyễn Văn Nhật",
+      "Vương Tiểu Minh"
+    ]
   },
   {
     "id": "vocaba_030",
@@ -642,7 +737,12 @@
         "xiè xie",
         "bù kè qì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mọi người",
+      "cảm ơn",
+      "không có gì (đáp lời cảm ơn)"
+    ]
   },
   {
     "id": "vocaba_034",
@@ -674,7 +774,12 @@
         "dì di",
         "hù shì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "anh trai",
+      "em trai",
+      "y tá"
+    ]
   },
   {
     "id": "vocaba_008",
@@ -706,7 +811,12 @@
         "bào zhǐ",
         "cí diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bút",
+      "báo in, tờ báo",
+      "từ điển"
+    ]
   },
   {
     "id": "vocaba_009",
@@ -738,7 +848,12 @@
         "bào zhǐ",
         "cí diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "sách",
+      "báo in, tờ báo",
+      "từ điển"
+    ]
   },
   {
     "id": "vocaba_032",
@@ -770,7 +885,12 @@
         "shén me",
         "nǎ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đều",
+      "gì",
+      "nào"
+    ]
   },
   {
     "id": "vocaba_033",
@@ -802,7 +922,12 @@
         "shén me",
         "nǎ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cũng",
+      "gì",
+      "nào"
+    ]
   },
   {
     "id": "vocaba_044",
@@ -839,7 +964,12 @@
         "hǎo",
         "dōu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "A… (tiền tố thân mật)",
+      "tốt",
+      "đều"
+    ]
   },
   {
     "id": "vocaba_039",
@@ -871,7 +1001,12 @@
         "dà jiā",
         "duì bù qǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không có gì (đáp lời cảm ơn)",
+      "mọi người",
+      "xin lỗi"
+    ]
   },
   {
     "id": "vocaba_041",
@@ -903,7 +1038,12 @@
         "méi guān xì",
         "xiè xie"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không có gì (đáp lời cảm ơn)",
+      "không sao",
+      "cảm ơn"
+    ]
   },
   {
     "id": "vocaba_042",
@@ -935,7 +1075,12 @@
         "zài jiàn",
         "bù kè qì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xin lỗi",
+      "tạm biệt, hẹn gặp lại",
+      "không có gì (đáp lời cảm ơn)"
+    ]
   },
   {
     "id": "vocaba_043",
@@ -967,7 +1112,12 @@
         "duì bù qǐ",
         "bù kè qì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không sao",
+      "xin lỗi",
+      "không có gì (đáp lời cảm ơn)"
+    ]
   },
   {
     "id": "vocaba_003",
@@ -999,7 +1149,12 @@
         "lǎo shī",
         "rén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "học sinh, sinh viên",
+      "giáo viên",
+      "người"
+    ]
   },
   {
     "id": "vocaba_005",
@@ -1031,7 +1186,12 @@
         "Ruǎn Wén rì",
         "Wáng Xiǎo míng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Việt Nam",
+      "Nguyễn Văn Nhật",
+      "Vương Tiểu Minh"
+    ]
   },
   {
     "id": "vocaba_010",
@@ -1063,7 +1223,12 @@
         "shū",
         "cí diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bút",
+      "sách",
+      "từ điển"
+    ]
   },
   {
     "id": "vocaba_014",
@@ -1095,7 +1260,12 @@
         "Dà wèi",
         "Mǎ lì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Vương Tiểu Minh",
+      "David",
+      "Mary"
+    ]
   },
   {
     "id": "vocaba_015",
@@ -1127,7 +1297,12 @@
         "Dà wèi",
         "Mǎ lì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Nguyễn Văn Nhật",
+      "David",
+      "Mary"
+    ]
   },
   {
     "id": "vocaba_016",
@@ -1159,7 +1334,12 @@
         "Mǎ lì",
         "Ruǎn Wén rì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Vương Tiểu Minh",
+      "Mary",
+      "Nguyễn Văn Nhật"
+    ]
   },
   {
     "id": "vocaba_017",
@@ -1191,7 +1371,12 @@
         "Xiǎo ān",
         "Wáng Xiǎo míng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "David",
+      "Tiểu An",
+      "Vương Tiểu Minh"
+    ]
   },
   {
     "id": "vocaba_018",
@@ -1223,7 +1408,12 @@
         "Tái wān",
         "Dà wèi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Mary",
+      "Đài Loan",
+      "David"
+    ]
   },
   {
     "id": "vocaba_020",
@@ -1255,7 +1445,12 @@
         "Yīng guó",
         "Xiǎo ān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Đài Loan",
+      "Anh",
+      "Tiểu An"
+    ]
   },
   {
     "id": "vocaba_021",
@@ -1287,7 +1482,12 @@
         "Tái wān",
         "Xiǎo ān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Mỹ",
+      "Đài Loan",
+      "Tiểu An"
+    ]
   },
   {
     "id": "vocaba_022",
@@ -1319,7 +1519,12 @@
         "tóng xué",
         "gē ge"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "y tá",
+      "bạn học",
+      "anh trai"
+    ]
   },
   {
     "id": "vocaba_023",
@@ -1351,7 +1556,12 @@
         "tóng xué",
         "gē ge"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "kỹ sư",
+      "bạn học",
+      "anh trai"
+    ]
   },
   {
     "id": "vocaba_025",
@@ -1383,7 +1593,12 @@
         "ma",
         "shéi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không",
+      "…à? (trợ từ hỏi)",
+      "ai"
+    ]
   },
   {
     "id": "vocaba_031",
@@ -1415,7 +1630,12 @@
         "bǐ",
         "shū"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "báo in, tờ báo",
+      "bút",
+      "sách"
+    ]
   },
   {
     "id": "vocaba_035",
@@ -1447,7 +1667,12 @@
         "dì di",
         "xiān shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bạn học",
+      "em trai",
+      "ông (cách gọi kính trọng)"
+    ]
   },
   {
     "id": "vocaba_036",
@@ -1479,7 +1704,12 @@
         "tóng xué",
         "xiān shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "anh trai",
+      "bạn học",
+      "ông (cách gọi kính trọng)"
+    ]
   },
   {
     "id": "vocaba_037",
@@ -1511,7 +1741,12 @@
         "bù kè qì",
         "duì bù qǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cảm ơn",
+      "không có gì (đáp lời cảm ơn)",
+      "xin lỗi"
+    ]
   },
   {
     "id": "vocaba_038",
@@ -1543,7 +1778,12 @@
         "yě",
         "hàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đều",
+      "cũng",
+      "và (liên từ)"
+    ]
   },
   {
     "id": "vocaba_040",
@@ -1580,7 +1820,12 @@
         "duì bù qǐ",
         "méi guān xì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cảm ơn",
+      "xin lỗi",
+      "không sao"
+    ]
   },
   {
     "id": "vocaba_045",
@@ -1612,7 +1857,12 @@
         "xiǎo jiě",
         "dì di"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bà (kính gọi phụ nữ đã kết hôn)",
+      "cô (cách gọi phụ nữ)",
+      "em trai"
+    ]
   },
   {
     "id": "vocaba_046",
@@ -1644,7 +1894,12 @@
         "xiǎo jiě",
         "dì di"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ông (cách gọi kính trọng)",
+      "cô (cách gọi phụ nữ)",
+      "em trai"
+    ]
   },
   {
     "id": "vocaba_047",
@@ -1676,7 +1931,12 @@
         "xiān shēng",
         "dì di"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bà (kính gọi phụ nữ đã kết hôn)",
+      "ông (cách gọi kính trọng)",
+      "em trai"
+    ]
   },
   {
     "id": "vocaba_048",
@@ -1708,7 +1968,12 @@
         "hǎo",
         "dōu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "và (liên từ)",
+      "tốt",
+      "đều"
+    ]
   },
   {
     "id": "vocaba_049",
@@ -1740,6 +2005,11 @@
         "méi guān xì",
         "duì bù qǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tạm biệt, hẹn gặp lại",
+      "không sao",
+      "xin lỗi"
+    ]
   }
 ]

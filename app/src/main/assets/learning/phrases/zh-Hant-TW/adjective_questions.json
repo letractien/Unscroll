@@ -25,18 +25,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件衣服怎麼樣？",
-        "這是什麼樣的書？",
-        "好久不見，你好嗎？"
+        "你今天忙不忙？",
+        "阮同學怎麼樣？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú zěn me yàng?",
-        "Zhè shì shén me yàng de shū?",
-        "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
+        "Nǐ jīn tiān máng bù máng?",
+        "Ruǎn tóng xué zěn me yàng?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay bạn có bận không?",
+      "Bạn Nguyễn thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "漂亮嗎"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我很好，你呢？",
         "這件衣服漂亮嗎？",
-        "這件衣服漂亮不漂亮？"
+        "這是什麼樣的書？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ hěn hǎo, nǐ ne?",
         "Zhè jiàn yī fú piào liàng ma?",
-        "Zhè jiàn yī fú piào liàng bú piào liàng?"
+        "Zhè shì shén me yàng de shū?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Đây là loại sách thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "你好嗎"
@@ -114,17 +124,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "你今天忙不忙？",
-        "學中文難不難？",
-        "這件衣服怎麼樣？"
+        "阮同學怎麼樣？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nǐ jīn tiān máng bù máng?",
-        "Xué zhōng wén nán bù nán?",
-        "Zhè jiàn yī fú zěn me yàng?"
+        "Ruǎn tóng xué zěn me yàng?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay bạn có bận không?",
+      "Bạn Nguyễn thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "漂亮不漂亮"
@@ -169,6 +184,11 @@
         "Wǒ hěn hǎo, nǐ ne?"
       ]
     },
+    "meaningDistractors": [
+      "Học tiếng Trung có khó không?",
+      "Cái áo này đẹp hay không đẹp?",
+      "Tôi rất khỏe, còn bạn?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "忙不忙"
@@ -213,6 +233,11 @@
         "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này thế nào?",
+      "Đây là loại sách thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "怎麼樣"
@@ -245,18 +270,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
+        "你今天忙不忙？",
         "阮同學怎麼樣？",
-        "這件衣服漂亮嗎？",
-        "這是什麼樣的書？"
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "Nǐ jīn tiān máng bù máng?",
         "Ruǎn tóng xué zěn me yàng?",
-        "Zhè jiàn yī fú piào liàng ma?",
-        "Zhè shì shén me yàng de shū?"
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay bạn có bận không?",
+      "Bạn Nguyễn thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "怎麼樣"
@@ -289,18 +319,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你今天忙不忙？",
-        "好久不見，你好嗎？",
-        "阮同學怎麼樣？"
+        "這件衣服漂亮嗎？",
+        "阮同學怎麼樣？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ jīn tiān máng bù máng?",
-        "Hǎo jiǔ bú jiàn, nǐ hǎo ma?",
-        "Ruǎn tóng xué zěn me yàng?"
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Ruǎn tóng xué zěn me yàng?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Bạn Nguyễn thế nào?",
+      "Học tiếng Trung có khó không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "你呢"
@@ -345,6 +380,11 @@
         "Ruǎn tóng xué zěn me yàng?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này thế nào?",
+      "Chiếc áo này có đẹp không?",
+      "Bạn Nguyễn thế nào?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "什麼樣的書"
@@ -389,6 +429,11 @@
         "Ruǎn tóng xué zěn me yàng?"
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay bạn có bận không?",
+      "Cái áo này đẹp hay không đẹp?",
+      "Bạn Nguyễn thế nào?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "難不難"

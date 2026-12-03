@@ -218,8 +218,8 @@
       "en-US": "It + be + Num + to + Num + now."
     },
     "leadIn": {
-      "en-US": "Is it half past eight already?",
-      "vi": "Bây giờ đã tám giờ rưỡi rồi à?"
+      "en-US": "Is it already half past eight? How many minutes until nine?",
+      "vi": "Đã tám giờ rưỡi rồi à? Còn mấy phút nữa tới chín giờ?"
     }
   },
   {
@@ -237,8 +237,8 @@
       "en-US": "When + be + S + going + to + Place?"
     },
     "leadIn": {
-      "en-US": "I want to go on a trip.",
-      "vi": "Mình muốn đi du lịch."
+      "en-US": "I want to travel to China.",
+      "vi": "Tôi muốn đi du lịch Trung Quốc."
     },
     "distractors": {
       "en-US": [

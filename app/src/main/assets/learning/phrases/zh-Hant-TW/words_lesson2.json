@@ -29,7 +29,12 @@
         "èr",
         "sān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 1",
+      "số 2 (đọc số, thứ tự)",
+      "số 3"
+    ]
   },
   {
     "id": "vocabb_002",
@@ -61,7 +66,12 @@
         "èr",
         "sān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 0",
+      "số 2 (đọc số, thứ tự)",
+      "số 3"
+    ]
   },
   {
     "id": "vocabb_003",
@@ -93,7 +103,12 @@
         "sān",
         "líng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 1",
+      "số 3",
+      "số 0"
+    ]
   },
   {
     "id": "vocabb_004",
@@ -125,7 +140,12 @@
         "sì",
         "yī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 2 (đọc số, thứ tự)",
+      "số 4",
+      "số 1"
+    ]
   },
   {
     "id": "vocabb_005",
@@ -157,7 +177,12 @@
         "wǔ",
         "èr"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 3",
+      "số 5",
+      "số 2 (đọc số, thứ tự)"
+    ]
   },
   {
     "id": "vocabb_006",
@@ -189,7 +214,12 @@
         "liù",
         "sān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 4",
+      "số 6",
+      "số 3"
+    ]
   },
   {
     "id": "vocabb_007",
@@ -221,7 +251,12 @@
         "qī",
         "sì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 5",
+      "số 7",
+      "số 4"
+    ]
   },
   {
     "id": "vocabb_008",
@@ -253,7 +288,12 @@
         "bā",
         "wǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 6",
+      "số 8",
+      "số 5"
+    ]
   },
   {
     "id": "vocabb_009",
@@ -285,7 +325,12 @@
         "jiǔ",
         "liù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 7",
+      "số 9",
+      "số 6"
+    ]
   },
   {
     "id": "vocabb_010",
@@ -317,7 +362,12 @@
         "shí",
         "qī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 8",
+      "số 10",
+      "số 7"
+    ]
   },
   {
     "id": "vocabb_011",
@@ -349,7 +399,12 @@
         "bā",
         "qī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 9",
+      "số 8",
+      "số 7"
+    ]
   },
   {
     "id": "vocabb_057",
@@ -381,7 +436,12 @@
         "jiǔ",
         "bā"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số 10",
+      "số 9",
+      "số 8"
+    ]
   },
   {
     "id": "vocabb_048",
@@ -413,7 +473,12 @@
         "jǐ",
         "de"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không có",
+      "mấy",
+      "của (trợ từ)"
+    ]
   },
   {
     "id": "vocabb_049",
@@ -445,7 +510,12 @@
         "jǐ",
         "de"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "có",
+      "mấy",
+      "của (trợ từ)"
+    ]
   },
   {
     "id": "vocabb_024",
@@ -477,7 +547,12 @@
         "yǒu",
         "méi yǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "của (trợ từ)",
+      "có",
+      "không có"
+    ]
   },
   {
     "id": "vocabb_021",
@@ -509,7 +584,12 @@
         "yǒu",
         "méi yǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "của (trợ từ)",
+      "có",
+      "không có"
+    ]
   },
   {
     "id": "vocabb_028",
@@ -546,7 +626,12 @@
         "zhī",
         "běn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vị (lượng từ lịch sự chỉ người)",
+      "con (lượng từ cho chó, mèo, chim…)",
+      "quyển (lượng từ sách)"
+    ]
   },
   {
     "id": "vocabb_031",
@@ -578,7 +663,12 @@
         "zhāng",
         "wèi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "con (lượng từ cho chó, mèo, chim…)",
+      "tờ, cái (lượng từ vật phẳng)",
+      "vị (lượng từ lịch sự chỉ người)"
+    ]
   },
   {
     "id": "vocabb_032",
@@ -610,7 +700,12 @@
         "bǎ",
         "zhī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "quyển (lượng từ sách)",
+      "cái (lượng từ vật có cán)",
+      "con (lượng từ cho chó, mèo, chim…)"
+    ]
   },
   {
     "id": "vocabb_023",
@@ -642,7 +737,12 @@
         "duō shǎo",
         "yǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mấy",
+      "bao nhiêu",
+      "có"
+    ]
   },
   {
     "id": "vocabb_025",
@@ -674,7 +774,12 @@
         "shēng rì",
         "tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngày (trong tháng, văn viết)",
+      "sinh nhật",
+      "ngày (đơn vị thời gian)"
+    ]
   },
   {
     "id": "vocabb_026",
@@ -706,7 +811,12 @@
         "shēng rì",
         "tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngày (trong tháng, văn viết)",
+      "sinh nhật",
+      "ngày (đơn vị thời gian)"
+    ]
   },
   {
     "id": "vocabb_027",
@@ -738,7 +848,12 @@
         "nián",
         "shēng rì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tháng",
+      "năm",
+      "sinh nhật"
+    ]
   },
   {
     "id": "vocabb_058",
@@ -770,7 +885,12 @@
         "rì",
         "yuè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngày (đơn vị thời gian)",
+      "ngày (trong tháng, văn viết)",
+      "tháng"
+    ]
   },
   {
     "id": "vocabb_056",
@@ -802,7 +922,12 @@
         "yuè",
         "nián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hôm nay",
+      "tháng",
+      "năm"
+    ]
   },
   {
     "id": "vocabb_022",
@@ -834,7 +959,12 @@
         "yuè",
         "rì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "năm",
+      "tháng",
+      "ngày (trong tháng, văn viết)"
+    ]
   },
   {
     "id": "vocabb_019",
@@ -866,7 +996,12 @@
         "zhǐ",
         "zhuō zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "số hiệu, số dùng để nhận dạng",
+      "giấy",
+      "bàn"
+    ]
   },
   {
     "id": "vocabb_020",
@@ -898,7 +1033,12 @@
         "zhǐ",
         "zhuō zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "điện thoại",
+      "giấy",
+      "bàn"
+    ]
   },
   {
     "id": "vocabb_012",
@@ -930,7 +1070,12 @@
         "wàn",
         "shí wàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nghìn",
+      "vạn, mười nghìn",
+      "trăm nghìn"
+    ]
   },
   {
     "id": "vocabb_013",
@@ -962,7 +1107,12 @@
         "wàn",
         "shí wàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trăm",
+      "vạn, mười nghìn",
+      "trăm nghìn"
+    ]
   },
   {
     "id": "vocabb_014",
@@ -994,7 +1144,12 @@
         "shí wàn",
         "bǎi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nghìn",
+      "trăm nghìn",
+      "trăm"
+    ]
   },
   {
     "id": "vocabb_029",
@@ -1026,7 +1181,12 @@
         "zhī",
         "běn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cái, người (lượng từ chung)",
+      "con (lượng từ cho chó, mèo, chim…)",
+      "quyển (lượng từ sách)"
+    ]
   },
   {
     "id": "vocabb_030",
@@ -1058,7 +1218,12 @@
         "běn",
         "gè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vị (lượng từ lịch sự chỉ người)",
+      "quyển (lượng từ sách)",
+      "cái, người (lượng từ chung)"
+    ]
   },
   {
     "id": "vocabb_033",
@@ -1090,7 +1255,12 @@
         "tiáo",
         "běn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tờ, cái (lượng từ vật phẳng)",
+      "con, cái (lượng từ vật dài)",
+      "quyển (lượng từ sách)"
+    ]
   },
   {
     "id": "vocabb_034",
@@ -1122,7 +1292,12 @@
         "jiàn",
         "zhāng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cái (lượng từ vật có cán)",
+      "chiếc, việc (lượng từ cho áo và sự việc)",
+      "tờ, cái (lượng từ vật phẳng)"
+    ]
   },
   {
     "id": "vocabb_035",
@@ -1154,7 +1329,12 @@
         "bǎ",
         "zhāng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "con, cái (lượng từ vật dài)",
+      "cái (lượng từ vật có cán)",
+      "tờ, cái (lượng từ vật phẳng)"
+    ]
   },
   {
     "id": "vocabb_036",
@@ -1186,7 +1366,12 @@
         "shé",
         "jī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mèo",
+      "rắn",
+      "gà"
+    ]
   },
   {
     "id": "vocabb_037",
@@ -1218,7 +1403,12 @@
         "shé",
         "jī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chó",
+      "rắn",
+      "gà"
+    ]
   },
   {
     "id": "vocabb_044",
@@ -1250,7 +1440,12 @@
         "lù",
         "dāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "sự việc",
+      "đường",
+      "dao"
+    ]
   },
   {
     "id": "vocabb_015",
@@ -1282,7 +1477,12 @@
         "bǎi wàn",
         "qiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vạn, mười nghìn",
+      "triệu",
+      "nghìn"
+    ]
   },
   {
     "id": "vocabb_016",
@@ -1314,7 +1514,12 @@
         "qiān wàn",
         "wàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trăm nghìn",
+      "mười triệu",
+      "vạn, mười nghìn"
+    ]
   },
   {
     "id": "vocabb_017",
@@ -1346,7 +1551,12 @@
         "yì",
         "shí wàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "triệu",
+      "trăm triệu",
+      "trăm nghìn"
+    ]
   },
   {
     "id": "vocabb_018",
@@ -1378,7 +1588,12 @@
         "bǎi wàn",
         "shí wàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mười triệu",
+      "triệu",
+      "trăm nghìn"
+    ]
   },
   {
     "id": "vocabb_038",
@@ -1410,7 +1625,12 @@
         "yǐ zi",
         "dāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bàn",
+      "ghế",
+      "dao"
+    ]
   },
   {
     "id": "vocabb_039",
@@ -1442,7 +1662,12 @@
         "yǐ zi",
         "dāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giấy",
+      "ghế",
+      "dao"
+    ]
   },
   {
     "id": "vocabb_040",
@@ -1474,7 +1699,12 @@
         "dāo",
         "zhǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bàn",
+      "dao",
+      "giấy"
+    ]
   },
   {
     "id": "vocabb_041",
@@ -1506,7 +1736,12 @@
         "lù",
         "zhuō zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ghế",
+      "đường",
+      "bàn"
+    ]
   },
   {
     "id": "vocabb_042",
@@ -1538,7 +1773,12 @@
         "yǐ zi",
         "yī fú"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dao",
+      "ghế",
+      "quần áo"
+    ]
   },
   {
     "id": "vocabb_043",
@@ -1570,7 +1810,12 @@
         "māo",
         "gǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "gà",
+      "mèo",
+      "chó"
+    ]
   },
   {
     "id": "vocabb_045",
@@ -1602,7 +1847,12 @@
         "lù",
         "dāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "quần áo",
+      "đường",
+      "dao"
+    ]
   },
   {
     "id": "vocabb_046",
@@ -1634,7 +1884,12 @@
         "shì qíng",
         "yī fú"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Hà Nội",
+      "sự việc",
+      "quần áo"
+    ]
   },
   {
     "id": "vocabb_047",
@@ -1666,7 +1921,12 @@
         "shé",
         "yáng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "heo",
+      "rắn",
+      "dê, cừu"
+    ]
   },
   {
     "id": "vocabb_050",
@@ -1698,7 +1958,12 @@
         "yā",
         "jī"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dê, cừu",
+      "vịt",
+      "gà"
+    ]
   },
   {
     "id": "vocabb_051",
@@ -1730,7 +1995,12 @@
         "yā",
         "niú"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "heo",
+      "vịt",
+      "bò"
+    ]
   },
   {
     "id": "vocabb_052",
@@ -1762,7 +2032,12 @@
         "niú",
         "zhū"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dê, cừu",
+      "bò",
+      "heo"
+    ]
   },
   {
     "id": "vocabb_053",
@@ -1794,7 +2069,12 @@
         "yú",
         "yáng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vịt",
+      "cá",
+      "dê, cừu"
+    ]
   },
   {
     "id": "vocabb_054",
@@ -1826,7 +2106,12 @@
         "yā",
         "yáng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bò",
+      "vịt",
+      "dê, cừu"
+    ]
   },
   {
     "id": "vocabb_055",
@@ -1858,7 +2143,12 @@
         "tiáo",
         "bǎ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chiếc, việc (lượng từ cho áo và sự việc)",
+      "con, cái (lượng từ vật dài)",
+      "cái (lượng từ vật có cán)"
+    ]
   },
   {
     "id": "vocabb_059",
@@ -1890,7 +2180,12 @@
         "jīn tiān",
         "Hé nèi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "em gái",
+      "hôm nay",
+      "Hà Nội"
+    ]
   },
   {
     "id": "vocabb_060",
@@ -1922,7 +2217,12 @@
         "jīn tiān",
         "Hé nèi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mẹ",
+      "hôm nay",
+      "Hà Nội"
+    ]
   },
   {
     "id": "vocabb_061",
@@ -1954,7 +2254,12 @@
         "shì qíng",
         "yī fú"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "sông",
+      "sự việc",
+      "quần áo"
+    ]
   },
   {
     "id": "vocabb_062",
@@ -1986,7 +2291,12 @@
         "mèi mei",
         "mā ma"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Tiểu Lệ",
+      "em gái",
+      "mẹ"
+    ]
   },
   {
     "id": "vocabb_063",
@@ -2018,6 +2328,11 @@
         "shì qíng",
         "yī fú"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giường",
+      "sự việc",
+      "quần áo"
+    ]
   }
 ]

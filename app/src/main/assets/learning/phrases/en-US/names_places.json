@@ -257,7 +257,7 @@
     },
     "distractors": {
       "en-US": [
-        "It is alright, we are classmates all.",
+        "It is alright, we are all a classmates.",
         "It is alright, we are all classmate.",
         "It is alright, we is all classmates."
       ]
@@ -265,7 +265,7 @@
     "cloze": {
       "en-US": [
         "we are all classmates",
-        "we are classmates all",
+        "we are all a classmates",
         "we are all classmate",
         "are we all classmates"
       ]

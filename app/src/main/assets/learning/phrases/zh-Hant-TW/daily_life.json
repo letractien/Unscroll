@@ -37,6 +37,11 @@
         "Nǐ qù bú qù Zhōng guó?"
       ]
     },
+    "meaningDistractors": [
+      "Ngày mai chúng ta cùng đi ăn nhé?",
+      "Bạn có chị gái không?",
+      "Bạn có đi Trung Quốc không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "您貴姓"
@@ -81,6 +86,11 @@
         "Wèi, wǒ zhǎo Mǎ lì."
       ]
     },
+    "meaningDistractors": [
+      "Mỗi ngày ông ấy đi bộ đi làm.",
+      "Được đấy, tối nay tôi rảnh.",
+      "Alô, tôi tìm Mary."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我姓阮"
@@ -105,11 +115,11 @@
       "zh-Hant-TW": "S + 每天 + 走路去上班。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你爸爸怎麼去上班？",
-      "vi": "Bố bạn đi làm bằng gì?"
+      "zh-Hant-TW": "不下雨的時候，你爸爸怎麼去上班？",
+      "vi": "Khi trời không mưa, bố bạn đi làm bằng cách nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ bà ba zěn me qù shàng bān?"
+      "zh-Hant-TW": "Bú xià yǔ de shí hòu, nǐ bà ba zěn me qù shàng bān?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -125,6 +135,11 @@
         "Xià yǔ de shí hòu, tā dā gōng chē."
       ]
     },
+    "meaningDistractors": [
+      "Tôi họ Nguyễn, tên là Nguyễn Minh Việt.",
+      "Được đấy, tối nay tôi rảnh.",
+      "Khi trời mưa, anh ấy đi xe buýt."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "走路去上班"
@@ -157,18 +172,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
+        "我姓阮，叫阮明越。",
         "好啊，我今天晚上有空。",
-        "他每天走路去上班。",
-        "週末，我喜歡跟朋友聊天。"
+        "喂，我找瑪麗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè.",
         "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng.",
-        "Tā měi tiān zǒu lù qù shàng bān.",
-        "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān."
+        "Wèi, wǒ zhǎo Mǎ lì."
       ]
     },
+    "meaningDistractors": [
+      "Tôi họ Nguyễn, tên là Nguyễn Minh Việt.",
+      "Được đấy, tối nay tôi rảnh.",
+      "Alô, tôi tìm Mary."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "搭公車"
@@ -213,6 +233,11 @@
         "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè."
       ]
     },
+    "meaningDistractors": [
+      "Được đấy, tối nay tôi rảnh.",
+      "Khi trời mưa, anh ấy đi xe buýt.",
+      "Tôi họ Nguyễn, tên là Nguyễn Minh Việt."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "跟朋友聊天"
@@ -257,6 +282,11 @@
         "Xià yǔ de shí hòu, tā dā gōng chē."
       ]
     },
+    "meaningDistractors": [
+      "Cuối tuần tôi thích trò chuyện với bạn bè.",
+      "Mỗi ngày ông ấy đi bộ đi làm.",
+      "Khi trời mưa, anh ấy đi xe buýt."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "今天晚上有空"
@@ -301,6 +331,11 @@
         "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng."
       ]
     },
+    "meaningDistractors": [
+      "Tôi họ Nguyễn, tên là Nguyễn Minh Việt.",
+      "Mỗi ngày ông ấy đi bộ đi làm.",
+      "Được đấy, tối nay tôi rảnh."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我找瑪麗"
@@ -325,26 +360,31 @@
       "zh-Hant-TW": "Time + S + 一起 + 去 + V + O， + 好嗎？"
     },
     "leadIn": {
-      "zh-Hant-TW": "明天你有空嗎？",
-      "vi": "Ngày mai bạn rảnh không?"
+      "zh-Hant-TW": "明天我有空。我們一起做什麼？",
+      "vi": "Ngày mai tôi rảnh. Chúng ta cùng làm gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Míng tiān nǐ yǒu kòng ma?"
+      "zh-Hant-TW": "Míng tiān wǒ yǒu kòng. Wǒ men yì qǐ zuò shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [
         "請問，您貴姓？",
-        "你們都去日本，是嗎？",
-        "你明天去北京嗎？"
+        "你有沒有姐姐？",
+        "你喜歡不喜歡這部電影？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Qǐng wèn, nín guì xìng?",
-        "Nǐ men dōu qù Rì běn, shì ma?",
-        "Nǐ míng tiān qù Běi jīng ma?"
+        "Nǐ yǒu méi yǒu jiě jie?",
+        "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
       ]
     },
+    "meaningDistractors": [
+      "Xin hỏi, ông họ gì ạ?",
+      "Bạn có chị gái không?",
+      "Bạn có thích bộ phim này không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一起去吃飯"

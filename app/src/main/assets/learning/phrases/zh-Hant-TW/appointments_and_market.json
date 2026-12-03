@@ -37,6 +37,11 @@
         "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
       ]
     },
+    "meaningDistractors": [
+      "Tôi làm việc ở đây được mười ba năm rồi.",
+      "Vậy tôi muốn mua ba cân Đài táo.",
+      "Chúng ta gặp nhau lúc năm giờ rưỡi chiều."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三年了"
@@ -81,6 +86,11 @@
         "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
       ]
     },
+    "meaningDistractors": [
+      "Tôi đến Bắc Kinh được ba năm rồi.",
+      "Chủ nhật này tôi về Việt Nam.",
+      "Hôm nay tôi không có thời gian đi thăm thầy cô."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十三年了"
@@ -125,6 +135,11 @@
         "Wǒ zhè gè xīng qí rì huí Yuè nán."
       ]
     },
+    "meaningDistractors": [
+      "Vậy tôi muốn mua ba cân Đài táo.",
+      "Tôi đến Bắc Kinh được ba năm rồi.",
+      "Chủ nhật này tôi về Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "下午五點半"
@@ -174,6 +189,11 @@
         "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
       ]
     },
+    "meaningDistractors": [
+      "Tôi làm việc ở đây được mười ba năm rồi.",
+      "Hôm nay chỉ có mười mấy người đến.",
+      "Chúng ta gặp nhau lúc năm giờ rưỡi chiều."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這個星期日"
@@ -223,6 +243,11 @@
         "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
       ]
     },
+    "meaningDistractors": [
+      "Tuần trước ngày nào cũng có mấy chục người.",
+      "Chủ nhật này tôi về Việt Nam.",
+      "Hôm nay tôi không có thời gian đi thăm thầy cô."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十幾個人"
@@ -272,6 +297,11 @@
         "Jīn tiān wǒ méi shí jiān qù kàn lǎo shī."
       ]
     },
+    "meaningDistractors": [
+      "Hôm nay chỉ có mười mấy người đến.",
+      "Tôi làm việc ở đây được mười ba năm rồi.",
+      "Hôm nay tôi không có thời gian đi thăm thầy cô."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "幾十個人"
@@ -296,26 +326,31 @@
       "zh-Hant-TW": "N + 一斤 + Num + 塊。"
     },
     "leadIn": {
-      "zh-Hant-TW": "老闆，蘋果一斤多少錢？",
-      "vi": "Chủ quán ơi, táo giá bao nhiêu một cân Đài?"
+      "zh-Hant-TW": "這些蘋果看起來很好。老闆，一斤多少錢？",
+      "vi": "Mấy quả táo này trông ngon. Chủ quầy ơi, một cân bao nhiêu tiền?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Lǎo bǎn, píng guǒ yì jīn duō shǎo qián?"
+      "zh-Hant-TW": "Zhè xiē píng guǒ kàn qǐ lái hěn hǎo. Lǎo bǎn, yì jīn duō shǎo qián?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那我要買三斤蘋果。",
-        "蘋果一斤五十塊。",
-        "我來北京三年了。"
+        "這臺電視八百九十九元。",
+        "那把椅子不貴，三十九元。",
+        "蘋果和西瓜總共十五元。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà wǒ yào mǎi sān jīn píng guǒ.",
-        "Píng guǒ yì jīn wǔ shí kuài.",
-        "Wǒ lái Běi jīng sān nián le."
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán.",
+        "Píng guǒ hàn xī guā zǒng gòng shí wǔ yuán."
       ]
     },
+    "meaningDistractors": [
+      "Cái tivi này giá 899 đô la Đài Loan.",
+      "Cái ghế kia không đắt, 39 đô la Đài Loan.",
+      "Táo và dưa hấu tổng cộng 15 đô la Đài Loan."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一斤八十塊"
@@ -360,6 +395,11 @@
         "Wǒ men xià wǔ wǔ diǎn bàn jiàn."
       ]
     },
+    "meaningDistractors": [
+      "Táo giá tám mươi đô la Đài Loan một cân Đài.",
+      "Tôi đến Bắc Kinh được ba năm rồi.",
+      "Chúng ta gặp nhau lúc năm giờ rưỡi chiều."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三斤蘋果"
@@ -404,6 +444,11 @@
         "Wǒ zhè gè xīng qí rì huí Yuè nán."
       ]
     },
+    "meaningDistractors": [
+      "Tôi làm việc ở đây được mười ba năm rồi.",
+      "Hôm nay chỉ có mười mấy người đến.",
+      "Chủ nhật này tôi về Việt Nam."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "沒時間去看老師"
@@ -448,6 +493,11 @@
         "Nǐ yào jǐ bēi kā fēi?"
       ]
     },
+    "meaningDistractors": [
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Một ngày bạn uống mấy ly nước?",
+      "Bạn muốn mấy ly cà phê?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "幾月幾號"

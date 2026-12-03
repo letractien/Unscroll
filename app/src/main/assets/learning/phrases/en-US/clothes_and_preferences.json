@@ -14,8 +14,8 @@
       "en-US": "This + N + be + a + little + Adj."
     },
     "leadIn": {
-      "en-US": "How is this shirt?",
-      "vi": "Chiếc áo này thế nào?"
+      "en-US": "How does this piece of clothing fit?",
+      "vi": "Bạn thấy kích cỡ của chiếc áo này thế nào?"
     }
   },
   {
@@ -147,8 +147,8 @@
       "en-US": "These + N + be + a + little + Adj."
     },
     "leadIn": {
-      "en-US": "What are these shoes like?",
-      "vi": "Đôi giày này thế nào?"
+      "en-US": "Are these shoes new?",
+      "vi": "Đôi giày này có mới không?"
     }
   },
   {
@@ -166,8 +166,8 @@
       "en-US": "These + N + look + Adj."
     },
     "leadIn": {
-      "en-US": "What do you think of these shoes?",
-      "vi": "Bạn thấy đôi giày này thế nào?"
+      "en-US": "Do you think these shoes look nice?",
+      "vi": "Bạn thấy đôi giày này có đẹp không?"
     }
   }
 ]

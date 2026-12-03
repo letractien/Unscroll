@@ -37,6 +37,11 @@
         "Zhè bǎ dāo shì mā ma de."
       ]
     },
+    "meaningDistractors": [
+      "Học sinh này là Tiểu An.",
+      "Người phụ nữ kia là giáo viên.",
+      "Con dao này là của mẹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這位先生"
@@ -81,6 +86,11 @@
         "Zhè gè xué shēng shì Xiǎo ān."
       ]
     },
+    "meaningDistractors": [
+      "Tờ giấy kia là của giáo viên.",
+      "Người đàn ông này là bác sĩ.",
+      "Học sinh này là Tiểu An."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "那位太太"
@@ -130,6 +140,11 @@
         "Nà wèi tài tai shì lǎo shī."
       ]
     },
+    "meaningDistractors": [
+      "Người đàn ông này là bác sĩ.",
+      "Con dao này là của mẹ.",
+      "Người phụ nữ kia là giáo viên."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這個學生"
@@ -174,6 +189,11 @@
         "Zhè gè xué shēng shì Xiǎo ān."
       ]
     },
+    "meaningDistractors": [
+      "Con dao này là của mẹ.",
+      "Người đàn ông này là bác sĩ.",
+      "Học sinh này là Tiểu An."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這本書"
@@ -218,6 +238,11 @@
         "Zhè bǎ dāo shì mā ma de."
       ]
     },
+    "meaningDistractors": [
+      "Người phụ nữ kia là giáo viên.",
+      "Cái bàn kia là của Tiểu Minh.",
+      "Con dao này là của mẹ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "那張紙"
@@ -262,6 +287,11 @@
         "Zhè gè xué shēng shì Xiǎo ān."
       ]
     },
+    "meaningDistractors": [
+      "Cái ghế này là của em gái.",
+      "Người đàn ông này là bác sĩ.",
+      "Học sinh này là Tiểu An."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這把刀"
@@ -306,6 +336,11 @@
         "Zhè jiàn yī fú shì gē ge de."
       ]
     },
+    "meaningDistractors": [
+      "Tờ giấy kia là của giáo viên.",
+      "Cái ghế này là của em gái.",
+      "Món quần áo này là của anh trai."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "那張桌子"
@@ -350,6 +385,11 @@
         "Zhè jiàn yī fú shì gē ge de."
       ]
     },
+    "meaningDistractors": [
+      "Con dao này là của mẹ.",
+      "Cái bàn kia là của Tiểu Minh.",
+      "Món quần áo này là của anh trai."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這把椅子"
@@ -394,6 +434,11 @@
         "Nà zhāng zhuō zi shì Xiǎo míng de."
       ]
     },
+    "meaningDistractors": [
+      "Cái ghế này là của em gái.",
+      "Con dao này là của mẹ.",
+      "Cái bàn kia là của Tiểu Minh."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這件衣服"
@@ -438,6 +483,11 @@
         "Zhè jiàn yī fú shì gē ge de."
       ]
     },
+    "meaningDistractors": [
+      "Cái bàn kia là của Tiểu Minh.",
+      "Cái ghế này là của em gái.",
+      "Món quần áo này là của anh trai."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "七條河"

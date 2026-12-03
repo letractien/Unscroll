@@ -14,8 +14,8 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is that in your hand?",
-      "vi": "Thứ bạn cầm trên tay là gì?"
+      "en-US": "What kind of book is that in your hand?",
+      "vi": "Cuốn bạn đang cầm trên tay là sách gì?"
     },
     "distractors": {
       "en-US": [
@@ -48,8 +48,8 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "What is that on the table?",
-      "vi": "Thứ trên bàn kia là gì?"
+      "en-US": "What kind of book is that on the table?",
+      "vi": "Cuốn trên bàn là sách gì?"
     },
     "distractors": {
       "en-US": [
@@ -150,8 +150,8 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "I see a book.",
-      "vi": "Tôi thấy có một quyển sách."
+      "en-US": "I see a book. This book is not mine.",
+      "vi": "Tôi thấy một quyển sách. Quyển này không phải của tôi."
     },
     "distractors": {
       "en-US": [
@@ -218,8 +218,8 @@
       "en-US": "S + be + O."
     },
     "leadIn": {
-      "en-US": "The teacher wants you to take a book.",
-      "vi": "Giáo viên bảo bạn lấy một quyển sách."
+      "en-US": "The teacher asked you to get a book. There are two on the table.",
+      "vi": "Thầy/cô bảo bạn lấy một quyển sách. Trên bàn có hai quyển."
     },
     "distractors": {
       "en-US": [

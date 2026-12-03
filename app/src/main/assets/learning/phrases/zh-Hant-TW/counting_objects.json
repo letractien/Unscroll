@@ -27,16 +27,21 @@
       "zh-Hant-TW": [
         "他有兩本辭典。",
         "她有三支筆。",
-        "小明有五本中文書。"
+        "小安有六隻貓。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Tā yǒu liǎng běn cí diǎn.",
         "Tā yǒu sān zhī bǐ.",
-        "Xiǎo míng yǒu wǔ běn zhōng wén shū."
+        "Xiǎo ān yǒu liù zhī māo."
       ]
     },
+    "meaningDistractors": [
+      "Anh ấy có hai quyển từ điển.",
+      "Cô ấy có ba cây bút.",
+      "Tiểu An có sáu con mèo."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "一本書"
@@ -81,6 +86,11 @@
         "Mèi mei yǒu bā zhī gǒu."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một quyển sách.",
+      "Tiểu An có sáu con mèo.",
+      "Em gái có tám con chó."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "兩本辭典"
@@ -125,6 +135,11 @@
         "Xiǎo ān yǒu liù zhī māo."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có một quyển sách.",
+      "Anh ấy có hai quyển từ điển.",
+      "Tiểu An có sáu con mèo."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "三支筆"
@@ -169,6 +184,11 @@
         "Mā ma yǒu qī jiàn yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Giáo viên có chín cái ghế.",
+      "Thầy/cô Vương có mười học sinh.",
+      "Mẹ có bảy món quần áo."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有四張紙"
@@ -213,6 +233,11 @@
         "Tā yǒu liǎng běn cí diǎn."
       ]
     },
+    "meaningDistractors": [
+      "Thầy/cô Vương có mười học sinh.",
+      "Tôi có một quyển sách.",
+      "Anh ấy có hai quyển từ điển."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "五本中文書"
@@ -257,6 +282,11 @@
         "Wǒ yǒu yì běn shū."
       ]
     },
+    "meaningDistractors": [
+      "Em gái có tám con chó.",
+      "Anh ấy có hai quyển từ điển.",
+      "Tôi có một quyển sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有六隻貓"
@@ -301,6 +331,11 @@
         "Tā yǒu liǎng běn cí diǎn."
       ]
     },
+    "meaningDistractors": [
+      "Thầy/cô Vương có bốn tờ giấy.",
+      "Giáo viên có chín cái ghế.",
+      "Anh ấy có hai quyển từ điển."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "七件衣服"
@@ -345,6 +380,11 @@
         "Wǒ yǒu yì běn shū."
       ]
     },
+    "meaningDistractors": [
+      "Tiểu An có sáu con mèo.",
+      "Anh ấy có hai quyển từ điển.",
+      "Tôi có một quyển sách."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有八隻狗"
@@ -389,6 +429,11 @@
         "Mā ma yǒu qī jiàn yī fú."
       ]
     },
+    "meaningDistractors": [
+      "Thầy/cô Vương có bốn tờ giấy.",
+      "Thầy/cô Vương có mười học sinh.",
+      "Mẹ có bảy món quần áo."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "九把椅子"
@@ -438,6 +483,11 @@
         "Xiǎo míng yǒu wǔ běn zhōng wén shū."
       ]
     },
+    "meaningDistractors": [
+      "Thầy/cô Vương có bốn tờ giấy.",
+      "Giáo viên có chín cái ghế.",
+      "Tiểu Minh có năm quyển sách tiếng Trung."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "十個學生"

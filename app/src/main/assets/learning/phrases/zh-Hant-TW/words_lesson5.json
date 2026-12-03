@@ -29,7 +29,12 @@
         "duō shǎo qián",
         "bù yòng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bao nhiêu tuổi",
+      "bao nhiêu tiền",
+      "không cần"
+    ]
   },
   {
     "id": "vocabe_034",
@@ -61,7 +66,12 @@
         "chā",
         "fēn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "khắc, mười lăm phút",
+      "thiếu, kém",
+      "phút"
+    ]
   },
   {
     "id": "vocabe_032",
@@ -93,7 +103,12 @@
         "kè",
         "huí"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giây",
+      "khắc, mười lăm phút",
+      "về"
+    ]
   },
   {
     "id": "vocabe_036",
@@ -125,7 +140,12 @@
         "zhěng",
         "diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thiếu, kém",
+      "chẵn, tròn (số hoặc giờ)",
+      "giờ (khi nói mấy giờ)"
+    ]
   },
   {
     "id": "vocabe_046",
@@ -157,7 +177,12 @@
         "shí jiān",
         "zuì jìn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giờ, tiếng (60 phút)",
+      "thời gian",
+      "gần đây"
+    ]
   },
   {
     "id": "vocabe_045",
@@ -189,7 +214,12 @@
         "jiù",
         "dào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tuần (cũng viết 週)",
+      "liền, thì",
+      "đến, tới nơi"
+    ]
   },
   {
     "id": "vocabe_006",
@@ -221,7 +251,12 @@
         "Lín",
         "cì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bát",
+      "Lâm (họ)",
+      "lần"
+    ]
   },
   {
     "id": "vocabe_028",
@@ -253,7 +288,12 @@
         "huí",
         "miǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lại, nữa",
+      "về",
+      "giây"
+    ]
   },
   {
     "id": "vocabe_053",
@@ -285,7 +325,12 @@
         "jiù",
         "shàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đến, tới nơi",
+      "liền, thì",
+      "trên, trước"
+    ]
   },
   {
     "id": "vocabe_027",
@@ -317,7 +362,12 @@
         "huí",
         "miǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đợi",
+      "về",
+      "giây"
+    ]
   },
   {
     "id": "vocabe_029",
@@ -349,7 +399,12 @@
         "yǒu qù",
         "fǎ yǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bắt đầu",
+      "thú vị",
+      "tiếng Pháp"
+    ]
   },
   {
     "id": "vocabe_085",
@@ -381,7 +436,12 @@
         "méi wèn tí",
         "méi bàn fǎ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tại sao",
+      "không thành vấn đề",
+      "không có cách, không làm gì được"
+    ]
   },
   {
     "id": "vocabe_069",
@@ -413,7 +473,12 @@
         "máo",
         "yuán"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hào, bằng một phần mười 元",
+      "hào (cách nói khẩu ngữ của 角)",
+      "đơn vị tiền, đồng (cách gọi chuẩn)"
+    ]
   },
   {
     "id": "vocabe_073",
@@ -450,7 +515,12 @@
         "xī guā",
         "xiāng jiāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "táo",
+      "dưa hấu",
+      "chuối"
+    ]
   },
   {
     "id": "vocabe_080",
@@ -482,7 +552,12 @@
         "suàn",
         "jīn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hạt, viên (lượng từ cho vật nhỏ, tròn)",
+      "tính",
+      "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)"
+    ]
   },
   {
     "id": "vocabe_081",
@@ -514,7 +589,12 @@
         "xū yào",
         "bù yòng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đậu phộng",
+      "cần",
+      "không cần"
+    ]
   },
   {
     "id": "vocabe_043",
@@ -546,7 +626,12 @@
         "xiǎo shí",
         "hòu tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lúc, khi",
+      "giờ, tiếng (60 phút)",
+      "ngày kia"
+    ]
   },
   {
     "id": "vocabe_044",
@@ -578,7 +663,12 @@
         "shí hòu",
         "xīng qí"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thời gian",
+      "lúc, khi",
+      "tuần, thứ (thông dụng)"
+    ]
   },
   {
     "id": "vocabe_039",
@@ -610,7 +700,12 @@
         "qián tiān",
         "hòu tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "buổi sáng, trước giữa trưa",
+      "hôm kia",
+      "ngày kia"
+    ]
   },
   {
     "id": "vocabe_038",
@@ -642,7 +737,12 @@
         "qián tiān",
         "hòu tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "buổi trưa",
+      "hôm kia",
+      "ngày kia"
+    ]
   },
   {
     "id": "vocabe_015",
@@ -674,7 +774,12 @@
         "xǐ shù",
         "shāng diàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cùng nhau",
+      "rửa mặt, súc miệng",
+      "cửa hàng"
+    ]
   },
   {
     "id": "vocabe_020",
@@ -706,7 +811,12 @@
         "xǐ zǎo",
         "wǔ cān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bữa tối",
+      "tắm",
+      "bữa trưa"
+    ]
   },
   {
     "id": "vocabe_017",
@@ -738,7 +848,12 @@
         "wǔ cān",
         "qǐ chuáng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "rửa mặt, súc miệng",
+      "bữa trưa",
+      "thức dậy"
+    ]
   },
   {
     "id": "vocabe_019",
@@ -770,7 +885,12 @@
         "xià bān",
         "zǎo cān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bữa trưa",
+      "tan làm",
+      "bữa sáng"
+    ]
   },
   {
     "id": "vocabe_090",
@@ -802,7 +922,12 @@
         "bù yòng",
         "xū yào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ăn cơm",
+      "không cần",
+      "cần"
+    ]
   },
   {
     "id": "vocabe_049",
@@ -834,7 +959,12 @@
         "xīng qí",
         "chū qù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tuần, thứ (khẩu ngữ)",
+      "tuần, thứ (thông dụng)",
+      "đi ra ngoài"
+    ]
   },
   {
     "id": "vocabe_055",
@@ -866,7 +996,12 @@
         "méi bàn fǎ",
         "duō shǎo qián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không thành vấn đề",
+      "không có cách, không làm gì được",
+      "bao nhiêu tiền"
+    ]
   },
   {
     "id": "vocabe_051",
@@ -898,7 +1033,12 @@
         "xiān",
         "zhōu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "liền, thì",
+      "trước",
+      "tuần (cũng viết 週)"
+    ]
   },
   {
     "id": "vocabe_050",
@@ -930,7 +1070,12 @@
         "zhōu",
         "xiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đến, tới nơi",
+      "tuần (cũng viết 週)",
+      "trước"
+    ]
   },
   {
     "id": "vocabe_014",
@@ -967,7 +1112,12 @@
         "qǐ chuáng",
         "shī wàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cửa hàng",
+      "thức dậy",
+      "thất vọng"
+    ]
   },
   {
     "id": "vocabe_083",
@@ -999,7 +1149,12 @@
         "pián yí",
         "huā shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không cần",
+      "rẻ",
+      "đậu phộng"
+    ]
   },
   {
     "id": "vocabe_084",
@@ -1036,7 +1191,12 @@
         "pián yí",
         "huā shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cần",
+      "rẻ",
+      "đậu phộng"
+    ]
   },
   {
     "id": "vocabe_067",
@@ -1068,7 +1228,12 @@
         "kuài",
         "máo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hào, bằng một phần mười 元",
+      "đồng (cách nói khẩu ngữ của 元)",
+      "hào (cách nói khẩu ngữ của 角)"
+    ]
   },
   {
     "id": "vocabe_008",
@@ -1100,7 +1265,12 @@
         "liàng",
         "yào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bát",
+      "chiếc (xe)",
+      "muốn, cần"
+    ]
   },
   {
     "id": "vocabe_001",
@@ -1132,7 +1302,12 @@
         "yǎng",
         "Lín"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chỉ",
+      "nuôi",
+      "Lâm (họ)"
+    ]
   },
   {
     "id": "vocabe_002",
@@ -1164,7 +1339,12 @@
         "yǎng",
         "Lín"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mệt",
+      "nuôi",
+      "Lâm (họ)"
+    ]
   },
   {
     "id": "vocabe_003",
@@ -1196,7 +1376,12 @@
         "Lín",
         "lèi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chỉ",
+      "Lâm (họ)",
+      "mệt"
+    ]
   },
   {
     "id": "vocabe_004",
@@ -1228,7 +1413,12 @@
         "zhǐ",
         "yào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nuôi",
+      "chỉ",
+      "muốn, cần"
+    ]
   },
   {
     "id": "vocabe_005",
@@ -1260,7 +1450,12 @@
         "shī wàng",
         "shāng diàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nghe nói",
+      "thất vọng",
+      "cửa hàng"
+    ]
   },
   {
     "id": "vocabe_007",
@@ -1292,7 +1487,12 @@
         "cì",
         "liàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "muốn, cần",
+      "lần",
+      "chiếc (xe)"
+    ]
   },
   {
     "id": "vocabe_009",
@@ -1324,7 +1524,12 @@
         "wǎn",
         "yào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lần",
+      "bát",
+      "muốn, cần"
+    ]
   },
   {
     "id": "vocabe_010",
@@ -1356,7 +1561,12 @@
         "shāng diàn",
         "yī qǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thất vọng",
+      "cửa hàng",
+      "cùng nhau"
+    ]
   },
   {
     "id": "vocabe_011",
@@ -1388,7 +1598,12 @@
         "méi wèn tí",
         "wèi shén me"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "không có cách, không làm gì được",
+      "không thành vấn đề",
+      "tại sao"
+    ]
   },
   {
     "id": "vocabe_012",
@@ -1420,7 +1635,12 @@
         "tīng shuō",
         "yī qǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cửa hàng",
+      "nghe nói",
+      "cùng nhau"
+    ]
   },
   {
     "id": "vocabe_013",
@@ -1452,7 +1672,12 @@
         "yī qǐ",
         "qǐ chuáng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thất vọng",
+      "cùng nhau",
+      "thức dậy"
+    ]
   },
   {
     "id": "vocabe_016",
@@ -1484,7 +1709,12 @@
         "zǎo cān",
         "yī qǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thức dậy",
+      "bữa sáng",
+      "cùng nhau"
+    ]
   },
   {
     "id": "vocabe_018",
@@ -1516,7 +1746,12 @@
         "wǎn fàn",
         "xǐ shù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bữa sáng",
+      "bữa tối",
+      "rửa mặt, súc miệng"
+    ]
   },
   {
     "id": "vocabe_021",
@@ -1548,7 +1783,12 @@
         "wǎn fàn",
         "fǎ yǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tan làm",
+      "bữa tối",
+      "tiếng Pháp"
+    ]
   },
   {
     "id": "vocabe_022",
@@ -1580,7 +1820,12 @@
         "děng",
         "huí"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lại, nữa",
+      "đợi",
+      "về"
+    ]
   },
   {
     "id": "vocabe_023",
@@ -1612,7 +1857,12 @@
         "xǐ zǎo",
         "kāi shǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thú vị",
+      "tắm",
+      "bắt đầu"
+    ]
   },
   {
     "id": "vocabe_024",
@@ -1644,7 +1894,12 @@
         "kāi shǐ",
         "xǐ zǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tiếng Pháp",
+      "bắt đầu",
+      "tắm"
+    ]
   },
   {
     "id": "vocabe_025",
@@ -1676,7 +1931,12 @@
         "fǎ yǔ",
         "xǐ zǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thú vị",
+      "tiếng Pháp",
+      "tắm"
+    ]
   },
   {
     "id": "vocabe_026",
@@ -1708,7 +1968,12 @@
         "méi wèn tí",
         "wèi shén me"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bạn gái, người yêu là nữ",
+      "không thành vấn đề",
+      "tại sao"
+    ]
   },
   {
     "id": "vocabe_030",
@@ -1740,7 +2005,12 @@
         "děng",
         "fēn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giây",
+      "đợi",
+      "phút"
+    ]
   },
   {
     "id": "vocabe_031",
@@ -1772,7 +2042,12 @@
         "fēn",
         "kè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "về",
+      "phút",
+      "khắc, mười lăm phút"
+    ]
   },
   {
     "id": "vocabe_033",
@@ -1804,7 +2079,12 @@
         "diǎn",
         "miǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "phút",
+      "giờ (khi nói mấy giờ)",
+      "giây"
+    ]
   },
   {
     "id": "vocabe_035",
@@ -1836,7 +2116,12 @@
         "bàn",
         "kè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giờ (khi nói mấy giờ)",
+      "một nửa, rưỡi",
+      "khắc, mười lăm phút"
+    ]
   },
   {
     "id": "vocabe_037",
@@ -1868,7 +2153,12 @@
         "chā",
         "diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "một nửa, rưỡi",
+      "thiếu, kém",
+      "giờ (khi nói mấy giờ)"
+    ]
   },
   {
     "id": "vocabe_040",
@@ -1900,7 +2190,12 @@
         "shàng wǔ",
         "shí hòu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "buổi trưa",
+      "buổi sáng, trước giữa trưa",
+      "lúc, khi"
+    ]
   },
   {
     "id": "vocabe_041",
@@ -1932,7 +2227,12 @@
         "zhōng wǔ",
         "shí jiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lúc, khi",
+      "buổi trưa",
+      "thời gian"
+    ]
   },
   {
     "id": "vocabe_042",
@@ -1964,7 +2264,12 @@
         "shí jiān",
         "qián tiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ngày kia",
+      "thời gian",
+      "hôm kia"
+    ]
   },
   {
     "id": "vocabe_047",
@@ -1996,7 +2301,12 @@
         "xiǎo shí",
         "shí jiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "gần đây",
+      "giờ, tiếng (60 phút)",
+      "thời gian"
+    ]
   },
   {
     "id": "vocabe_048",
@@ -2028,7 +2338,12 @@
         "hào",
         "dào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "liền, thì",
+      "ngày (cách nói thông dụng), số hiệu",
+      "đến, tới nơi"
+    ]
   },
   {
     "id": "vocabe_052",
@@ -2060,7 +2375,12 @@
         "lǐ bài",
         "xīng qí"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "gần đây",
+      "tuần, thứ (khẩu ngữ)",
+      "tuần, thứ (thông dụng)"
+    ]
   },
   {
     "id": "vocabe_054",
@@ -2092,7 +2412,12 @@
         "méi bàn fǎ",
         "duō shǎo qián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tại sao",
+      "không có cách, không làm gì được",
+      "bao nhiêu tiền"
+    ]
   },
   {
     "id": "vocabe_056",
@@ -2124,7 +2449,12 @@
         "xiān",
         "dào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dưới, sau",
+      "trước",
+      "đến, tới nơi"
+    ]
   },
   {
     "id": "vocabe_057",
@@ -2156,7 +2486,12 @@
         "xiān",
         "dào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trên, trước",
+      "trước",
+      "đến, tới nơi"
+    ]
   },
   {
     "id": "vocabe_058",
@@ -2188,7 +2523,12 @@
         "Shàng hǎi",
         "zhèr"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hết tiết, tan học",
+      "Thượng Hải",
+      "ở đây (có âm cuốn lưỡi ở cuối)"
+    ]
   },
   {
     "id": "vocabe_059",
@@ -2220,7 +2560,12 @@
         "Shàng hǎi",
         "zhèr"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trái cây",
+      "Thượng Hải",
+      "ở đây (có âm cuốn lưỡi ở cuối)"
+    ]
   },
   {
     "id": "vocabe_060",
@@ -2252,7 +2597,12 @@
         "zhèr",
         "shuǐ guǒ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hết tiết, tan học",
+      "ở đây (có âm cuốn lưỡi ở cuối)",
+      "trái cây"
+    ]
   },
   {
     "id": "vocabe_061",
@@ -2284,7 +2634,12 @@
         "āi yā",
         "xià kè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Thượng Hải",
+      "ôi, ái (ngạc nhiên hoặc đau)",
+      "hết tiết, tan học"
+    ]
   },
   {
     "id": "vocabe_062",
@@ -2321,7 +2676,12 @@
         "nián qīng",
         "Shàng hǎi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ở đây (có âm cuốn lưỡi ở cuối)",
+      "trẻ",
+      "Thượng Hải"
+    ]
   },
   {
     "id": "vocabe_063",
@@ -2353,7 +2713,12 @@
         "nà lǐ",
         "zhèr"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ôi, ái (ngạc nhiên hoặc đau)",
+      "ở đó",
+      "ở đây (có âm cuốn lưỡi ở cuối)"
+    ]
   },
   {
     "id": "vocabe_064",
@@ -2385,7 +2750,12 @@
         "píng ān",
         "āi yā"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trẻ",
+      "bình an",
+      "ôi, ái (ngạc nhiên hoặc đau)"
+    ]
   },
   {
     "id": "vocabe_065",
@@ -2417,7 +2787,12 @@
         "nián jì",
         "nián qīng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "ở đó",
+      "tuổi tác",
+      "trẻ"
+    ]
   },
   {
     "id": "vocabe_066",
@@ -2449,7 +2824,12 @@
         "nà lǐ",
         "nián qīng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bình an",
+      "ở đó",
+      "trẻ"
+    ]
   },
   {
     "id": "vocabe_068",
@@ -2481,7 +2861,12 @@
         "kuài",
         "máo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đơn vị tiền, đồng (cách gọi chuẩn)",
+      "đồng (cách nói khẩu ngữ của 元)",
+      "hào (cách nói khẩu ngữ của 角)"
+    ]
   },
   {
     "id": "vocabe_070",
@@ -2513,7 +2898,12 @@
         "jiǎo",
         "jīn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đồng (cách nói khẩu ngữ của 元)",
+      "hào, bằng một phần mười 元",
+      "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)"
+    ]
   },
   {
     "id": "vocabe_071",
@@ -2545,7 +2935,12 @@
         "zǒng gòng",
         "xī guā"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tổng cộng, tất cả là",
+      "tổng cộng, gộp lại là",
+      "dưa hấu"
+    ]
   },
   {
     "id": "vocabe_072",
@@ -2577,7 +2972,12 @@
         "kuài",
         "jiǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hào (cách nói khẩu ngữ của 角)",
+      "đồng (cách nói khẩu ngữ của 元)",
+      "hào, bằng một phần mười 元"
+    ]
   },
   {
     "id": "vocabe_074",
@@ -2609,7 +3009,12 @@
         "xiāng jiāo",
         "píng guǒ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dưa hấu",
+      "chuối",
+      "táo"
+    ]
   },
   {
     "id": "vocabe_075",
@@ -2641,7 +3046,12 @@
         "xiāng jiāo",
         "yī gòng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tổng cộng, gộp lại là",
+      "chuối",
+      "tổng cộng, tất cả là"
+    ]
   },
   {
     "id": "vocabe_076",
@@ -2673,7 +3083,12 @@
         "niú ròu",
         "zǒng gòng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dưa hấu",
+      "thịt bò",
+      "tổng cộng, gộp lại là"
+    ]
   },
   {
     "id": "vocabe_077",
@@ -2705,7 +3120,12 @@
         "xī guā",
         "huā shēng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chuối",
+      "dưa hấu",
+      "đậu phộng"
+    ]
   },
   {
     "id": "vocabe_078",
@@ -2737,7 +3157,12 @@
         "suàn",
         "jīn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đắt",
+      "tính",
+      "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)"
+    ]
   },
   {
     "id": "vocabe_079",
@@ -2769,7 +3194,12 @@
         "pián yí",
         "xiāng jiāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thịt bò",
+      "rẻ",
+      "chuối"
+    ]
   },
   {
     "id": "vocabe_082",
@@ -2801,7 +3231,12 @@
         "kē",
         "ba"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đắt",
+      "hạt, viên (lượng từ cho vật nhỏ, tròn)",
+      "nhé (trợ từ)"
+    ]
   },
   {
     "id": "vocabe_087",
@@ -2833,7 +3268,12 @@
         "ba",
         "duō shǎo qián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "khi nào",
+      "nhé (trợ từ)",
+      "bao nhiêu tiền"
+    ]
   },
   {
     "id": "vocabe_088",
@@ -2865,7 +3305,12 @@
         "suàn",
         "guì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "gặp",
+      "tính",
+      "đắt"
+    ]
   },
   {
     "id": "vocabe_089",
@@ -2897,7 +3342,12 @@
         "bù yòng",
         "xū yào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mỗi ngày",
+      "không cần",
+      "cần"
+    ]
   },
   {
     "id": "vocabe_091",
@@ -2929,6 +3379,11 @@
         "suàn",
         "guì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhé (trợ từ)",
+      "tính",
+      "đắt"
+    ]
   }
 ]

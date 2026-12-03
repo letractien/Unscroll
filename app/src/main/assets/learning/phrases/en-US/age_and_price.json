@@ -55,7 +55,7 @@
       "en-US": [
         "My grandmother are already eighty.",
         "My grandmother is already eighties.",
-        "My grandmother already is eighty."
+        "My grandmother has already eighty years old."
       ]
     },
     "cloze": {
@@ -63,7 +63,7 @@
         "is already eighty",
         "are already eighty",
         "is already eighties",
-        "already is eighty"
+        "has already eighty"
       ]
     }
   },

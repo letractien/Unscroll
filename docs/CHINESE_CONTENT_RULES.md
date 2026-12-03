@@ -53,7 +53,7 @@ Trong `bai_NN.json`:
 
 ### Đối chiếu từ vựng 5 bài
 
-Rà soát ngày 03/12/2026 bao gồm 452 lượt từ, tương ứng 392 từ và cụm khác nhau. Có 353 mục tra trực tiếp trong bản giản biên và 16 mục tra thêm trong bản tu đính. Nghĩa tiếng Việt diễn đạt nghĩa được dạy trong bài. [Bản giản biên 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html), [bản tu đính 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html).
+Rà soát ngày 04/12/2026 bao gồm 457 lượt từ, tương ứng 397 từ và cụm khác nhau. Cách đọc của 358 mục khớp bản giản biên và 16 mục khớp bản tu đính. 23 mục còn lại được đối chiếu theo thành phần và cách dùng dưới đây. Nghĩa tiếng Việt diễn đạt nghĩa được dạy trong bài. [Bản giản biên 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html), [bản tu đính 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html).
 
 Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối chiếu theo các thành phần và nghĩa theo ngữ cảnh:
 
@@ -65,8 +65,9 @@ Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối
 
 ### Câu hỏi trên màn hình khóa
 * Mỗi câu có một câu dẫn riêng, và câu đó **đáp lại** câu dẫn. Câu dẫn là lời người đối diện, không phải mệnh lệnh làm bài.
-* **Dạng ẩn nghĩa** (câu tiếng Anh và câu tự soạn, nơi nút Meaning còn dùng được): đáp án sai phải **sai về hình thức** (đảo trật tự, thừa hoặc thiếu 嗎/的/了, sai lượng từ, sai động từ), không bao giờ là một lời đáp khác hợp lý. Ví dụ đổi 您好 ↔ 再見 sau "我是阮先生", hay 謝謝你 ↔ 沒關係 sau "對不起", đều không được: khi không thấy nghĩa vẫn có hai đáp án.
-* Cho tiếng Hoa mẫu, hiện nghĩa tiếng Việt làm gợi ý. Ba lựa chọn còn lại là câu tự nhiên của cùng bài, khác ý và phù hợp về loại câu. Loại các cách nói tương đương với đáp án.
+* Câu chọn đáp lời tiếng Hoa dùng ba lựa chọn trong `tools/dialogue_choices.json`. Mỗi lựa chọn là ID của một câu tự nhiên cùng bài, hoặc ID kèm `:lead` để lấy câu dẫn của nó. Đọc câu dẫn và cả bốn lựa chọn khi ẩn bản dịch để đảm bảo chỉ câu đích trả lời đúng người, sự vật, thời điểm và ý định. Khi câu dẫn còn mở, bổ sung dữ kiện hoặc đổi các lựa chọn cùng trả lời được câu hỏi.
+* Bài đọc và nghe chọn nghĩa dùng bản dịch của chính các lựa chọn đã duyệt. Thẻ đọc từ dùng nghĩa của các từ nhiễu đã soạn, kể cả khi trong bài có những từ đồng nghĩa.
+* Câu chọn tiếng Anh dùng lựa chọn đã soạn cùng câu dẫn. Câu chọn từ, câu tự thêm và bài điền, gõ chữ Hán hoặc xếp chữ giữ nghĩa tiếng Việt làm đề bài. Sau khi chấm, Mean bật tắt bản dịch trong phần xem đáp án.
 * Chỗ điền tiếng Hoa được gõ bằng chữ phồn thể. Chọn một cụm có nghĩa hoàn chỉnh như cụm danh từ, động từ và tân ngữ, hoặc mệnh đề. Giữ nguyên ranh giới từ.
 * Nghĩa tiếng Việt và câu tiếng Anh nói đúng cùng một ý, không thêm không bớt; tiếng Anh tự nhiên, không dịch sát kiểu Trung.
 * Mỗi câu có một nhiệm vụ chuyển đổi bằng tiếng Việt.

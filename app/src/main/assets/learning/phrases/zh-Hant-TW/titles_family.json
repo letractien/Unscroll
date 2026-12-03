@@ -37,6 +37,11 @@
         "Tài tai, zhè shì nín de shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi và em trai đều là học sinh.",
+      "Bà Vương không phải giáo viên mà là bác sĩ.",
+      "Thưa bà, đây là sách của bà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我的老師"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王先生是我的老師。",
-        "對不起，我不知道他是誰。",
-        "知道，大家都知道王老師。"
+        "我和弟弟都是學生。",
+        "王小明有一支筆。",
+        "阮文日在臺灣學中文。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng xiān shēng shì wǒ de lǎo shī.",
-        "Duì bù qǐ, wǒ bù zhī dào tā shì shéi.",
-        "Zhī dào, dà jiā dōu zhī dào Wáng lǎo shī."
+        "Wǒ hàn dì di dōu shì xué shēng.",
+        "Wáng Xiǎo míng yǒu yì zhī bǐ.",
+        "Ruǎn Wén rì zài Tái wān xué zhōng wén."
       ]
     },
+    "meaningDistractors": [
+      "Tôi và em trai đều là học sinh.",
+      "Vương Tiểu Minh có một cây bút.",
+      "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "是醫生"
@@ -105,26 +115,31 @@
       "zh-Hant-TW": "小姐， + S + 是 + N + 嗎？"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好，我是小王。",
-      "vi": "Chào bạn, mình là Tiểu Vương."
+      "zh-Hant-TW": "你好，我是小王。我在臺灣學中文。",
+      "vi": "Xin chào, tôi là Tiểu Vương. Tôi học tiếng Trung ở Đài Loan."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo, wǒ shì Xiǎo wáng."
+      "zh-Hant-TW": "Nǐ hǎo, wǒ shì Xiǎo wáng. Wǒ zài Tái wān xué zhōng wén."
     },
     "distractors": {
       "zh-Hant-TW": [
-        "阮文日是哪國人？",
-        "你們是不是同學？",
-        "你是老師嗎？"
+        "這是誰的書？",
+        "這是哪本書？",
+        "他是不是阮老師？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Ruǎn Wén rì shì nǎ guó rén?",
-        "Nǐ men shì bú shì tóng xué?",
-        "Nǐ shì lǎo shī ma?"
+        "Zhè shì shéi de shū?",
+        "Zhè shì nǎ běn shū?",
+        "Tā shì bú shì Ruǎn lǎo shī?"
       ]
     },
+    "meaningDistractors": [
+      "Đây là sách của ai?",
+      "Đây là quyển sách nào?",
+      "Anh ấy có phải là thầy Nguyễn không?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "你是臺灣人嗎"
@@ -169,6 +184,11 @@
         "Tài tai, zhè shì nín de shū."
       ]
     },
+    "meaningDistractors": [
+      "Tôi và em trai đều là học sinh.",
+      "Ông Vương là thầy giáo của tôi.",
+      "Thưa bà, đây là sách của bà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我弟弟"
@@ -218,6 +238,11 @@
         "Tài tai, zhè shì nín de shū."
       ]
     },
+    "meaningDistractors": [
+      "Ông Vương là thầy giáo của tôi.",
+      "A Nam là em trai tôi.",
+      "Thưa bà, đây là sách của bà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "我和弟弟"
@@ -251,17 +276,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "王太太不是老師，是醫生。",
-        "知道，大家都知道王老師。",
-        "王先生是我的老師。"
+        "王小明有一支筆。",
+        "太太，這是您的書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
-        "Zhī dào, dà jiā dōu zhī dào Wáng lǎo shī.",
-        "Wáng xiān shēng shì wǒ de lǎo shī."
+        "Wáng Xiǎo míng yǒu yì zhī bǐ.",
+        "Tài tai, zhè shì nín de shū."
       ]
     },
+    "meaningDistractors": [
+      "Bà Vương không phải giáo viên mà là bác sĩ.",
+      "Vương Tiểu Minh có một cây bút.",
+      "Thưa bà, đây là sách của bà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不知道他是誰"
@@ -294,18 +324,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "對不起，我不知道他是誰。",
         "王太太不是老師，是醫生。",
-        "王先生是我的老師。"
+        "王小明有一支筆。",
+        "太太，這是您的書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Duì bù qǐ, wǒ bù zhī dào tā shì shéi.",
         "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
-        "Wáng xiān shēng shì wǒ de lǎo shī."
+        "Wáng Xiǎo míng yǒu yì zhī bǐ.",
+        "Tài tai, zhè shì nín de shū."
       ]
     },
+    "meaningDistractors": [
+      "Bà Vương không phải giáo viên mà là bác sĩ.",
+      "Vương Tiểu Minh có một cây bút.",
+      "Thưa bà, đây là sách của bà."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "大家都知道"
@@ -350,6 +385,11 @@
         "Wáng tài tai bú shì lǎo shī, shì yī shēng."
       ]
     },
+    "meaningDistractors": [
+      "Ông Vương là thầy giáo của tôi.",
+      "Tôi và em trai đều là học sinh.",
+      "Bà Vương không phải giáo viên mà là bác sĩ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這是您的書"

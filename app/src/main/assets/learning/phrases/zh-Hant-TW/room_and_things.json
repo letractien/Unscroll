@@ -22,11 +22,11 @@
       "zh-Hant-TW": "S + 很 + Adj， + S + 很 + Adj。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你覺得這個房間怎麼樣？",
-      "vi": "Bạn thấy căn phòng này thế nào?"
+      "zh-Hant-TW": "你覺得這個房間和窗戶怎麼樣？",
+      "vi": "Bạn thấy căn phòng và cửa sổ này thế nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jué de zhè gè fáng jiān zěn me yàng?"
+      "zh-Hant-TW": "Nǐ jué de zhè gè fáng jiān hàn chuāng hù zěn me yàng?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -42,6 +42,11 @@
         "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù."
       ]
     },
+    "meaningDistractors": [
+      "Cái tivi này to quá, nhưng cũ quá.",
+      "Tôi có hai con mèo, chúng đều rất dễ thương.",
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "窗戶很大"
@@ -66,26 +71,31 @@
       "zh-Hant-TW": "S + 覺得 + S + 太 + Adj + 了。"
     },
     "leadIn": {
-      "zh-Hant-TW": "房間裡有一張床。",
-      "vi": "Trong phòng có một cái giường."
+      "zh-Hant-TW": "房間裡有一張床。你覺得這張床怎麼樣？",
+      "vi": "Trong phòng có một cái giường. Bạn thấy giường này thế nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Fáng jiān lǐ yǒu yì zhāng chuáng."
+      "zh-Hant-TW": "Fáng jiān lǐ yǒu yì zhāng chuáng. Nǐ jué de zhè zhāng chuáng zěn me yàng?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "床有點舊，但很好睡。",
+        "我的電腦很新，但冷氣有點舊。",
         "這臺電視好大，可是太舊了。",
         "這件太小了，那件太長了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Chuáng yǒu diǎn jiù, dàn hěn hǎo shuì.",
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
         "Zhè tái diàn shì hǎo dà, kě shì tài jiù le.",
         "Zhè jiàn tài xiǎo le, nà jiàn tài cháng le."
       ]
     },
+    "meaningDistractors": [
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ.",
+      "Cái tivi này to quá, nhưng cũ quá.",
+      "Cái này nhỏ quá, cái kia dài quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "這張床太舊了"
@@ -110,26 +120,31 @@
       "zh-Hant-TW": "N + 有點 + Adj， + 但 + 很好 + V。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這張床不太新。",
-      "vi": "Cái giường này không mới lắm."
+      "zh-Hant-TW": "這張床不太新，但好睡嗎？",
+      "vi": "Giường này không mới lắm, nhưng nằm ngủ có thoải mái không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè zhāng chuáng bú tài xīn."
+      "zh-Hant-TW": "Zhè zhāng chuáng bú tài xīn, dàn hǎo shuì ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我覺得這張床太舊了。",
+        "有，衣櫃非常大。",
         "我的電腦很新，但冷氣有點舊。",
-        "有，衣櫃非常大。"
+        "這臺電視好大，可是太舊了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Yǒu, yī guì fēi cháng dà.",
         "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
-        "Yǒu, yī guì fēi cháng dà."
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Có, tủ quần áo vô cùng to.",
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "很好睡"
@@ -174,6 +189,11 @@
         "Rén tài duō, yī shēng dōu tài máng le."
       ]
     },
+    "meaningDistractors": [
+      "Giường hơi cũ, nhưng nằm ngủ rất thoải mái.",
+      "Tôi thấy cái giường này cũ quá.",
+      "Đông người quá, các bác sĩ đều bận quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "衣櫃非常大"
@@ -218,6 +238,11 @@
         "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Tôi có hai con mèo, chúng đều rất dễ thương.",
+      "Giường hơi cũ, nhưng nằm ngủ rất thoải mái.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "冷氣有點舊"
@@ -262,6 +287,11 @@
         "Wǒ jué de zhè zhāng chuáng tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Căn phòng này rất đẹp, cửa sổ rất to.",
+      "Cái này nhỏ quá, cái kia dài quá.",
+      "Tôi thấy cái giường này cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "太舊了"
@@ -306,6 +336,11 @@
         "Rén tài duō, yī shēng dōu tài máng le."
       ]
     },
+    "meaningDistractors": [
+      "Cái tivi này to quá, nhưng cũ quá.",
+      "Tôi thấy cái giường này cũ quá.",
+      "Đông người quá, các bác sĩ đều bận quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "那件太長了"
@@ -350,6 +385,11 @@
         "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Tôi thấy cái giường này cũ quá.",
+      "Cái này nhỏ quá, cái kia dài quá.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "醫生都太忙了"
@@ -374,11 +414,11 @@
       "zh-Hant-TW": "S + 有 + Num+M + N， + 它們 + 都 + 很 + Adj。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你家有什麼？",
-      "vi": "Nhà bạn có gì?"
+      "zh-Hant-TW": "你家有什麼動物？",
+      "vi": "Nhà bạn có nuôi con vật gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jiā yǒu shén me?"
+      "zh-Hant-TW": "Nǐ jiā yǒu shén me dòng wù?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -394,6 +434,11 @@
         "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ.",
+      "Căn phòng này rất đẹp, cửa sổ rất to.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "它們都很可愛"

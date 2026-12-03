@@ -29,7 +29,12 @@
         "le",
         "jiù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "quá",
+      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+      "cũ"
+    ]
   },
   {
     "id": "vocabc_008",
@@ -61,7 +66,12 @@
         "lì hài",
         "fēi cháng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chăm chỉ, nghiêm túc",
+      "giỏi, lợi hại",
+      "vô cùng"
+    ]
   },
   {
     "id": "vocabc_011",
@@ -93,7 +103,12 @@
         "hěn",
         "nán"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+      "rất",
+      "khó"
+    ]
   },
   {
     "id": "vocabc_012",
@@ -125,7 +140,12 @@
         "hěn",
         "nán"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "quá",
+      "rất",
+      "khó"
+    ]
   },
   {
     "id": "vocabc_001",
@@ -157,7 +177,12 @@
         "xīn",
         "jiù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhỏ",
+      "mới",
+      "cũ"
+    ]
   },
   {
     "id": "vocabc_002",
@@ -189,7 +214,12 @@
         "xīn",
         "jiù"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lớn",
+      "mới",
+      "cũ"
+    ]
   },
   {
     "id": "vocabc_003",
@@ -221,7 +251,12 @@
         "jiù",
         "dà"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhỏ",
+      "cũ",
+      "lớn"
+    ]
   },
   {
     "id": "vocabc_004",
@@ -253,7 +288,12 @@
         "xiǎo",
         "dà"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mới",
+      "nhỏ",
+      "lớn"
+    ]
   },
   {
     "id": "vocabc_015",
@@ -285,7 +325,12 @@
         "le",
         "tái"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cao",
+      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+      "cái (lượng từ máy móc)"
+    ]
   },
   {
     "id": "vocabc_016",
@@ -317,7 +362,12 @@
         "kāi xīn",
         "diàn shì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tiếng Hán",
+      "vui vẻ",
+      "tivi"
+    ]
   },
   {
     "id": "vocabc_030",
@@ -349,7 +399,12 @@
         "yī guì",
         "cōng míng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "khách sáo, nhã nhặn",
+      "tủ quần áo",
+      "thông minh"
+    ]
   },
   {
     "id": "vocabc_042",
@@ -381,7 +436,12 @@
         "yīng wén",
         "diàn nǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cho nên",
+      "tiếng Anh",
+      "máy tính"
+    ]
   },
   {
     "id": "vocabc_022",
@@ -413,7 +473,12 @@
         "máng",
         "duì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "kiểu gì, loại nào",
+      "bận",
+      "đúng"
+    ]
   },
   {
     "id": "vocabc_055",
@@ -445,7 +510,12 @@
         "suì",
         "zhēn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lượng từ chỉ người trong nhà",
+      "tuổi",
+      "thật là"
+    ]
   },
   {
     "id": "vocabc_056",
@@ -477,7 +547,12 @@
         "qǐng wèn",
         "gāo xìng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "quen biết",
+      "xin hỏi",
+      "vui mừng"
+    ]
   },
   {
     "id": "vocabc_053",
@@ -509,7 +584,12 @@
         "wǎn ān",
         "wǎn shàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vui mừng",
+      "chào buổi tối hoặc chúc ngủ ngon",
+      "buổi tối"
+    ]
   },
   {
     "id": "vocabc_063",
@@ -541,7 +621,12 @@
         "niú nǎi",
         "jīn nián"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lớn chừng nào, bao nhiêu tuổi",
+      "sữa bò",
+      "năm nay"
+    ]
   },
   {
     "id": "vocabc_045",
@@ -573,7 +658,12 @@
         "liàng",
         "lǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mỗi",
+      "sáng",
+      "trong, bên trong"
+    ]
   },
   {
     "id": "vocabc_062",
@@ -605,7 +695,12 @@
         "hē",
         "kǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thật là",
+      "uống",
+      "lượng từ chỉ người trong nhà"
+    ]
   },
   {
     "id": "vocabc_061",
@@ -637,7 +732,12 @@
         "qǐng wèn",
         "péng yǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "năm nay",
+      "xin hỏi",
+      "bạn bè"
+    ]
   },
   {
     "id": "vocabc_024",
@@ -669,7 +769,12 @@
         "duì",
         "dàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bận",
+      "đúng",
+      "nhưng"
+    ]
   },
   {
     "id": "vocabc_059",
@@ -701,7 +806,12 @@
         "duō dà",
         "míng zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "năm nay",
+      "lớn chừng nào, bao nhiêu tuổi",
+      "tên"
+    ]
   },
   {
     "id": "vocabc_058",
@@ -733,7 +843,12 @@
         "kǒu",
         "qǐng wèn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "lâu rồi không gặp",
+      "lượng từ chỉ người trong nhà",
+      "xin hỏi"
+    ]
   },
   {
     "id": "vocabc_010",
@@ -765,7 +880,12 @@
         "rèn zhēn",
         "kāi xīn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "hơi, một chút",
+      "chăm chỉ, nghiêm túc",
+      "vui vẻ"
+    ]
   },
   {
     "id": "vocabc_005",
@@ -797,7 +917,12 @@
         "rèn zhēn",
         "yǒu diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giỏi, lợi hại",
+      "chăm chỉ, nghiêm túc",
+      "hơi, một chút"
+    ]
   },
   {
     "id": "vocabc_021",
@@ -829,7 +954,12 @@
         "tái",
         "ne"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đúng",
+      "cái (lượng từ máy móc)",
+      "thì sao (trợ từ)"
+    ]
   },
   {
     "id": "vocabc_044",
@@ -861,7 +991,12 @@
         "liàng",
         "lǐ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhà",
+      "sáng",
+      "trong, bên trong"
+    ]
   },
   {
     "id": "vocabc_046",
@@ -893,7 +1028,12 @@
         "xià wǔ",
         "yīng wén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chào buổi sáng",
+      "buổi chiều",
+      "tiếng Anh"
+    ]
   },
   {
     "id": "vocabc_048",
@@ -925,7 +1065,12 @@
         "wǔ ān",
         "zǎo shàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chào buổi sáng",
+      "chào buổi chiều",
+      "buổi sáng"
+    ]
   },
   {
     "id": "vocabc_050",
@@ -957,7 +1102,12 @@
         "wǎn ān",
         "xià wǔ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chào buổi chiều",
+      "chào buổi tối hoặc chúc ngủ ngon",
+      "buổi chiều"
+    ]
   },
   {
     "id": "vocabc_006",
@@ -989,7 +1139,12 @@
         "rèn zhēn",
         "yǒu diǎn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xinh đẹp",
+      "chăm chỉ, nghiêm túc",
+      "hơi, một chút"
+    ]
   },
   {
     "id": "vocabc_007",
@@ -1021,7 +1176,12 @@
         "yǒu diǎn",
         "piào liàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "giỏi, lợi hại",
+      "hơi, một chút",
+      "xinh đẹp"
+    ]
   },
   {
     "id": "vocabc_013",
@@ -1053,7 +1213,12 @@
         "fēi cháng",
         "róng yì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tiếng Hán",
+      "vô cùng",
+      "dễ"
+    ]
   },
   {
     "id": "vocabc_014",
@@ -1085,7 +1250,12 @@
         "róng yì",
         "fēi cháng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "vui vẻ",
+      "dễ",
+      "vô cùng"
+    ]
   },
   {
     "id": "vocabc_017",
@@ -1117,7 +1287,12 @@
         "nán",
         "duì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cái (lượng từ máy móc)",
+      "khó",
+      "đúng"
+    ]
   },
   {
     "id": "vocabc_018",
@@ -1149,7 +1324,12 @@
         "duì",
         "nán"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cao",
+      "đúng",
+      "khó"
+    ]
   },
   {
     "id": "vocabc_019",
@@ -1181,7 +1361,12 @@
         "hàn yǔ",
         "kāi xīn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dễ",
+      "tiếng Hán",
+      "vui vẻ"
+    ]
   },
   {
     "id": "vocabc_020",
@@ -1213,7 +1398,12 @@
         "tái",
         "gāo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bận",
+      "cái (lượng từ máy móc)",
+      "cao"
+    ]
   },
   {
     "id": "vocabc_023",
@@ -1245,7 +1435,12 @@
         "ne",
         "máng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "như thế nào",
+      "thì sao (trợ từ)",
+      "bận"
+    ]
   },
   {
     "id": "vocabc_025",
@@ -1277,7 +1472,12 @@
         "lěng qì",
         "yī guì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cửa sổ",
+      "máy lạnh",
+      "tủ quần áo"
+    ]
   },
   {
     "id": "vocabc_026",
@@ -1309,7 +1509,12 @@
         "lěng qì",
         "yī guì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "phòng",
+      "máy lạnh",
+      "tủ quần áo"
+    ]
   },
   {
     "id": "vocabc_027",
@@ -1341,7 +1546,12 @@
         "yī guì",
         "fáng jiān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cửa sổ",
+      "tủ quần áo",
+      "phòng"
+    ]
   },
   {
     "id": "vocabc_028",
@@ -1373,7 +1583,12 @@
         "chuāng hù",
         "jué de"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "máy lạnh",
+      "cửa sổ",
+      "cảm thấy, cho rằng"
+    ]
   },
   {
     "id": "vocabc_029",
@@ -1405,7 +1620,12 @@
         "duō",
         "cháng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thì sao (trợ từ)",
+      "nhiều",
+      "dài"
+    ]
   },
   {
     "id": "vocabc_031",
@@ -1437,7 +1657,12 @@
         "cōng míng",
         "yuè wén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cảm thấy, cho rằng",
+      "thông minh",
+      "tiếng Việt"
+    ]
   },
   {
     "id": "vocabc_032",
@@ -1469,7 +1694,12 @@
         "yuè wén",
         "jué de"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "khách sáo, nhã nhặn",
+      "tiếng Việt",
+      "cảm thấy, cho rằng"
+    ]
   },
   {
     "id": "vocabc_033",
@@ -1501,7 +1731,12 @@
         "kè qì",
         "jué de"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thông minh",
+      "khách sáo, nhã nhặn",
+      "cảm thấy, cho rằng"
+    ]
   },
   {
     "id": "vocabc_034",
@@ -1533,7 +1768,12 @@
         "lǐ",
         "dàn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dài",
+      "trong, bên trong",
+      "nhưng"
+    ]
   },
   {
     "id": "vocabc_035",
@@ -1565,7 +1805,12 @@
         "lǐ",
         "liàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nhiều",
+      "trong, bên trong",
+      "sáng"
+    ]
   },
   {
     "id": "vocabc_036",
@@ -1597,7 +1842,12 @@
         "yuè wén",
         "diàn nǎo"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dì, cô",
+      "tiếng Việt",
+      "máy tính"
+    ]
   },
   {
     "id": "vocabc_037",
@@ -1629,7 +1879,12 @@
         "diàn nǎo",
         "yuè wén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đáng yêu",
+      "máy tính",
+      "tiếng Việt"
+    ]
   },
   {
     "id": "vocabc_038",
@@ -1661,7 +1916,12 @@
         "cháng",
         "duō"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "sáng",
+      "dài",
+      "nhiều"
+    ]
   },
   {
     "id": "vocabc_039",
@@ -1693,7 +1953,12 @@
         "suǒ yǐ",
         "kě ài"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dì, cô",
+      "cho nên",
+      "đáng yêu"
+    ]
   },
   {
     "id": "vocabc_040",
@@ -1725,7 +1990,12 @@
         "měi",
         "cháng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "trong, bên trong",
+      "mỗi",
+      "dài"
+    ]
   },
   {
     "id": "vocabc_041",
@@ -1757,7 +2027,12 @@
         "diàn nǎo",
         "yīng wén"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thích",
+      "máy tính",
+      "tiếng Anh"
+    ]
   },
   {
     "id": "vocabc_043",
@@ -1789,7 +2064,12 @@
         "suǒ yǐ",
         "zǎo shàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "thích",
+      "cho nên",
+      "buổi sáng"
+    ]
   },
   {
     "id": "vocabc_047",
@@ -1821,7 +2101,12 @@
         "xià wǔ",
         "wǔ ān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "buổi sáng",
+      "buổi chiều",
+      "chào buổi chiều"
+    ]
   },
   {
     "id": "vocabc_049",
@@ -1853,7 +2138,12 @@
         "wǎn shàng",
         "zǎo ān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "buổi chiều",
+      "buổi tối",
+      "chào buổi sáng"
+    ]
   },
   {
     "id": "vocabc_051",
@@ -1885,7 +2175,12 @@
         "gāo xìng",
         "wǔ ān"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "buổi tối",
+      "vui mừng",
+      "chào buổi chiều"
+    ]
   },
   {
     "id": "vocabc_052",
@@ -1917,7 +2212,12 @@
         "rèn shì",
         "wǎn shàng"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chào buổi tối hoặc chúc ngủ ngon",
+      "quen biết",
+      "buổi tối"
+    ]
   },
   {
     "id": "vocabc_054",
@@ -1954,7 +2254,12 @@
         "rèn shì",
         "jiào"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xin lỗi, ngại quá",
+      "quen biết",
+      "gọi, tên là"
+    ]
   },
   {
     "id": "vocabc_057",
@@ -1986,7 +2291,12 @@
         "suì",
         "zhēn"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "gọi, tên là",
+      "tuổi",
+      "thật là"
+    ]
   },
   {
     "id": "vocabc_060",
@@ -2018,7 +2328,12 @@
         "duō dà",
         "péng yǒu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "xin hỏi",
+      "lớn chừng nào, bao nhiêu tuổi",
+      "bạn bè"
+    ]
   },
   {
     "id": "vocabc_064",
@@ -2050,7 +2365,12 @@
         "hē",
         "bié"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tuổi",
+      "uống",
+      "đừng"
+    ]
   },
   {
     "id": "vocabc_065",
@@ -2082,7 +2402,12 @@
         "jǐng chá",
         "duō dà"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "bạn bè",
+      "cảnh sát",
+      "lớn chừng nào, bao nhiêu tuổi"
+    ]
   },
   {
     "id": "vocabc_066",
@@ -2114,7 +2439,12 @@
         "zhēn",
         "suì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "đừng",
+      "thật là",
+      "tuổi"
+    ]
   },
   {
     "id": "vocabc_067",
@@ -2146,7 +2476,12 @@
         "zhēn",
         "suì"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "uống",
+      "thật là",
+      "tuổi"
+    ]
   },
   {
     "id": "vocabc_068",
@@ -2178,7 +2513,12 @@
         "yàng zi",
         "niú nǎi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chú (em trai của bố)",
+      "dáng vẻ",
+      "sữa bò"
+    ]
   },
   {
     "id": "vocabc_069",
@@ -2210,7 +2550,12 @@
         "yàng zi",
         "tóu fǎ"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "cảnh sát",
+      "dáng vẻ",
+      "tóc"
+    ]
   },
   {
     "id": "vocabc_070",
@@ -2242,7 +2587,12 @@
         "tóu fǎ",
         "jǐng chá"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "chú (em trai của bố)",
+      "tóc",
+      "cảnh sát"
+    ]
   },
   {
     "id": "vocabc_071",
@@ -2274,7 +2624,12 @@
         "yǎn jīng",
         "shú shu"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "dáng vẻ",
+      "mắt",
+      "chú (em trai của bố)"
+    ]
   },
   {
     "id": "vocabc_072",
@@ -2306,7 +2661,12 @@
         "bí zi",
         "yàng zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "tóc",
+      "mũi",
+      "dáng vẻ"
+    ]
   },
   {
     "id": "vocabc_073",
@@ -2338,7 +2698,12 @@
         "tóu fǎ",
         "hóng sè"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mắt",
+      "tóc",
+      "màu đỏ"
+    ]
   },
   {
     "id": "vocabc_074",
@@ -2370,7 +2735,12 @@
         "bié",
         "hē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "nó (vật)",
+      "đừng",
+      "uống"
+    ]
   },
   {
     "id": "vocabc_075",
@@ -2402,7 +2772,12 @@
         "bí zi",
         "nǚ ér"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Tiểu Lan",
+      "mũi",
+      "con gái"
+    ]
   },
   {
     "id": "vocabc_076",
@@ -2434,7 +2809,12 @@
         "nǚ ér",
         "bí zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "màu đỏ",
+      "con gái",
+      "mũi"
+    ]
   },
   {
     "id": "vocabc_077",
@@ -2466,7 +2846,12 @@
         "hóng sè",
         "bí zi"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "Tiểu Lan",
+      "màu đỏ",
+      "mũi"
+    ]
   },
   {
     "id": "vocabc_078",
@@ -2498,6 +2883,11 @@
         "bié",
         "hē"
       ]
-    }
+    },
+    "meaningDistractors": [
+      "mặc",
+      "đừng",
+      "uống"
+    ]
   }
 ]

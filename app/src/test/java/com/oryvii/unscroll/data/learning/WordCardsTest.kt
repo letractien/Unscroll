@@ -122,4 +122,15 @@ class WordCardsTest {
         assertEquals(1, options.count { it == word.text(chinese) })
         assertNotEquals(word.text(chinese), options.filter { it != word.text(chinese) }.firstOrNull())
     }
+
+    @Test
+    fun readingAWordUsesTheMeaningsOfItsThreeReviewedAlternatives() {
+        val byText = words.associateBy { it.text(chinese) }
+        for (word in words) {
+            val alternatives = word.distractors(chinese).map { byText.getValue(it).meaning }
+            val options = ExerciseEngine.meaningOptions(word, words, Random(1))
+            assertEquals(word.id, (alternatives + word.meaning).toSet(), options.toSet())
+            assertEquals(word.id, 4, options.toSet().size)
+        }
+    }
 }

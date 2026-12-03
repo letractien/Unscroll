@@ -17,26 +17,31 @@
       "zh-Hant-TW": "這 + M + N + 有點 + Adj。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這件衣服怎麼樣？",
-      "vi": "Chiếc áo này thế nào?"
+      "zh-Hant-TW": "這件衣服的大小怎麼樣？",
+      "vi": "Bạn thấy kích cỡ của chiếc áo này thế nào?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè jiàn yī fú zěn me yàng?"
+      "zh-Hant-TW": "Zhè jiàn yī fú de dà xiǎo zěn me yàng?"
     },
     "distractors": {
       "zh-Hant-TW": [
+        "我喜歡紅色的衣服。",
         "這雙鞋有點舊。",
-        "這件衣服真的很漂亮。",
-        "我喜歡紅色的衣服。"
+        "這臺電視好大，可是太舊了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "Wǒ xǐ huān hóng sè de yī fú.",
         "Zhè shuāng xié yǒu diǎn jiù.",
-        "Zhè jiàn yī fú zhēn de hěn piào liàng.",
-        "Wǒ xǐ huān hóng sè de yī fú."
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Tôi thích quần áo màu đỏ.",
+      "Đôi giày này hơi cũ.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有點小"
@@ -69,18 +74,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件不太好看。",
-        "這件衣服有點小。",
-        "這雙鞋有點舊。"
+        "這雙鞋有點舊。",
+        "有，衣櫃非常大。",
+        "這臺電視好大，可是太舊了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn bú tài hǎo kàn.",
-        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
-        "Zhè shuāng xié yǒu diǎn jiù."
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Yǒu, yī guì fēi cháng dà.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Đôi giày này hơi cũ.",
+      "Có, tủ quần áo vô cùng to.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "太長了"
@@ -125,6 +135,11 @@
         "Wǒ jué de zhè liǎng jiàn dōu hěn hǎo kàn."
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này đẹp thật.",
+      "Chiếc áo này hơi nhỏ.",
+      "Tôi thấy cả hai chiếc đều đẹp."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "紅色的衣服"
@@ -157,18 +172,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件衣服有點小。",
-        "我喜歡紅色的衣服。",
-        "我覺得這兩件都很好看。"
+        "這雙鞋有點舊。",
+        "有，衣櫃非常大。",
+        "這臺電視好大，可是太舊了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
-        "Wǒ xǐ huān hóng sè de yī fú.",
-        "Wǒ jué de zhè liǎng jiàn dōu hěn hǎo kàn."
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Yǒu, yī guì fēi cháng dà.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Đôi giày này hơi cũ.",
+      "Có, tủ quần áo vô cùng to.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "真的很漂亮"
@@ -201,18 +221,23 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件衣服真的很漂亮。",
-        "這件不太好看。",
-        "這雙鞋非常好看。"
+        "這雙鞋有點舊。",
+        "這雙鞋非常好看。",
+        "這臺電視好大，可是太舊了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú zhēn de hěn piào liàng.",
-        "Zhè jiàn bú tài hǎo kàn.",
-        "Zhè shuāng xié fēi cháng hǎo kàn."
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Zhè shuāng xié fēi cháng hǎo kàn.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Đôi giày này hơi cũ.",
+      "Đôi giày này rất đẹp.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "都很好看"
@@ -246,17 +271,22 @@
     "distractors": {
       "zh-Hant-TW": [
         "這雙鞋非常好看。",
-        "這件衣服有點小。",
-        "那件太長了。"
+        "有，衣櫃非常大。",
+        "這臺電視好大，可是太舊了。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè shuāng xié fēi cháng hǎo kàn.",
-        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
-        "Nà jiàn tài cháng le."
+        "Yǒu, yī guì fēi cháng dà.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
       ]
     },
+    "meaningDistractors": [
+      "Đôi giày này rất đẹp.",
+      "Có, tủ quần áo vô cùng to.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "不太好看"
@@ -301,6 +331,11 @@
         "Zhè jiàn yī fú piào liàng bú piào liàng?"
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Chiếc áo này thế nào?",
+      "Cái áo này đẹp hay không đẹp?"
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "新不新"
@@ -325,26 +360,31 @@
       "zh-Hant-TW": "這 + M + N + 有點 + Adj。"
     },
     "leadIn": {
-      "zh-Hant-TW": "這雙鞋怎麼樣？",
-      "vi": "Đôi giày này thế nào?"
+      "zh-Hant-TW": "這雙鞋新不新？",
+      "vi": "Đôi giày này có mới không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè shuāng xié zěn me yàng?"
+      "zh-Hant-TW": "Zhè shuāng xié xīn bù xīn?"
     },
     "distractors": {
       "zh-Hant-TW": [
         "這件衣服有點小。",
-        "這雙鞋非常好看。",
-        "這件不太好看。"
+        "我喜歡紅色的衣服。",
+        "有，衣櫃非常大。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè jiàn yī fú yǒu diǎn xiǎo.",
-        "Zhè shuāng xié fēi cháng hǎo kàn.",
-        "Zhè jiàn bú tài hǎo kàn."
+        "Wǒ xǐ huān hóng sè de yī fú.",
+        "Yǒu, yī guì fēi cháng dà."
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này hơi nhỏ.",
+      "Tôi thích quần áo màu đỏ.",
+      "Có, tủ quần áo vô cùng to."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "有點舊"
@@ -369,26 +409,31 @@
       "zh-Hant-TW": "這 + M + N + 非常 + Adj。"
     },
     "leadIn": {
-      "zh-Hant-TW": "你覺得這雙鞋怎麼樣？",
-      "vi": "Bạn thấy đôi giày này thế nào?"
+      "zh-Hant-TW": "你覺得這雙鞋好看嗎？",
+      "vi": "Bạn thấy đôi giày này có đẹp không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jué de zhè shuāng xié zěn me yàng?"
+      "zh-Hant-TW": "Nǐ jué de zhè shuāng xié hǎo kàn ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件不太好看。",
-        "這雙鞋有點舊。",
-        "這件衣服有點小。"
+        "這件衣服有點小。",
+        "我喜歡紅色的衣服。",
+        "有，衣櫃非常大。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn bú tài hǎo kàn.",
-        "Zhè shuāng xié yǒu diǎn jiù.",
-        "Zhè jiàn yī fú yǒu diǎn xiǎo."
+        "Zhè jiàn yī fú yǒu diǎn xiǎo.",
+        "Wǒ xǐ huān hóng sè de yī fú.",
+        "Yǒu, yī guì fēi cháng dà."
       ]
     },
+    "meaningDistractors": [
+      "Chiếc áo này hơi nhỏ.",
+      "Tôi thích quần áo màu đỏ.",
+      "Có, tủ quần áo vô cùng to."
+    ],
     "cloze": {
       "zh-Hant-TW": [
         "非常好看"
