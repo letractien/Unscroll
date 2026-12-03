@@ -1,14 +1,17 @@
 package com.oryvii.unscroll
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.learning.ExerciseEngine
+import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.ui.block.ExerciseCard
 import com.oryvii.unscroll.ui.block.ExerciseStep
@@ -24,43 +27,63 @@ class LeadInReadingTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun resultRevealsLeadInReadingEvenWhenReadingWasOff() {
-        val question = question()
+    fun freshChoiceResultRevealsEveryReadingAndLetsBothHintsBeToggled() {
+        val question = question().copy(meaningShown = false)
         val exercise = mutableStateOf(question)
-        val leadInReading = compose.onNodeWithText(checkNotNull(question.previousTurnReading))
-        val leadInMeaning = compose.onNodeWithText(checkNotNull(question.previousTurnMeaning))
-        compose.setContent {
-            UnscrollTheme {
-                ExerciseCard(exercise.value, onSelect = {}, onCheck = {}, onGiveUp = {})
-            }
+        val readings = (question.optionReadings.values + checkNotNull(question.previousTurnReading)).map {
+            compose.onNodeWithText(it)
         }
+        val meanings = listOf(question.cue, checkNotNull(question.previousTurnMeaning)).map { compose.onNodeWithText(it) }
+        val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
+        val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
+        showExercise(exercise)
 
-        leadInReading.assertDoesNotExist()
-        compose.runOnIdle { exercise.value = question.afterAnswer() }
-        leadInReading.assertExists()
-        leadInMeaning.assertExists()
+        readings.forEach { it.assertDoesNotExist() }
+        meanings.forEach { it.assertDoesNotExist() }
+        // Correct, incorrect and skipped choices must reveal the same content.
+        for ((correct, selected) in listOf(true to 0, false to 1, false to null)) {
+            compose.runOnIdle { exercise.value = question.afterAnswer(correct, selected) }
+            readings.forEach { it.assertExists() }
+            meanings.forEach { it.assertExists() }
+            pin.assertIsEnabled().assertIsSelected().performClick()
+            readings.forEach { it.assertDoesNotExist() }
+            meanings.forEach { it.assertExists() }
+            mean.assertIsEnabled().assertIsSelected().performClick()
+            meanings.forEach { it.assertDoesNotExist() }
+            pin.performClick()
+            readings.forEach { it.assertExists() }
+            mean.performClick()
+            meanings.forEach { it.assertExists() }
+        }
     }
 
     @Test
-    fun leadInReadingOnAReviewResultFollowsPin() {
-        val result = question().afterAnswer().copy(reviewing = true, readingShown = true)
-        val exercise = mutableStateOf(result)
-        val leadInReading = compose.onNodeWithText(checkNotNull(result.previousTurnReading))
-        compose.setContent {
-            UnscrollTheme {
-                ExerciseCard(
-                    exercise.value,
-                    onSelect = {},
-                    onCheck = {},
-                    onGiveUp = {},
-                    onReadingToggle = { exercise.value = exercise.value.copy(readingShown = it) }
-                )
-            }
-        }
+    fun allOtherModesShowAndToggleTheAnswerMeaningAndPinyin() {
+        val question = question().copy(
+            previousTurnText = null,
+            previousTurnReading = null,
+            previousTurnMeaning = null,
+            optionReadings = emptyMap(),
+            wordCard = true,
+            meaningShown = false,
+            step = ExerciseStep.Choosing(emptyList(), selected = null)
+        )
+        val exercise = mutableStateOf(question)
+        val reading = compose.onNodeWithText(checkNotNull(question.fullSentenceReading))
+        val meaning = compose.onNodeWithText(question.cue)
+        val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
+        val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
+        showExercise(exercise)
 
-        leadInReading.assertExists()
-        compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading)).assertIsEnabled().performClick()
-        leadInReading.assertDoesNotExist()
+        for (mode in ExerciseMode.entries.filter { it != ExerciseMode.CHOOSE }) {
+            compose.runOnIdle { exercise.value = question.copy(mode = mode).afterAnswer() }
+            reading.assertExists()
+            meaning.assertExists()
+            pin.assertIsEnabled().assertIsSelected().performClick()
+            reading.assertDoesNotExist()
+            mean.assertIsEnabled().assertIsSelected().performClick()
+            meaning.assertDoesNotExist()
+        }
     }
 
     @Test
@@ -71,18 +94,7 @@ class LeadInReadingTest {
         val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
         val reading = compose.onNodeWithText(checkNotNull(question.previousTurnReading))
         val meaning = compose.onNodeWithText(checkNotNull(question.previousTurnMeaning))
-        compose.setContent {
-            UnscrollTheme {
-                ExerciseCard(
-                    exercise.value,
-                    onSelect = {},
-                    onCheck = {},
-                    onGiveUp = {},
-                    onReadingToggle = { exercise.value = exercise.value.copy(readingShown = it) },
-                    onMeaningToggle = { exercise.value = exercise.value.copy(meaningShown = it) }
-                )
-            }
-        }
+        showExercise(exercise)
 
         for (stage in 1..2) {
             compose.runOnIdle { exercise.value = question.copy(lockHintsUntilAnswered = !ExerciseEngine.readingVisible(stage)) }
@@ -98,10 +110,27 @@ class LeadInReadingTest {
         reading.assertDoesNotExist()
         meaning.assertDoesNotExist()
         compose.runOnIdle { exercise.value = established.afterAnswer() }
-        pin.assertIsEnabled().performClick()
-        mean.assertIsEnabled().performClick()
         reading.assertExists()
         meaning.assertExists()
+        pin.assertIsEnabled().performClick()
+        mean.assertIsEnabled().performClick()
+        reading.assertDoesNotExist()
+        meaning.assertDoesNotExist()
+    }
+
+    private fun showExercise(exercise: MutableState<ExerciseUi>) {
+        compose.setContent {
+            UnscrollTheme {
+                ExerciseCard(
+                    exercise.value,
+                    onSelect = {},
+                    onCheck = {},
+                    onGiveUp = {},
+                    onReadingToggle = { exercise.value = exercise.value.copy(readingShown = it) },
+                    onMeaningToggle = { exercise.value = exercise.value.copy(meaningShown = it) }
+                )
+            }
+        }
     }
 
     private fun question(): ExerciseUi = runBlocking {
@@ -109,6 +138,8 @@ class LeadInReadingTest {
         val language = checkNotNull(catalog.language("zh-Hant-TW"))
         val phrase = checkNotNull(catalog.phrase("react_005"))
         val answer = phrase.text(language)
+        val distractors = phrase.distractors(language)
+        val answerReading = checkNotNull(phrase.reading(language))
         ExerciseUi(
             cue = phrase.meaning,
             cueTag = phrase.meaningTag,
@@ -116,8 +147,9 @@ class LeadInReadingTest {
             languageName = language.name,
             optionTag = language.tag,
             target = answer,
-            fullSentenceReading = phrase.reading(language),
-            step = ExerciseStep.Choosing(listOf(answer) + phrase.distractors(language), selected = 1),
+            fullSentenceReading = answerReading,
+            step = ExerciseStep.Choosing(listOf(answer) + distractors, selected = 1),
+            optionReadings = (distractors.zip(phrase.distractorReadings(language)) + (answer to answerReading)).toMap(),
             readingShown = false,
             readingName = language.readingSystem,
             previousTurnText = phrase.leadIn(language),
@@ -126,8 +158,8 @@ class LeadInReadingTest {
         )
     }
 
-    private fun ExerciseUi.afterAnswer(): ExerciseUi {
+    private fun ExerciseUi.afterAnswer(correct: Boolean = false, selected: Int? = null): ExerciseUi {
         val choice = step as ExerciseStep.Choosing
-        return copy(step = ExerciseStep.Result(correct = false, options = choice.options, selected = choice.selected))
+        return withResult(ExerciseStep.Result(correct = correct, options = choice.options, selected = selected))
     }
 }

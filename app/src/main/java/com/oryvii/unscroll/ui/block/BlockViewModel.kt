@@ -274,12 +274,13 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 card.phrase.distractors(card.language).zip(card.phrase.distractorReadings(card.language)).forEach { (text, reading) ->
                     known[text] = reading
                 }
-                if (known.size < options.size) {
-                    val needed = options.filterTo(HashSet()) { it !in known }
+                val needed = options.filterTo(HashSet()) { it !in known }
+                if (needed.isNotEmpty()) {
                     for (p in exercisePool) {
                         val t = p.text(card.language)
                         if (t in needed) {
-                            p.reading(card.language)?.let { known[t] = it }
+                            val reading = p.reading(card.language) ?: continue
+                            known[t] = reading
                             needed.remove(t)
                             if (needed.isEmpty()) break
                         }
@@ -308,9 +309,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 optionReadings = optionReadings,
                 readingShown = showReading,
                 readingUsedForQuestion = initialReadingUsed,
-                readingName = card.language.readingSystem.takeIf {
-                    hasReading && (reviewing || mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE || mode == ExerciseMode.ARRANGE)
-                },
+                readingName = card.language.readingSystem,
                 choicesShownAtMs = 0L,
                 bonusMaxSeconds = null,
                 bonusCapLeftMs = 0L,
@@ -463,10 +462,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                     applyRating(remembered = correct)
                 }
             }
-            _exercise.value = current.copy(
-                meaningShown = current.reviewing || current.meaningShown,
-                readingShown = current.reviewing && current.showsReadingToggle || current.readingShown,
-                step = result.copy(options = step.options, selected = selected, picked = step.picked, typed = step.typed)
+            _exercise.value = current.withResult(
+                result.copy(options = step.options, selected = selected, picked = step.picked, typed = step.typed)
             )
         }
     }

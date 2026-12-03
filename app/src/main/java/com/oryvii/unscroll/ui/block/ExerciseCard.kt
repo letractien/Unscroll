@@ -185,15 +185,15 @@ data class ExerciseUi(
         get() = lockHintsUntilAnswered && step !is ExerciseStep.Result
 
     val showsReadingToggle: Boolean
-        get() = readingName != null && (reviewing || step !is ExerciseStep.Result) &&
-            (reviewing && !fullSentenceReading.isNullOrBlank() || optionReadings.isNotEmpty() || hasPreviousTurnReading)
+        get() = readingName != null && ((reviewing || step is ExerciseStep.Result) && !fullSentenceReading.isNullOrBlank() ||
+            optionReadings.isNotEmpty() || hasPreviousTurnReading)
 
     val showsMeaningToggle: Boolean
-        get() = reviewing || (!wordCard && when (step) {
-            is ExerciseStep.Recall -> mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE
-            is ExerciseStep.Choosing -> meaningSwitchable
-            is ExerciseStep.Result -> false
-        })
+        get() = when (step) {
+            is ExerciseStep.Recall -> reviewing || !wordCard && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE)
+            is ExerciseStep.Choosing -> reviewing || !wordCard && meaningSwitchable
+            is ExerciseStep.Result -> true
+        }
 
     val canToggleReading: Boolean
         get() = showsReadingToggle && !hintsLocked
@@ -202,10 +202,13 @@ data class ExerciseUi(
         get() = showsMeaningToggle && !hintsLocked
 
     val translationVisible: Boolean
-        get() = meaningShown || !reviewing && (step is ExerciseStep.Result || wordCard)
+        get() = meaningShown || !reviewing && wordCard && step !is ExerciseStep.Result
 
-    val answerReadingVisible: Boolean
-        get() = !reviewing || readingShown
+    fun withResult(result: ExerciseStep.Result): ExerciseUi = copy(
+        meaningShown = true,
+        readingShown = readingName != null,
+        step = result
+    )
 }
 
 /**
@@ -352,7 +355,7 @@ fun ExerciseCard(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 if (step is ExerciseStep.Result) {
-                                    exercise.fullSentenceReading?.takeIf { exercise.answerReadingVisible }?.let {
+                                    exercise.fullSentenceReading?.takeIf { exercise.readingShown }?.let {
                                         Text(
                                             text = it,
                                             style = MaterialTheme.typography.bodyLarge,
@@ -381,7 +384,7 @@ fun ExerciseCard(
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
                                     )
-                                    exercise.fullSentenceReading?.takeIf { exercise.answerReadingVisible }?.let {
+                                    exercise.fullSentenceReading?.takeIf { exercise.readingShown }?.let {
                                         Text(it, style = MaterialTheme.typography.bodyLarge)
                                     }
                                 }
@@ -407,7 +410,7 @@ fun ExerciseCard(
                                             style = questionTextStyle(exercise.studyLanguageTag),
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
-                                        if (isResult && exercise.answerReadingVisible && !exercise.fullSentenceReading.isNullOrBlank()) {
+                                        if (isResult && exercise.readingShown && !exercise.fullSentenceReading.isNullOrBlank()) {
                                             Text(
                                                 text = exercise.fullSentenceReading,
                                                 style = MaterialTheme.typography.bodyMedium,
@@ -464,7 +467,7 @@ fun ExerciseCard(
                                                 style = questionTextStyle(exercise.studyLanguageTag),
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
-                                            if (exercise.answerReadingVisible && !exercise.fullSentenceReading.isNullOrBlank()) {
+                                            if (exercise.readingShown && !exercise.fullSentenceReading.isNullOrBlank()) {
                                                 Text(
                                                     text = exercise.fullSentenceReading,
                                                     style = MaterialTheme.typography.bodyMedium,
@@ -472,7 +475,7 @@ fun ExerciseCard(
                                                     color = MaterialTheme.colorScheme.primary
                                                 )
                                             }
-                                            if (exercise.reviewing && translated) Text(
+                                            if (translated) Text(
                                                 text = localizedText(exercise.cue, exercise.cueTag),
                                                 style = MaterialTheme.typography.bodyLarge,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -546,8 +549,7 @@ fun ExerciseCard(
                     val isCorrectOption = isResult && option == exercise.target
                     val isWrongPicked = isResult && step.selected == index && option != exercise.target
                     val isDimmed = isResult && !isCorrectOption && !isWrongPicked
-                    val showOptionReading = exercise.mode == ExerciseMode.CHOOSE &&
-                        (exercise.readingShown || isCorrectOption && exercise.answerReadingVisible)
+                    val showOptionReading = exercise.mode == ExerciseMode.CHOOSE && exercise.readingShown
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         OptionButton(
                             text = localizedText(option, exercise.optionTag),
@@ -711,7 +713,7 @@ private fun ArrangeArea(exercise: ExerciseUi, onToggleTile: (Int) -> Unit) {
             style = questionTextStyle(exercise.studyLanguageTag),
             color = if (step.correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
         )
-        exercise.fullSentenceReading?.takeIf { exercise.answerReadingVisible }?.let {
+        exercise.fullSentenceReading?.takeIf { exercise.readingShown }?.let {
             Text(text = it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
         }
     } else {
@@ -851,7 +853,6 @@ private fun DialogueContextBox(
     translated: Boolean
 ) {
     val turnText = exercise.previousTurnText ?: return
-    val showReading = if (exercise.step is ExerciseStep.Result) exercise.answerReadingVisible else exercise.readingShown
     val playing = speakingKey == PhraseSpeaker.keyOf(turnText, exercise.studyLanguageTag)
     Surface(
         shape = MaterialTheme.shapes.medium,
@@ -877,7 +878,7 @@ private fun DialogueContextBox(
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                if (showReading && !exercise.previousTurnReading.isNullOrBlank()) {
+                if (exercise.readingShown && !exercise.previousTurnReading.isNullOrBlank()) {
                     Text(
                         text = exercise.previousTurnReading,
                         style = MaterialTheme.typography.bodyMedium,
