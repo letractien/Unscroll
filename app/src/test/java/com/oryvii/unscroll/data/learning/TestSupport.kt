@@ -33,7 +33,8 @@ internal class ContentRules(
     /** Structure label -> words one of which the sentence must contain, by language tag (cross-checks the labels). */
     val structureMarkers: Map<String, Map<String, List<String>>>,
     val negation: Sandhi,
-    val one: OneSandhi
+    val one: OneSandhi,
+    val wordCardReadings: Map<String, List<String>>
 ) {
     fun withoutErhuaSuffix(text: String): String =
         erhuaWords.fold(text) { result, word -> result.replace(word, word.dropLast(1)) }
@@ -83,7 +84,10 @@ internal object TestRules {
                 one.string("keepsOriginalToneAfter").toSet(),
                 one.string("keepsOriginalToneBefore").toSet(),
                 one.string("betweenRepeatedVerb")
-            )
+            ),
+            wordCardReadings = root.getAsJsonObject("wordCardReadings").entrySet().associate { (word, readings) ->
+                word to readings.asJsonArray.map { it.asString }
+            }
         )
     }
 

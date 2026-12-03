@@ -22,6 +22,7 @@ class VocabularyReferenceTest {
                 .map { it.asJsonArray[0].asString }
             assertEquals(file.name, words, lesson.words.map { it.text })
             lesson.words.forEach { word ->
+                assertTrue(word.text, word.text.none { it in TestRules.rules.simplifiedOnly })
                 assertEquals(word.text, word.characters.joinToString("") { it.text })
                 assertEquals(word.hanViet, word.characters.joinToString(" ") { it.hanViet })
                 word.characters.forEach { part ->
@@ -43,7 +44,21 @@ class VocabularyReferenceTest {
         )
         cards.forEach { card ->
             val word = checkNotNull(reference.word(card.text(language)))
-            assertEquals(card.id, card.reading(language), word.pinyin)
+            assertEquals(card.id, word.pinyin, card.reading(language))
+            assertEquals(card.id, word.meaning, card.meaning)
+        }
+    }
+
+    @Test
+    fun wordCardsDisplayDictionaryTonesAndAcceptSpokenVariants() {
+        val catalog = TestCatalog.full
+        val language = checkNotNull(catalog.language(reference.language))
+        val cards = catalog.phrases.filter { it.category.kind == CategoryKind.TYPING }
+            .associateBy { it.text(language) }
+        TestRules.rules.wordCardReadings.forEach { (word, readings) ->
+            val card = cards.getValue(word)
+            assertEquals(word, readings.first(), card.reading(language))
+            assertEquals(word, readings.drop(1), card.alternativeReadings(language))
         }
     }
 

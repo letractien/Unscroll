@@ -315,7 +315,7 @@
       "zh-Hant-TW": [
         "shī wàng",
         "shāng diàn",
-        "yì qǐ"
+        "yī qǐ"
       ]
     }
   },
@@ -325,7 +325,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "女朋友",
-      "vi": "bạn gái"
+      "vi": "bạn gái, người yêu là nữ"
     },
     "reading": {
       "zh-Hant-TW": "nǚ péng yǒu"
@@ -379,7 +379,7 @@
       "zh-Hant-TW": [
         "shāng diàn",
         "tīng shuō",
-        "yì qǐ"
+        "yī qǐ"
       ]
     }
   },
@@ -410,7 +410,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "shī wàng",
-        "yì qǐ",
+        "yī qǐ",
         "qǐ chuáng"
       ]
     }
@@ -424,7 +424,12 @@
       "vi": "cùng nhau"
     },
     "reading": {
-      "zh-Hant-TW": "yì qǐ"
+      "zh-Hant-TW": "yī qǐ"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "yì qǐ"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -473,7 +478,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "yì qǐ",
+        "yī qǐ",
         "xǐ shù",
         "shāng diàn"
       ]
@@ -485,7 +490,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "洗漱",
-      "vi": "đánh răng rửa mặt"
+      "vi": "rửa mặt, súc miệng"
     },
     "reading": {
       "zh-Hant-TW": "xǐ shù"
@@ -507,7 +512,7 @@
       "zh-Hant-TW": [
         "qǐ chuáng",
         "zǎo cān",
-        "yì qǐ"
+        "yī qǐ"
       ]
     }
   },
@@ -677,7 +682,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "陪",
-      "vi": "cùng, bầu bạn"
+      "vi": "đi cùng, ở bên"
     },
     "reading": {
       "zh-Hant-TW": "péi"
@@ -1061,7 +1066,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "點",
-      "vi": "giờ"
+      "vi": "giờ (khi nói mấy giờ)"
     },
     "reading": {
       "zh-Hant-TW": "diǎn"
@@ -1098,11 +1103,6 @@
     "reading": {
       "zh-Hant-TW": "chā"
     },
-    "readingAlternatives": {
-      "zh-Hant-TW": [
-        "chà"
-      ]
-    },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
     },
@@ -1130,7 +1130,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "半",
-      "vi": "rưỡi"
+      "vi": "một nửa, rưỡi"
     },
     "reading": {
       "zh-Hant-TW": "bàn"
@@ -1386,7 +1386,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "小時",
-      "vi": "tiếng"
+      "vi": "giờ, tiếng (60 phút)"
     },
     "reading": {
       "zh-Hant-TW": "xiǎo shí"
@@ -1418,7 +1418,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "號",
-      "vi": "ngày, số"
+      "vi": "ngày (cách nói thông dụng), số hiệu"
     },
     "reading": {
       "zh-Hant-TW": "hào"
@@ -1610,7 +1610,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "到",
-      "vi": "đến"
+      "vi": "đến, tới nơi"
     },
     "reading": {
       "zh-Hant-TW": "dào"
@@ -1866,7 +1866,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "下課",
-      "vi": "tan học"
+      "vi": "hết tiết, tan học"
     },
     "reading": {
       "zh-Hant-TW": "xià kè"
@@ -1951,7 +1951,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "Shàng hǎi",
-        "āi ya",
+        "āi yā",
         "xià kè"
       ]
     }
@@ -1962,10 +1962,15 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "哎呀",
-      "vi": "ôi"
+      "vi": "ôi, ái (ngạc nhiên hoặc đau)"
     },
     "reading": {
-      "zh-Hant-TW": "āi ya"
+      "zh-Hant-TW": "āi yā"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "āi ya"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2014,7 +2019,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "āi ya",
+        "āi yā",
         "nà lǐ",
         "zhèr"
       ]
@@ -2048,7 +2053,7 @@
       "zh-Hant-TW": [
         "nián qīng",
         "píng ān",
-        "āi ya"
+        "āi yā"
       ]
     }
   },
@@ -2270,7 +2275,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "yí gòng",
+        "yī gòng",
         "zǒng gòng",
         "xī guā"
       ]
@@ -2317,7 +2322,12 @@
       "vi": "tổng cộng, tất cả là"
     },
     "reading": {
-      "zh-Hant-TW": "yí gòng"
+      "zh-Hant-TW": "yī gòng"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "yí gòng"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2400,7 +2410,7 @@
       "zh-Hant-TW": [
         "zǒng gòng",
         "xiāng jiāo",
-        "yí gòng"
+        "yī gòng"
       ]
     }
   },
@@ -2592,7 +2602,7 @@
       "zh-Hant-TW": [
         "huā shēng",
         "xū yào",
-        "bú yòng"
+        "bù yòng"
       ]
     }
   },
@@ -2654,7 +2664,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "bú yòng",
+        "bù yòng",
         "pián yí",
         "huā shēng"
       ]
@@ -2669,7 +2679,12 @@
       "vi": "không cần"
     },
     "reading": {
-      "zh-Hant-TW": "bú yòng"
+      "zh-Hant-TW": "bù yòng"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "bú yòng"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -2752,7 +2767,7 @@
       "zh-Hant-TW": [
         "duō dà nián jì",
         "bù hǎo yì si",
-        "hǎo jiǔ bú jiàn"
+        "hǎo jiǔ bù jiàn"
       ]
     }
   },
@@ -2784,7 +2799,7 @@
       "zh-Hant-TW": [
         "shén me shí hòu",
         "bù hǎo yì si",
-        "hǎo jiǔ bú jiàn"
+        "hǎo jiǔ bù jiàn"
       ]
     }
   },
@@ -2847,7 +2862,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "měi tiān",
-        "bú yòng",
+        "bù yòng",
         "xū yào"
       ]
     }
@@ -2879,7 +2894,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "chī fàn",
-        "bú yòng",
+        "bù yòng",
         "xū yào"
       ]
     }

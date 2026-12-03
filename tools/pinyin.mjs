@@ -59,7 +59,7 @@ const toneOf = (s) => {
 };
 const PUNCTUATION = { "，": ",", "。": ".", "？": "?", "！": "!", "、": "," };
 
-export function pinyin(sentence, sentenceCase = true) {
+export function pinyin(sentence, { sentenceCase = true, toneSandhi = true } = {}) {
   const chars = [...sentence];
   const capitalized = new Set();
   for (const name of [...PROPER_NAMES, ...FULL_NAMES]) {
@@ -100,8 +100,8 @@ export function pinyin(sentence, sentenceCase = true) {
     let syllable = base[i];
     if (!syllable) return;
     const next = chars[i + 1] && HAN.test(chars[i + 1]) ? chars[i + 1] : null;
-    if (ch === "不") syllable = next && toneOf(base[i + 1]) === 4 ? "bú" : "bù";
-    if (ch === "一") {
+    if (toneSandhi && ch === "不") syllable = next && toneOf(base[i + 1]) === 4 ? "bú" : "bù";
+    if (toneSandhi && ch === "一") {
       const keeps = !next || DIGITS.has(next) || (i > 0 && "第十百千萬之期拜週月".includes(chars[i - 1]));
       if (!keeps) syllable = [4, 5].includes(toneOf(base[i + 1])) ? "yí" : "yì";
     }

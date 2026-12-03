@@ -537,10 +537,10 @@ function englishGrammar(categoryId) {
 
 const MEANING = {
   零: "số 0", 一: "số 1", 二: "số 2 (đọc số, thứ tự)", 三: "số 3", 四: "số 4", 五: "số 5", 六: "số 6", 七: "số 7", 八: "số 8", 九: "số 9", 十: "số 10",
-  兩: "hai (đứng trước lượng từ)", 嗎: "…à? (trợ từ hỏi)", 阿: "A… (tiền tố thân mật)", 的: "của (trợ từ)", 而: "mà (liên từ)", 和: "và (liên từ)",
-  日: "ngày (trong tháng)", 天: "ngày (khoảng thời gian)", 國: "nước, quốc gia", 個: "cái, người (lượng từ chung)", 位: "vị (lượng từ chỉ người, kính)",
-  隻: "con (lượng từ con vật nhỏ)", 本: "quyển (lượng từ sách)", 張: "tờ, cái (lượng từ vật phẳng)", 把: "cái (lượng từ vật có cán)",
-  條: "con, cái (lượng từ vật dài)", 件: "chiếc, việc (lượng từ áo, việc)", 頭: "con (lượng từ gia súc lớn)",
+  兩: "hai (đứng trước lượng từ)", 嗎: "…à? (trợ từ hỏi)", 阿: "A… (tiền tố thân mật)", 的: "của (trợ từ)", 和: "và (liên từ)",
+  日: "ngày (trong tháng, văn viết)", 天: "ngày (đơn vị thời gian)", 國: "nước, quốc gia", 個: "cái, người (lượng từ chung)", 位: "vị (lượng từ lịch sự chỉ người)",
+  隻: "con (lượng từ cho chó, mèo, chim…)", 本: "quyển (lượng từ sách)", 張: "tờ, cái (lượng từ vật phẳng)", 把: "cái (lượng từ vật có cán)",
+  條: "con, cái (lượng từ vật dài)", 件: "chiếc, việc (lượng từ cho áo và sự việc)", 頭: "con (lượng từ cho gia súc như bò, lợn)",
 };
 const CLASSES = [
   "零一二三四五六七八九十兩".split(""),
@@ -554,10 +554,13 @@ const CLASSES = [
   ["謝謝", "不客氣", "對不起", "沒關係", "再見", "大家", "知道", "中文", "生日", "年", "月", "日", "天", "今天", "國"],
 ];
 // Words whose meanings could both fit the same cue: never offered together.
-const TWINS = [["日", "天"], ["二", "兩"], ["幾", "多少"], ["年", "月"], ["星期", "禮拜", "周"], ["一共", "總共"], ["上午", "早上"], ["昨天", "前天", "後天"], ["醫生", "醫院"]];
+const TWINS = [["日", "天", "號"], ["二", "兩"], ["幾", "多少"], ["年", "月"], ["星期", "禮拜", "周"], ["一共", "總共"],
+  ["上午", "早上"], ["昨天", "前天", "後天"], ["醫生", "醫院"], ["來", "到"], ["沒關係", "沒事"], ["隻", "頭"],
+  ["多大", "多大年紀"]];
 const lessonWords = [];
 const seenWords = new Set();
-const readingOf = (word) => pinyin(word, false);
+// The dictionary uses a full tone in 哎呀. The neutral-tone variant remains valid in speech.
+const readingOf = (word) => word === "哎呀" ? "āi yā" : pinyin(word, { sentenceCase: false, toneSandhi: false });
 const readingKey = (reading) => reading.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{M}]/gu, "");
 const lessonFiles = readdirSync(join(root, "tools", "lessons")).filter((name) => /^bai_\d+\.json$/.test(name)).sort();
 const lessons = lessonFiles.map((file) => JSON.parse(readFileSync(join(root, "tools", "lessons", file), "utf8")));
@@ -592,16 +595,18 @@ function wrongWords(word) {
 const hanCharacters = JSON.parse(readFileSync(join(root, "tools", "lessons", "han_characters.json"), "utf8"));
 const reference = vocabularyReference(lessons, hanCharacters, readingOf, (word, meaning) => MEANING[word] ?? meaning);
 
-function readingAlternatives(text, reading) {
+function readingAlternatives(text, reading, spokenReading = reading) {
   const chars = [...text.replaceAll("這兒", "這")].filter((ch) => /\p{Script=Han}/u.test(ch));
-  const alternates = { 和: ["hàn", "hé"], 個: ["gè", "ge"], 差: ["chā", "chà"] };
+  const alternates = { 和: ["hàn", "hé"], 個: ["gè", "ge"] };
   const variants = reading.split(" ").reduce((prefixes, syllable, index) => {
     const pair = alternates[chars[index]];
     const alternate = pair ? syllable.replace(new RegExp(`^${pair[0]}`, "iu"), (match) =>
       match === pair[0] ? pair[1] : pair[1][0].toUpperCase() + pair[1].slice(1)) : syllable;
     return prefixes.flatMap((prefix) => [...new Set([syllable, alternate])].map((variant) => [...prefix, variant]));
-  }, [[]]).map((syllables) => syllables.join(" ")).filter((variant) => variant !== reading);
-  return variants.length ? { readingAlternatives: { "zh-Hant-TW": variants } } : {};
+  }, [[]]).map((syllables) => syllables.join(" "));
+  const accepted = new Set([...variants, spokenReading]);
+  accepted.delete(reading);
+  return accepted.size ? { readingAlternatives: { "zh-Hant-TW": [...accepted] } } : {};
 }
 
 const wordCategories = [];
@@ -620,13 +625,14 @@ function writeWordCards() {
   for (const category of wordCategories) {
     const phrases = category.words.map(({ word, meaning }, index) => {
       const wrong = wrongWords(word);
+      const reading = readingOf(word);
       return {
         id: idOf(category, index),
         level: "A1",
         frequency: 4,
         text: { "zh-Hant-TW": word, vi: meaning },
-        reading: { "zh-Hant-TW": readingOf(word) },
-        ...readingAlternatives(word, readingOf(word)),
+        reading: { "zh-Hant-TW": reading },
+        ...readingAlternatives(word, reading, pinyin(word, { sentenceCase: false })),
         note: { vi: category.note },
         grammar: { "zh-Hant-TW": category.kind === "word" ? "Từ vựng" : "Gõ pinyin" },
         distractors: { "zh-Hant-TW": wrong },

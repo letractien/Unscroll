@@ -34,6 +34,16 @@
     "東西",
     "橘子"
   ],
+  "wordCardReadings": {
+    "不客氣": ["bù kè qì", "bú kè qì"],
+    "好久不見": ["hǎo jiǔ bù jiàn", "hǎo jiǔ bú jiàn"],
+    "不一樣": ["bù yī yàng", "bù yí yàng"],
+    "一起": ["yī qǐ", "yì qǐ"],
+    "哎呀": ["āi yā", "āi ya"],
+    "一共": ["yī gòng", "yí gòng"],
+    "不用": ["bù yòng", "bú yòng"],
+    "差": ["chā"]
+  },
   "pinyinSandhi": {
     "erhuaWords": ["這兒"],
     "negation": {

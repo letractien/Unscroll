@@ -14,7 +14,7 @@
         {
           "text": "學生",
           "pinyin": "xué shēng",
-          "meaning": "học sinh",
+          "meaning": "học sinh, sinh viên",
           "hanViet": "học sinh"
         },
         {
@@ -62,7 +62,7 @@
         {
           "text": "報紙",
           "pinyin": "bào zhǐ",
-          "meaning": "báo",
+          "meaning": "báo in, tờ báo",
           "hanViet": "báo chỉ"
         },
         {
@@ -152,7 +152,7 @@
         {
           "text": "而",
           "pinyin": "ér",
-          "meaning": "mà (liên từ)",
+          "meaning": "mà, còn (liên từ)",
           "hanViet": "nhi"
         },
         {
@@ -241,8 +241,8 @@
         },
         {
           "text": "不客氣",
-          "pinyin": "bú kè qì",
-          "meaning": "không có gì",
+          "pinyin": "bù kè qì",
+          "meaning": "không có gì (đáp lời cảm ơn)",
           "hanViet": "bất khách khí"
         },
         {
@@ -260,7 +260,7 @@
         {
           "text": "再見",
           "pinyin": "zài jiàn",
-          "meaning": "tạm biệt",
+          "meaning": "tạm biệt, hẹn gặp lại",
           "hanViet": "tái kiến"
         },
         {
@@ -272,19 +272,19 @@
         {
           "text": "先生",
           "pinyin": "xiān shēng",
-          "meaning": "ông",
+          "meaning": "ông (cách gọi kính trọng)",
           "hanViet": "tiên sinh"
         },
         {
           "text": "太太",
           "pinyin": "tài tai",
-          "meaning": "bà",
+          "meaning": "bà (kính gọi phụ nữ đã kết hôn)",
           "hanViet": "thái thái"
         },
         {
           "text": "小姐",
           "pinyin": "xiǎo jiě",
-          "meaning": "cô",
+          "meaning": "cô (cách gọi phụ nữ)",
           "hanViet": "tiểu thư"
         },
         {
@@ -385,7 +385,7 @@
         {
           "text": "萬",
           "pinyin": "wàn",
-          "meaning": "vạn",
+          "meaning": "vạn, mười nghìn",
           "hanViet": "vạn"
         },
         {
@@ -403,7 +403,7 @@
         {
           "text": "千萬",
           "pinyin": "qiān wàn",
-          "meaning": "chục triệu",
+          "meaning": "mười triệu",
           "hanViet": "thiên vạn"
         },
         {
@@ -421,7 +421,7 @@
         {
           "text": "號碼",
           "pinyin": "hào mǎ",
-          "meaning": "số, dãy số nhận dạng",
+          "meaning": "số hiệu, số dùng để nhận dạng",
           "hanViet": "hiệu mã"
         },
         {
@@ -463,7 +463,7 @@
         {
           "text": "日",
           "pinyin": "rì",
-          "meaning": "ngày (trong tháng)",
+          "meaning": "ngày (trong tháng, văn viết)",
           "hanViet": "nhật"
         },
         {
@@ -475,13 +475,13 @@
         {
           "text": "位",
           "pinyin": "wèi",
-          "meaning": "vị (lượng từ chỉ người, kính)",
+          "meaning": "vị (lượng từ lịch sự chỉ người)",
           "hanViet": "vị"
         },
         {
           "text": "隻",
           "pinyin": "zhī",
-          "meaning": "con (lượng từ con vật nhỏ)",
+          "meaning": "con (lượng từ cho chó, mèo, chim…)",
           "hanViet": "chích"
         },
         {
@@ -511,7 +511,7 @@
         {
           "text": "件",
           "pinyin": "jiàn",
-          "meaning": "chiếc, việc (lượng từ áo, việc)",
+          "meaning": "chiếc, việc (lượng từ cho áo và sự việc)",
           "hanViet": "kiện"
         },
         {
@@ -631,13 +631,13 @@
         {
           "text": "頭",
           "pinyin": "tóu",
-          "meaning": "con (lượng từ gia súc lớn)",
+          "meaning": "con (lượng từ cho gia súc như bò, lợn)",
           "hanViet": "đầu"
         },
         {
           "text": "天",
           "pinyin": "tiān",
-          "meaning": "ngày (khoảng thời gian)",
+          "meaning": "ngày (đơn vị thời gian)",
           "hanViet": "thiên"
         },
         {
@@ -762,7 +762,7 @@
         {
           "text": "了",
           "pinyin": "le",
-          "meaning": "rồi (trợ từ ngữ khí)",
+          "meaning": "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
           "hanViet": "liễu"
         },
         {
@@ -828,7 +828,7 @@
         {
           "text": "什麼樣",
           "pinyin": "shén me yàng",
-          "meaning": "loại như thế nào",
+          "meaning": "kiểu gì, loại nào",
           "hanViet": "thập ma dạng"
         },
         {
@@ -870,13 +870,13 @@
         {
           "text": "覺得",
           "pinyin": "jué de",
-          "meaning": "cảm thấy",
+          "meaning": "cảm thấy, cho rằng",
           "hanViet": "giác đắc"
         },
         {
           "text": "客氣",
           "pinyin": "kè qì",
-          "meaning": "khách sáo",
+          "meaning": "khách sáo, nhã nhặn",
           "hanViet": "khách khí"
         },
         {
@@ -996,7 +996,7 @@
         {
           "text": "晚安",
           "pinyin": "wǎn ān",
-          "meaning": "chúc ngủ ngon",
+          "meaning": "chào buổi tối hoặc chúc ngủ ngon",
           "hanViet": "vãn an"
         },
         {
@@ -1013,7 +1013,7 @@
         },
         {
           "text": "好久不見",
-          "pinyin": "hǎo jiǔ bú jiàn",
+          "pinyin": "hǎo jiǔ bù jiàn",
           "meaning": "lâu rồi không gặp",
           "hanViet": "hảo cửu bất kiến"
         },
@@ -1056,7 +1056,7 @@
         {
           "text": "多大",
           "pinyin": "duō dà",
-          "meaning": "bao nhiêu tuổi",
+          "meaning": "lớn chừng nào, bao nhiêu tuổi",
           "hanViet": "đa đại"
         },
         {
@@ -1104,7 +1104,7 @@
         {
           "text": "叔叔",
           "pinyin": "shú shu",
-          "meaning": "chú",
+          "meaning": "chú (em trai của bố)",
           "hanViet": "thúc thúc"
         },
         {
@@ -1229,7 +1229,7 @@
         {
           "text": "來",
           "pinyin": "lái",
-          "meaning": "đến",
+          "meaning": "đến đây, tới chỗ người nói",
           "hanViet": "lai"
         },
         {
@@ -1301,7 +1301,7 @@
         {
           "text": "運動",
           "pinyin": "yùn dòng",
-          "meaning": "thể thao",
+          "meaning": "tập thể dục, chơi thể thao",
           "hanViet": "vận động"
         },
         {
@@ -1349,7 +1349,7 @@
         {
           "text": "小聲",
           "pinyin": "xiǎo shēng",
-          "meaning": "nói nhỏ",
+          "meaning": "nhỏ tiếng, khẽ",
           "hanViet": "tiểu thanh"
         },
         {
@@ -1463,7 +1463,7 @@
         {
           "text": "杯",
           "pinyin": "bēi",
-          "meaning": "ly, cốc",
+          "meaning": "ly, cốc (vật đựng hoặc lượng từ)",
           "hanViet": "bôi"
         },
         {
@@ -1487,7 +1487,7 @@
         {
           "text": "首",
           "pinyin": "shǒu",
-          "meaning": "bài (hát)",
+          "meaning": "bài (lượng từ cho bài hát, bài thơ)",
           "hanViet": "thủ"
         },
         {
@@ -1582,14 +1582,14 @@
         },
         {
           "text": "不一樣",
-          "pinyin": "bù yí yàng",
+          "pinyin": "bù yī yàng",
           "meaning": "không giống nhau",
           "hanViet": "bất nhất dạng"
         },
         {
           "text": "有錢",
           "pinyin": "yǒu qián",
-          "meaning": "có tiền",
+          "meaning": "có tiền, giàu có",
           "hanViet": "hữu tiền"
         },
         {
@@ -1631,7 +1631,7 @@
         {
           "text": "沒事",
           "pinyin": "méi shì",
-          "meaning": "không sao",
+          "meaning": "không có việc gì, không sao",
           "hanViet": "một sự"
         },
         {
@@ -1763,7 +1763,7 @@
         {
           "text": "姓",
           "pinyin": "xìng",
-          "meaning": "họ",
+          "meaning": "họ, mang họ",
           "hanViet": "tính"
         },
         {
@@ -1781,7 +1781,7 @@
         {
           "text": "喂",
           "pinyin": "wèi",
-          "meaning": "alô",
+          "meaning": "a lô, này (tiếng gọi)",
           "hanViet": "uy"
         },
         {
@@ -1954,7 +1954,7 @@
         {
           "text": "女朋友",
           "pinyin": "nǚ péng yǒu",
-          "meaning": "bạn gái",
+          "meaning": "bạn gái, người yêu là nữ",
           "hanViet": "nữ bằng hữu"
         },
         {
@@ -1977,7 +1977,7 @@
         },
         {
           "text": "一起",
-          "pinyin": "yì qǐ",
+          "pinyin": "yī qǐ",
           "meaning": "cùng nhau",
           "hanViet": "nhất khởi"
         },
@@ -1990,7 +1990,7 @@
         {
           "text": "洗漱",
           "pinyin": "xǐ shù",
-          "meaning": "đánh răng rửa mặt",
+          "meaning": "rửa mặt, súc miệng",
           "hanViet": "tẩy sấu"
         },
         {
@@ -2026,7 +2026,7 @@
         {
           "text": "陪",
           "pinyin": "péi",
-          "meaning": "cùng, bầu bạn",
+          "meaning": "đi cùng, ở bên",
           "hanViet": "bồi"
         },
         {
@@ -2098,7 +2098,7 @@
         {
           "text": "點",
           "pinyin": "diǎn",
-          "meaning": "giờ",
+          "meaning": "giờ (khi nói mấy giờ)",
           "hanViet": "điểm"
         },
         {
@@ -2110,7 +2110,7 @@
         {
           "text": "半",
           "pinyin": "bàn",
-          "meaning": "rưỡi",
+          "meaning": "một nửa, rưỡi",
           "hanViet": "bán"
         },
         {
@@ -2194,7 +2194,7 @@
         {
           "text": "小時",
           "pinyin": "xiǎo shí",
-          "meaning": "tiếng",
+          "meaning": "giờ, tiếng (60 phút)",
           "hanViet": "tiểu thời"
         },
         {
@@ -2212,13 +2212,13 @@
         {
           "text": "日",
           "pinyin": "rì",
-          "meaning": "ngày (trong tháng)",
+          "meaning": "ngày (trong tháng, văn viết)",
           "hanViet": "nhật"
         },
         {
           "text": "號",
           "pinyin": "hào",
-          "meaning": "ngày, số",
+          "meaning": "ngày (cách nói thông dụng), số hiệu",
           "hanViet": "hiệu"
         },
         {
@@ -2254,7 +2254,7 @@
         {
           "text": "到",
           "pinyin": "dào",
-          "meaning": "đến",
+          "meaning": "đến, tới nơi",
           "hanViet": "đáo"
         },
         {
@@ -2302,7 +2302,7 @@
         {
           "text": "下課",
           "pinyin": "xià kè",
-          "meaning": "tan học",
+          "meaning": "hết tiết, tan học",
           "hanViet": "hạ khóa"
         },
         {
@@ -2319,8 +2319,8 @@
         },
         {
           "text": "哎呀",
-          "pinyin": "āi ya",
-          "meaning": "ôi",
+          "pinyin": "āi yā",
+          "meaning": "ôi, ái (ngạc nhiên hoặc đau)",
           "hanViet": "ai nha"
         },
         {
@@ -2403,7 +2403,7 @@
         },
         {
           "text": "一共",
-          "pinyin": "yí gòng",
+          "pinyin": "yī gòng",
           "meaning": "tổng cộng, tất cả là",
           "hanViet": "nhất cộng"
         },
@@ -2469,7 +2469,7 @@
         },
         {
           "text": "不用",
-          "pinyin": "bú yòng",
+          "pinyin": "bù yòng",
           "meaning": "không cần",
           "hanViet": "bất dụng"
         },
@@ -2506,7 +2506,7 @@
         {
           "text": "杯",
           "pinyin": "bēi",
-          "meaning": "ly",
+          "meaning": "ly, cốc (vật đựng hoặc lượng từ)",
           "hanViet": "bôi"
         },
         {
@@ -2644,7 +2644,7 @@
         {
           "text": "來",
           "pinyin": "lái",
-          "meaning": "đến",
+          "meaning": "đến đây, tới chỗ người nói",
           "hanViet": "lai"
         },
         {
@@ -2722,7 +2722,7 @@
         {
           "text": "先生",
           "pinyin": "xiān shēng",
-          "meaning": "ông",
+          "meaning": "ông (cách gọi kính trọng)",
           "hanViet": "tiên sinh"
         },
         {

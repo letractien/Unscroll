@@ -357,7 +357,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "了",
-      "vi": "rồi (trợ từ ngữ khí)"
+      "vi": "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán"
     },
     "reading": {
       "zh-Hant-TW": "le"
@@ -709,7 +709,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "什麼樣",
-      "vi": "loại như thế nào"
+      "vi": "kiểu gì, loại nào"
     },
     "reading": {
       "zh-Hant-TW": "shén me yàng"
@@ -933,7 +933,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "覺得",
-      "vi": "cảm thấy"
+      "vi": "cảm thấy, cho rằng"
     },
     "reading": {
       "zh-Hant-TW": "jué de"
@@ -965,7 +965,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "客氣",
-      "vi": "khách sáo"
+      "vi": "khách sáo, nhã nhặn"
     },
     "reading": {
       "zh-Hant-TW": "kè qì"
@@ -1605,7 +1605,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "晚安",
-      "vi": "chúc ngủ ngon"
+      "vi": "chào buổi tối hoặc chúc ngủ ngon"
     },
     "reading": {
       "zh-Hant-TW": "wǎn ān"
@@ -1704,7 +1704,12 @@
       "vi": "lâu rồi không gặp"
     },
     "reading": {
-      "zh-Hant-TW": "hǎo jiǔ bú jiàn"
+      "zh-Hant-TW": "hǎo jiǔ bù jiàn"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "hǎo jiǔ bú jiàn"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -1849,7 +1854,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "hǎo jiǔ bú jiàn",
+        "hǎo jiǔ bù jiàn",
         "shén me shí hòu",
         "duō dà nián jì"
       ]
@@ -1925,7 +1930,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "多大",
-      "vi": "bao nhiêu tuổi"
+      "vi": "lớn chừng nào, bao nhiêu tuổi"
     },
     "reading": {
       "zh-Hant-TW": "duō dà"
@@ -2181,7 +2186,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "叔叔",
-      "vi": "chú"
+      "vi": "chú (em trai của bố)"
     },
     "reading": {
       "zh-Hant-TW": "shú shu"

@@ -37,7 +37,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "學生",
-      "vi": "học sinh"
+      "vi": "học sinh, sinh viên"
     },
     "reading": {
       "zh-Hant-TW": "xué shēng"
@@ -293,7 +293,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "報紙",
-      "vi": "báo"
+      "vi": "báo in, tờ báo"
     },
     "reading": {
       "zh-Hant-TW": "bào zhǐ"
@@ -773,7 +773,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "而",
-      "vi": "mà (liên từ)"
+      "vi": "mà, còn (liên từ)"
     },
     "reading": {
       "zh-Hant-TW": "ér"
@@ -955,7 +955,7 @@
       "zh-Hant-TW": [
         "dà jiā",
         "xiè xie",
-        "bú kè qì"
+        "bù kè qì"
       ]
     }
   },
@@ -1178,7 +1178,7 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "xiè xie",
-        "bú kè qì",
+        "bù kè qì",
         "duì bù qǐ"
       ]
     }
@@ -1241,7 +1241,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "bú kè qì",
+        "bù kè qì",
         "dà jiā",
         "duì bù qǐ"
       ]
@@ -1253,10 +1253,15 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "不客氣",
-      "vi": "không có gì"
+      "vi": "không có gì (đáp lời cảm ơn)"
     },
     "reading": {
-      "zh-Hant-TW": "bú kè qì"
+      "zh-Hant-TW": "bù kè qì"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "bú kè qì"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -1305,7 +1310,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "bú kè qì",
+        "bù kè qì",
         "méi guān xì",
         "xiè xie"
       ]
@@ -1339,7 +1344,7 @@
       "zh-Hant-TW": [
         "duì bù qǐ",
         "zài jiàn",
-        "bú kè qì"
+        "bù kè qì"
       ]
     }
   },
@@ -1349,7 +1354,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "再見",
-      "vi": "tạm biệt"
+      "vi": "tạm biệt, hẹn gặp lại"
     },
     "reading": {
       "zh-Hant-TW": "zài jiàn"
@@ -1371,7 +1376,7 @@
       "zh-Hant-TW": [
         "méi guān xì",
         "duì bù qǐ",
-        "bú kè qì"
+        "bù kè qì"
       ]
     }
   },
@@ -1418,7 +1423,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "先生",
-      "vi": "ông"
+      "vi": "ông (cách gọi kính trọng)"
     },
     "reading": {
       "zh-Hant-TW": "xiān shēng"
@@ -1450,7 +1455,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "太太",
-      "vi": "bà"
+      "vi": "bà (kính gọi phụ nữ đã kết hôn)"
     },
     "reading": {
       "zh-Hant-TW": "tài tai"
@@ -1482,7 +1487,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "小姐",
-      "vi": "cô"
+      "vi": "cô (cách gọi phụ nữ)"
     },
     "reading": {
       "zh-Hant-TW": "xiǎo jiě"

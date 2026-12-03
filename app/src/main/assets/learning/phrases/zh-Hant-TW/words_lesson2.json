@@ -421,7 +421,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "萬",
-      "vi": "vạn"
+      "vi": "vạn, mười nghìn"
     },
     "reading": {
       "zh-Hant-TW": "wàn"
@@ -517,7 +517,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "千萬",
-      "vi": "chục triệu"
+      "vi": "mười triệu"
     },
     "reading": {
       "zh-Hant-TW": "qiān wàn"
@@ -613,7 +613,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "號碼",
-      "vi": "số, dãy số nhận dạng"
+      "vi": "số hiệu, số dùng để nhận dạng"
     },
     "reading": {
       "zh-Hant-TW": "hào mǎ"
@@ -837,7 +837,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "日",
-      "vi": "ngày (trong tháng)"
+      "vi": "ngày (trong tháng, văn viết)"
     },
     "reading": {
       "zh-Hant-TW": "rì"
@@ -906,7 +906,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "位",
-      "vi": "vị (lượng từ chỉ người, kính)"
+      "vi": "vị (lượng từ lịch sự chỉ người)"
     },
     "reading": {
       "zh-Hant-TW": "wèi"
@@ -938,7 +938,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "隻",
-      "vi": "con (lượng từ con vật nhỏ)"
+      "vi": "con (lượng từ cho chó, mèo, chim…)"
     },
     "reading": {
       "zh-Hant-TW": "zhī"
@@ -1098,7 +1098,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "件",
-      "vi": "chiếc, việc (lượng từ áo, việc)"
+      "vi": "chiếc, việc (lượng từ cho áo và sự việc)"
     },
     "reading": {
       "zh-Hant-TW": "jiàn"
@@ -1738,7 +1738,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "頭",
-      "vi": "con (lượng từ gia súc lớn)"
+      "vi": "con (lượng từ cho gia súc như bò, lợn)"
     },
     "reading": {
       "zh-Hant-TW": "tóu"
@@ -1770,7 +1770,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "天",
-      "vi": "ngày (khoảng thời gian)"
+      "vi": "ngày (đơn vị thời gian)"
     },
     "reading": {
       "zh-Hant-TW": "tiān"

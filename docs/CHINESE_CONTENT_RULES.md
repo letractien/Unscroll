@@ -47,9 +47,21 @@ Trong `bai_NN.json`:
 ### Ngôn ngữ Đài Loan
 * Phồn thể theo cách dùng Đài Loan, kể cả khi PDF viết khác: `辭典` (không `詞典`), `沒關係`, `號`, `豬`, `河內`.
 * Ưu tiên nghĩa và cách đọc của từ hiện đại theo [國語辭典簡編本](https://dict.concised.moe.edu.tw/). Dùng [重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) để kiểm tra nghĩa hoặc âm đọc bổ sung. Với tên riêng và cụm không có mục tra riêng, đối chiếu từng thành phần và nghĩa của cả cụm. Bản dữ liệu đối chiếu của cả hai từ điển là 2026-09-29.
-* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu và đầu tên riêng. 一 và 不 ghi theo biến điệu, với ngoại lệ khi đọc từng chữ số và thứ trong tuần. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`.
+* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu, tên riêng và phần tên đứng sau họ. Thẻ từ và phần tra cứu hiện thanh gốc của 一 và 不, còn câu luyện hiện biến điệu theo ngữ cảnh. Thẻ gõ pinyin chấp nhận cả cách đọc biến điệu, chẳng hạn `yí gòng` cho 一共. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`.
 * Tra bộ thủ theo [CNS11643](https://data.gov.tw/dataset/5961). Tra âm Hán Việt theo [Hán Việt tự điển của Thiều Chửu](https://github.com/catusf/tudien) và [Từ điển Hán Nôm](https://hvdic.thivien.net/), chọn âm phù hợp với nghĩa đang dạy. Ví dụ, 好 trong 好喝 đọc Hán Việt là *hảo* và trong 愛好 là *hiếu*.
 * Đã chọn giữ theo PDF: `姐姐`, `護士`.
+
+### Đối chiếu từ vựng 5 bài
+
+Rà soát ngày 03/12/2026 bao gồm 452 lượt từ, tương ứng 392 từ và cụm khác nhau. Có 353 mục tra trực tiếp trong bản giản biên và 16 mục tra thêm trong bản tu đính. Nghĩa tiếng Việt diễn đạt nghĩa được dạy trong bài. [Bản giản biên 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html), [bản tu đính 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html).
+
+Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối chiếu theo các thành phần và nghĩa theo ngữ cảnh:
+
+* Tên riêng 阮文日、王小明、大衛、瑪麗、小安、小麗、小蘭、北京、上海 ghép từ âm đọc của từng chữ. [Cách viết địa danh của Hội đồng Sự vụ Đại lục Đài Loan](https://www.mac.gov.tw/cp.aspx?n=DB65945783B1F7D3&s=121C309B120E6BEF).
+* 越文 là dạng rút gọn của 越南文. 超市 là dạng rút gọn của 超級市場. [Cách dùng 越文 trong biểu mẫu Đài Loan](https://www.eso.taichung.gov.tw/media/1066019/%E6%89%BF%E8%A1%A807-af-t24%E5%A4%96%E5%9C%8B%E4%BA%BA%E9%A0%90%E5%AE%9A%E5%B7%A5%E4%BD%9C%E5%85%A7%E5%AE%B9%E8%AA%AA%E6%98%8E%E6%9B%B8-%E8%B6%8A%E5%8D%97%E6%96%87-9808%E7%89%88.pdf), [phụ lục từ viết tắt của Bộ Giáo dục](https://dict.revised.moe.edu.tw/appendix.jsp?ID=45&la=1&page=4&powerMode=0).
+* 十萬、什麼樣、午安、好久不見、打遊戲、小聲、好喝、洗漱、沒問題、多少錢、什麼時候、多大年紀 dùng nghĩa ghép hoặc nghĩa của cả lời chào, câu hỏi. [Cách dùng 午安, 好久不見 và 沒問題](https://sparc.nfu.edu.tw/~pljuan/life/jp2.htm), [cách dùng 打遊戲](https://enews.ccu.edu.tw/p/406-1089-58919%2Cr586.php?Lang=zh-tw), [cách dùng 洗漱](https://www.rocma.edu.tw/life-educate/rocmalife-f), [câu hỏi 多大年紀 của NAER](https://coct.naer.edu.tw/corevoc.jsp?page=56).
+
+不客氣 trên thẻ là lời đáp cảm ơn theo kho ngữ liệu của Viện Nghiên cứu Giáo dục Quốc gia Đài Loan (NAER). Thẻ hiện thanh gốc `bù kè qì` và chấp nhận cách nói `bú kè qì`. Nghĩa hỏi tuổi của 多大 được đối chiếu với mẫu hỏi tuổi hiện đại. [Không có gì trong kho ngữ liệu NAER](https://coct.naer.edu.tw/corevoc.jsp?page=39), [cách dùng 多大 của NAER](https://coct.naer.edu.tw/corevoc.jsp?page=2).
 
 ### Câu hỏi trên màn hình khóa
 * Mỗi câu có một câu dẫn riêng, và câu đó **đáp lại** câu dẫn. Câu dẫn là lời người đối diện, không phải mệnh lệnh làm bài.
