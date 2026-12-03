@@ -31,6 +31,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.ui.components.ValueSlider
 import com.oryvii.unscroll.data.*
 import com.oryvii.unscroll.ui.components.AppIcon
 import kotlinx.coroutines.Dispatchers
@@ -566,7 +567,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                 }
-                                Slider(
+                                ValueSlider(
                                     value = percent.toFloat(),
                                     onValueChange = { percent = (it / 5).roundToInt() * 5 },
                                     valueRange = 5f..100f,
@@ -628,7 +629,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                             color = MaterialTheme.colorScheme.primary
                                         )
                                     }
-                                    Slider(
+                                    ValueSlider(
                                         value = milestone.toFloat(),
                                         onValueChange = { milestone = ((it / 5).roundToInt() * 5).coerceIn(5, 180) },
                                         valueRange = 5f..180f,
@@ -673,7 +674,7 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                                             color = MaterialTheme.colorScheme.primary
                                         )
                                     }
-                                    Slider(
+                                    ValueSlider(
                                         value = reward.toFloat(),
                                         onValueChange = { reward = it.roundToInt().coerceIn(1, 60) },
                                         valueRange = 1f..60f,

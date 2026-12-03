@@ -15,7 +15,7 @@ class NoVocabularyInCodeTest {
 
     /** Resource files: UI strings may be translated, but they must not carry learning content. */
     private val resourceFiles: List<File> = File("src/main/res").takeIf { it.isDirectory }
-        ?.walkTopDown()?.filter { it.isFile && it.extension == "xml" && it.parentFile.name.startsWith("values") }?.toList()
+        ?.walkTopDown()?.filter { it.isFile && it.extension == "xml" && it.parentFile?.name?.startsWith("values") == true }?.toList()
         ?: emptyList()
 
     private val kotlinFiles: List<File> = sourceRoots

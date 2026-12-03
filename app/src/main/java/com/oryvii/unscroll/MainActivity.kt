@@ -60,6 +60,7 @@ import com.oryvii.unscroll.ui.theme.Motion
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import com.oryvii.unscroll.util.NavigationConstants
 import com.oryvii.unscroll.util.PermissionManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -100,7 +101,10 @@ class MainActivity : ComponentActivity() {
         // Refresh the installed-app list when stale (apps may have been installed meanwhile) and check
         // usage permission off the main thread so returning to the app never blocks Frame 0 on binder IPCs.
         lifecycleScope.launch {
-            launch { runCatching { InstalledAppsRepository(applicationContext).refreshIfStale() } }
+            launch {
+                runCatching { InstalledAppsRepository(applicationContext).refreshIfStale() }
+                    .onFailure { if (it is CancellationException) throw it }
+            }
             val hasUsage = withContext(Dispatchers.IO) {
                 PermissionManager.hasUsageStatsPermission(applicationContext)
             }

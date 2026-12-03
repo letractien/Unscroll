@@ -56,7 +56,7 @@ internal class ContentRules(
 
 internal object TestRules {
     val rules: ContentRules by lazy {
-        val stream = checkNotNull(javaClass.classLoader.getResourceAsStream("learning/rules.json")) { "rules.json is missing" }
+        val stream = checkNotNull(javaClass.getResourceAsStream("/learning/rules.json")) { "rules.json is missing" }
         val root = stream.reader(Charsets.UTF_8).use { JsonParser.parseReader(it).asJsonObject }
         val sandhi = root.getAsJsonObject("pinyinSandhi")
         val negation = sandhi.getAsJsonObject("negation")

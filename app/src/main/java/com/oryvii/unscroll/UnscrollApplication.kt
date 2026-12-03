@@ -8,6 +8,7 @@ import com.oryvii.unscroll.data.learning.VocabularyReference
 import com.oryvii.unscroll.service.MonitorWorker
 import com.oryvii.unscroll.ui.components.clearAppIconCache
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,6 +25,7 @@ class UnscrollApplication : Application() {
         appScope.launch {
             if (LearningSettingsStore(this@UnscrollApplication).isEnabled()) {
                 runCatching { PhraseCatalog.load(this@UnscrollApplication) }
+                    .onFailure { if (it is CancellationException) throw it }
             }
         }
     }

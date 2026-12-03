@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.ui.components.ValueSlider
 import com.oryvii.unscroll.data.Session
 import com.oryvii.unscroll.data.TimePeriod
 import com.oryvii.unscroll.data.TimePeriodLimit
@@ -653,7 +654,7 @@ fun LimitConfigScreen(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                 }
-                                Slider(
+                                ValueSlider(
                                     value = uiState.autoResumeMinutes.coerceIn(1, 120).toFloat(),
                                     onValueChange = { viewModel.updateAutoResume(true, it.roundToInt()) },
                                     valueRange = 1f..120f,
@@ -1105,7 +1106,7 @@ fun DailyLimitCard(
 
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_normal)))
 
-            Slider(
+            ValueSlider(
                 value = (dailyLimitSeconds.toFloat() / LimitConfigConstants.SECONDS_PER_MINUTE)
                     .coerceIn(
                         LimitConfigConstants.MIN_DAILY_LIMIT_MINUTES.toFloat(),
@@ -1619,7 +1620,7 @@ fun HoursMinutesDurationSlider(
         // Hours Slider
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.hours_label), modifier = Modifier.width(LimitConfigConstants.SLIDER_LABEL_WIDTH.dp), style = MaterialTheme.typography.labelMedium)
-            Slider(
+            ValueSlider(
                 value = hours.toFloat(),
                 onValueChange = { onSecondsChange((it.toInt() * LimitConfigConstants.SECONDS_PER_HOUR + minutes * LimitConfigConstants.SECONDS_PER_MINUTE + seconds).coerceIn(minSeconds, maxSeconds)) },
                 valueRange = 0f..maxHours.toFloat(),
@@ -1636,7 +1637,7 @@ fun HoursMinutesDurationSlider(
         // Minutes Slider
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.minutes_label), modifier = Modifier.width(LimitConfigConstants.SLIDER_LABEL_WIDTH.dp), style = MaterialTheme.typography.labelMedium)
-            Slider(
+            ValueSlider(
                 value = minutes.toFloat(),
                 onValueChange = { onSecondsChange((hours * LimitConfigConstants.SECONDS_PER_HOUR + it.toInt() * LimitConfigConstants.SECONDS_PER_MINUTE + seconds).coerceIn(minSeconds, maxSeconds)) },
                 valueRange = 0f..59f,
@@ -1653,7 +1654,7 @@ fun HoursMinutesDurationSlider(
         // Seconds Slider
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.duration_s).uppercase(), modifier = Modifier.width(LimitConfigConstants.SLIDER_LABEL_WIDTH.dp), style = MaterialTheme.typography.labelMedium)
-            Slider(
+            ValueSlider(
                 value = seconds.toFloat(),
                 onValueChange = { onSecondsChange((hours * LimitConfigConstants.SECONDS_PER_HOUR + minutes * LimitConfigConstants.SECONDS_PER_MINUTE + it.toInt()).coerceIn(minSeconds, maxSeconds)) },
                 valueRange = 0f..59f,
@@ -1721,7 +1722,7 @@ fun AddBlockScheduleCard(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            Slider(
+            ValueSlider(
                 value = startMinutes.toFloat(),
                 onValueChange = { startMinutes = (it / 15).roundToInt() * 15 },
                 valueRange = 0f..1425f,
@@ -1752,7 +1753,7 @@ fun AddBlockScheduleCard(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            Slider(
+            ValueSlider(
                 value = endMinutes.toFloat(),
                 onValueChange = { endMinutes = (it / 15).roundToInt() * 15 },
                 valueRange = 15f..1440f,

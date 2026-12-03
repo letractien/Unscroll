@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oryvii.unscroll.R
 import android.content.Intent
+import android.util.Log
 import androidx.core.content.ContextCompat
 import com.oryvii.unscroll.service.UsageMonitorService
 import com.oryvii.unscroll.ui.components.AppPickerScreen
@@ -19,6 +20,7 @@ import com.oryvii.unscroll.ui.components.PauseRejectedToast
 import com.oryvii.unscroll.ui.components.MonitorPermission
 import com.oryvii.unscroll.ui.components.rememberMonitorPermissions
 import com.oryvii.unscroll.ui.components.rememberPermissionRequester
+import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 
 @Composable
 fun AppSelectionScreen(
@@ -38,6 +40,8 @@ fun AppSelectionScreen(
         if (permissions?.usage == true) {
             runCatching {
                 ContextCompat.startForegroundService(context, Intent(context, UsageMonitorService::class.java))
+            }.onFailure { error ->
+                Log.e(LimitConfigConstants.TAG_USAGE_MONITOR, LimitConfigConstants.MSG_FAILED_AUTO_START, error)
             }
         }
     }

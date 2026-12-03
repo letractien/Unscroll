@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.oryvii.unscroll"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.oryvii.unscroll"
@@ -47,7 +49,7 @@ android {
 
     sourceSets {
         // Exported Room schemas feed MigrationTestHelper in the instrumented migration test.
-        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
 }
 
@@ -89,6 +91,8 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.room.testing)
+    // Room's migration test helpers share serialization classes with the debug APK.
+    debugImplementation(platform(libs.kotlinx.serialization.bom))
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)

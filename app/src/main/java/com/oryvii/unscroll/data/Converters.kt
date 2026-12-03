@@ -65,7 +65,11 @@ class Converters {
 
     // Plain JVM unit tests have no Android logger; the diagnostics must not be able to fail the decoding.
     private fun warn(error: Exception) {
-        runCatching { android.util.Log.w(TAG, "Unreadable stored list, using an empty one", error) }
+        try {
+            android.util.Log.w(TAG, "Unreadable stored list, using an empty one", error)
+        } catch (_: Throwable) {
+            // The Android logger may be unavailable in JVM tests.
+        }
     }
 
     private companion object {

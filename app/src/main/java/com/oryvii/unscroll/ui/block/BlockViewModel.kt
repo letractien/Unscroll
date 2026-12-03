@@ -196,7 +196,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val hasReading = card.language.hasReading
             val chinese = card.language.readingSystem == "pinyin"
             val semanticChoice = chinese && card.phrase.isSentence && !card.phrase.isCustom
-            val showReading = hasReading && showReadingPref && ExerciseEngine.readingVisible(card.reviewStage)
+            val reviewing = !ExerciseEngine.readingVisible(card.reviewStage)
+            val showReading = hasReading && showReadingPref && !reviewing
             val sentenceReading = card.phrase.reading(card.language)
 
             val canHideMeaning = !card.phrase.leadIn(card.language).isNullOrBlank() &&
@@ -241,6 +242,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 ExerciseMode.PINYIN -> sentenceReading.orEmpty()
                 ExerciseMode.ARRANGE, ExerciseMode.CHOOSE, ExerciseMode.HAN -> sentenceText
             }
+            val meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE)
             val optionTag = if (mode == ExerciseMode.LISTEN || mode == ExerciseMode.MEANING) card.phrase.meaningTag else card.language.tag
             // Reading the sentence is the question itself here: a lead-in with its meaning would only give it away.
             val showsLeadIn = mode != ExerciseMode.MEANING && !mode.usesTextInput && mode != ExerciseMode.LISTEN
@@ -299,7 +301,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 readingShown = showReading,
                 readingUsedForQuestion = initialReadingUsed,
                 readingName = card.language.readingSystem.takeIf {
-                    hasReading && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE || mode == ExerciseMode.ARRANGE)
+                    hasReading && (reviewing || mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE || mode == ExerciseMode.ARRANGE)
                 },
                 choicesShownAtMs = 0L,
                 bonusMaxSeconds = null,
@@ -308,12 +310,12 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 previousTurnText = leadInText,
                 previousTurnReading = leadInReading,
                 previousTurnMeaning = leadInMeaning,
-                meaningShown = if (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE) {
-                    meaningPreference
-                } else {
-                    showMeaningOutsideChoices
+                meaningShown = when (mode) {
+                    ExerciseMode.CHOOSE, ExerciseMode.CLOZE -> if (reviewing) !meaningSwitchable else meaningPreference
+                    else -> showMeaningOutsideChoices
                 },
-                meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE),
+                meaningSwitchable = meaningSwitchable,
+                reviewing = reviewing,
                 wordCard = !card.phrase.isSentence
             ) to initialReadingUsed
         }
@@ -368,6 +370,10 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     fun setReadingShown(shown: Boolean) {
         val current = _exercise.value ?: return
         if (!current.canToggleReading || current.readingShown == shown) return
+        if (current.step is ExerciseStep.Result) {
+            _exercise.value = current.copy(readingShown = shown)
+            return
+        }
         settingsStore.setShowReading(shown)
         if (shown && (current.step is ExerciseStep.Choosing || current.hasPreviousTurnReading)) usedReading = true
         _exercise.value = current.copy(readingShown = shown, readingUsedForQuestion = usedReading)
@@ -379,7 +385,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         val current = _exercise.value ?: return
         val tag = _card.value?.language?.tag ?: return
         if (!current.canToggleMeaning || current.meaningShown == shown) return
-        settingsStore.setShowMeaning(tag, shown)
+        if (current.step !is ExerciseStep.Result) settingsStore.setShowMeaning(tag, shown)
         _exercise.value = current.copy(meaningShown = shown)
     }
 
@@ -443,6 +449,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 }
             }
             _exercise.value = current.copy(
+                meaningShown = current.reviewing || current.meaningShown,
+                readingShown = current.reviewing && current.showsReadingToggle || current.readingShown,
                 step = result.copy(options = step.options, selected = selected, picked = step.picked, typed = step.typed)
             )
         }
