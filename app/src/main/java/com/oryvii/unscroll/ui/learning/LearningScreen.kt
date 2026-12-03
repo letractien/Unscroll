@@ -169,8 +169,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val languageToday = remember(today, selectedLanguage) {
             today.filter { it.language.tag == selectedLanguage.tag }
         }
-        val languageNewCount = remember(languageToday) { languageToday.count { it.phrase.isSentence && it.isNewToday } }
-        val languageReviewCount = remember(languageToday) { languageToday.count { it.phrase.isSentence && !it.isNewToday } }
+        val languageNewCount = remember(languageToday) { languageToday.count { it.isNewToday } }
+        val languageReviewCount = languageToday.size - languageNewCount
 
         val languageSaved = remember(saved, selectedLanguage) {
             saved.filter { it.language.tag == selectedLanguage.tag }
@@ -381,8 +381,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
                     categories = trackCategories,
-                    newCountToday = languageNewCount,
-                    reviewCountToday = languageReviewCount,
+                    studiedToday = languageToday.size,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
                     activeLesson = activeLesson
@@ -913,8 +912,7 @@ private fun FocusPlanCard(
     canToggle: Boolean,
     onToggle: (Boolean) -> Unit,
     categories: List<Category>,
-    newCountToday: Int,
-    reviewCountToday: Int,
+    studiedToday: Int,
     dailyNew: Int,
     uiLanguage: String,
     activeLesson: CourseLesson?,
@@ -990,9 +988,8 @@ private fun FocusPlanCard(
             Text(
                 text = stringResource(
                     R.string.learning_focus_daily_desc,
-                    newCountToday,
-                    dailyNew,
-                    reviewCountToday
+                    studiedToday,
+                    dailyNew
                 ),
                 style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.SemiBold,

@@ -50,6 +50,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     // True from the start until the first question is ready, so the screen never shows a half-built card.
     private val _isLoading = MutableStateFlow(learningEnabledAtInit)
     val isLoading: StateFlow<Boolean> = _isLoading
+    private val _dailyLimitReached = MutableStateFlow(false)
+    val dailyLimitReached: StateFlow<Boolean> = _dailyLimitReached
 
     private var loadJob: Job? = null
 
@@ -157,6 +159,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             try {
                 guarded {
                     val shown = repository.next()
+                    _dailyLimitReached.value = shown == null && settingsStore.isEnabled()
                     val current = _card.value
                     val same = shown != null && current != null &&
                         current.phrase.id == shown.phrase.id && current.language == shown.language
@@ -196,8 +199,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val hasReading = card.language.hasReading
             val chinese = card.language.readingSystem == "pinyin"
             val semanticChoice = chinese && card.phrase.isSentence && !card.phrase.isCustom
-            val reviewing = !ExerciseEngine.readingVisible(card.reviewStage)
-            val showReading = hasReading && showReadingPref && !reviewing
+            val reviewing = card.reviewStage > 0
+            val lockHintsUntilAnswered = !ExerciseEngine.readingVisible(card.reviewStage)
             val sentenceReading = card.phrase.reading(card.language)
 
             val canHideMeaning = !card.phrase.leadIn(card.language).isNullOrBlank() &&
@@ -260,6 +263,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val leadInText = card.phrase.leadIn(card.language).takeIf { showsLeadIn }
             val leadInReading = card.phrase.leadInReading(card.language)
             val leadInMeaning = card.phrase.leadInMeaning
+            // Leave hints that reveal the full answer off until the learner asks for them.
+            val showReading = hasReading && showReadingPref && !lockHintsUntilAnswered &&
+                (mode == ExerciseMode.CHOOSE || leadInText != null && !leadInReading.isNullOrBlank())
             val initialReadingUsed = showReading && leadInText != null && !leadInReading.isNullOrBlank()
             val optionReadings = if (hasReading && mode == ExerciseMode.CHOOSE) {
                 // Only resolve readings for the 4 shown options instead of hashing the entire catalog.
@@ -313,11 +319,17 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 previousTurnReading = leadInReading,
                 previousTurnMeaning = leadInMeaning,
                 meaningShown = when (mode) {
-                    ExerciseMode.CHOOSE, ExerciseMode.CLOZE -> if (reviewing) !meaningSwitchable else meaningPreference
+                    ExerciseMode.CHOOSE, ExerciseMode.CLOZE -> when {
+                        !card.phrase.isSentence -> true
+                        lockHintsUntilAnswered -> !meaningSwitchable
+                        else -> meaningPreference
+                    }
+                    ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
                     else -> showMeaningOutsideChoices
                 },
                 meaningSwitchable = meaningSwitchable,
                 reviewing = reviewing,
+                lockHintsUntilAnswered = lockHintsUntilAnswered,
                 wordCard = !card.phrase.isSentence
             ) to initialReadingUsed
         }
@@ -342,7 +354,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         _exercise.value = current.copy(
             step = ExerciseStep.Choosing(recall.options, selected = null),
             // A translation identifies one correct option when the lead-in alone fits several.
-            meaningShown = current.meaningShown || !current.meaningSwitchable,
+            meaningShown = current.meaningShown || (!current.reviewing && !current.meaningSwitchable),
             readingUsedForQuestion = usedReading,
             choicesShownAtMs = choicesShownAtMs,
             bonusMaxSeconds = bonusMaxSeconds,
@@ -377,7 +389,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             return
         }
         settingsStore.setShowReading(shown)
-        if (shown && (current.step is ExerciseStep.Choosing || current.hasPreviousTurnReading)) usedReading = true
+        if (shown && (current.step is ExerciseStep.Choosing || current.hasPreviousTurnReading ||
+                current.reviewing && current.mode != ExerciseMode.CHOOSE)) usedReading = true
         _exercise.value = current.copy(readingShown = shown, readingUsedForQuestion = usedReading)
         _card.value = _card.value?.copy(showReading = shown)
     }

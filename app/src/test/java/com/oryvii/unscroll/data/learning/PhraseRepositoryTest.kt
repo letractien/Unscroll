@@ -10,6 +10,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.util.Calendar
 import kotlin.random.Random
 
 class PhraseRepositoryTest {
@@ -66,10 +67,11 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun firstSessionAlternatesVocabularyAndSentencesWithSeparateDailyQuota() = runBlocking {
+    fun firstSessionAlternatesVocabularyAndSentences() = runBlocking {
         val full = TestCatalog.full
         val chinese = full.languages.first { it.readingSystem == "pinyin" }
-        val repo = PhraseRepository(dao, { full }, { LearningSettings(true, setOf(chinese.tag)) }, Random(7), { now })
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
         val shown = List(12) {
             val phrase = checkNotNull(repo.next()).phrase
             repo.rate(phrase.id, chinese.tag, true)
@@ -81,12 +83,16 @@ class PhraseRepositoryTest {
         assertEquals(CategoryKind.TYPING, shown[2].category.kind)
         assertEquals(shown[0].text(chinese), shown[2].text(chinese))
         assertTrue(shown.filterIndexed { index, _ -> index % 2 == 1 }.all { it.isSentence })
-        assertEquals(5, shown.filter { it.isSentence }.distinctBy { it.id }.size)
+        assertEquals(6, shown.filter { it.isSentence }.distinctBy { it.id }.size)
         assertEquals(6, shown.filter { !it.isSentence }.distinctBy { it.id }.size)
     }
 
     @Test
-    fun thirtyNewSentencesDoesNotOpenTheNextLessonBeforeTheLastReading() = runBlocking {
+    fun thirtyCardsDoesNotOpenTheNextLessonBeforeTheLastReading() = runBlocking {
+        now = Calendar.getInstance().apply {
+            timeInMillis = now
+            set(Calendar.HOUR_OF_DAY, 1)
+        }.timeInMillis
         val full = TestCatalog.full
         val chinese = full.languages.first { it.readingSystem == "pinyin" }
         val course = full.studyTrack(chinese, LearningSource.SAMPLES)
@@ -113,6 +119,42 @@ class PhraseRepositoryTest {
         repo.rate(shown.id, chinese.tag, true)
         assertEquals(2, checkNotNull(repo.next()).phrase.category.lesson)
         assertTrue(futureCards.all { dao.rows.getValue(it.id to chinese.tag).seenCount == 1 })
+    }
+
+    @Test
+    fun wordsReadingsSentencesAndReviewsShareTheThirtyCardLimitUntilMidnight() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+        val day = Calendar.getInstance().apply {
+            timeInMillis = now
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val today = day.timeInMillis
+        now = today + 60_000L
+        val review = full.studyTrack(chinese, LearningSource.SAMPLES).first { it.isSentence }
+        dao.upsert(ReviewSchedule.firstSeen(review.id, chinese.tag, today - ReviewSchedule.intervalMs(1)))
+
+        val shown = List(30) {
+            val card = checkNotNull(repo.next()).phrase
+            assertEquals(card.id, checkNotNull(repo.next()).phrase.id)
+            repo.rate(card.id, chinese.tag, true)
+            now += 1_000L
+            card
+        }
+        assertEquals(30, shown.map { it.id }.toSet().size)
+        assertEquals(CategoryKind.entries.toSet(), shown.map { it.category.kind }.toSet())
+        assertTrue(review in shown)
+        assertNull(repo.next())
+        assertEquals(30, dao.rows.values.count { it.lastSeenAt >= today })
+
+        day.add(Calendar.DAY_OF_YEAR, 1)
+        now = day.timeInMillis
+        assertNotNull(repo.next())
     }
 
     @Test
@@ -227,6 +269,7 @@ class PhraseRepositoryTest {
         val tracked = catalog.languages.map { it.copy(levels = listOf(Level.A1)) }
         val trackedCatalog = Catalog(catalog.meaningLanguage, tracked, catalog.pools, catalog.categories, catalog.phrases)
         settings = LearningSettings(true, tracked.map { it.tag }.toSet())
+        tracked.forEach { language -> settings = settings.withSettings(language.tag) { it.copy(dailyNew = 30) } }
         val repo = PhraseRepository(
             dao = dao, catalog = { trackedCatalog }, settings = { settings }, random = Random(5), clock = { now }
         )
@@ -260,7 +303,7 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun twoLanguagesTakeTurnsOneSentenceEachAndKeepComingBackAfterTheirNewSentencesAreUsedUp() = runBlocking {
+    fun twoLanguagesTakeTurnsAcrossDays() = runBlocking {
         settings = LearningSettings(true, setOf(first.tag, second.tag))
         val repository = repository()
         val languages = mutableListOf<String>()
@@ -271,7 +314,7 @@ class PhraseRepositoryTest {
             PhraseRepository.forgetRecent()
             now += 3 * 60 * 60 * 1000L
         }
-        // Strictly one after the other, also after the 5 new sentences of each language of the day are used up.
+        // Strictly one after the other when both have room in their daily limits.
         assertTrue(languages.zipWithNext().all { (a, b) -> a != b })
         assertEquals(languages.size / 2, languages.count { it == first.tag })
     }

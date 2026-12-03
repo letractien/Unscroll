@@ -73,11 +73,10 @@ object ExerciseEngine {
     const val OPTION_COUNT = 4
 
     /**
-     * From this review stage on (the sentence was remembered once and has come back) the reading (pinyin) under the
-     * options is hidden, so the learner starts to know the characters themselves. A miss sends the stage back to 0,
-     * which brings the reading back.
+     * Require the first correct answer and two successful scheduled reviews before locking hints.
+     * A miss sends the item back to stage 0 and makes hints available again.
      */
-    const val READING_HIDDEN_FROM_STAGE = 1
+    const val READING_HIDDEN_FROM_STAGE = 3
 
     fun readingVisible(reviewStage: Int): Boolean = reviewStage < READING_HIDDEN_FROM_STAGE
 

@@ -3,6 +3,8 @@ package com.oryvii.unscroll.data.learning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.util.Calendar
 import kotlin.random.Random
@@ -39,21 +41,26 @@ class PhraseRepository(
     private val clock: () -> Long = System::currentTimeMillis
 ) {
     /**
-     * Picks the next sentence and records it as seen; null when the feature is switched off.
+     * Picks the next card and records it as seen. Returns null when learning is off or all study languages
+     * have reached their daily limit.
      * Reopening the block screen within [REUSE_WINDOW_MS] (the learner retries the blocked app) keeps the
      * same sentence: no extra database work and none of the daily target is spent. The kept sentence is
      * dropped as soon as its language is switched off or the feature is disabled.
      */
-    suspend fun next(): ShownPhrase? = coroutineScope {
+    suspend fun next(): ShownPhrase? = progressMutex.withLock { selectNext() }
+
+    private suspend fun selectNext(): ShownPhrase? = coroutineScope {
         val data = catalog()
         val config = withContext(Dispatchers.IO) { settings(data) }
         if (!config.enabled) return@coroutineScope null
         val enabled = data.languages.filter { it.tag in config.languages }
         if (enabled.isEmpty()) return@coroutineScope null
         val now = clock()
+        val dayStart = startOfDay(now)
 
         val recent = lastShown?.takeIf { shown ->
-            enabled.any { it.tag == shown.shown.language.tag } && now - shown.shownAt in 0 until REUSE_WINDOW_MS
+            enabled.any { it.tag == shown.shown.language.tag } && shown.shownAt >= dayStart &&
+                now - shown.shownAt in 0 until REUSE_WINDOW_MS
         }
         if (recent != null) {
             val phrase = data.phrase(recent.shown.phrase.id)
@@ -67,13 +74,18 @@ class PhraseRepository(
         }
 
         val loads = enabled.associateWith { language -> async { dao.getAll(language.tag) } }
-        // Rows of sentences that were removed from the content must not count towards the quotas.
-        val rowsByLanguage = loads.mapValues { (_, load) -> load.await().filter { data.phrase(it.phraseId) != null } }
+        val rowsByLanguage = loads.mapValues { (language, load) ->
+            load.await().filter { data.phrase(it.phraseId)?.supports(language) == true }
+        }
+        // Each progress row is one distinct card, including previously studied cards reviewed today.
+        val available = enabled.filter { language ->
+            rowsByLanguage.getValue(language).count { it.lastSeenAt >= dayStart } < config.of(language.tag).dailyNew
+        }
+        if (available.isEmpty()) return@coroutineScope null
 
         val (language, rows, phrase) = withContext(Dispatchers.Default) {
-            val dayStart = startOfDay(now)
             val chosenLanguage = TrackChooser.choose(
-                enabled,
+                available,
                 rowsByLanguage.entries.associate { (lang, langRows) -> lang.tag to (langRows.maxOfOrNull { it.lastSeenAt } ?: 0L) },
                 random
             )
@@ -97,7 +109,7 @@ class PhraseRepository(
                 inOrder = wordTurn,
                 complexityOf = if (chosenLanguage.simplestFirst) { p -> ExerciseEngine.units(p.text(chosenLanguage)).size } else null,
                 levelOf = { it.level(chosenLanguage) },
-                dailyNew = if (wordTurn) Int.MAX_VALUE else own.dailyNew,
+                dailyNew = own.dailyNew,
                 lessonOrder = if (own.source == LearningSource.SAMPLES) chosenLanguage.startWith else emptyList(),
                 grammarOf = { it.grammar(chosenLanguage) },
                 activeLesson = activeLesson
@@ -114,16 +126,16 @@ class PhraseRepository(
 
     suspend fun progress(phraseId: String, language: String): PhraseProgress? = dao.get(phraseId, language)
 
-    suspend fun rate(phraseId: String, language: String, remembered: Boolean): PhraseProgress? {
-        val current = dao.get(phraseId, language) ?: return null
+    suspend fun rate(phraseId: String, language: String, remembered: Boolean): PhraseProgress? = progressMutex.withLock {
+        val current = dao.get(phraseId, language) ?: return@withLock null
         // Rated: the next block picks another sentence.
         lastShown = null
-        return ReviewSchedule.rate(current, remembered, clock()).also { dao.upsert(it) }
+        ReviewSchedule.rate(current, remembered, clock()).also { dao.upsert(it) }
     }
 
-    suspend fun setFavorite(phraseId: String, language: String, favorite: Boolean): PhraseProgress? {
-        val current = dao.get(phraseId, language) ?: return null
-        return current.copy(favorite = favorite).also { updated ->
+    suspend fun setFavorite(phraseId: String, language: String, favorite: Boolean): PhraseProgress? = progressMutex.withLock {
+        val current = dao.get(phraseId, language) ?: return@withLock null
+        current.copy(favorite = favorite).also { updated ->
             dao.upsert(updated)
             lastShown?.let { recent ->
                 if (recent.shown.phrase.id == phraseId && recent.shown.language.tag == language) {
@@ -148,6 +160,7 @@ class PhraseRepository(
 
     companion object {
         const val REUSE_WINDOW_MS = 60_000L
+        private val progressMutex = Mutex()
 
         // Each block is a new BlockActivity, so the sentence just shown is remembered per process.
         @Volatile

@@ -182,13 +182,13 @@ A new or missed sentence uses `CHOOSE`. After the second spaced success the avai
 
 ## 12. Daily amount, the two languages, pinyin and your own sentences
 
-**Per language.** The card under the language tabs sets only the language of the selected tab: *Sentences per day*, *Which sentences* (and the own sentences listed and added there) and *Bonus time* (switch and seconds per answer). The feature switch, the language switches, the bonus cap and the bonus bank are shared. A language without its own value yet keeps what an older build stored for all.
+**Per language.** The card under the language tabs sets only the language of the selected tab: *Daily card limit*, *Which sentences* (and the own sentences listed and added there) and *Bonus time* (switch and seconds per answer). The feature switch, the language switches, the bonus cap and the bonus bank are shared. A language without its own value yet keeps what an older build stored for all.
 
-**Little, every day.** The Language learning screen has **Sentences per day** (3, 5, 8, 10, 15, 20, 25 or 30; 5 by default): this many *new* sentences a day in each language, plus as many reviews (`LearningSettings.dailyNew`, passed to `PhraseSelector.pick`). After reaching the sentence target the sentence turns use review items. Vocabulary turns have separate pacing and continue alongside them.
+**Little, every day.** The Language learning screen has a **Daily card limit** (3, 5, 8, 10, 15, 20, 25 or 30, with 5 by default). Each distinct sentence, vocabulary or pinyin card shown today counts toward the language's limit, including reviews. When the limit is reached, the block screen stops starting new cards for that language until local midnight.
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).
 
-**Pinyin fades out.** A sentence of a language with a reading system (pinyin) shows the reading under each option while the sentence is new (review stage 0). Once it was remembered once (`ExerciseEngine.READING_HIDDEN_FROM_STAGE`) the options appear without it, so the learner reads the characters; a chip at the top of the card (beside the *Meaning* chip) shows and hides it again; turning it on when it had faded costs the bonus of that answer (the label then reads "showing it = no bonus"). A miss sends the stage back to 0 and the pinyin returns. The sentence card after the answer always shows the reading.
+**Hints fade out.** The learner can use Mean and Pin during the first attempts. After the initial success and two successful scheduled reviews, both hints are locked while answering. The result enables them again to review the answer. Using pinyin while answering forfeits the bonus. A miss sends the card back to stage 0 and makes hints available again.
 
 **Your own sentences.** *Which sentences* chooses the built-in sentences or the learner's own (`LearningSource`). With *My sentences* a language that has none of the learner's sentences uses the built-in ones, so a break always has a question. A sentence of your own is added with a form whose fields are the fields of an entry of `phrases/<category>.json`, for one study language:
 
@@ -210,4 +210,4 @@ The built-in track contains 262 A1 items in 29 sentence categories. The lesson c
 
 ## Word cards
 
-The generator creates two cards per distinct vocabulary entry, 784 cards for 392 words. Recognition introduces a word through its meaning. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. Vocabulary and dialogue turns alternate and only sentence turns count toward the daily sentence target.
+The generator creates two cards per distinct vocabulary entry, 784 cards for 392 words. Recognition introduces a word through its meaning. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. Vocabulary and dialogue turns alternate and count toward the same daily card limit.

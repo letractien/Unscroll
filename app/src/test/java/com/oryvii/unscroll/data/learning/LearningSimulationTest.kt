@@ -28,7 +28,7 @@ class LearningSimulationTest {
 
     private val catalog = TestCatalog.full
     private val chinese = catalog.languages.first { it.readingSystem == "pinyin" }
-    private val dailyNew = 8
+    private val dailyLimit = 30
     private val blocksPerDay = 60
     private val days = 45
 
@@ -42,18 +42,20 @@ class LearningSimulationTest {
             set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
             set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
         }.timeInMillis
-        val settings = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = dailyNew) }
+        val settings = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = dailyLimit) }
         val repository = PhraseRepository(dao, { catalog }, { settings }, Random(11), { now })
         val steps = mutableListOf<Step>()
         val seen = HashSet<String>()
         repeat(days) { day ->
             repeat(blocksPerDay) {
                 val started = System.nanoTime()
-                val phrase = checkNotNull(repository.next()).phrase
-                val nanos = System.nanoTime() - started
-                steps += Step(day, phrase, seen.add(phrase.id), nanos)
-                repository.rate(phrase.id, chinese.tag, true)
-                PhraseRepository.forgetRecent()
+                val shown = repository.next()
+                if (shown != null) {
+                    val phrase = shown.phrase
+                    val nanos = System.nanoTime() - started
+                    steps += Step(day, phrase, seen.add(phrase.id), nanos)
+                    repository.rate(phrase.id, chinese.tag, true)
+                }
                 now += 20 * 60 * 1000L // twenty minutes between two blocks
             }
             now += (24 * 60 - blocksPerDay * 20) * 60 * 1000L // the rest of the day
@@ -67,16 +69,16 @@ class LearningSimulationTest {
     fun reset() = PhraseRepository.forgetRecent()
 
     @Test
-    fun newSentencesComeLessonByLessonAndNeverMoreThanTheDailyAmount() {
+    fun newSentencesComeLessonByLessonAndAllCardsShareTheDailyLimit() {
         val lessonOf = catalog.categories.associate { it.id to (it.lesson ?: Int.MAX_VALUE) }
         val newSentences = steps.filter { it.firstTime && it.phrase.isSentence }
         val lessons = newSentences.map { lessonOf.getValue(it.phrase.category.id) }
         assertEquals("lesson order of new sentences", lessons.sorted(), lessons)
-        newSentences.groupBy { it.day }.forEach { (day, list) ->
-            assertTrue("day $day brought ${list.size} new sentences", list.size <= dailyNew)
+        steps.groupBy { it.day }.forEach { (day, list) ->
+            val distinctCards = list.distinctBy { it.phrase.id }.size
+            assertTrue("day $day brought $distinctCards cards", distinctCards <= dailyLimit)
         }
-        // The amount is really used: with 30 blocks a day there is room for all of it.
-        assertTrue(newSentences.groupBy { it.day }.values.count { it.size == dailyNew } >= days / 2)
+        assertEquals(dailyLimit, steps.filter { it.day == 0 }.distinctBy { it.phrase.id }.size)
     }
 
     @Test

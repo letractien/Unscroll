@@ -137,13 +137,17 @@ class CustomPhrasesTest {
     }
 
     @Test
-    fun theReadingFadesOutOnceASentenceIsRememberedAndComesBackAfterAMiss() {
+    fun theReadingStaysAvailableUntilTwoScheduledReviewsSucceed() {
         assertTrue(ExerciseEngine.readingVisible(0))
         assertFalse(ExerciseEngine.readingVisible(ExerciseEngine.READING_HIDDEN_FROM_STAGE))
         assertFalse(ExerciseEngine.readingVisible(ReviewSchedule.MASTERED_STAGE))
         val remembered = ReviewSchedule.rate(ReviewSchedule.firstSeen("x_001", second.tag, 0L), true, 1L)
-        assertFalse(ExerciseEngine.readingVisible(remembered.reviewStage))
-        val missed = ReviewSchedule.rate(remembered, false, 2L)
+        val firstReview = ReviewSchedule.rate(remembered, true, remembered.nextReviewAt)
+        val secondReview = ReviewSchedule.rate(firstReview, true, firstReview.nextReviewAt)
+        assertTrue(ExerciseEngine.readingVisible(remembered.reviewStage))
+        assertTrue(ExerciseEngine.readingVisible(firstReview.reviewStage))
+        assertFalse(ExerciseEngine.readingVisible(secondReview.reviewStage))
+        val missed = ReviewSchedule.rate(secondReview, false, secondReview.nextReviewAt)
         assertTrue(ExerciseEngine.readingVisible(missed.reviewStage))
     }
 }

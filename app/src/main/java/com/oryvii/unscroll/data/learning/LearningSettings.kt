@@ -7,7 +7,7 @@ import androidx.core.content.edit
 /** The choices of one study language. */
 @Immutable
 data class LanguageSettings(
-    /** New sentences per day; the same number of reviews is asked too. Small on purpose: little, every day. */
+    /** Daily limit of distinct cards studied, including reviews and pinyin cards. */
     val dailyNew: Int = LearningSettings.DEFAULT_DAILY_NEW,
     val source: LearningSource = LearningSource.SAMPLES
 )

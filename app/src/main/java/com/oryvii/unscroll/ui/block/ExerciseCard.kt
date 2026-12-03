@@ -172,6 +172,8 @@ data class ExerciseUi(
     val meaningSwitchable: Boolean = false,
     /** The learner has already answered this item correctly in an earlier session. */
     val reviewing: Boolean = false,
+    /** Hints remain visible but disabled until this established item has been checked. */
+    val lockHintsUntilAnswered: Boolean = false,
     val vocabulary: VocabularyWord? = null,
     /** A single-word card can use its meaning as the prompt. */
     val wordCard: Boolean = false
@@ -180,7 +182,7 @@ data class ExerciseUi(
         get() = previousTurnText != null && !previousTurnReading.isNullOrBlank()
 
     val hintsLocked: Boolean
-        get() = reviewing && step !is ExerciseStep.Result
+        get() = lockHintsUntilAnswered && step !is ExerciseStep.Result
 
     val showsReadingToggle: Boolean
         get() = readingName != null && (reviewing || step !is ExerciseStep.Result) &&
@@ -200,7 +202,7 @@ data class ExerciseUi(
         get() = showsMeaningToggle && !hintsLocked
 
     val translationVisible: Boolean
-        get() = meaningShown || if (step is ExerciseStep.Result) !reviewing else wordCard
+        get() = meaningShown || !reviewing && (step is ExerciseStep.Result || wordCard)
 
     val answerReadingVisible: Boolean
         get() = !reviewing || readingShown
@@ -513,6 +515,21 @@ fun ExerciseCard(
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
+                    }
+                }
+                if (exercise.reviewing && !exercise.hintsLocked && step !is ExerciseStep.Result) {
+                    val mode = exercise.mode
+                    if (exercise.readingShown && mode != ExerciseMode.CHOOSE && !exercise.hasPreviousTurnReading) {
+                        exercise.fullSentenceReading?.let { reading ->
+                            Text(reading, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    if (translated && (mode == ExerciseMode.MEANING || mode == ExerciseMode.LISTEN || mode == ExerciseMode.PINYIN)) {
+                        Text(
+                            text = localizedText(exercise.cue, exercise.cueTag),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
                 if (exercise.mode == ExerciseMode.ARRANGE) ArrangeArea(exercise, onToggleTile)

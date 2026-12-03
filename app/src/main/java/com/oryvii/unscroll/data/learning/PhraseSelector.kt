@@ -52,7 +52,7 @@ class PhraseSelector(
         val candidates = rested.ifEmpty { phrases }
         fun inActiveLesson(phrase: Phrase) = activeLesson == null || phrase.category.lesson == activeLesson
 
-        // The daily amount of new cards counts sentences only: the word cards have their own, unlimited turns.
+        // These counts balance new cards and reviews within the selected track.
         val quotaIds = phrases.filter { it.isSentence }.mapTo(HashSet()) { it.id }.ifEmpty { ids }
         val newToday = rows.entries.count { (id, row) -> id in quotaIds && row.firstSeenAt >= dayStart }
         // Only count a review toward today's quota once the learner actually answered it (which moves nextReviewAt into the future).

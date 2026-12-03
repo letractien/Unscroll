@@ -84,6 +84,7 @@ class BlockActivity : ComponentActivity() {
                 val card by viewModel.card.collectAsStateWithLifecycle()
                 val exercise by viewModel.exercise.collectAsStateWithLifecycle()
                 val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+                val dailyLimitReached by viewModel.dailyLimitReached.collectAsStateWithLifecycle()
                 val speakingKey by speaker.speaking.collectAsStateWithLifecycle()
                 val redirectAppName by produceState(
                     initialValue = redirectPackageName?.let(InstalledAppsRepository::cachedLabel),
@@ -128,6 +129,7 @@ class BlockActivity : ComponentActivity() {
                     },
                     onNextQuestion = viewModel::nextQuestion,
                     isLoading = isLoading,
+                    dailyLimitReached = dailyLimitReached,
                     speakingKey = speakingKey,
                     onListen = ::speak,
                     onToggleFavorite = viewModel::toggleFavorite,
@@ -355,6 +357,7 @@ private fun BlockActivityContent(
     onType: (String) -> Unit,
     onNextQuestion: () -> Unit,
     isLoading: Boolean,
+    dailyLimitReached: Boolean,
     speakingKey: String?,
     onListen: (StudyLanguage) -> Unit,
     onToggleFavorite: () -> Unit,
@@ -369,6 +372,7 @@ private fun BlockActivityContent(
             contentPadding = innerPadding,
             redirectAppName = redirectAppName,
             rewardBlocked = rewardBlocked,
+            dailyLimitReached = dailyLimitReached,
             hasCard = card != null || isLoading,
             // The question is built a moment after the sentence is known: nothing is drawn until it is there.
             cardReady = card != null && (exercise != null || !isLoading),
@@ -416,6 +420,7 @@ fun BlockScreen(
     rewardBlocked: Boolean = false,
     hasCard: Boolean = false,
     cardReady: Boolean = true,
+    dailyLimitReached: Boolean = false,
     phraseCard: @Composable () -> Unit = {},
     onContinue: () -> Unit
 ) {
@@ -435,6 +440,7 @@ fun BlockScreen(
             cardReady = cardReady,
             redirectAppName = redirectAppName,
             rewardBlocked = rewardBlocked,
+            dailyLimitReached = dailyLimitReached,
             phraseCard = phraseCard,
             onContinue = onContinue
         )
@@ -457,6 +463,7 @@ private fun BlockContent(
     cardReady: Boolean,
     redirectAppName: String?,
     rewardBlocked: Boolean,
+    dailyLimitReached: Boolean,
     phraseCard: @Composable () -> Unit,
     onContinue: () -> Unit
 ) {
@@ -535,6 +542,15 @@ private fun BlockContent(
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
+        if (dailyLimitReached) {
+            Spacer(modifier = Modifier.height(BlockConstants.VERTICAL_SPACING_SMALL.dp))
+            Text(
+                text = stringResource(R.string.learning_daily_limit_reached),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
         Spacer(modifier = Modifier.weight(1f))
         CloseButton(
             redirectAppName = redirectAppName,
