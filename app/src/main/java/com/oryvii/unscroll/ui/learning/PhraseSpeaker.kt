@@ -31,6 +31,8 @@ class PhraseSpeaker(context: Context) {
     private var engine: TextToSpeech? = null
     private var recording: MediaPlayer? = null
     private var recordingKey: String? = null
+    // The clip opens in the background: until it is prepared, a second tap on the same button must not touch the player.
+    private var recordingReady = false
 
     // Callback khởi tạo của một engine đã bị shutdown không được ghi đè trạng thái của engine mới.
     private var generation = 0
@@ -137,6 +139,7 @@ class PhraseSpeaker(context: Context) {
         try {
             val current = recording
             if (current != null && recordingKey == key) {
+                if (!recordingReady) return SpeakResult.SPOKEN
                 if (current.isPlaying) {
                     current.pause()
                     _speaking.value = null
@@ -164,7 +167,12 @@ class PhraseSpeaker(context: Context) {
                 true
             }
             // prepareAsync: decoding the clip must not hold up the main thread (and the screen) while it opens.
-            player.setOnPreparedListener { if (recording === it) it.start() }
+            player.setOnPreparedListener {
+                if (recording === it) {
+                    recordingReady = true
+                    it.start()
+                }
+            }
             recordingKey = key
             _speaking.value = key
             player.prepareAsync()
@@ -179,6 +187,7 @@ class PhraseSpeaker(context: Context) {
         recording?.release()
         recording = null
         recordingKey = null
+        recordingReady = false
         _speaking.value = null
     }
 

@@ -252,26 +252,41 @@ fun ExerciseCard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(
-                        modifier = Modifier.weight(1f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        text = when (exercise.mode) {
-                            ExerciseMode.CLOZE -> stringResource(R.string.exercise_prompt_cloze)
-                            ExerciseMode.MEANING -> stringResource(R.string.exercise_prompt_meaning)
-                            ExerciseMode.ARRANGE -> stringResource(R.string.exercise_prompt_arrange)
-                            ExerciseMode.PINYIN -> stringResource(R.string.exercise_prompt_pinyin)
-                            ExerciseMode.HAN -> stringResource(R.string.exercise_prompt_han)
-                            ExerciseMode.HAN_CLOZE -> stringResource(R.string.exercise_prompt_han_cloze)
-                            ExerciseMode.LISTEN -> stringResource(R.string.exercise_listen_prompt)
-                            else -> exercise.sceneLabel.ifBlank {
-                                stringResource(if (exercise.wordCard) R.string.exercise_prompt_word else R.string.exercise_prompt)
-                            }
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    val prompt = when (exercise.mode) {
+                        ExerciseMode.CLOZE -> stringResource(R.string.exercise_prompt_cloze)
+                        ExerciseMode.MEANING -> stringResource(R.string.exercise_prompt_meaning)
+                        ExerciseMode.ARRANGE -> stringResource(R.string.exercise_prompt_arrange)
+                        ExerciseMode.PINYIN -> stringResource(R.string.exercise_prompt_pinyin)
+                        ExerciseMode.HAN -> stringResource(R.string.exercise_prompt_han)
+                        ExerciseMode.HAN_CLOZE -> stringResource(R.string.exercise_prompt_han_cloze)
+                        ExerciseMode.LISTEN -> stringResource(R.string.exercise_listen_prompt)
+                        else -> exercise.sceneLabel.ifBlank {
+                            stringResource(if (exercise.wordCard) R.string.exercise_prompt_word else R.string.exercise_prompt)
+                        }
+                    }
+                    // "Group · 3/9": only the group name is cut when the row is short; the turn counter always stays.
+                    val counterAt = prompt.lastIndexOf(" · ")
+                    Row(modifier = Modifier.weight(1f)) {
+                        Text(
+                            modifier = Modifier.weight(1f, fill = false),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            text = if (counterAt > 0) prompt.substring(0, counterAt) else prompt,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        if (counterAt > 0) {
+                            Text(
+                                maxLines = 1,
+                                softWrap = false,
+                                text = prompt.substring(counterAt),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
