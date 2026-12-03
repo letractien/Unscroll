@@ -199,10 +199,10 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val showReading = hasReading && showReadingPref && ExerciseEngine.readingVisible(card.reviewStage)
             val sentenceReading = card.phrase.reading(card.language)
 
-            // A lead-in alone may fit several natural Chinese options. The translation specifies the target.
-            val canHideMeaning = !semanticChoice && card.phrase.leadIn(card.language) != null &&
+            val canHideMeaning = !card.phrase.leadIn(card.language).isNullOrBlank() &&
                 card.phrase.distractors(card.language).isNotEmpty()
-            val showMeaningInChoices = !canHideMeaning || meaningPreference
+            // The other formats still need their translation to specify the intended Chinese sentence.
+            val showMeaningOutsideChoices = semanticChoice || !canHideMeaning || meaningPreference
 
             // New and missed sentences are chosen; remembered ones take turns through the harder forms.
             var cloze: ClozeQuestion? = null
@@ -220,7 +220,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                         ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it }
                             ?.let { candidate == ExerciseMode.HAN_CLOZE || it.options.size == ExerciseEngine.OPTION_COUNT } == true
                     // Tiles can often be put in two orders (two dates), so building needs the translation.
-                    ExerciseMode.ARRANGE -> showMeaningInChoices &&
+                    ExerciseMode.ARRANGE -> showMeaningOutsideChoices &&
                         ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
                     ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
                     ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
@@ -248,7 +248,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val scenePhrases = track.filter { it.category.id == card.phrase.category.id }
             val turnIndex = scenePhrases.indexOfFirst { it.id == card.phrase.id }
             val sceneLabel = if (card.phrase.isSentence && turnIndex >= 0) {
-                "${card.phrase.category.title(deviceLanguage)} · ${turnIndex + 1}/${scenePhrases.size}"
+                "${card.phrase.category.shortTitle(deviceLanguage)} · ${turnIndex + 1}/${scenePhrases.size}"
             } else {
                 ""
             }
@@ -311,7 +311,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 meaningShown = if (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE) {
                     meaningPreference
                 } else {
-                    showMeaningInChoices
+                    showMeaningOutsideChoices
                 },
                 meaningSwitchable = canHideMeaning && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE),
                 wordCard = !card.phrase.isSentence

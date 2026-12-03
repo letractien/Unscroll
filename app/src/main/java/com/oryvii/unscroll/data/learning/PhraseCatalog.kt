@@ -313,6 +313,7 @@ object PhraseCatalog {
         var prefix: String? = null
         var pool: String? = null
         var titles: Map<String, String>? = null
+        var shortTitles = emptyMap<String, String>()
         var kind = CategoryKind.SENTENCE
         var languages: Set<String>? = null
         var lesson: Int? = null
@@ -324,6 +325,7 @@ object PhraseCatalog {
                 "idPrefix" -> prefix = reader.strictString()
                 "pool" -> pool = reader.strictString()
                 "title" -> titles = readStringMap(reader, MANIFEST)
+                "shortTitle" -> shortTitles = readStringMap(reader, MANIFEST)
                 "kind" -> {
                     val name = reader.strictString()
                     kind = CategoryKind.entries.firstOrNull { it.name.lowercase() == name }
@@ -342,9 +344,12 @@ object PhraseCatalog {
             "$MANIFEST: category '$id' needs a title in '${Category.FALLBACK_UI_LANGUAGE}'"
         }
         titles.forEach { (language, title) -> require(language.isNotBlank() && title.isNotBlank()) { "$MANIFEST: blank title in category '$id'" } }
+        require(shortTitles.all { (language, title) -> language.isNotBlank() && title.isNotBlank() }) {
+            "$MANIFEST: blank short title in category '$id'"
+        }
         require(languages == null || languages.isNotEmpty()) { "$MANIFEST: category '$id' has an empty 'languages'" }
         require(lesson == null || lesson >= 1) { "$MANIFEST: category '$id' needs a lesson of 1 or more" }
-        return Category(id, prefix, pool, titles, kind, languages, lesson)
+        return Category(id, prefix, pool, titles, kind, languages, lesson, shortTitles)
     }
 
     // --- phrases ----------------------------------------------------------------------------

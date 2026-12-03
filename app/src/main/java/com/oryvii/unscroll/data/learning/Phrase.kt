@@ -29,13 +29,18 @@ data class Category(
     /** The study languages (tags) that have this category; null = all of them. */
     val languages: Set<String>? = null,
     /** The lesson (course file) of the category, 1 first; new sentences are studied lesson by lesson. Null = after all lessons. */
-    val lesson: Int? = null
+    val lesson: Int? = null,
+    private val shortTitles: Map<String, String> = emptyMap()
 ) {
     /** Whether the category has phrases in the study language [tag]. */
     fun covers(tag: String): Boolean = languages?.contains(tag) ?: true
 
     /** The title in [uiLanguage] (a language code), or the English one when it has no translation. */
     fun title(uiLanguage: String): String = titles[uiLanguage] ?: titles.getValue(FALLBACK_UI_LANGUAGE)
+
+    /** The compact title used in the exercise header. */
+    fun shortTitle(uiLanguage: String): String =
+        shortTitles[uiLanguage] ?: titles[uiLanguage] ?: shortTitles[FALLBACK_UI_LANGUAGE] ?: title(uiLanguage)
 
     companion object {
         /** The language of the default resources; every category must have a title in it. */

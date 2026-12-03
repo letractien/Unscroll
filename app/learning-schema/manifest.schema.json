@@ -139,6 +139,12 @@
           "required": ["en"],
           "propertyNames": { "pattern": "^[a-z]{2,3}$" },
           "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "shortTitle": {
+          "description": "Optional compact title by UI language code for the exercise header.",
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z]{2,3}$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
         }
       }
     }

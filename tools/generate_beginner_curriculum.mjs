@@ -62,6 +62,7 @@ const categories = [
     prefix: "thing",
     pool: "reflex",
     title: { en: "Things and questions", vi: "Đồ vật và câu hỏi" },
+    shortTitle: { en: "Things" },
     items: [
       ["這是中文書。", "Zhè shì zhōng wén shū.", "Đây là sách tiếng Trung.", "This is a Chinese book.", "Hãy chỉ vào một đồ vật thật và thay danh từ cuối câu."],
       ["那是中文辭典。", "Nà shì zhōng wén cí diǎn.", "Kia là từ điển tiếng Trung.", "That is a Chinese dictionary.", "Hãy đổi 那 thành 這 rồi nói lại."],
@@ -831,7 +832,9 @@ const manifest = {
   ],
   levelPools: {},
   categories: [
-    ...categories.map(({ id, prefix, pool, title }) => ({ id, idPrefix: prefix, pool, title: { en: title.en }, lesson: lessonOf(id) })),
+    ...categories.map(({ id, prefix, pool, title, shortTitle }) => ({
+      id, idPrefix: prefix, pool, title: { en: title.en }, shortTitle, lesson: lessonOf(id),
+    })),
     ...wordCategories.map(({ id, prefix, kind, title }, index) => ({ id, idPrefix: prefix, pool: "reflex", title: { en: title.en }, kind, languages: ["zh-Hant-TW"], lesson: Math.floor(index / 2) + 1 })),
   ],
 };
