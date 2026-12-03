@@ -834,6 +834,7 @@ private fun DialogueContextBox(
     translated: Boolean
 ) {
     val turnText = exercise.previousTurnText ?: return
+    val showReading = if (exercise.step is ExerciseStep.Result) exercise.answerReadingVisible else exercise.readingShown
     val playing = speakingKey == PhraseSpeaker.keyOf(turnText, exercise.studyLanguageTag)
     Surface(
         shape = MaterialTheme.shapes.medium,
@@ -859,7 +860,7 @@ private fun DialogueContextBox(
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                if (exercise.readingShown && !exercise.previousTurnReading.isNullOrBlank()) {
+                if (showReading && !exercise.previousTurnReading.isNullOrBlank()) {
                     Text(
                         text = exercise.previousTurnReading,
                         style = MaterialTheme.typography.bodyMedium,
