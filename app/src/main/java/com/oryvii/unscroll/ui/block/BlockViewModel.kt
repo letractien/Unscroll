@@ -213,8 +213,10 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             } else {
                 ExerciseEngine.wordModesFor(card.phrase.category.kind, card.reviewStage, card.seenCount)
             }
-            // A word's wrong meanings come from other words, never from sentences.
-            val meaningPool = track.filter { it.isSentence == card.phrase.isSentence }
+            val lesson = card.phrase.category.lesson
+            val exercisePool = track.filter {
+                it.isSentence == card.phrase.isSentence && (lesson == null || it.category.lesson == lesson)
+            }
             val mode = modes.first { candidate ->
                 when (candidate) {
                     ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE ->
@@ -225,7 +227,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                         ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
                     ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
                     ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
-                    ExerciseMode.MEANING, ExerciseMode.LISTEN -> meaningPool.size >= ExerciseEngine.OPTION_COUNT
+                    ExerciseMode.MEANING, ExerciseMode.LISTEN -> exercisePool.size >= ExerciseEngine.OPTION_COUNT
                     ExerciseMode.CHOOSE -> true
                 }
             }
@@ -233,8 +235,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 ExerciseMode.CLOZE -> cloze!!.options
                 ExerciseMode.ARRANGE -> arrange!!.tiles
                 ExerciseMode.PINYIN, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> emptyList()
-                ExerciseMode.MEANING, ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, meaningPool, Random.Default)
-                ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, track, card.language, hard = false, Random.Default)
+                ExerciseMode.MEANING, ExerciseMode.LISTEN -> ExerciseEngine.meaningOptions(card.phrase, exercisePool, Random.Default)
+                ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, exercisePool, card.language, hard = false, Random.Default)
             }
             val targetAnswer = when (mode) {
                 ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE -> cloze!!.answer
@@ -268,7 +270,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 }
                 if (known.size < options.size) {
                     val needed = options.filterTo(HashSet()) { it !in known }
-                    for (p in track) {
+                    for (p in exercisePool) {
                         val t = p.text(card.language)
                         if (t in needed) {
                             p.reading(card.language)?.let { known[t] = it }

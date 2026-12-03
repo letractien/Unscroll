@@ -94,6 +94,16 @@ class LearningSimulationTest {
     }
 
     @Test
+    fun vocabularyAndSentencesUnlockTheNextLessonTogether() {
+        val firstSeen = steps.filter { it.firstTime }.map { it.phrase }
+        val lessons = firstSeen.map { checkNotNull(it.category.lesson) }
+        assertEquals(lessons.sorted(), lessons)
+        assertTrue("simulation reached at least the third lesson", lessons.max() >= 3)
+        val firstLesson = catalog.studyTrack(chinese, LearningSource.SAMPLES).filter { it.category.lesson == 1 }
+        assertEquals(firstLesson.map { it.id }.toSet(), firstSeen.take(firstLesson.size).map { it.id }.toSet())
+    }
+
+    @Test
     fun wordsAndSentencesTakeTurnsFromTheFirstDay() {
         val firstDay = steps.filter { it.day == 0 }.map { it.phrase.isSentence }
         assertTrue("first day has words", firstDay.any { !it })

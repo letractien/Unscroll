@@ -578,19 +578,18 @@ for (const lesson of lessons) {
   }
   lessonWords.push(words);
 }
-const allWords = lessonWords.flat();
 const twinOf = (a, b) => TWINS.some((pair) => pair.includes(a) && pair.includes(b));
 
 /** Three other words of the same kind, the nearest ones in the list first; never a twin of the word. */
-function wrongWords(word) {
+function wrongWords(word, lesson) {
   const group = CLASSES.find((c) => c.includes(word)) ?? [];
-  const index = allWords.findIndex((w) => w.word === word);
+  const index = lesson.findIndex((w) => w.word === word);
   const near = (list) => list
     .filter((w) => w.word !== word && !twinOf(w.word, word))
-    .sort((a, b) => Math.abs(allWords.indexOf(a) - index) - Math.abs(allWords.indexOf(b) - index));
-  const same = near(allWords.filter((w) => group.includes(w.word)));
-  const others = near(allWords.filter((w) => !group.includes(w.word) && [...w.word].length === [...word].length));
-  return [...same, ...others, ...near(allWords)].map((w) => w.word).filter((w, i, all) => all.indexOf(w) === i).slice(0, 3);
+    .sort((a, b) => Math.abs(lesson.indexOf(a) - index) - Math.abs(lesson.indexOf(b) - index));
+  const same = near(lesson.filter((w) => group.includes(w.word)));
+  const others = near(lesson.filter((w) => !group.includes(w.word) && [...w.word].length === [...word].length));
+  return [...same, ...others, ...near(lesson)].map((w) => w.word).filter((w, i, all) => all.indexOf(w) === i).slice(0, 3);
 }
 
 const hanCharacters = JSON.parse(readFileSync(join(root, "tools", "lessons", "han_characters.json"), "utf8"));
@@ -625,7 +624,7 @@ function writeWordCards() {
   const dir = join(phraseRoot, "zh-Hant-TW");
   for (const category of wordCategories) {
     const phrases = category.words.map(({ word, meaning }, index) => {
-      const wrong = wrongWords(word);
+      const wrong = wrongWords(word, category.words);
       const reading = readingOf(word);
       return {
         id: idOf(category, index),

@@ -19,15 +19,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "只",
-        "看",
-        "養"
+        "養",
+        "林"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "zhǐ",
-        "kàn",
-        "yǎng"
+        "yǎng",
+        "Lín"
       ]
     }
   },
@@ -146,16 +146,16 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "爸爸",
         "聽說",
-        "失望"
+        "失望",
+        "商店"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "bà ba",
         "tīng shuō",
-        "shī wàng"
+        "shī wàng",
+        "shāng diàn"
       ]
     }
   },
@@ -339,15 +339,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "沒辦法",
-        "自行車",
-        "摩托車"
+        "沒問題",
+        "為什麼"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "méi bàn fǎ",
-        "zì xíng chē",
-        "mó tuō chē"
+        "méi wèn tí",
+        "wèi shén me"
       ]
     }
   },
@@ -2759,15 +2759,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "多大年紀",
-        "不好意思",
-        "好久不見"
+        "多少錢",
+        "不用"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "duō dà nián jì",
-        "bù hǎo yì si",
-        "hǎo jiǔ bù jiàn"
+        "duō shǎo qián",
+        "bù yòng"
       ]
     }
   },
@@ -2791,15 +2791,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "什麼時候",
-        "不好意思",
-        "好久不見"
+        "吧",
+        "多少錢"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "shén me shí hòu",
-        "bù hǎo yì si",
-        "hǎo jiǔ bù jiàn"
+        "ba",
+        "duō shǎo qián"
       ]
     }
   },

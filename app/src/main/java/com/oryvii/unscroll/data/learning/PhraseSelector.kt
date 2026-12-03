@@ -38,7 +38,9 @@ class PhraseSelector(
         /** The grammar formula of a sentence in the language being studied, used to avoid repeating the same pattern in one day. */
         grammarOf: ((Phrase) -> String)? = null,
         /** New phrases come in the order they are written (a word list), not by the weighted draw. */
-        inOrder: Boolean = false
+        inOrder: Boolean = false,
+        /** Earlier lessons can supply reviews. New cards come from this lesson. */
+        activeLesson: Int? = null
     ): Phrase {
         require(phrases.isNotEmpty())
         val ids = phrases.mapTo(HashSet()) { it.id }
@@ -48,6 +50,7 @@ class PhraseSelector(
             rows[phrase.id]?.let { now - it.lastSeenAt >= REPEAT_COOLDOWN_MS } ?: true
         }
         val candidates = rested.ifEmpty { phrases }
+        fun inActiveLesson(phrase: Phrase) = activeLesson == null || phrase.category.lesson == activeLesson
 
         // The daily amount of new cards counts sentences only: the word cards have their own, unlimited turns.
         val quotaIds = phrases.filter { it.isSentence }.mapTo(HashSet()) { it.id }.ifEmpty { ids }
@@ -56,7 +59,7 @@ class PhraseSelector(
         val reviewsToday = rows.values.count { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart && it.nextReviewAt > now }
 
         val due = candidates.filter { phrase -> rows[phrase.id]?.let { it.nextReviewAt <= now } == true }
-        val unseen = candidates.filter { it.id !in rows }
+        val unseen = candidates.filter { inActiveLesson(it) && it.id !in rows }
         val newQuotaLeft = unseen.isNotEmpty() && newToday < dailyNew
 
         val reviewTurn = due.isNotEmpty() &&
@@ -96,9 +99,11 @@ class PhraseSelector(
             // Hết chỉ tiêu câu mới: ôn thêm câu đã gặp. Câu còn trong thời gian chờ vẫn được lặp lại trước
             // khi thêm câu mới; chỉ dùng câu mới khi chưa gặp câu nào.
             else -> weighted(
-                candidates.filter { it.id in rows }
+                candidates.filter { inActiveLesson(it) && it.id in rows }
+                    .ifEmpty { coolingDown(phrases.filter(::inActiveLesson), rows) }
+                    .ifEmpty { candidates.filter { it.id in rows } }
                     .ifEmpty { coolingDown(phrases, rows) }
-                    .ifEmpty { candidates }
+                    .ifEmpty { candidates.filter(::inActiveLesson).ifEmpty { candidates } }
             ) { phrase ->
                 val stage = rows[phrase.id]?.reviewStage ?: 0
                 // Câu đã thuộc giảm dần tần suất

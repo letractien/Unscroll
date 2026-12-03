@@ -659,15 +659,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "的",
-        "阿",
-        "和"
+        "有",
+        "沒有"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "de",
-        "ā",
-        "hàn"
+        "yǒu",
+        "méi yǒu"
       ]
     }
   },
@@ -724,14 +724,14 @@
       "zh-Hant-TW": [
         "幾",
         "多少",
-        "阿"
+        "有"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "jǐ",
         "duō shǎo",
-        "ā"
+        "yǒu"
       ]
     }
   },
@@ -756,14 +756,14 @@
       "zh-Hant-TW": [
         "的",
         "有",
-        "阿"
+        "沒有"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "de",
         "yǒu",
-        "ā"
+        "méi yǒu"
       ]
     }
   },
@@ -788,14 +788,14 @@
       "zh-Hant-TW": [
         "日",
         "生日",
-        "知道"
+        "天"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "rì",
         "shēng rì",
-        "zhī dào"
+        "tiān"
       ]
     }
   },
@@ -820,14 +820,14 @@
       "zh-Hant-TW": [
         "日",
         "生日",
-        "知道"
+        "天"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "rì",
         "shēng rì",
-        "zhī dào"
+        "tiān"
       ]
     }
   },
@@ -1464,15 +1464,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "河內",
-        "英國",
-        "美國"
+        "事情",
+        "衣服"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Hé nèi",
-        "Yīng guó",
-        "Měi guó"
+        "shì qíng",
+        "yī fú"
       ]
     }
   },
@@ -1880,15 +1880,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "妹妹",
-        "小姐",
-        "太太"
+        "今天",
+        "河內"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "mèi mei",
-        "xiǎo jiě",
-        "tài tai"
+        "jīn tiān",
+        "Hé nèi"
       ]
     }
   },
@@ -1912,15 +1912,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "媽媽",
-        "小姐",
-        "太太"
+        "今天",
+        "河內"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "mā ma",
-        "xiǎo jiě",
-        "tài tai"
+        "jīn tiān",
+        "Hé nèi"
       ]
     }
   },
@@ -1976,15 +1976,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "小麗",
-        "英國",
-        "美國"
+        "妹妹",
+        "媽媽"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiǎo lì",
-        "Yīng guó",
-        "Měi guó"
+        "mèi mei",
+        "mā ma"
       ]
     }
   },

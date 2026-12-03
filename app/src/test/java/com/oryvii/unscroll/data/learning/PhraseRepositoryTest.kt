@@ -86,6 +86,36 @@ class PhraseRepositoryTest {
     }
 
     @Test
+    fun thirtyNewSentencesDoesNotOpenTheNextLessonBeforeTheLastReading() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val course = full.studyTrack(chinese, LearningSource.SAMPLES)
+        val firstLesson = course.filter { it.category.lesson == 1 }
+        val lastReading = firstLesson.last { it.category.kind == CategoryKind.TYPING }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+        // Existing progress can contain due vocabulary and sentences from lessons that opened too early.
+        val futureCards = course.filter { it.category.lesson == 3 }.groupBy { it.category.kind }.values.flatMap { it.take(3) }
+        (firstLesson.filter { it != lastReading } + futureCards).forEach {
+            val progress = ReviewSchedule.firstSeen(it.id, chinese.tag, now - ReviewSchedule.intervalMs(1))
+            dao.upsert(progress.copy(
+                lastSeenAt = if (it.isSentence) now - 3 * 60 * 60 * 1000L else progress.lastSeenAt,
+                reviewStage = 1,
+                nextReviewAt = if (it.category.lesson == 1) Long.MAX_VALUE else now
+            ))
+        }
+
+        // The current lesson remains open while its vocabulary still has a reading to introduce.
+        val seen = dao.rows.values.mapTo(HashSet()) { it.phraseId }
+        assertEquals(CourseLesson(1, firstLesson.size - 1, firstLesson.size), CourseLesson.active(course, seen))
+        val shown = checkNotNull(repo.next()).phrase
+        assertEquals(lastReading.id, shown.id)
+        repo.rate(shown.id, chinese.tag, true)
+        assertEquals(2, checkNotNull(repo.next()).phrase.category.lesson)
+        assertTrue(futureCards.all { dao.rows.getValue(it.id to chinese.tag).seenCount == 1 })
+    }
+
+    @Test
     fun reopeningWithinAMinuteKeepsThePhraseWithoutNewWrites() = runBlocking {
         val repo = repository()
         val firstShown = repo.next()!!

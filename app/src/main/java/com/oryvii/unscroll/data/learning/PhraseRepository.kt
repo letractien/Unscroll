@@ -80,7 +80,12 @@ class PhraseRepository(
             val chosenRows = rowsByLanguage.getValue(chosenLanguage).associateBy { it.phraseId }
             // Each language studies its own track (its levels), one group a week; the card shows that language only.
             val own = config.of(chosenLanguage.tag)
-            val (sentences, vocabulary) = data.studyTrack(chosenLanguage, own.source).partition { it.isSentence }
+            val course = data.studyTrack(chosenLanguage, own.source)
+            val activeLesson = CourseLesson.active(course, chosenRows.keys)?.number
+            val unlocked = if (activeLesson == null) course else course.filter {
+                (it.category.lesson ?: Int.MAX_VALUE) <= activeLesson
+            }
+            val (sentences, vocabulary) = unlocked.partition { it.isSentence }
             val words = WordPractice.cards(vocabulary, chosenLanguage, chosenRows)
             val wordTurn = words.isNotEmpty() && (sentences.isEmpty() || WordPractice.wordTurn(words, sentences, chosenRows))
             val track = if (wordTurn) words else sentences
@@ -94,7 +99,8 @@ class PhraseRepository(
                 levelOf = { it.level(chosenLanguage) },
                 dailyNew = if (wordTurn) Int.MAX_VALUE else own.dailyNew,
                 lessonOrder = if (own.source == LearningSource.SAMPLES) chosenLanguage.startWith else emptyList(),
-                grammarOf = { it.grammar(chosenLanguage) }
+                grammarOf = { it.grammar(chosenLanguage) },
+                activeLesson = activeLesson
             )
             Triple(chosenLanguage, chosenRows, picked)
         }

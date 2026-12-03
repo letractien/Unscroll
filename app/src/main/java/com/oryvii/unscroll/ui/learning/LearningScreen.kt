@@ -39,6 +39,7 @@ import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.BonusSettings
 import com.oryvii.unscroll.data.learning.Category
 import com.oryvii.unscroll.data.learning.CategoryKind
+import com.oryvii.unscroll.data.learning.CourseLesson
 import com.oryvii.unscroll.data.learning.FocusPlan
 import com.oryvii.unscroll.data.learning.LearningSource
 import com.oryvii.unscroll.data.learning.Phrase
@@ -184,19 +185,10 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 phrase.isSentence && (categoryFilter == null || phrase.category.id == categoryFilter)
             }
         }
-        // Starter lessons of the language (its startWith): mixed across grammar types until all are seen.
-        val lessonCategories = remember(ui.categories, selectedLanguage) {
-            selectedLanguage.startWith.mapNotNull { id -> ui.categories.firstOrNull { it.id == id } }
-        }
-        val starterProgress = remember(trackPhrases, lessonCategories, seenIds, selectedLanguage, ui.settings.of(selectedLanguage.tag).source) {
-            if (ui.settings.of(selectedLanguage.tag).source != LearningSource.SAMPLES || lessonCategories.isEmpty()) null
-            else {
-                val starterIds = lessonCategories.mapTo(HashSet()) { it.id }
-                val starterPhrases = trackPhrases.filter { it.category.id in starterIds }
-                val seen = seenIds[selectedLanguage.tag].orEmpty()
-                val seenCount = starterPhrases.count { it.id in seen }
-                if (seenCount < starterPhrases.size) seenCount to starterPhrases.size else null
-            }
+        val usesOwnSentences = ui.settings.of(selectedLanguage.tag).source == LearningSource.MINE &&
+            ui.custom.any { it.language == selectedLanguage.tag }
+        val activeLesson = remember(trackPhrases, seenIds, selectedLanguage, usesOwnSentences) {
+            if (usesOwnSentences) null else CourseLesson.active(trackPhrases, seenIds[selectedLanguage.tag].orEmpty())
         }
         val trackCategories = remember(ui.categories, trackPhrases) {
             // The same groups the sentence picker rotates through, so the card names the group that is really in use.
@@ -393,9 +385,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     reviewCountToday = languageReviewCount,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
-                    starterSeen = starterProgress?.first,
-                    starterTotal = starterProgress?.second,
-                    starterTitle = lessonCategories.singleOrNull()?.title(uiLanguage)
+                    activeLesson = activeLesson
                 )
             }
 
@@ -927,10 +917,7 @@ private fun FocusPlanCard(
     reviewCountToday: Int,
     dailyNew: Int,
     uiLanguage: String,
-    /** Progress through the mixed starter grammar phase; while active it replaces the weekly group label. */
-    starterSeen: Int? = null,
-    starterTotal: Int? = null,
-    starterTitle: String? = null,
+    activeLesson: CourseLesson?,
     nowMs: Long = remember { System.currentTimeMillis() }
 ) {
     val weekGroup = remember(categories, nowMs) {
@@ -951,7 +938,6 @@ private fun FocusPlanCard(
             else -> ""
         }
     }
-    val inStarterPhase = starterSeen != null && starterTotal != null && starterSeen < starterTotal
 
     SectionCard {
         Row(
@@ -1016,7 +1002,6 @@ private fun FocusPlanCard(
 
         Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
-        // 1 Week (or starter lesson)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1027,7 +1012,8 @@ private fun FocusPlanCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.learning_focus_week_title),
+                    text = if (activeLesson != null) stringResource(R.string.learning_focus_lesson_title, activeLesson.number)
+                        else stringResource(R.string.learning_focus_week_title),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1037,8 +1023,8 @@ private fun FocusPlanCard(
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                 ) {
                     Text(
-                        text = if (inStarterPhase) {
-                            stringResource(R.string.learning_focus_lesson_badge, starterSeen, starterTotal)
+                        text = if (activeLesson != null) {
+                            stringResource(R.string.learning_focus_lesson_badge, activeLesson.seen, activeLesson.total)
                         } else {
                             stringResource(R.string.learning_focus_week_badge, weekNum)
                         },
@@ -1049,23 +1035,21 @@ private fun FocusPlanCard(
                     )
                 }
             }
-            Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
-            Text(
-                text = if (inStarterPhase) {
-                    starterTitle ?: stringResource(R.string.learning_focus_lesson_mixed)
-                } else {
-                    weekGroup?.title(uiLanguage) ?: ""
-                },
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (activeLesson == null) {
+                Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
+                Text(
+                    text = weekGroup?.title(uiLanguage).orEmpty(),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
 
         // 1 Month: compact 2x2 grid
-        if (monthRows.isNotEmpty()) {
+        if (activeLesson == null && monthRows.isNotEmpty()) {
             Spacer(Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.learning_focus_month_title),

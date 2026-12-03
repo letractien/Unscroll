@@ -145,8 +145,8 @@ Data stays on your device and is never shared.</string>
     <string name="learning_focus_daily_title">Today</string>
     <string name="learning_focus_daily_desc">New %1$d/%2$d · Review %3$d</string>
     <string name="learning_focus_week_title">This week</string>
-    <string name="learning_focus_lesson_badge">Basics %1$d/%2$d</string>
-    <string name="learning_focus_lesson_mixed">Mixed grammar</string>
+    <string name="learning_focus_lesson_title">Lesson %1$d</string>
+    <string name="learning_focus_lesson_badge">Seen %1$d/%2$d</string>
     <string name="learning_focus_week_badge">W%1$d/4</string>
     <string name="learning_focus_month_title">This month</string>
     <string name="learning_focus_month_week_item">W%1$d · %2$s</string>
@@ -195,7 +195,7 @@ Data stays on your device and is never shared.</string>
     <string name="learning_today_new">New</string>
     <string name="learning_today_review">Review</string>
     <string name="learning_library_header">Library</string>
-    <string name="learning_daily_amount_title">New per day</string>
+    <string name="learning_daily_amount_title">New sentences per day</string>
     <string name="exercise_listen_option">Listen</string>
     <string name="learning_daily_amount_value">%1$d / day</string>
     <string name="learning_source_title">Source</string>

@@ -19,15 +19,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "工作",
-        "女兒",
-        "睡覺"
+        "睡覺",
+        "學校"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "gōng zuò",
-        "nǚ ér",
-        "shuì jiào"
+        "shuì jiào",
+        "xué xiào"
       ]
     }
   },
@@ -52,14 +52,14 @@
       "zh-Hant-TW": [
         "學習",
         "睡覺",
-        "女兒"
+        "學校"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "xué xí",
         "shuì jiào",
-        "nǚ ér"
+        "xué xiào"
       ]
     }
   },
@@ -84,14 +84,14 @@
       "zh-Hant-TW": [
         "工作",
         "學習",
-        "女兒"
+        "學校"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "gōng zuò",
         "xué xí",
-        "nǚ ér"
+        "xué xiào"
       ]
     }
   },
@@ -2777,14 +2777,14 @@
       "zh-Hant-TW": [
         "摩托車",
         "不一樣",
-        "女朋友"
+        "打電話"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "mó tuō chē",
         "bù yī yàng",
-        "nǚ péng yǒu"
+        "dǎ diàn huà"
       ]
     }
   },
@@ -3512,15 +3512,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "送",
-        "累",
-        "接"
+        "接",
+        "菜"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "sòng",
-        "lèi",
-        "jiē"
+        "jiē",
+        "cài"
       ]
     }
   },
@@ -3544,15 +3544,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "日本",
-        "日文",
-        "可以"
+        "可以",
+        "稱呼"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Rì běn",
-        "rì wén",
-        "kě yǐ"
+        "kě yǐ",
+        "chēng hū"
       ]
     }
   }

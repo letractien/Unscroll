@@ -28,12 +28,14 @@ class WordCardsTest {
 
     @Test
     fun everyWordCardHasThreeWrongWordsAndOneMeaning() {
-        words.forEach { word ->
+        val textsByLesson = words.groupBy { it.category.lesson }
+            .mapValues { (_, cards) -> cards.mapTo(HashSet()) { it.text(chinese) } }
+        (words + typing).forEach { word ->
             val wrong = word.distractors(chinese)
             assertEquals(word.id, 3, wrong.size)
             assertFalse(word.id, word.text(chinese) in wrong)
             assertEquals(word.id, 3, word.distractorReadings(chinese).size)
-            assertTrue(word.id, catalog.phrases.any { it.text(chinese) in wrong })
+            assertTrue(word.id, textsByLesson.getValue(word.category.lesson).containsAll(wrong))
         }
         // Two words of one lesson may not share a meaning, or the cue would fit both.
         words.groupBy { it.category.id }.forEach { (category, cards) ->

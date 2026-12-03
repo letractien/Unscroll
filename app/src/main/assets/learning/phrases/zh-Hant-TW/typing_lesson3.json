@@ -18,16 +18,16 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "河",
         "小",
-        "新"
+        "新",
+        "舊"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "hé",
         "xiǎo",
-        "xīn"
+        "xīn",
+        "jiù"
       ]
     }
   },
@@ -52,14 +52,14 @@
       "zh-Hant-TW": [
         "大",
         "新",
-        "河"
+        "舊"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "dà",
         "xīn",
-        "hé"
+        "jiù"
       ]
     }
   },
@@ -691,15 +691,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "什麼樣",
-        "打遊戲",
-        "沒關係"
+        "忙",
+        "對"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "shén me yàng",
-        "dǎ yóu xì",
-        "méi guān xì"
+        "máng",
+        "duì"
       ]
     }
   },
@@ -723,15 +723,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "怎麼樣",
-        "打遊戲",
-        "沒關係"
+        "呢",
+        "忙"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "zěn me yàng",
-        "dǎ yóu xì",
-        "méi guān xì"
+        "ne",
+        "máng"
       ]
     }
   },
@@ -1720,15 +1720,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "不好意思",
-        "什麼時候",
-        "多大年紀"
+        "認識",
+        "叫"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "bù hǎo yì si",
-        "shén me shí hòu",
-        "duō dà nián jì"
+        "rèn shì",
+        "jiào"
       ]
     }
   },
@@ -1848,15 +1848,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "好久不見",
-        "什麼時候",
-        "多大年紀"
+        "口",
+        "請問"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "hǎo jiǔ bù jiàn",
-        "shén me shí hòu",
-        "duō dà nián jì"
+        "kǒu",
+        "qǐng wèn"
       ]
     }
   },
@@ -2457,14 +2457,14 @@
       "zh-Hant-TW": [
         "小蘭",
         "紅色",
-        "學習"
+        "鼻子"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiǎo lán",
         "hóng sè",
-        "xué xí"
+        "bí zi"
       ]
     }
   },
@@ -2488,15 +2488,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "穿",
-        "吃",
-        "給"
+        "別",
+        "喝"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "chuān",
-        "chī",
-        "gěi"
+        "bié",
+        "hē"
       ]
     }
   }
