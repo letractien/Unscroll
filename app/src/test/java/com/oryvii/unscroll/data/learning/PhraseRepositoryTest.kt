@@ -66,24 +66,23 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun everyWordThenEveryReadingThenTheSentencesAndWordsIgnoreTheDailyAmount() = runBlocking {
+    fun firstSessionAlternatesVocabularyAndSentencesWithSeparateDailyQuota() = runBlocking {
         val full = TestCatalog.full
         val chinese = full.languages.first { it.readingSystem == "pinyin" }
         val repo = PhraseRepository(dao, { full }, { LearningSettings(true, setOf(chinese.tag)) }, Random(7), { now })
-        val words = full.phrases.count { it.category.kind == CategoryKind.WORD }
-        val shown = List(words * 2 + 3) {
+        val shown = List(12) {
             val phrase = checkNotNull(repo.next()).phrase
             repo.rate(phrase.id, chinese.tag, true)
-            PhraseRepository.forgetRecent()
-            now += 1_000L // all within the first days: nothing is due for review yet
+            now++
             phrase
         }
-        // Far more cards than a day's amount of new sentences, and not one sentence among them.
-        assertTrue(shown.take(words).all { it.category.kind == CategoryKind.WORD })
-        assertEquals(words, shown.take(words).distinctBy { it.id }.size)
-        assertTrue(shown.drop(words).take(words).all { it.category.kind == CategoryKind.TYPING })
-        assertEquals(words, shown.drop(words).take(words).distinctBy { it.id }.size)
-        assertTrue(shown.drop(words * 2).any { it.isSentence })
+        assertEquals(CategoryKind.WORD, shown[0].category.kind)
+        assertEquals(CategoryKind.SENTENCE, shown[1].category.kind)
+        assertEquals(CategoryKind.TYPING, shown[2].category.kind)
+        assertEquals(shown[0].text(chinese), shown[2].text(chinese))
+        assertTrue(shown.filterIndexed { index, _ -> index % 2 == 1 }.all { it.isSentence })
+        assertEquals(5, shown.filter { it.isSentence }.distinctBy { it.id }.size)
+        assertEquals(6, shown.filter { !it.isSentence }.distinctBy { it.id }.size)
     }
 
     @Test
@@ -209,26 +208,25 @@ class PhraseRepositoryTest {
     }
 
     @Test
-    fun aLanguageWithLessonsInterleavesAcrossItsStarterLessons() = runBlocking {
+    fun newSentencesComeLessonByLessonAndTheGroupsOfOneLessonTakeTurns() = runBlocking {
         val withLessons = catalog.languages.first { it.startWith.isNotEmpty() }
         settings = LearningSettings(true, setOf(withLessons.tag))
-        // Enough new sentences a day to reach every lesson, however many there are.
         settings = settings.withSettings(withLessons.tag) { it.copy(dailyNew = LearningSettings.DAILY_CHOICES.last()) }
         val repository = repository()
+        val lessonOf = catalog.categories.associate { it.id to it.lesson }
+        val firstLesson = lessonOf.values.filterNotNull().min()
+        val inFirstLesson = catalog.phrases.count { lessonOf[it.category.id] == firstLesson }
         val shownCategories = mutableListOf<String>()
-        // A day brings at most the largest daily amount of new sentences, so that many lessons can be reached.
-        val reachable = minOf(withLessons.startWith.size, LearningSettings.DAILY_CHOICES.last())
-        repeat(reachable) {
+        // Fewer new sentences than the first lesson has, within the first days (nothing is due for review yet).
+        repeat(minOf(inFirstLesson, LearningSettings.DAILY_CHOICES.last())) {
             val shown = repository.next()!!
             shownCategories += shown.phrase.category.id
-            // An unanswered sentence stays due and would take every later turn.
             repository.rate(shown.phrase.id, shown.language.tag, true)
             PhraseRepository.forgetRecent()
-            now += 1000L
+            now += 125 * 60 * 1000L // past the repeat cooldown, before the first reviews fall due
         }
-        assertTrue(shownCategories.all { it in withLessons.startWith })
-        assertEquals(withLessons.startWith.first(), shownCategories.first())
-        assertTrue(shownCategories.toSet().size >= reachable - 2)
+        assertTrue(shownCategories.all { lessonOf[it] == firstLesson })
+        assertTrue(shownCategories.toSet().size >= 5) // the groups of the lesson take turns
     }
 
     @Test

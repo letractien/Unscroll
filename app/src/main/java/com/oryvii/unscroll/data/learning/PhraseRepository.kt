@@ -36,8 +36,7 @@ class PhraseRepository(
     private val catalog: suspend () -> Catalog,
     private val settings: (Catalog) -> LearningSettings,
     private val random: Random = Random.Default,
-    private val clock: () -> Long = System::currentTimeMillis,
-    private val stages: WordStageStore = WordStageStore.InMemory()
+    private val clock: () -> Long = System::currentTimeMillis
 ) {
     /**
      * Picks the next sentence and records it as seen; null when the feature is switched off.
@@ -82,17 +81,15 @@ class PhraseRepository(
             // Each language studies its own track (its levels), one group a week; the card shows that language only.
             val own = config.of(chosenLanguage.tag)
             val (sentences, vocabulary) = data.studyTrack(chosenLanguage, own.source).partition { it.isSentence }
-            // Every word, then every reading, then the sentences.
-            val plan = WordPractice.plan(vocabulary, sentences, chosenRows, stages.get(chosenLanguage.tag))
-            if (plan.stage > stages.get(chosenLanguage.tag)) stages.set(chosenLanguage.tag, plan.stage)
-            val wordTurn = plan.stage != WordPractice.SENTENCES
-            val track = plan.track
+            val words = WordPractice.cards(vocabulary, chosenLanguage, chosenRows)
+            val wordTurn = words.isNotEmpty() && (sentences.isEmpty() || WordPractice.wordTurn(words, sentences, chosenRows))
+            val track = if (wordTurn) words else sentences
             val group = FocusPlan.groupOfTheWeek(
                 FocusPlan.groupsOf(data.categories.filter { it.kind == CategoryKind.SENTENCE }, track), now
             )
             val picked = PhraseSelector(data.poolWeights, random).pick(
                 track, chosenRows, now, dayStart, chosenLanguage.levels, group?.id,
-                inOrder = plan.inOrder,
+                inOrder = wordTurn,
                 complexityOf = if (chosenLanguage.simplestFirst) { p -> ExerciseEngine.units(p.text(chosenLanguage)).size } else null,
                 levelOf = { it.level(chosenLanguage) },
                 dailyNew = if (wordTurn) Int.MAX_VALUE else own.dailyNew,

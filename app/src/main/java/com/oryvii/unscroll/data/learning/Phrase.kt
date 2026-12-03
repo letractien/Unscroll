@@ -27,7 +27,9 @@ data class Category(
     private val titles: Map<String, String>,
     val kind: CategoryKind = CategoryKind.SENTENCE,
     /** The study languages (tags) that have this category; null = all of them. */
-    val languages: Set<String>? = null
+    val languages: Set<String>? = null,
+    /** The lesson (course file) of the category, 1 first; new sentences are studied lesson by lesson. Null = after all lessons. */
+    val lesson: Int? = null
 ) {
     /** Whether the category has phrases in the study language [tag]. */
     fun covers(tag: String): Boolean = languages?.contains(tag) ?: true

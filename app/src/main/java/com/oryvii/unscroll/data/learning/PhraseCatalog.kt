@@ -315,6 +315,7 @@ object PhraseCatalog {
         var titles: Map<String, String>? = null
         var kind = CategoryKind.SENTENCE
         var languages: Set<String>? = null
+        var lesson: Int? = null
         reader.beginObject()
         val seen = HashSet<String>()
         while (reader.hasNext()) {
@@ -329,6 +330,7 @@ object PhraseCatalog {
                         ?: throw IllegalArgumentException("$MANIFEST: category has unknown kind '$name'")
                 }
                 "languages" -> languages = readArray(reader) { reader.strictString() }.toSet()
+                "lesson" -> lesson = reader.strictInt()
                 else -> throw IllegalArgumentException("$MANIFEST: unknown category field '$field'")
             }
         }
@@ -341,7 +343,8 @@ object PhraseCatalog {
         }
         titles.forEach { (language, title) -> require(language.isNotBlank() && title.isNotBlank()) { "$MANIFEST: blank title in category '$id'" } }
         require(languages == null || languages.isNotEmpty()) { "$MANIFEST: category '$id' has an empty 'languages'" }
-        return Category(id, prefix, pool, titles, kind, languages)
+        require(lesson == null || lesson >= 1) { "$MANIFEST: category '$id' needs a lesson of 1 or more" }
+        return Category(id, prefix, pool, titles, kind, languages, lesson)
     }
 
     // --- phrases ----------------------------------------------------------------------------

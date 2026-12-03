@@ -80,7 +80,7 @@ Lưu ý khi test: không quá 7% câu có cùng một liên từ (`所以`, `但
 
 ## 3b. Thẻ từ (tự sinh)
 
-Mọi từ trong `vocabulary` của `bai_NN.json` tự thành **thẻ từ** khi chạy `node tools/generate_beginner_curriculum.mjs`, không cần soạn tay: nhóm `words_lessonN` (thấy nghĩa, chọn chữ) và `typing_lessonN` (gõ pinyin). Ứng dụng học theo thứ tự **mọi từ (nhận mặt chữ) → mọi thẻ gõ pinyin → câu hội thoại**: câu chỉ mở khi mỗi thẻ ở hai bước đầu đã làm đúng một lần, và một lần sai về sau không đưa người học lùi bước (xem `WordPractice.kt`). Thẻ từ không bị giới hạn bởi hạn mức ngày; hạn mức ngày chỉ tính câu. Khi thêm bài mới:
+Mọi từ trong `vocabulary` của `bai_NN.json` tự thành **thẻ từ** khi chạy `node tools/generate_beginner_curriculum.mjs`, không cần soạn tay: nhóm `words_lessonN` (thấy nghĩa, chọn chữ) và `typing_lessonN` (gõ pinyin). Ứng dụng **xen kẽ** thẻ từ và câu: một lượt thẻ từ, một lượt câu. Thẻ pinyin của một từ hiện ra ngay sau khi làm đúng thẻ nhận mặt chữ của từ đó. Thẻ từ không bị hạn mức ngày; hạn mức ngày chỉ tính câu (xem `WordPractice.kt`). Chủ dự án chọn cách này thay vì khóa câu cho đến khi xong mọi từ (2026-12-03): học một khối từ rất lớn rồi mới thấy câu thì không hiệu quả. Khi thêm bài mới:
 
 * Từ nào có hai nghĩa dễ nhầm (二/兩, 日/天) thì thêm nghĩa phân biệt vào `MEANING` và cặp đó vào `TWINS` trong script sinh.
 * Từ chỉ đứng cạnh từ cùng loại: thêm từ mới vào nhóm của nó trong `CLASSES`.
@@ -108,4 +108,4 @@ Bộ kiểm tra có tự thử: `node tools/check_lessons.mjs --selftest`.
 
 ## 5. Phân bổ bài
 
-Cả năm bài dùng chung bộ kiểm tra và đều phải đạt. App ưu tiên nhóm có ít câu đã gặp hơn, nên các nhóm được xen kẽ trong ngày. Xem [bảng phân bổ](TRADITIONAL_CHINESE_CURRICULUM.md).
+Cả năm bài dùng chung bộ kiểm tra và đều phải đạt. **Câu mới đi lần lượt theo bài** (chủ dự án chọn ngày 2026-12-03): hết câu của bài 1 mới sang bài 2, và các nhóm trong cùng một bài thay phiên nhau để mỗi ngày có nhiều kiểu ngữ pháp. Số bài của mỗi nhóm lấy từ trường `lesson` trong manifest, do script sinh tạo từ danh sách `categories` của `tools/lessons/bai_NN.json`: nhóm không thuộc bài nào làm script báo lỗi. Thẻ từ cũng đi theo bài. Xem [bảng phân bổ](TRADITIONAL_CHINESE_CURRICULUM.md).

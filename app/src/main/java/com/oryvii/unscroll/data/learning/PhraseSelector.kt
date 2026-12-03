@@ -108,8 +108,8 @@ class PhraseSelector(
     }
 
     /**
-     * The next unseen sentence across [lessonOrder], interleaving the starter grammar lessons by picking the lesson
-     * with the fewest seen sentences so far (tie-breaking by [lessonOrder]), so each day mixes multiple grammar types.
+     * The next unseen sentence across [lessonOrder]: the first lesson (course file) that still has an unseen sentence, and in it
+     * the group with the fewest seen sentences so far (ties by [lessonOrder]), so a day mixes the grammar types of one lesson.
      */
     internal fun nextLessonSentence(
         unseen: List<Phrase>,
@@ -118,7 +118,10 @@ class PhraseSelector(
     ): Phrase? {
         val available = lessonOrder.filter { id -> unseen.any { it.category.id == id } }
         if (available.isEmpty()) return null
-        val lesson = available.minBy { seenByLesson[it] ?: 0 }
+        // Lesson by lesson: only the first lesson that still has an unseen sentence gives one; its groups take turns.
+        fun lessonNumber(id: String) = unseen.first { it.category.id == id }.category.lesson ?: Int.MAX_VALUE
+        val current = available.minOf(::lessonNumber)
+        val lesson = available.filter { lessonNumber(it) == current }.minBy { seenByLesson[it] ?: 0 }
         return unseen.first { it.category.id == lesson }
     }
 

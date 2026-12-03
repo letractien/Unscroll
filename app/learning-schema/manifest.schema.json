@@ -118,6 +118,11 @@
           "pattern": "^[a-z][a-z0-9]*$"
         },
         "pool": { "$ref": "#/$defs/identifier" },
+        "lesson": {
+          "description": "The lesson (1, 2, …) the category belongs to. New sentences come lesson by lesson: all of lesson 1, then lesson 2, and so on; categories of one lesson take turns. Omitted = after every numbered lesson.",
+          "type": "integer",
+          "minimum": 1
+        },
         "kind": {
           "description": "What the category holds; omitted = sentences. A learner studies the words of the language first, then types their readings, and only then the sentences.",
           "enum": ["sentence", "word", "typing"]

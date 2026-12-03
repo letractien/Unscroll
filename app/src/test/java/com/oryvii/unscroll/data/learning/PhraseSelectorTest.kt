@@ -247,4 +247,17 @@ class PhraseSelectorTest {
         val second = selector.pick(catalog.phrases, mapOf(seenFirst.phraseId to seenFirst), now, dayStart, focusCategoryId = sceneId)
         assertEquals(scene[1], second)
     }
+
+    @Test
+    fun theNextLessonOpensOnlyWhenTheCurrentOneHasNoUnseenSentenceLeft() {
+        val catalog = TestCatalog.catalog
+        val zh = catalog.languages.first { it.startWith.isNotEmpty() }
+        val sentences = catalog.phrases.filter { it.isSentence }
+        val lessonOf = catalog.categories.associate { it.id to it.lesson }
+        val selector = PhraseSelector(catalog.poolWeights, kotlin.random.Random(1))
+        val first = selector.nextLessonSentence(sentences, zh.startWith)!!
+        assertEquals(1, lessonOf[first.category.id])
+        val withoutLesson1 = sentences.filter { lessonOf[it.category.id] != 1 }
+        assertEquals(2, lessonOf[selector.nextLessonSentence(withoutLesson1, zh.startWith)!!.category.id])
+    }
 }

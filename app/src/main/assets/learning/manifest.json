@@ -74,7 +74,8 @@
       "pool": "reflex",
       "title": {
         "en": "Quick responses"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "people_identity",
@@ -82,7 +83,8 @@
       "pool": "reflex",
       "title": {
         "en": "People and identity"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "countries_people",
@@ -90,7 +92,8 @@
       "pool": "reflex",
       "title": {
         "en": "Countries and people"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "things_questions",
@@ -98,7 +101,8 @@
       "pool": "reflex",
       "title": {
         "en": "Things and questions"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "counting_objects",
@@ -106,7 +110,8 @@
       "pool": "application",
       "title": {
         "en": "Counting objects"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "dates_phones",
@@ -114,7 +119,8 @@
       "pool": "application",
       "title": {
         "en": "Dates and phone numbers"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "measure_words",
@@ -122,7 +128,8 @@
       "pool": "application",
       "title": {
         "en": "Measure words"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "have_animals",
@@ -130,7 +137,8 @@
       "pool": "thinking",
       "title": {
         "en": "Have and do not have"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "asking_correcting",
@@ -138,7 +146,8 @@
       "pool": "application",
       "title": {
         "en": "Asking and correcting"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "large_numbers",
@@ -146,7 +155,8 @@
       "pool": "thinking",
       "title": {
         "en": "Large numbers"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "more_words",
@@ -154,7 +164,8 @@
       "pool": "reflex",
       "title": {
         "en": "More everyday words"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "titles_family",
@@ -162,7 +173,8 @@
       "pool": "reflex",
       "title": {
         "en": "Titles and family"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "names_places",
@@ -170,7 +182,8 @@
       "pool": "reflex",
       "title": {
         "en": "Names and places"
-      }
+      },
+      "lesson": 1
     },
     {
       "id": "things_numbers",
@@ -178,7 +191,8 @@
       "pool": "thinking",
       "title": {
         "en": "Things, places and big numbers"
-      }
+      },
+      "lesson": 2
     },
     {
       "id": "adjective_degree",
@@ -186,7 +200,8 @@
       "pool": "application",
       "title": {
         "en": "Adjective sentences"
-      }
+      },
+      "lesson": 3
     },
     {
       "id": "adjective_questions",
@@ -194,7 +209,8 @@
       "pool": "application",
       "title": {
         "en": "Adjective questions"
-      }
+      },
+      "lesson": 3
     },
     {
       "id": "room_and_things",
@@ -202,7 +218,8 @@
       "pool": "application",
       "title": {
         "en": "Room and things"
-      }
+      },
+      "lesson": 3
     },
     {
       "id": "meeting_people",
@@ -210,7 +227,8 @@
       "pool": "reflex",
       "title": {
         "en": "Meeting people"
-      }
+      },
+      "lesson": 3
     },
     {
       "id": "verb_sentences",
@@ -218,7 +236,8 @@
       "pool": "application",
       "title": {
         "en": "Verb sentences"
-      }
+      },
+      "lesson": 4
     },
     {
       "id": "verb_questions",
@@ -226,7 +245,8 @@
       "pool": "application",
       "title": {
         "en": "Verb questions"
-      }
+      },
+      "lesson": 4
     },
     {
       "id": "verb_phrases",
@@ -234,7 +254,8 @@
       "pool": "thinking",
       "title": {
         "en": "Objects, goals and places"
-      }
+      },
+      "lesson": 4
     },
     {
       "id": "daily_life",
@@ -242,7 +263,8 @@
       "pool": "reflex",
       "title": {
         "en": "Daily life and phone calls"
-      }
+      },
+      "lesson": 4
     },
     {
       "id": "ask_quantity",
@@ -250,7 +272,8 @@
       "pool": "application",
       "title": {
         "en": "How many and how much"
-      }
+      },
+      "lesson": 5
     },
     {
       "id": "time_and_dates",
@@ -258,7 +281,8 @@
       "pool": "application",
       "title": {
         "en": "Time, dates and days"
-      }
+      },
+      "lesson": 5
     },
     {
       "id": "age_and_price",
@@ -266,7 +290,8 @@
       "pool": "thinking",
       "title": {
         "en": "Age and price"
-      }
+      },
+      "lesson": 5
     },
     {
       "id": "daily_schedule",
@@ -274,7 +299,8 @@
       "pool": "reflex",
       "title": {
         "en": "Daily schedule"
-      }
+      },
+      "lesson": 5
     },
     {
       "id": "clothes_and_preferences",
@@ -282,7 +308,8 @@
       "pool": "application",
       "title": {
         "en": "Clothes and preferences"
-      }
+      },
+      "lesson": 3
     },
     {
       "id": "gifts_and_calls",
@@ -290,7 +317,8 @@
       "pool": "application",
       "title": {
         "en": "Gifts, calls and daily actions"
-      }
+      },
+      "lesson": 4
     },
     {
       "id": "appointments_and_market",
@@ -298,7 +326,8 @@
       "pool": "application",
       "title": {
         "en": "Making plans and shopping"
-      }
+      },
+      "lesson": 5
     },
     {
       "id": "words_lesson1",
@@ -310,7 +339,8 @@
       "kind": "word",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 1
     },
     {
       "id": "typing_lesson1",
@@ -322,7 +352,8 @@
       "kind": "typing",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 1
     },
     {
       "id": "words_lesson2",
@@ -334,7 +365,8 @@
       "kind": "word",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 2
     },
     {
       "id": "typing_lesson2",
@@ -346,7 +378,8 @@
       "kind": "typing",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 2
     },
     {
       "id": "words_lesson3",
@@ -358,7 +391,8 @@
       "kind": "word",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 3
     },
     {
       "id": "typing_lesson3",
@@ -370,7 +404,8 @@
       "kind": "typing",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 3
     },
     {
       "id": "words_lesson4",
@@ -382,7 +417,8 @@
       "kind": "word",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 4
     },
     {
       "id": "typing_lesson4",
@@ -394,7 +430,8 @@
       "kind": "typing",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 4
     },
     {
       "id": "words_lesson5",
@@ -406,7 +443,8 @@
       "kind": "word",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 5
     },
     {
       "id": "typing_lesson5",
@@ -418,7 +456,8 @@
       "kind": "typing",
       "languages": [
         "zh-Hant-TW"
-      ]
+      ],
+      "lesson": 5
     }
   ]
 }

@@ -54,45 +54,19 @@ class WordCardsTest {
     }
 
     @Test
-    fun everyWordThenEveryReadingThenTheSentences() {
+    fun aReadingFollowsItsOwnWordAndStaysAvailableAfterAMiss() {
+        val word = words.first()
+        val reading = typing.first()
         val vocabulary = words + typing
-        val sentences = catalog.phrases.filter { it.isSentence }
-        val none = WordPractice.plan(vocabulary, sentences, emptyMap())
-        assertEquals(WordPractice.WORDS, none.stage)
-        assertTrue(none.inOrder)
-        assertEquals(words, none.track)
-
-        val almost = words.dropLast(1).associate { it.id to answered(it) }
-        assertEquals(WordPractice.WORDS, WordPractice.plan(vocabulary, sentences, almost).stage)
-
-        val wordsDone = words.associate { it.id to answered(it) }
-        val readings = WordPractice.plan(vocabulary, sentences, wordsDone)
-        assertEquals(WordPractice.READINGS, readings.stage)
-        assertTrue(readings.track.none { it.isSentence })
-
-        val allDone = wordsDone + typing.associate { it.id to answered(it) }
-        val last = WordPractice.plan(vocabulary, sentences, allDone)
-        assertEquals(WordPractice.SENTENCES, last.stage)
-        assertFalse(last.inOrder)
-        assertTrue(sentences.all { it in last.track })
-    }
-
-    @Test
-    fun aMissedCardLaterNeverSendsTheLearnerBackAStage() {
-        val vocabulary = words + typing
-        val sentences = catalog.phrases.filter { it.isSentence }
-        val missed = words.associate { it.id to answered(it, stage = 0) }
-        assertEquals(WordPractice.WORDS, WordPractice.plan(vocabulary, sentences, missed).stage)
+        assertEquals(words, WordPractice.cards(vocabulary, chinese, emptyMap()))
+        val right = mapOf(word.id to answered(word))
+        assertEquals(listOf(word, reading, words[1]), WordPractice.cards(vocabulary, chinese, right).take(3))
+        val missed = mapOf(word.id to answered(word, stage = 0))
+        assertEquals(words, WordPractice.cards(vocabulary, chinese, missed))
         assertEquals(
-            WordPractice.SENTENCES,
-            WordPractice.plan(vocabulary, sentences, missed, reached = WordPractice.SENTENCES).stage
+            listOf(word, reading, words[1]),
+            WordPractice.cards(vocabulary, chinese, missed + (reading.id to answered(reading))).take(3)
         )
-    }
-
-    @Test
-    fun aLanguageWithoutWordCardsStudiesSentencesAtOnce() {
-        val sentences = catalog.phrases.filter { it.isSentence }
-        assertEquals(WordPractice.SENTENCES, WordPractice.plan(emptyList(), sentences, emptyMap()).stage)
     }
 
     @Test

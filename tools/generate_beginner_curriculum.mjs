@@ -796,6 +796,13 @@ writeLanguage("en-US", (category, [, , vi, en, note, , formula], index) => {
 writeWordCards();
 writeFileSync(join(phraseRoot, "..", "vocabulary.json"), `${JSON.stringify(reference, null, 2)}\n`, "utf8");
 
+// The sentences are studied lesson by lesson: every category names the lesson (course file) it belongs to.
+const lessonOf = (categoryId) => {
+  const index = lessons.findIndex((lesson) => lesson.categories.includes(categoryId));
+  if (index < 0) throw new Error(`category ${categoryId} belongs to no lesson in tools/lessons`);
+  return index + 1;
+};
+
 const manifest = {
   formatVersion: 1,
   meaningLanguage: "vi",
@@ -818,8 +825,8 @@ const manifest = {
   ],
   levelPools: {},
   categories: [
-    ...categories.map(({ id, prefix, pool, title }) => ({ id, idPrefix: prefix, pool, title: { en: title.en } })),
-    ...wordCategories.map(({ id, prefix, kind, title }) => ({ id, idPrefix: prefix, pool: "reflex", title: { en: title.en }, kind, languages: ["zh-Hant-TW"] })),
+    ...categories.map(({ id, prefix, pool, title }) => ({ id, idPrefix: prefix, pool, title: { en: title.en }, lesson: lessonOf(id) })),
+    ...wordCategories.map(({ id, prefix, kind, title }, index) => ({ id, idPrefix: prefix, pool: "reflex", title: { en: title.en }, kind, languages: ["zh-Hant-TW"], lesson: Math.floor(index / 2) + 1 })),
   ],
 };
 

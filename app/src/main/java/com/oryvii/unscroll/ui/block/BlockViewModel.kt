@@ -17,7 +17,6 @@ import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.PhraseRepository
-import com.oryvii.unscroll.data.learning.PreferencesWordStageStore
 import com.oryvii.unscroll.data.learning.PinyinAnswer
 import com.oryvii.unscroll.data.learning.ReviewSchedule
 import com.oryvii.unscroll.data.learning.VocabularyReference
@@ -487,8 +486,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             return PhraseRepository(
                 dao = AppDatabase.getDatabase(appContext).phraseProgressDao(),
                 catalog = { PhraseCatalog.load(appContext) },
-                settings = { catalog -> settingsStore.read(catalog.languages) },
-                stages = PreferencesWordStageStore(appContext)
+                settings = { catalog -> settingsStore.read(catalog.languages) }
             )
         }
 
