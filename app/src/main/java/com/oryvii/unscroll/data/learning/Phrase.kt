@@ -87,6 +87,9 @@ data class Phrase(
     /** A typing card practises a word already introduced by its recognition card. */
     internal val introducesStudyItem: Boolean get() = category.kind != CategoryKind.TYPING
 
+    internal fun introducedSince(progress: PhraseProgress, since: Long): Boolean =
+        introducesStudyItem && progress.firstSeenAt >= since
+
     fun text(language: StudyLanguage): String = texts.getValue(language.tag)
 
     fun alternativeReadings(language: StudyLanguage): List<String> = readingAlternatives[language.tag].orEmpty()

@@ -1,5 +1,1108 @@
 [
   {
+    "id": "spelle_086",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "什麼時候",
+      "vi": "khi nào"
+    },
+    "reading": {
+      "zh-Hant-TW": "shén me shí hòu"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "多大年紀",
+        "多少錢",
+        "不用"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "duō dà nián jì",
+        "duō shǎo qián",
+        "bù yòng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_034",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "點",
+      "vi": "giờ (khi nói mấy giờ)"
+    },
+    "reading": {
+      "zh-Hant-TW": "diǎn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "刻",
+        "差",
+        "分"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kè",
+        "chā",
+        "fēn"
+      ]
+    }
+  },
+  {
+    "id": "spelle_032",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "分",
+      "vi": "phút"
+    },
+    "reading": {
+      "zh-Hant-TW": "fēn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "秒",
+        "刻",
+        "回"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "miǎo",
+        "kè",
+        "huí"
+      ]
+    }
+  },
+  {
+    "id": "spelle_036",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "半",
+      "vi": "một nửa, rưỡi"
+    },
+    "reading": {
+      "zh-Hant-TW": "bàn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "差",
+        "整",
+        "點"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "chā",
+        "zhěng",
+        "diǎn"
+      ]
+    }
+  },
+  {
+    "id": "spelle_046",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "星期",
+      "vi": "tuần, thứ (thông dụng)"
+    },
+    "reading": {
+      "zh-Hant-TW": "xīng qí"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小時",
+        "時間",
+        "最近"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiǎo shí",
+        "shí jiān",
+        "zuì jìn"
+      ]
+    }
+  },
+  {
+    "id": "spelle_045",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "號",
+      "vi": "ngày (cách nói thông dụng), số hiệu"
+    },
+    "reading": {
+      "zh-Hant-TW": "hào"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "周",
+        "就",
+        "到"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhōu",
+        "jiù",
+        "dào"
+      ]
+    }
+  },
+  {
+    "id": "spelle_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "要",
+      "vi": "muốn, cần"
+    },
+    "reading": {
+      "zh-Hant-TW": "yào"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "碗",
+        "林",
+        "次"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǎn",
+        "Lín",
+        "cì"
+      ]
+    }
+  },
+  {
+    "id": "spelle_028",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "等",
+      "vi": "đợi"
+    },
+    "reading": {
+      "zh-Hant-TW": "děng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "再",
+        "回",
+        "秒"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zài",
+        "huí",
+        "miǎo"
+      ]
+    }
+  },
+  {
+    "id": "spelle_053",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "先",
+      "vi": "trước"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "到",
+        "就",
+        "上"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dào",
+        "jiù",
+        "shàng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_027",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "再",
+      "vi": "lại, nữa"
+    },
+    "reading": {
+      "zh-Hant-TW": "zài"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "等",
+        "回",
+        "秒"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "děng",
+        "huí",
+        "miǎo"
+      ]
+    }
+  },
+  {
+    "id": "spelle_029",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "已經",
+      "vi": "đã"
+    },
+    "reading": {
+      "zh-Hant-TW": "yǐ jīng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "開始",
+        "有趣",
+        "法語"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kāi shǐ",
+        "yǒu qù",
+        "fǎ yǔ"
+      ]
+    }
+  },
+  {
+    "id": "spelle_085",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "多少錢",
+      "vi": "bao nhiêu tiền"
+    },
+    "reading": {
+      "zh-Hant-TW": "duō shǎo qián"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "為什麼",
+        "沒問題",
+        "沒辦法"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wèi shén me",
+        "méi wèn tí",
+        "méi bàn fǎ"
+      ]
+    }
+  },
+  {
+    "id": "spelle_069",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "塊",
+      "vi": "đồng (cách nói khẩu ngữ của 元)"
+    },
+    "reading": {
+      "zh-Hant-TW": "kuài"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "角",
+        "毛",
+        "元"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiǎo",
+        "máo",
+        "yuán"
+      ]
+    }
+  },
+  {
+    "id": "spelle_073",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一共",
+      "vi": "tổng cộng, tất cả là"
+    },
+    "reading": {
+      "zh-Hant-TW": "yī gòng"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "yí gòng"
+      ]
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "蘋果",
+        "西瓜",
+        "香蕉"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "píng guǒ",
+        "xī guā",
+        "xiāng jiāo"
+      ]
+    }
+  },
+  {
+    "id": "spelle_080",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "貴",
+      "vi": "đắt"
+    },
+    "reading": {
+      "zh-Hant-TW": "guì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "顆",
+        "算",
+        "斤"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "kē",
+        "suàn",
+        "jīn"
+      ]
+    }
+  },
+  {
+    "id": "spelle_081",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "便宜",
+      "vi": "rẻ"
+    },
+    "reading": {
+      "zh-Hant-TW": "pián yí"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "花生",
+        "需要",
+        "不用"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "huā shēng",
+        "xū yào",
+        "bù yòng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_043",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "時間",
+      "vi": "thời gian"
+    },
+    "reading": {
+      "zh-Hant-TW": "shí jiān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "時候",
+        "小時",
+        "後天"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shí hòu",
+        "xiǎo shí",
+        "hòu tiān"
+      ]
+    }
+  },
+  {
+    "id": "spelle_044",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小時",
+      "vi": "giờ, tiếng (60 phút)"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiǎo shí"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "時間",
+        "時候",
+        "星期"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shí jiān",
+        "shí hòu",
+        "xīng qí"
+      ]
+    }
+  },
+  {
+    "id": "spelle_039",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "中午",
+      "vi": "buổi trưa"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhōng wǔ"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "上午",
+        "前天",
+        "後天"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shàng wǔ",
+        "qián tiān",
+        "hòu tiān"
+      ]
+    }
+  },
+  {
+    "id": "spelle_038",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "上午",
+      "vi": "buổi sáng, trước giữa trưa"
+    },
+    "reading": {
+      "zh-Hant-TW": "shàng wǔ"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "中午",
+        "前天",
+        "後天"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhōng wǔ",
+        "qián tiān",
+        "hòu tiān"
+      ]
+    }
+  },
+  {
+    "id": "spelle_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "起床",
+      "vi": "thức dậy"
+    },
+    "reading": {
+      "zh-Hant-TW": "qǐ chuáng"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "一起",
+        "洗漱",
+        "商店"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yī qǐ",
+        "xǐ shù",
+        "shāng diàn"
+      ]
+    }
+  },
+  {
+    "id": "spelle_020",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "下班",
+      "vi": "tan làm"
+    },
+    "reading": {
+      "zh-Hant-TW": "xià bān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "晚飯",
+        "洗澡",
+        "午餐"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǎn fàn",
+        "xǐ zǎo",
+        "wǔ cān"
+      ]
+    }
+  },
+  {
+    "id": "spelle_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "早餐",
+      "vi": "bữa sáng"
+    },
+    "reading": {
+      "zh-Hant-TW": "zǎo cān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "洗漱",
+        "午餐",
+        "起床"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xǐ shù",
+        "wǔ cān",
+        "qǐ chuáng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_019",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "晚飯",
+      "vi": "bữa tối"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǎn fàn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "午餐",
+        "下班",
+        "早餐"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǔ cān",
+        "xià bān",
+        "zǎo cān"
+      ]
+    }
+  },
+  {
+    "id": "spelle_090",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "每天",
+      "vi": "mỗi ngày"
+    },
+    "reading": {
+      "zh-Hant-TW": "měi tiān"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "吃飯",
+        "不用",
+        "需要"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "chī fàn",
+        "bù yòng",
+        "xū yào"
+      ]
+    }
+  },
+  {
+    "id": "spelle_049",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "最近",
+      "vi": "gần đây"
+    },
+    "reading": {
+      "zh-Hant-TW": "zuì jìn"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "禮拜",
+        "星期",
+        "出去"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lǐ bài",
+        "xīng qí",
+        "chū qù"
+      ]
+    }
+  },
+  {
+    "id": "spelle_055",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "為什麼",
+      "vi": "tại sao"
+    },
+    "reading": {
+      "zh-Hant-TW": "wèi shén me"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "沒問題",
+        "沒辦法",
+        "多少錢"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "méi wèn tí",
+        "méi bàn fǎ",
+        "duō shǎo qián"
+      ]
+    }
+  },
+  {
+    "id": "spelle_051",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "到",
+      "vi": "đến, tới nơi"
+    },
+    "reading": {
+      "zh-Hant-TW": "dào"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "就",
+        "先",
+        "周"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiù",
+        "xiān",
+        "zhōu"
+      ]
+    }
+  },
+  {
+    "id": "spelle_050",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "就",
+      "vi": "liền, thì"
+    },
+    "reading": {
+      "zh-Hant-TW": "jiù"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "到",
+        "周",
+        "先"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dào",
+        "zhōu",
+        "xiān"
+      ]
+    }
+  },
+  {
+    "id": "spelle_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一起",
+      "vi": "cùng nhau"
+    },
+    "reading": {
+      "zh-Hant-TW": "yī qǐ"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "yì qǐ"
+      ]
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "商店",
+        "起床",
+        "失望"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shāng diàn",
+        "qǐ chuáng",
+        "shī wàng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_083",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "需要",
+      "vi": "cần"
+    },
+    "reading": {
+      "zh-Hant-TW": "xū yào"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不用",
+        "便宜",
+        "花生"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù yòng",
+        "pián yí",
+        "huā shēng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_084",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不用",
+      "vi": "không cần"
+    },
+    "reading": {
+      "zh-Hant-TW": "bù yòng"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "bú yòng"
+      ]
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "需要",
+        "便宜",
+        "花生"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xū yào",
+        "pián yí",
+        "huā shēng"
+      ]
+    }
+  },
+  {
+    "id": "spelle_067",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "元",
+      "vi": "đơn vị tiền, đồng (cách gọi chuẩn)"
+    },
+    "reading": {
+      "zh-Hant-TW": "yuán"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "角",
+        "塊",
+        "毛"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiǎo",
+        "kuài",
+        "máo"
+      ]
+    }
+  },
+  {
+    "id": "spelle_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "次",
+      "vi": "lần"
+    },
+    "reading": {
+      "zh-Hant-TW": "cì"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "碗",
+        "輛",
+        "要"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǎn",
+        "liàng",
+        "yào"
+      ]
+    }
+  },
+  {
     "id": "spelle_001",
     "level": "A1",
     "frequency": 4,
@@ -160,38 +1263,6 @@
     }
   },
   {
-    "id": "spelle_006",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "要",
-      "vi": "muốn, cần"
-    },
-    "reading": {
-      "zh-Hant-TW": "yào"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "碗",
-        "林",
-        "次"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wǎn",
-        "Lín",
-        "cì"
-      ]
-    }
-  },
-  {
     "id": "spelle_007",
     "level": "A1",
     "frequency": 4,
@@ -220,38 +1291,6 @@
         "yào",
         "cì",
         "liàng"
-      ]
-    }
-  },
-  {
-    "id": "spelle_008",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "次",
-      "vi": "lần"
-    },
-    "reading": {
-      "zh-Hant-TW": "cì"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "碗",
-        "輛",
-        "要"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wǎn",
-        "liàng",
-        "yào"
       ]
     }
   },
@@ -416,75 +1455,6 @@
     }
   },
   {
-    "id": "spelle_014",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "一起",
-      "vi": "cùng nhau"
-    },
-    "reading": {
-      "zh-Hant-TW": "yī qǐ"
-    },
-    "readingAlternatives": {
-      "zh-Hant-TW": [
-        "yì qǐ"
-      ]
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "商店",
-        "起床",
-        "失望"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shāng diàn",
-        "qǐ chuáng",
-        "shī wàng"
-      ]
-    }
-  },
-  {
-    "id": "spelle_015",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "起床",
-      "vi": "thức dậy"
-    },
-    "reading": {
-      "zh-Hant-TW": "qǐ chuáng"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "一起",
-        "洗漱",
-        "商店"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "yī qǐ",
-        "xǐ shù",
-        "shāng diàn"
-      ]
-    }
-  },
-  {
     "id": "spelle_016",
     "level": "A1",
     "frequency": 4,
@@ -517,38 +1487,6 @@
     }
   },
   {
-    "id": "spelle_017",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "早餐",
-      "vi": "bữa sáng"
-    },
-    "reading": {
-      "zh-Hant-TW": "zǎo cān"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "洗漱",
-        "午餐",
-        "起床"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "xǐ shù",
-        "wǔ cān",
-        "qǐ chuáng"
-      ]
-    }
-  },
-  {
     "id": "spelle_018",
     "level": "A1",
     "frequency": 4,
@@ -577,70 +1515,6 @@
         "zǎo cān",
         "wǎn fàn",
         "xǐ shù"
-      ]
-    }
-  },
-  {
-    "id": "spelle_019",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "晚飯",
-      "vi": "bữa tối"
-    },
-    "reading": {
-      "zh-Hant-TW": "wǎn fàn"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "午餐",
-        "下班",
-        "早餐"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wǔ cān",
-        "xià bān",
-        "zǎo cān"
-      ]
-    }
-  },
-  {
-    "id": "spelle_020",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "下班",
-      "vi": "tan làm"
-    },
-    "reading": {
-      "zh-Hant-TW": "xià bān"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "晚飯",
-        "洗澡",
-        "午餐"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wǎn fàn",
-        "xǐ zǎo",
-        "wǔ cān"
       ]
     }
   },
@@ -837,102 +1711,6 @@
     }
   },
   {
-    "id": "spelle_027",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "再",
-      "vi": "lại, nữa"
-    },
-    "reading": {
-      "zh-Hant-TW": "zài"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "等",
-        "回",
-        "秒"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "děng",
-        "huí",
-        "miǎo"
-      ]
-    }
-  },
-  {
-    "id": "spelle_028",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "等",
-      "vi": "đợi"
-    },
-    "reading": {
-      "zh-Hant-TW": "děng"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "再",
-        "回",
-        "秒"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zài",
-        "huí",
-        "miǎo"
-      ]
-    }
-  },
-  {
-    "id": "spelle_029",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "已經",
-      "vi": "đã"
-    },
-    "reading": {
-      "zh-Hant-TW": "yǐ jīng"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "開始",
-        "有趣",
-        "法語"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "kāi shǐ",
-        "yǒu qù",
-        "fǎ yǔ"
-      ]
-    }
-  },
-  {
     "id": "spelle_030",
     "level": "A1",
     "frequency": 4,
@@ -997,38 +1775,6 @@
     }
   },
   {
-    "id": "spelle_032",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "分",
-      "vi": "phút"
-    },
-    "reading": {
-      "zh-Hant-TW": "fēn"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "秒",
-        "刻",
-        "回"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "miǎo",
-        "kè",
-        "huí"
-      ]
-    }
-  },
-  {
     "id": "spelle_033",
     "level": "A1",
     "frequency": 4,
@@ -1057,38 +1803,6 @@
         "fēn",
         "diǎn",
         "miǎo"
-      ]
-    }
-  },
-  {
-    "id": "spelle_034",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "點",
-      "vi": "giờ (khi nói mấy giờ)"
-    },
-    "reading": {
-      "zh-Hant-TW": "diǎn"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "刻",
-        "差",
-        "分"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "kè",
-        "chā",
-        "fēn"
       ]
     }
   },
@@ -1125,38 +1839,6 @@
     }
   },
   {
-    "id": "spelle_036",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "半",
-      "vi": "một nửa, rưỡi"
-    },
-    "reading": {
-      "zh-Hant-TW": "bàn"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "差",
-        "整",
-        "點"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "chā",
-        "zhěng",
-        "diǎn"
-      ]
-    }
-  },
-  {
     "id": "spelle_037",
     "level": "A1",
     "frequency": 4,
@@ -1185,70 +1867,6 @@
         "bàn",
         "chā",
         "diǎn"
-      ]
-    }
-  },
-  {
-    "id": "spelle_038",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "上午",
-      "vi": "buổi sáng, trước giữa trưa"
-    },
-    "reading": {
-      "zh-Hant-TW": "shàng wǔ"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "中午",
-        "前天",
-        "後天"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zhōng wǔ",
-        "qián tiān",
-        "hòu tiān"
-      ]
-    }
-  },
-  {
-    "id": "spelle_039",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "中午",
-      "vi": "buổi trưa"
-    },
-    "reading": {
-      "zh-Hant-TW": "zhōng wǔ"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "上午",
-        "前天",
-        "後天"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shàng wǔ",
-        "qián tiān",
-        "hòu tiān"
       ]
     }
   },
@@ -1349,134 +1967,6 @@
     }
   },
   {
-    "id": "spelle_043",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "時間",
-      "vi": "thời gian"
-    },
-    "reading": {
-      "zh-Hant-TW": "shí jiān"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "時候",
-        "小時",
-        "後天"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shí hòu",
-        "xiǎo shí",
-        "hòu tiān"
-      ]
-    }
-  },
-  {
-    "id": "spelle_044",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "小時",
-      "vi": "giờ, tiếng (60 phút)"
-    },
-    "reading": {
-      "zh-Hant-TW": "xiǎo shí"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "時間",
-        "時候",
-        "星期"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shí jiān",
-        "shí hòu",
-        "xīng qí"
-      ]
-    }
-  },
-  {
-    "id": "spelle_045",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "號",
-      "vi": "ngày (cách nói thông dụng), số hiệu"
-    },
-    "reading": {
-      "zh-Hant-TW": "hào"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "周",
-        "就",
-        "到"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zhōu",
-        "jiù",
-        "dào"
-      ]
-    }
-  },
-  {
-    "id": "spelle_046",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "星期",
-      "vi": "tuần, thứ (thông dụng)"
-    },
-    "reading": {
-      "zh-Hant-TW": "xīng qí"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "小時",
-        "時間",
-        "最近"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "xiǎo shí",
-        "shí jiān",
-        "zuì jìn"
-      ]
-    }
-  },
-  {
     "id": "spelle_047",
     "level": "A1",
     "frequency": 4,
@@ -1541,102 +2031,6 @@
     }
   },
   {
-    "id": "spelle_049",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "最近",
-      "vi": "gần đây"
-    },
-    "reading": {
-      "zh-Hant-TW": "zuì jìn"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "禮拜",
-        "星期",
-        "出去"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "lǐ bài",
-        "xīng qí",
-        "chū qù"
-      ]
-    }
-  },
-  {
-    "id": "spelle_050",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "就",
-      "vi": "liền, thì"
-    },
-    "reading": {
-      "zh-Hant-TW": "jiù"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "到",
-        "周",
-        "先"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "dào",
-        "zhōu",
-        "xiān"
-      ]
-    }
-  },
-  {
-    "id": "spelle_051",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "到",
-      "vi": "đến, tới nơi"
-    },
-    "reading": {
-      "zh-Hant-TW": "dào"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "就",
-        "先",
-        "周"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "jiù",
-        "xiān",
-        "zhōu"
-      ]
-    }
-  },
-  {
     "id": "spelle_052",
     "level": "A1",
     "frequency": 4,
@@ -1669,38 +2063,6 @@
     }
   },
   {
-    "id": "spelle_053",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "先",
-      "vi": "trước"
-    },
-    "reading": {
-      "zh-Hant-TW": "xiān"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "到",
-        "就",
-        "上"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "dào",
-        "jiù",
-        "shàng"
-      ]
-    }
-  },
-  {
     "id": "spelle_054",
     "level": "A1",
     "frequency": 4,
@@ -1727,38 +2089,6 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "wèi shén me",
-        "méi bàn fǎ",
-        "duō shǎo qián"
-      ]
-    }
-  },
-  {
-    "id": "spelle_055",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "為什麼",
-      "vi": "tại sao"
-    },
-    "reading": {
-      "zh-Hant-TW": "wèi shén me"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "沒問題",
-        "沒辦法",
-        "多少錢"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "méi wèn tí",
         "méi bàn fǎ",
         "duō shǎo qián"
       ]
@@ -2122,38 +2452,6 @@
     }
   },
   {
-    "id": "spelle_067",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "元",
-      "vi": "đơn vị tiền, đồng (cách gọi chuẩn)"
-    },
-    "reading": {
-      "zh-Hant-TW": "yuán"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "角",
-        "塊",
-        "毛"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "jiǎo",
-        "kuài",
-        "máo"
-      ]
-    }
-  },
-  {
     "id": "spelle_068",
     "level": "A1",
     "frequency": 4,
@@ -2182,38 +2480,6 @@
         "yuán",
         "kuài",
         "máo"
-      ]
-    }
-  },
-  {
-    "id": "spelle_069",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "塊",
-      "vi": "đồng (cách nói khẩu ngữ của 元)"
-    },
-    "reading": {
-      "zh-Hant-TW": "kuài"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "角",
-        "毛",
-        "元"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "jiǎo",
-        "máo",
-        "yuán"
       ]
     }
   },
@@ -2310,43 +2576,6 @@
         "máo",
         "kuài",
         "jiǎo"
-      ]
-    }
-  },
-  {
-    "id": "spelle_073",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "一共",
-      "vi": "tổng cộng, tất cả là"
-    },
-    "reading": {
-      "zh-Hant-TW": "yī gòng"
-    },
-    "readingAlternatives": {
-      "zh-Hant-TW": [
-        "yí gòng"
-      ]
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "蘋果",
-        "西瓜",
-        "香蕉"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "píng guǒ",
-        "xī guā",
-        "xiāng jiāo"
       ]
     }
   },
@@ -2543,70 +2772,6 @@
     }
   },
   {
-    "id": "spelle_080",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "貴",
-      "vi": "đắt"
-    },
-    "reading": {
-      "zh-Hant-TW": "guì"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "顆",
-        "算",
-        "斤"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "kē",
-        "suàn",
-        "jīn"
-      ]
-    }
-  },
-  {
-    "id": "spelle_081",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "便宜",
-      "vi": "rẻ"
-    },
-    "reading": {
-      "zh-Hant-TW": "pián yí"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "花生",
-        "需要",
-        "不用"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "huā shēng",
-        "xū yào",
-        "bù yòng"
-      ]
-    }
-  },
-  {
     "id": "spelle_082",
     "level": "A1",
     "frequency": 4,
@@ -2635,139 +2800,6 @@
         "guì",
         "kē",
         "ba"
-      ]
-    }
-  },
-  {
-    "id": "spelle_083",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "需要",
-      "vi": "cần"
-    },
-    "reading": {
-      "zh-Hant-TW": "xū yào"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "不用",
-        "便宜",
-        "花生"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "bù yòng",
-        "pián yí",
-        "huā shēng"
-      ]
-    }
-  },
-  {
-    "id": "spelle_084",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "不用",
-      "vi": "không cần"
-    },
-    "reading": {
-      "zh-Hant-TW": "bù yòng"
-    },
-    "readingAlternatives": {
-      "zh-Hant-TW": [
-        "bú yòng"
-      ]
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "需要",
-        "便宜",
-        "花生"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "xū yào",
-        "pián yí",
-        "huā shēng"
-      ]
-    }
-  },
-  {
-    "id": "spelle_085",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "多少錢",
-      "vi": "bao nhiêu tiền"
-    },
-    "reading": {
-      "zh-Hant-TW": "duō shǎo qián"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "為什麼",
-        "沒問題",
-        "沒辦法"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wèi shén me",
-        "méi wèn tí",
-        "méi bàn fǎ"
-      ]
-    }
-  },
-  {
-    "id": "spelle_086",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "什麼時候",
-      "vi": "khi nào"
-    },
-    "reading": {
-      "zh-Hant-TW": "shén me shí hòu"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "多大年紀",
-        "多少錢",
-        "不用"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "duō dà nián jì",
-        "duō shǎo qián",
-        "bù yòng"
       ]
     }
   },
@@ -2862,38 +2894,6 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "měi tiān",
-        "bù yòng",
-        "xū yào"
-      ]
-    }
-  },
-  {
-    "id": "spelle_090",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "每天",
-      "vi": "mỗi ngày"
-    },
-    "reading": {
-      "zh-Hant-TW": "měi tiān"
-    },
-    "note": {
-      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Gõ pinyin"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "吃飯",
-        "不用",
-        "需要"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "chī fàn",
         "bù yòng",
         "xū yào"
       ]

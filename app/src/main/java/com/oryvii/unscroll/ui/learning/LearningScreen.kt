@@ -169,8 +169,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val languageToday = remember(today, selectedLanguage) {
             today.filter { it.language.tag == selectedLanguage.tag }
         }
-        val languageNewCount = remember(languageToday) { languageToday.count { it.isNewToday } }
-        val languageReviewCount = languageToday.size - languageNewCount
+        val todayCounts = remember(languageToday) { languageToday.groupingBy { it.status }.eachCount() }
 
         val languageSaved = remember(saved, selectedLanguage) {
             saved.filter { it.language.tag == selectedLanguage.tag }
@@ -381,8 +380,9 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
                     categories = trackCategories,
-                    newToday = languageNewCount,
-                    reviewsToday = languageReviewCount,
+                    newToday = todayCounts[TodayCardStatus.NEW] ?: 0,
+                    reviewsToday = todayCounts[TodayCardStatus.REVIEW] ?: 0,
+                    pinyinToday = todayCounts[TodayCardStatus.PINYIN] ?: 0,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
                     activeLesson = activeLesson
@@ -395,25 +395,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     title = stringResource(R.string.learning_today_title),
                     count = languageToday.size,
                     expanded = todayExpanded,
-                    onToggle = { todayExpanded = !todayExpanded },
-                    trailing = if (languageToday.isNotEmpty()) {
-                        {
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                if (languageNewCount > 0) {
-                                    StatusMiniChip(
-                                        text = "${stringResource(R.string.learning_today_new)}: $languageNewCount",
-                                        highlighted = true
-                                    )
-                                }
-                                if (languageReviewCount > 0) {
-                                    StatusMiniChip(
-                                        text = "${stringResource(R.string.learning_today_review)}: $languageReviewCount",
-                                        highlighted = false
-                                    )
-                                }
-                            }
-                        }
-                    } else null
+                    onToggle = { todayExpanded = !todayExpanded }
                 )
             }
             if (todayExpanded) {
@@ -433,9 +415,13 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                             speakingKey = speakingKey,
                             favorite = item.favorite,
                             statusText = stringResource(
-                                if (item.isNewToday) R.string.learning_today_new else R.string.learning_today_review
+                                when (item.status) {
+                                    TodayCardStatus.NEW -> R.string.learning_today_new
+                                    TodayCardStatus.REVIEW -> R.string.learning_today_review
+                                    TodayCardStatus.PINYIN -> R.string.learning_today_pinyin
+                                }
                             ),
-                            statusHighlighted = item.isNewToday,
+                            statusHighlighted = item.status == TodayCardStatus.NEW,
                             onListen = { playPhrase(item.phrase, item.language) },
                             onBookmarkClick = { model.toggleTodayFavorite(item) },
                             modifier = Modifier.animateItem()
@@ -655,8 +641,7 @@ private fun CollapsibleSectionHeader(
     count: Int?,
     expanded: Boolean,
     onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-    trailing: (@Composable () -> Unit)? = null
+    modifier: Modifier = Modifier
 ) {
     Surface(
         onClick = onToggle,
@@ -696,10 +681,6 @@ private fun CollapsibleSectionHeader(
                 }
             }
             Spacer(modifier = Modifier.weight(1f))
-            if (trailing != null) {
-                trailing()
-                Spacer(modifier = Modifier.width(8.dp))
-            }
             AnimatedExpandChevron(
                 expanded = expanded,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -915,6 +896,7 @@ private fun FocusPlanCard(
     categories: List<Category>,
     newToday: Int,
     reviewsToday: Int,
+    pinyinToday: Int,
     dailyNew: Int,
     uiLanguage: String,
     activeLesson: CourseLesson?,
@@ -975,29 +957,38 @@ private fun FocusPlanCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
         Spacer(Modifier.height(10.dp))
 
-        // 1 Day
+        // Daily activity and the remaining new-card allowance are independent of lesson progress.
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.Top
         ) {
             Text(
                 text = stringResource(R.string.learning_focus_daily_title),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
             )
-            Text(
-                text = stringResource(
-                    R.string.learning_focus_daily_desc,
-                    newToday,
-                    dailyNew,
-                    reviewsToday
-                ),
-                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = stringResource(R.string.learning_focus_daily_desc, newToday, dailyNew),
+                    style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (newToday >= dailyNew) {
+                    Text(
+                        text = stringResource(R.string.learning_focus_daily_full),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.learning_focus_daily_practice, reviewsToday, pinyinToday),
+                    style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
 
         Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))

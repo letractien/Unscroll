@@ -92,8 +92,9 @@ Lưu ý khi test: không quá 7% câu có cùng một liên từ (`所以`, `但
 
 ## 3b. Thẻ từ (tự sinh)
 
-Mọi từ trong `vocabulary` của `bai_NN.json` tự thành **thẻ từ** khi chạy `node tools/generate_beginner_curriculum.mjs`, không cần soạn tay: nhóm `words_lessonN` (thấy nghĩa, chọn chữ) và `typing_lessonN` (gõ pinyin). Ứng dụng **xen kẽ** thẻ từ và câu: một lượt thẻ từ, một lượt câu. Thẻ pinyin của một từ hiện ra ngay sau khi làm đúng thẻ nhận mặt chữ của từ đó. Thẻ từ không bị hạn mức ngày; hạn mức ngày chỉ tính câu (xem `WordPractice.kt`). Chủ dự án chọn cách này thay vì khóa câu cho đến khi xong mọi từ (2026-12-03): học một khối từ rất lớn rồi mới thấy câu thì không hiệu quả. Khi thêm bài mới:
+Script `node tools/generate_beginner_curriculum.mjs` sinh thẻ nhận mặt chữ và thẻ gõ pinyin từ `vocabulary` và `supplementalVocabulary` trong `bai_NN.json`. Ứng dụng xen kẽ thẻ từ với câu mẫu. Thẻ pinyin của một từ được đưa vào lượt học sau khi làm đúng thẻ nhận mặt chữ. Hạn mức ngày tính từ và câu mới. Khi thêm bài mới:
 
+* Ghi thứ tự từ cốt lõi và thứ cấp trong `wordPriority.core` và `wordPriority.secondary`. Cả hai danh sách dùng các từ được giới thiệu trong bài đó. Các từ còn lại giữ thứ tự nguồn. Thay đổi thứ tự học ở `wordPriority` để giữ ID tiến độ.
 * Từ nào có hai nghĩa dễ nhầm (二/兩, 日/天) thì thêm nghĩa phân biệt vào `MEANING` và cặp đó vào `TWINS` trong script sinh.
 * Từ chỉ đứng cạnh từ cùng loại: thêm từ mới vào nhóm của nó trong `CLASSES`.
 * Nghĩa của hai từ cùng bài không được trùng nhau (có test).

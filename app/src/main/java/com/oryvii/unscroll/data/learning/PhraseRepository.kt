@@ -9,6 +9,15 @@ import kotlinx.coroutines.withContext
 import java.util.Calendar
 import kotlin.random.Random
 
+internal fun startOfStudyDay(now: Long): Long = Calendar.getInstance().run {
+    timeInMillis = now
+    set(Calendar.HOUR_OF_DAY, 0)
+    set(Calendar.MINUTE, 0)
+    set(Calendar.SECOND, 0)
+    set(Calendar.MILLISECOND, 0)
+    timeInMillis
+}
+
 /**
  * A sentence that is being shown. [references] are the other languages the learner has turned on,
  * shown under the sentence; it is empty when only one language is on.
@@ -55,7 +64,7 @@ class PhraseRepository(
         val enabled = data.languages.filter { it.tag in config.languages }
         if (enabled.isEmpty()) return@coroutineScope null
         val now = clock()
-        val dayStart = startOfDay(now)
+        val dayStart = startOfStudyDay(now)
 
         val recent = lastShown?.takeIf { shown ->
             enabled.any { it.tag == shown.shown.language.tag } && shown.shownAt >= dayStart &&
@@ -85,8 +94,8 @@ class PhraseRepository(
                 val unlocked = if (activeLesson == null) course else course.filter {
                     (it.category.lesson ?: Int.MAX_VALUE) <= activeLesson
                 }
-                val newToday = progress.values.count {
-                    it.firstSeenAt >= dayStart && data.phrase(it.phraseId)?.introducesStudyItem == true
+                val newToday = progress.values.count { row ->
+                    data.phrase(row.phraseId)?.introducedSince(row, dayStart) == true
                 }
                 val canIntroduce = newToday < own.dailyNew
                 val (sentences, vocabulary) = unlocked.partition { it.isSentence }
@@ -153,15 +162,6 @@ class PhraseRepository(
     }
 
     fun now(): Long = clock()
-
-    private fun startOfDay(now: Long): Long = Calendar.getInstance().run {
-        timeInMillis = now
-        set(Calendar.HOUR_OF_DAY, 0)
-        set(Calendar.MINUTE, 0)
-        set(Calendar.SECOND, 0)
-        set(Calendar.MILLISECOND, 0)
-        timeInMillis
-    }
 
     private data class StudyTrack(
         val progress: Map<String, PhraseProgress>,

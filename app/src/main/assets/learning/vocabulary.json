@@ -298,6 +298,36 @@
           "pinyin": "zhī dào",
           "meaning": "biết",
           "hanViet": "tri đạo"
+        },
+        {
+          "text": "我",
+          "pinyin": "wǒ",
+          "meaning": "tôi, mình",
+          "hanViet": "ngã"
+        },
+        {
+          "text": "你",
+          "pinyin": "nǐ",
+          "meaning": "bạn (ngôi thứ hai)",
+          "hanViet": "nhĩ"
+        },
+        {
+          "text": "他",
+          "pinyin": "tā",
+          "meaning": "anh ấy",
+          "hanViet": "tha"
+        },
+        {
+          "text": "她",
+          "pinyin": "tā",
+          "meaning": "cô ấy",
+          "hanViet": "tha"
+        },
+        {
+          "text": "不是",
+          "pinyin": "bù shì",
+          "meaning": "không phải là",
+          "hanViet": "bất thị"
         }
       ]
     },
@@ -3284,6 +3314,38 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 首"
+      ]
+    },
+    "我": {
+      "radical": "戈",
+      "radicalName": "qua",
+      "structure": [
+        "Bên trái có nét phẩy, nét ngang, nét sổ móc và nét hất.",
+        "Bên phải có nét móc xiên, nét phẩy và nét chấm."
+      ]
+    },
+    "你": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 尔"
+      ]
+    },
+    "他": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 也"
+      ]
+    },
+    "她": {
+      "radical": "女",
+      "radicalName": "nữ",
+      "structure": [
+        "Trái 女",
+        "Phải 也"
       ]
     },
     "零": {

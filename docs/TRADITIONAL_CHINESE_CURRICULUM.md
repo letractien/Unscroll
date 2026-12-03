@@ -15,7 +15,8 @@ Bài 2 gộp việc luyện sở hữu và vật nuôi vào các nhóm có cùng
 
 ## Một lượt học
 
-- Thẻ từ xen kẽ với câu ngay từ buổi đầu. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin. Sau khi khử trùng lặp có 392 từ với 784 thẻ. Giới hạn theo ngày tính từ và câu mới. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
+- Thẻ từ xen kẽ với câu ngay từ buổi đầu. Khi giới thiệu từ trong mỗi bài, app đi theo thứ tự từ cốt lõi, từ thứ cấp, rồi các từ còn lại. App chuyển tiếp sau khi thẻ đã xuất hiện. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin sau một lần trả lời đúng.
+- Sau khi khử trùng lặp và thêm năm mục nền tảng ở Bài 1, có 397 từ với 794 thẻ. Giới hạn theo ngày tính từ và câu mới. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
 - Từ, thẻ pinyin và câu mới cùng đi theo bài đang học. Bài tiếp theo mở khi tất cả thẻ của bài hiện tại đã xuất hiện. Thẻ đến hạn ở bài đã mở vẫn có thể xuất hiện để ôn.
 - Khi chọn câu tiếng Hoa, người học dựa vào nghĩa tiếng Việt và câu dẫn. Cả bốn lựa chọn đều là câu có thể dùng được. Khi gõ chữ, gợi ý yêu cầu cách diễn đạt đã học và hiện câu mẫu sau khi kiểm tra.
 - Một câu được xác nhận sau lần trả lời đúng thứ hai, ở lần ôn đến hạn ít nhất một ngày sau lần đúng đầu. Sau đó app luân phiên gõ chữ phồn thể, gõ cụm bị khuyết, xếp chữ, gõ pinyin, đọc hiểu và nghe. Khi trả lời sai, câu quay về dạng dễ.
@@ -25,5 +26,7 @@ Bài 2 gộp việc luyện sở hữu và vật nuôi vào các nhóm có cùng
 ## Biên soạn
 
 Câu, bản dịch và nhiệm vụ vận dụng nằm trong `tools/generate_beginner_curriculum.mjs`. Câu dẫn và cụm điền nằm trong `tools/curriculum_questions.mjs`. Pinyin sinh từ `tools/pinyin.mjs`. Tiến độ lưu theo ID câu. Câu đã bỏ có ID để trống hoặc nhóm đã dừng dùng, và ID đó không được cấp cho câu khác.
+
+Trong `tools/lessons/bai_NN.json`, `wordPriority.core` và `wordPriority.secondary` ghi thứ tự giới thiệu từ. Bài 1 có thêm 我, 你, 他, 她 và 不是 trong `supplementalVocabulary`. Script giữ thứ tự nguồn để gán ID, rồi sắp xếp các thẻ đã có ID theo thứ tự học.
 
 Lượt rà soát áp dụng cách dùng tiếng Hoa ở Đài Loan, chẳng hạn 公車, 週末, 冷氣 và 有點. Một số từ trong bảng 生詞 chỉ học bằng thẻ và được ghi trong `cardOnlyVocabulary`. Xem [quy tắc nội dung](CHINESE_CONTENT_RULES.md) và [cách tạo âm thanh](LEARNING_CONTENT.md#7-speech).

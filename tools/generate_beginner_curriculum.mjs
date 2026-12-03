@@ -549,9 +549,10 @@ const CLASSES = [
   "個位隻本張把條件頭".split(""),
   ["阮文日", "王小明", "大衛", "瑪麗", "小安", "小麗", "河內", "越南", "中國", "臺灣", "美國", "英國"],
   ["哥哥", "弟弟", "妹妹", "媽媽", "先生", "太太", "小姐", "同學", "老師", "學生", "醫生", "工程師", "護士", "人"],
+  ["我", "你", "他", "她"],
   ["狗", "貓", "雞", "豬", "羊", "鴨", "牛", "魚", "蛇"],
   ["書", "筆", "報紙", "紙", "桌子", "椅子", "刀", "路", "衣服", "事情", "床", "河", "電話", "號碼", "辭典"],
-  ["是", "不", "嗎", "誰", "哪", "什麼", "也", "都", "和", "而", "的", "幾", "多少", "有", "沒有", "這", "那", "阿", "好"],
+  ["是", "不", "不是", "嗎", "誰", "哪", "什麼", "也", "都", "和", "而", "的", "幾", "多少", "有", "沒有", "這", "那", "阿", "好"],
   ["謝謝", "不客氣", "對不起", "沒關係", "再見", "大家", "知道", "中文", "生日", "年", "月", "日", "天", "今天", "國"],
 ];
 // Words whose meanings could both fit the same cue: never offered together.
@@ -564,9 +565,13 @@ const seenWords = new Set();
 const readingOf = (word) => word === "哎呀" ? "āi yā" : pinyin(word, { sentenceCase: false, toneSandhi: false });
 const readingKey = (reading) => reading.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{M}]/gu, "");
 const lessonFiles = readdirSync(join(root, "tools", "lessons")).filter((name) => /^bai_\d+\.json$/.test(name)).sort();
-const lessons = lessonFiles.map((file) => JSON.parse(readFileSync(join(root, "tools", "lessons", file), "utf8")));
+const lessons = lessonFiles.map((file) => {
+  const lesson = JSON.parse(readFileSync(join(root, "tools", "lessons", file), "utf8"));
+  return { ...lesson, vocabulary: [...lesson.vocabulary, ...(lesson.supplementalVocabulary ?? [])] };
+});
 for (const lesson of lessons) {
   const words = [];
+  const supplements = new Set(lesson.supplementalVocabulary?.map(([word]) => word));
   for (const [word, reading, meaning] of lesson.vocabulary) {
     const expected = readingOf(word);
     if (readingKey(reading) !== readingKey(expected)) {
@@ -574,9 +579,19 @@ for (const lesson of lessons) {
     }
     if (seenWords.has(word)) continue;
     seenWords.add(word);
-    words.push({ word, meaning: MEANING[word] ?? meaning });
+    words.push({ word, meaning: MEANING[word] ?? meaning, supplemental: supplements.has(word) });
   }
-  lessonWords.push(words);
+  const { core, secondary } = lesson.wordPriority ?? {};
+  if (!Array.isArray(core) || !core.length || !Array.isArray(secondary) || !secondary.length) {
+    throw new Error(`${lesson.title}: wordPriority needs nonempty core and secondary lists`);
+  }
+  const orderedWords = [...core, ...secondary];
+  const priority = new Map(orderedWords.map((word, index) => [word, index]));
+  if (priority.size !== orderedWords.length) throw new Error(`${lesson.title}: repeated word in wordPriority`);
+  const newWords = new Set(words.map(({ word }) => word));
+  const missing = orderedWords.filter((word) => !newWords.has(word));
+  if (missing.length) throw new Error(`${lesson.title}: prioritized words not introduced by this lesson: ${missing.join(", ")}`);
+  lessonWords.push({ words, priority });
 }
 const twinOf = (a, b) => TWINS.some((pair) => pair.includes(a) && pair.includes(b));
 
@@ -610,12 +625,12 @@ function readingAlternatives(text, reading, spokenReading = reading) {
 }
 
 const wordCategories = [];
-lessonWords.forEach((words, lessonIndex) => {
+lessonWords.forEach(({ words, priority }, lessonIndex) => {
   const number = lessonIndex + 1;
   wordCategories.push(
-    { id: `words_lesson${number}`, prefix: `vocab${String.fromCharCode(97 + lessonIndex)}`, kind: "word", title: { en: `Lesson ${number} words`, vi: `Từ vựng bài ${number}` }, words,
+    { id: `words_lesson${number}`, prefix: `vocab${String.fromCharCode(97 + lessonIndex)}`, kind: "word", title: { en: `Lesson ${number} words`, vi: `Từ vựng bài ${number}` }, words, priority,
       note: "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ." },
-    { id: `typing_lesson${number}`, prefix: `spell${String.fromCharCode(97 + lessonIndex)}`, kind: "typing", title: { en: `Lesson ${number} readings`, vi: `Gõ pinyin bài ${number}` }, words,
+    { id: `typing_lesson${number}`, prefix: `spell${String.fromCharCode(97 + lessonIndex)}`, kind: "typing", title: { en: `Lesson ${number} readings`, vi: `Gõ pinyin bài ${number}` }, words, priority,
       note: "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)." },
   );
 });
@@ -623,8 +638,10 @@ lessonWords.forEach((words, lessonIndex) => {
 function writeWordCards() {
   const dir = join(phraseRoot, "zh-Hant-TW");
   for (const category of wordCategories) {
-    const phrases = category.words.map(({ word, meaning }, index) => {
-      const wrong = wrongWords(word, category.words);
+    // Assign IDs and distractors in source order so changing study priority preserves existing progress.
+    const originalWords = category.words.filter(({ supplemental }) => !supplemental);
+    const phrases = category.words.map(({ word, meaning, supplemental }, index) => {
+      const wrong = wrongWords(word, supplemental ? category.words : originalWords);
       const reading = readingOf(word);
       return {
         id: idOf(category, index),
@@ -639,6 +656,8 @@ function writeWordCards() {
         distractorReadings: { "zh-Hant-TW": wrong.map(readingOf) },
       };
     });
+    const rank = ({ text }) => category.priority.get(text["zh-Hant-TW"]) ?? category.priority.size;
+    phrases.sort((a, b) => rank(a) - rank(b));
     writeFileSync(join(dir, `${category.id}.json`), `${JSON.stringify(phrases, null, 2)}
 `, "utf8");
   }

@@ -17,30 +17,48 @@ import com.oryvii.unscroll.data.learning.LearningSettings
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.PhraseCatalog
+import com.oryvii.unscroll.data.learning.PhraseProgress
 import com.oryvii.unscroll.data.learning.StudyLanguage
 import com.oryvii.unscroll.data.learning.VocabularyReference
+import com.oryvii.unscroll.data.learning.startOfStudyDay
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
-import java.util.Calendar
 
 /** A sentence the learner saved, in the language they saved it in. */
 @Immutable
 data class SavedPhrase(val phrase: Phrase, val language: StudyLanguage)
 
-/** A sentence shown to the learner today, with its study status and bookmark state. */
+internal enum class TodayCardStatus {
+    NEW, REVIEW, PINYIN;
+
+    companion object {
+        fun of(phrase: Phrase, row: PhraseProgress, start: Long): TodayCardStatus = when {
+            !phrase.introducesStudyItem -> PINYIN
+            phrase.introducedSince(row, start) -> NEW
+            else -> REVIEW
+        }
+    }
+}
+
+/** A card shown to the learner today, with its study status and bookmark state. */
 @Immutable
-data class TodayPhrase(
+internal data class TodayPhrase(
     val phrase: Phrase,
     val language: StudyLanguage,
-    val isNewToday: Boolean,
+    val status: TodayCardStatus,
     val favorite: Boolean
 )
 
@@ -62,7 +80,6 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
     private val store = LearningSettingsStore(application)
     private val bonusStore = BonusSettingsStore(application)
     private val dao = AppDatabase.getDatabase(application).phraseProgressDao()
-    private val dayStartMs = startOfTodayMs()
 
     private val _state = MutableStateFlow<LearningUiState?>(null)
 
@@ -74,30 +91,33 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
     /** true when the content registry could not be read (corrupt or missing data files). */
     val loadFailed: StateFlow<Boolean> = _loadFailed
 
-    /** Sentences studied today, newest first. */
-    val today: StateFlow<List<TodayPhrase>> = dao.observeSeenSince(dayStartMs)
-        .map { rows ->
-            val catalog = PhraseCatalog.load(application)
-            val start = startOfTodayMs()
-            rows.filter { it.lastSeenAt >= start }.mapNotNull { row ->
-                val phrase = catalog.phrase(row.phraseId)
-                val language = catalog.language(row.language)
-                if (phrase != null && language != null && phrase.supports(language)) {
-                    TodayPhrase(
-                        phrase = phrase,
-                        language = language,
-                        isNewToday = phrase.introducesStudyItem && row.firstSeenAt >= start,
-                        favorite = row.favorite
-                    )
-                } else null
+    /** Cards seen today, newest first. Use a fresh cutoff at midnight even if no progress rows change. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    internal val today: StateFlow<List<TodayPhrase>> = flow {
+        while (true) {
+            val now = System.currentTimeMillis()
+            emit(startOfStudyDay(now))
+            delay(MINUTE_MS - Math.floorMod(now, MINUTE_MS))
+        }
+    }
+        .distinctUntilChanged()
+        .flatMapLatest { start ->
+            dao.observeSeenSince(start).map { rows ->
+                val catalog = PhraseCatalog.load(application)
+                rows.mapNotNull { row ->
+                    val phrase = catalog.phrase(row.phraseId) ?: return@mapNotNull null
+                    val language = catalog.language(row.language) ?: return@mapNotNull null
+                    if (!phrase.supports(language)) return@mapNotNull null
+                    TodayPhrase(phrase, language, TodayCardStatus.of(phrase, row, start), row.favorite)
+                }
             }
         }
         .catch { error ->
-            Log.e(TAG, "Could not load sentences studied today", error)
+            Log.e(TAG, "Could not load cards seen today", error)
             emit(emptyList())
         }
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), emptyList())
 
     /** The ids of the sentences ever seen, by language tag: the card of the first lessons shows which lesson is open. */
     val seenIds: StateFlow<Map<String, Set<String>>> = dao.observeSeenKeys()
@@ -207,7 +227,7 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun toggleTodayFavorite(item: TodayPhrase) {
+    internal fun toggleTodayFavorite(item: TodayPhrase) {
         launchGuarded {
             dao.get(item.phrase.id, item.language.tag)?.let { dao.upsert(it.copy(favorite = !it.favorite)) }
         }
@@ -222,15 +242,8 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         store.write(updated)
     }
 
-    private fun startOfTodayMs(): Long = Calendar.getInstance().run {
-        set(Calendar.HOUR_OF_DAY, 0)
-        set(Calendar.MINUTE, 0)
-        set(Calendar.SECOND, 0)
-        set(Calendar.MILLISECOND, 0)
-        timeInMillis
-    }
-
     private companion object {
+        const val MINUTE_MS = 60_000L
         const val TAG = "LearningViewModel"
         const val STOP_TIMEOUT_MS = 5_000L
     }

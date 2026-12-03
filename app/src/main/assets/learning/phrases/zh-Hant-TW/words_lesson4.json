@@ -1,5 +1,453 @@
 [
   {
+    "id": "vocabd_061",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "在",
+      "vi": "ở, đang"
+    },
+    "reading": {
+      "zh-Hant-TW": "zài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "晚",
+        "說",
+        "想"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǎn",
+        "shuō",
+        "xiǎng"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "去",
+      "vi": "đi"
+    },
+    "reading": {
+      "zh-Hant-TW": "qù"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "來",
+        "愛",
+        "教"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "lái",
+        "ài",
+        "jiāo"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "來",
+      "vi": "đến đây, tới chỗ người nói"
+    },
+    "reading": {
+      "zh-Hant-TW": "lái"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "愛",
+        "去",
+        "教"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ài",
+        "qù",
+        "jiāo"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_020",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "做",
+      "vi": "làm"
+    },
+    "reading": {
+      "zh-Hant-TW": "zuò"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "陳",
+        "水",
+        "聽"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Chén",
+        "shuǐ",
+        "tīng"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "吃",
+      "vi": "ăn"
+    },
+    "reading": {
+      "zh-Hant-TW": "chī"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "給",
+        "買",
+        "賣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gěi",
+        "mǎi",
+        "mài"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "買",
+      "vi": "mua"
+    },
+    "reading": {
+      "zh-Hant-TW": "mǎi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "給",
+        "賣",
+        "吃"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gěi",
+        "mài",
+        "chī"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_110",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "看",
+      "vi": "xem"
+    },
+    "reading": {
+      "zh-Hant-TW": "kàn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "送",
+        "接",
+        "菜"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "sòng",
+        "jiē",
+        "cài"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_024",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "聽",
+      "vi": "nghe"
+    },
+    "reading": {
+      "zh-Hant-TW": "tīng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "玩",
+        "做",
+        "飯"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wán",
+        "zuò",
+        "fàn"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_058",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "說",
+      "vi": "nói"
+    },
+    "reading": {
+      "zh-Hant-TW": "shuō"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "想",
+        "在",
+        "寫"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiǎng",
+        "zài",
+        "xiě"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_056",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "想",
+      "vi": "muốn, nghĩ"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiǎng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "寫",
+        "說",
+        "首"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiě",
+        "shuō",
+        "shǒu"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_105",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "可以",
+      "vi": "có thể"
+    },
+    "reading": {
+      "zh-Hant-TW": "kě yǐ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "日本",
+        "稱呼",
+        "爸爸"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Rì běn",
+        "chēng hū",
+        "bà ba"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_089",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "哪裡",
+      "vi": "ở đâu"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǎ lǐ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "走路",
+        "汽車",
+        "怎麼"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zǒu lù",
+        "qì chē",
+        "zěn me"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_092",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "怎麼",
+      "vi": "làm sao"
+    },
+    "reading": {
+      "zh-Hant-TW": "zěn me"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "汽車",
+        "下雨",
+        "照片"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "qì chē",
+        "xià yǔ",
+        "zhào piàn"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_050",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "還是",
+      "vi": "hay là"
+    },
+    "reading": {
+      "zh-Hant-TW": "hái shì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "介紹",
+        "咖啡",
+        "開車"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiè shào",
+        "kā fēi",
+        "kāi chē"
+      ]
+    }
+  },
+  {
     "id": "vocabd_001",
     "level": "A1",
     "frequency": 4,
@@ -64,15 +512,15 @@
     }
   },
   {
-    "id": "vocabd_003",
+    "id": "vocabd_079",
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "睡覺",
-      "vi": "ngủ"
+      "zh-Hant-TW": "上班",
+      "vi": "đi làm"
     },
     "reading": {
-      "zh-Hant-TW": "shuì jiào"
+      "zh-Hant-TW": "shàng bān"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -82,29 +530,29 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "工作",
-        "學習",
-        "學校"
+        "公司",
+        "沒事",
+        "餐廳"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "gōng zuò",
-        "xué xí",
-        "xué xiào"
+        "gōng sī",
+        "méi shì",
+        "cān tīng"
       ]
     }
   },
   {
-    "id": "vocabd_004",
+    "id": "vocabd_037",
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "吃",
-      "vi": "ăn"
+      "zh-Hant-TW": "上課",
+      "vi": "đi học, vào tiết học"
     },
     "reading": {
-      "zh-Hant-TW": "chī"
+      "zh-Hant-TW": "shàng kè"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -114,29 +562,29 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "給",
-        "買",
-        "賣"
+        "北京",
+        "回家",
+        "讀書"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "gěi",
-        "mǎi",
-        "mài"
+        "Běi jīng",
+        "huí jiā",
+        "dú shū"
       ]
     }
   },
   {
-    "id": "vocabd_005",
+    "id": "vocabd_039",
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "給",
-      "vi": "cho, đưa"
+      "zh-Hant-TW": "回家",
+      "vi": "về nhà"
     },
     "reading": {
-      "zh-Hant-TW": "gěi"
+      "zh-Hant-TW": "huí jiā"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -146,208 +594,16 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "吃",
-        "買",
-        "賣"
+        "上課",
+        "北京",
+        "電影"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "chī",
-        "mǎi",
-        "mài"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_006",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "買",
-      "vi": "mua"
-    },
-    "reading": {
-      "zh-Hant-TW": "mǎi"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "給",
-        "賣",
-        "吃"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "gěi",
-        "mài",
-        "chī"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_007",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "賣",
-      "vi": "bán"
-    },
-    "reading": {
-      "zh-Hant-TW": "mài"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "買",
-        "教",
-        "給"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "mǎi",
-        "jiāo",
-        "gěi"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_008",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "教",
-      "vi": "dạy"
-    },
-    "reading": {
-      "zh-Hant-TW": "jiāo"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "賣",
-        "愛",
-        "買"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "mài",
-        "ài",
-        "mǎi"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_009",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "愛",
-      "vi": "yêu"
-    },
-    "reading": {
-      "zh-Hant-TW": "ài"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "教",
-        "來",
-        "賣"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "jiāo",
-        "lái",
-        "mài"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_010",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "來",
-      "vi": "đến đây, tới chỗ người nói"
-    },
-    "reading": {
-      "zh-Hant-TW": "lái"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "愛",
-        "去",
-        "教"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "ài",
-        "qù",
-        "jiāo"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_011",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "去",
-      "vi": "đi"
-    },
-    "reading": {
-      "zh-Hant-TW": "qù"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "來",
-        "愛",
-        "教"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "lái",
-        "ài",
-        "jiāo"
+        "shàng kè",
+        "Běi jīng",
+        "diàn yǐng"
       ]
     }
   },
@@ -448,6 +704,198 @@
     }
   },
   {
+    "id": "vocabd_096",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "現在",
+      "vi": "bây giờ"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiàn zài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "好吃",
+        "東西",
+        "照片"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "hǎo chī",
+        "dōng xi",
+        "zhào piàn"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "給",
+      "vi": "cho, đưa"
+    },
+    "reading": {
+      "zh-Hant-TW": "gěi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "吃",
+        "買",
+        "賣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "chī",
+        "mǎi",
+        "mài"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_103",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "找",
+      "vi": "tìm"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhǎo"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "喂",
+        "請",
+        "還"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wèi",
+        "qǐng",
+        "hái"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_104",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請",
+      "vi": "mời"
+    },
+    "reading": {
+      "zh-Hant-TW": "qǐng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "找",
+        "喂",
+        "菜"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhǎo",
+        "wèi",
+        "cài"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_051",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "打電話",
+      "vi": "gọi điện thoại"
+    },
+    "reading": {
+      "zh-Hant-TW": "dǎ diàn huà"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不一樣",
+        "打遊戲",
+        "摩托車"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù yī yàng",
+        "dǎ yóu xì",
+        "mó tuō chē"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_027",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "手機",
+      "vi": "điện thoại di động"
+    },
+    "reading": {
+      "zh-Hant-TW": "shǒu jī"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "音樂",
+        "聊天",
+        "小聲"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yīn yuè",
+        "liáo tiān",
+        "xiǎo shēng"
+      ]
+    }
+  },
+  {
     "id": "vocabd_015",
     "level": "A1",
     "frequency": 4,
@@ -476,6 +924,198 @@
         "shuǐ",
         "Chén",
         "qù"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_044",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "常",
+      "vi": "thường"
+    },
+    "reading": {
+      "zh-Hant-TW": "cháng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "部",
+        "茶",
+        "門"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù",
+        "chá",
+        "mén"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_097",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "東西",
+      "vi": "đồ vật"
+    },
+    "reading": {
+      "zh-Hant-TW": "dōng xi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "現在",
+        "貴姓",
+        "好吃"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xiàn zài",
+        "guì xìng",
+        "hǎo chī"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "睡覺",
+      "vi": "ngủ"
+    },
+    "reading": {
+      "zh-Hant-TW": "shuì jiào"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "工作",
+        "學習",
+        "學校"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gōng zuò",
+        "xué xí",
+        "xué xiào"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "賣",
+      "vi": "bán"
+    },
+    "reading": {
+      "zh-Hant-TW": "mài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "買",
+        "教",
+        "給"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "mǎi",
+        "jiāo",
+        "gěi"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "教",
+      "vi": "dạy"
+    },
+    "reading": {
+      "zh-Hant-TW": "jiāo"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "賣",
+        "愛",
+        "買"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "mài",
+        "ài",
+        "mǎi"
+      ]
+    }
+  },
+  {
+    "id": "vocabd_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "愛",
+      "vi": "yêu"
+    },
+    "reading": {
+      "zh-Hant-TW": "ài"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "教",
+        "來",
+        "賣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "jiāo",
+        "lái",
+        "mài"
       ]
     }
   },
@@ -608,38 +1248,6 @@
     }
   },
   {
-    "id": "vocabd_020",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "做",
-      "vi": "làm"
-    },
-    "reading": {
-      "zh-Hant-TW": "zuò"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "陳",
-        "水",
-        "聽"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Chén",
-        "shuǐ",
-        "tīng"
-      ]
-    }
-  },
-  {
     "id": "vocabd_021",
     "level": "A1",
     "frequency": 4,
@@ -736,38 +1344,6 @@
     }
   },
   {
-    "id": "vocabd_024",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "聽",
-      "vi": "nghe"
-    },
-    "reading": {
-      "zh-Hant-TW": "tīng"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "玩",
-        "做",
-        "飯"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wán",
-        "zuò",
-        "fàn"
-      ]
-    }
-  },
-  {
     "id": "vocabd_025",
     "level": "A1",
     "frequency": 4,
@@ -828,38 +1404,6 @@
         "tīng",
         "fàn",
         "zuò"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_027",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "手機",
-      "vi": "điện thoại di động"
-    },
-    "reading": {
-      "zh-Hant-TW": "shǒu jī"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "音樂",
-        "聊天",
-        "小聲"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "yīn yuè",
-        "liáo tiān",
-        "xiǎo shēng"
       ]
     }
   },
@@ -1152,38 +1696,6 @@
     }
   },
   {
-    "id": "vocabd_037",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "上課",
-      "vi": "đi học, vào tiết học"
-    },
-    "reading": {
-      "zh-Hant-TW": "shàng kè"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "北京",
-        "回家",
-        "讀書"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Běi jīng",
-        "huí jiā",
-        "dú shū"
-      ]
-    }
-  },
-  {
     "id": "vocabd_038",
     "level": "A1",
     "frequency": 4,
@@ -1212,38 +1724,6 @@
         "huā",
         "kāi",
         "mén"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_039",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "回家",
-      "vi": "về nhà"
-    },
-    "reading": {
-      "zh-Hant-TW": "huí jiā"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "上課",
-        "北京",
-        "電影"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shàng kè",
-        "Běi jīng",
-        "diàn yǐng"
       ]
     }
   },
@@ -1372,38 +1852,6 @@
         "kāi chē",
         "huí jiā",
         "kā fēi"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_044",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "常",
-      "vi": "thường"
-    },
-    "reading": {
-      "zh-Hant-TW": "cháng"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "部",
-        "茶",
-        "門"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "bù",
-        "chá",
-        "mén"
       ]
     }
   },
@@ -1568,70 +2016,6 @@
     }
   },
   {
-    "id": "vocabd_050",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "還是",
-      "vi": "hay là"
-    },
-    "reading": {
-      "zh-Hant-TW": "hái shì"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "介紹",
-        "咖啡",
-        "開車"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "jiè shào",
-        "kā fēi",
-        "kāi chē"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_051",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "打電話",
-      "vi": "gọi điện thoại"
-    },
-    "reading": {
-      "zh-Hant-TW": "dǎ diàn huà"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "不一樣",
-        "打遊戲",
-        "摩托車"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "bù yī yàng",
-        "dǎ yóu xì",
-        "mó tuō chē"
-      ]
-    }
-  },
-  {
     "id": "vocabd_052",
     "level": "A1",
     "frequency": 4,
@@ -1760,38 +2144,6 @@
     }
   },
   {
-    "id": "vocabd_056",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "想",
-      "vi": "muốn, nghĩ"
-    },
-    "reading": {
-      "zh-Hant-TW": "xiǎng"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "寫",
-        "說",
-        "首"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "xiě",
-        "shuō",
-        "shǒu"
-      ]
-    }
-  },
-  {
     "id": "vocabd_057",
     "level": "A1",
     "frequency": 4,
@@ -1820,38 +2172,6 @@
         "hàn zì",
         "nǎi chá",
         "hǎo hē"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_058",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "說",
-      "vi": "nói"
-    },
-    "reading": {
-      "zh-Hant-TW": "shuō"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "想",
-        "在",
-        "寫"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "xiǎng",
-        "zài",
-        "xiě"
       ]
     }
   },
@@ -1916,38 +2236,6 @@
         "nǎi chá",
         "yī yuàn",
         "lǐ wù"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_061",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "在",
-      "vi": "ở, đang"
-    },
-    "reading": {
-      "zh-Hant-TW": "zài"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "晚",
-        "說",
-        "想"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wǎn",
-        "shuō",
-        "xiǎng"
       ]
     }
   },
@@ -2501,38 +2789,6 @@
     }
   },
   {
-    "id": "vocabd_079",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "上班",
-      "vi": "đi làm"
-    },
-    "reading": {
-      "zh-Hant-TW": "shàng bān"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "公司",
-        "沒事",
-        "餐廳"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "gōng sī",
-        "méi shì",
-        "cān tīng"
-      ]
-    }
-  },
-  {
     "id": "vocabd_080",
     "level": "A1",
     "frequency": 4,
@@ -2821,38 +3077,6 @@
     }
   },
   {
-    "id": "vocabd_089",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "哪裡",
-      "vi": "ở đâu"
-    },
-    "reading": {
-      "zh-Hant-TW": "nǎ lǐ"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "走路",
-        "汽車",
-        "怎麼"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zǒu lù",
-        "qì chē",
-        "zěn me"
-      ]
-    }
-  },
-  {
     "id": "vocabd_090",
     "level": "A1",
     "frequency": 4,
@@ -2913,38 +3137,6 @@
         "zěn me",
         "nǎ lǐ",
         "xià yǔ"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_092",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "怎麼",
-      "vi": "làm sao"
-    },
-    "reading": {
-      "zh-Hant-TW": "zěn me"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "汽車",
-        "下雨",
-        "照片"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "qì chē",
-        "xià yǔ",
-        "zhào piàn"
       ]
     }
   },
@@ -3041,70 +3233,6 @@
         "zhào piàn",
         "xiàn zài",
         "xià yǔ"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_096",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "現在",
-      "vi": "bây giờ"
-    },
-    "reading": {
-      "zh-Hant-TW": "xiàn zài"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "好吃",
-        "東西",
-        "照片"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "hǎo chī",
-        "dōng xi",
-        "zhào piàn"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_097",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "東西",
-      "vi": "đồ vật"
-    },
-    "reading": {
-      "zh-Hant-TW": "dōng xi"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "現在",
-        "貴姓",
-        "好吃"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "xiàn zài",
-        "guì xìng",
-        "hǎo chī"
       ]
     }
   },
@@ -3269,102 +3397,6 @@
     }
   },
   {
-    "id": "vocabd_103",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "找",
-      "vi": "tìm"
-    },
-    "reading": {
-      "zh-Hant-TW": "zhǎo"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "喂",
-        "請",
-        "還"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "wèi",
-        "qǐng",
-        "hái"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_104",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "請",
-      "vi": "mời"
-    },
-    "reading": {
-      "zh-Hant-TW": "qǐng"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "找",
-        "喂",
-        "菜"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zhǎo",
-        "wèi",
-        "cài"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_105",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "可以",
-      "vi": "có thể"
-    },
-    "reading": {
-      "zh-Hant-TW": "kě yǐ"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "日本",
-        "稱呼",
-        "爸爸"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Rì běn",
-        "chēng hū",
-        "bà ba"
-      ]
-    }
-  },
-  {
     "id": "vocabd_106",
     "level": "A1",
     "frequency": 4,
@@ -3487,38 +3519,6 @@
     "distractorReadings": {
       "zh-Hant-TW": [
         "kàn",
-        "jiē",
-        "cài"
-      ]
-    }
-  },
-  {
-    "id": "vocabd_110",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "看",
-      "vi": "xem"
-    },
-    "reading": {
-      "zh-Hant-TW": "kàn"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "送",
-        "接",
-        "菜"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "sòng",
         "jiē",
         "cài"
       ]

@@ -14,12 +14,13 @@ class VocabularyReferenceTest {
     fun listsEveryWordInEveryLessonWithCompleteCharacterDetails() {
         val specifications = File("../tools/lessons").listFiles { file -> file.name.matches(Regex("bai_\\d+\\.json")) }
             .orEmpty().sortedBy { it.name }
-        assertEquals(listOf(49, 63, 79, 119, 142), reference.lessons.map { it.words.size })
+        assertEquals(listOf(54, 63, 79, 119, 142), reference.lessons.map { it.words.size })
         assertEquals(specifications.size, reference.lessons.size)
         reference.lessons.zip(specifications).forEachIndexed { index, (lesson, file) ->
             assertEquals(index + 1, lesson.number)
-            val words = file.reader().use { JsonParser.parseReader(it).asJsonObject.getAsJsonArray("vocabulary") }
-                .map { it.asJsonArray[0].asString }
+            val specification = file.reader().use { JsonParser.parseReader(it).asJsonObject }
+            val words = (specification.getAsJsonArray("vocabulary").toList() +
+                specification.getAsJsonArray("supplementalVocabulary")?.toList().orEmpty()).map { it.asJsonArray[0].asString }
             assertEquals(file.name, words, lesson.words.map { it.text })
             lesson.words.forEach { word ->
                 assertTrue(word.text, word.text.none { it in TestRules.rules.simplifiedOnly })

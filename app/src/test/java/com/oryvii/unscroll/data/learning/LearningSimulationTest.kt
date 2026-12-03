@@ -87,7 +87,7 @@ class LearningSimulationTest {
     fun wordsComeInOrderAndEachReadingFollowsItsWord() {
         val wordOrder = catalog.phrases.filter { it.category.kind == CategoryKind.WORD }.map { it.id }
         val newWords = steps.filter { it.firstTime && it.phrase.category.kind == CategoryKind.WORD }.map { it.phrase.id }
-        assertEquals(wordOrder.take(newWords.size), newWords)
+        assertEquals("new words from all five lessons", wordOrder, newWords)
         val firstSeen = steps.filter { it.firstTime }.withIndex().associate { (index, step) -> step.phrase.text(chinese) to index }
         val readingBeforeWord = steps.filter { it.firstTime && it.phrase.category.kind == CategoryKind.TYPING }.filter { reading ->
             val word = catalog.phrases.first { it.category.kind == CategoryKind.WORD && it.text(chinese) == reading.phrase.text(chinese) }

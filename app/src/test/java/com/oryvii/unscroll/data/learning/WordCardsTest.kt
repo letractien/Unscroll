@@ -1,10 +1,12 @@
 package com.oryvii.unscroll.data.learning
 
+import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import kotlin.random.Random
 
 /** Recognition introduces each word before its reading. Sentences have their own practice turns. */
@@ -24,6 +26,25 @@ class WordCardsTest {
         assertEquals(words.map { it.text(chinese) }, typing.map { it.text(chinese) })
         (words + typing).forEach { assertFalse(it.supports(english)) }
         assertTrue(catalog.studyTrack(english, LearningSource.SAMPLES).none { !it.isSentence })
+    }
+
+    @Test
+    fun eachLessonStartsWithItsCoreWordsThenSecondaryWords() {
+        val seen = HashSet<String>()
+        for (lesson in 1..5) {
+            val file = File("../tools/lessons/bai_${lesson.toString().padStart(2, '0')}.json")
+            val specification = file.reader().use { JsonParser.parseReader(it).asJsonObject }
+            val vocabulary = (specification.getAsJsonArray("vocabulary").toList() +
+                specification.getAsJsonArray("supplementalVocabulary")?.toList().orEmpty())
+                .map { it.asJsonArray[0].asString }.filter { seen.add(it) }
+            val priority = specification.getAsJsonObject("wordPriority")
+            val core = priority.getAsJsonArray("core").map { it.asString }
+            val secondary = priority.getAsJsonArray("secondary").map { it.asString }
+            assertTrue("Lesson $lesson needs both priority groups", core.isNotEmpty() && secondary.isNotEmpty())
+            val expected = core + secondary + (vocabulary - (core + secondary).toSet())
+            val actual = words.filter { it.category.lesson == lesson }.map { it.text(chinese) }
+            assertEquals("Lesson $lesson study order", expected, actual)
+        }
     }
 
     @Test

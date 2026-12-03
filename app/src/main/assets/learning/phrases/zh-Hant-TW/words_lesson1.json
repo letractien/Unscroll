@@ -1,5 +1,426 @@
 [
   {
+    "id": "vocaba_050",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我",
+      "vi": "tôi, mình"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǒ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你",
+        "他",
+        "她"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "nǐ",
+        "tā",
+        "tā"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_051",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你",
+      "vi": "bạn (ngôi thứ hai)"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǐ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我",
+        "他",
+        "她"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǒ",
+        "tā",
+        "tā"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_052",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他",
+      "vi": "anh ấy"
+    },
+    "reading": {
+      "zh-Hant-TW": "tā"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你",
+        "她",
+        "我"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "nǐ",
+        "tā",
+        "wǒ"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_053",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她",
+      "vi": "cô ấy"
+    },
+    "reading": {
+      "zh-Hant-TW": "tā"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他",
+        "你",
+        "我"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "tā",
+        "nǐ",
+        "wǒ"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "是",
+      "vi": "là"
+    },
+    "reading": {
+      "zh-Hant-TW": "shì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這",
+        "那",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhè",
+        "nà",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_054",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不是",
+      "vi": "không phải là"
+    },
+    "reading": {
+      "zh-Hant-TW": "bù shì"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "bú shì"
+      ]
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿",
+        "和",
+        "好"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ā",
+        "hàn",
+        "hǎo"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_026",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "嗎",
+      "vi": "…à? (trợ từ hỏi)"
+    },
+    "reading": {
+      "zh-Hant-TW": "ma"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "而",
+        "誰",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ér",
+        "shéi",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這",
+      "vi": "này, đây"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhè"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "是",
+        "那",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shì",
+        "nà",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那",
+      "vi": "kia, đó"
+    },
+    "reading": {
+      "zh-Hant-TW": "nà"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這",
+        "是",
+        "不"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "zhè",
+        "shì",
+        "bù"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_027",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "誰",
+      "vi": "ai"
+    },
+    "reading": {
+      "zh-Hant-TW": "shéi"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "嗎",
+        "哪",
+        "而"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ma",
+        "nǎ",
+        "ér"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_028",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "哪",
+      "vi": "nào"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǎ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "誰",
+        "什麼",
+        "嗎"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shéi",
+        "shén me",
+        "ma"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_029",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "什麼",
+      "vi": "gì"
+    },
+    "reading": {
+      "zh-Hant-TW": "shén me"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "哪",
+        "誰",
+        "嗎"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "nǎ",
+        "shéi",
+        "ma"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_024",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不",
+      "vi": "không"
+    },
+    "reading": {
+      "zh-Hant-TW": "bù"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "而",
+        "嗎",
+        "誰"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ér",
+        "ma",
+        "shéi"
+      ]
+    }
+  },
+  {
     "id": "vocaba_001",
     "level": "A1",
     "frequency": 4,
@@ -64,15 +485,15 @@
     }
   },
   {
-    "id": "vocaba_003",
+    "id": "vocaba_007",
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "醫生",
-      "vi": "bác sĩ"
+      "zh-Hant-TW": "人",
+      "vi": "người"
     },
     "reading": {
-      "zh-Hant-TW": "yī shēng"
+      "zh-Hant-TW": "rén"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -82,80 +503,16 @@
     },
     "distractors": {
       "zh-Hant-TW": [
+        "醫生",
         "學生",
-        "老師",
-        "人"
+        "老師"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
+        "yī shēng",
         "xué shēng",
-        "lǎo shī",
-        "rén"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_004",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "越南",
-      "vi": "Việt Nam"
-    },
-    "reading": {
-      "zh-Hant-TW": "Yuè nán"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "中國",
-        "阮文日",
-        "王小明"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Zhōng guó",
-        "Ruǎn Wén rì",
-        "Wáng Xiǎo míng"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_005",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "中國",
-      "vi": "Trung Quốc"
-    },
-    "reading": {
-      "zh-Hant-TW": "Zhōng guó"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "越南",
-        "阮文日",
-        "王小明"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Yuè nán",
-        "Ruǎn Wén rì",
-        "Wáng Xiǎo míng"
+        "lǎo shī"
       ]
     }
   },
@@ -192,15 +549,15 @@
     }
   },
   {
-    "id": "vocaba_007",
+    "id": "vocaba_019",
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "人",
-      "vi": "người"
+      "zh-Hant-TW": "臺灣",
+      "vi": "Đài Loan"
     },
     "reading": {
-      "zh-Hant-TW": "rén"
+      "zh-Hant-TW": "Tái wān"
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -210,16 +567,112 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "醫生",
-        "學生",
-        "老師"
+        "小安",
+        "美國",
+        "瑪麗"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "yī shēng",
-        "xué shēng",
-        "lǎo shī"
+        "Xiǎo ān",
+        "Měi guó",
+        "Mǎ lì"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "越南",
+      "vi": "Việt Nam"
+    },
+    "reading": {
+      "zh-Hant-TW": "Yuè nán"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "中國",
+        "阮文日",
+        "王小明"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhōng guó",
+        "Ruǎn Wén rì",
+        "Wáng Xiǎo míng"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_030",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "中文",
+      "vi": "tiếng Trung"
+    },
+    "reading": {
+      "zh-Hant-TW": "zhōng wén"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大家",
+        "謝謝",
+        "不客氣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dà jiā",
+        "xiè xie",
+        "bù kè qì"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_034",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "同學",
+      "vi": "bạn học"
+    },
+    "reading": {
+      "zh-Hant-TW": "tóng xué"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "哥哥",
+        "弟弟",
+        "護士"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "gē ge",
+        "dì di",
+        "hù shì"
       ]
     }
   },
@@ -288,6 +741,299 @@
     }
   },
   {
+    "id": "vocaba_032",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "也",
+      "vi": "cũng"
+    },
+    "reading": {
+      "zh-Hant-TW": "yě"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "都",
+        "什麼",
+        "哪"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "dōu",
+        "shén me",
+        "nǎ"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_033",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "都",
+      "vi": "đều"
+    },
+    "reading": {
+      "zh-Hant-TW": "dōu"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "也",
+        "什麼",
+        "哪"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "yě",
+        "shén me",
+        "nǎ"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_044",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "和",
+      "vi": "và (liên từ)"
+    },
+    "reading": {
+      "zh-Hant-TW": "hàn"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "hé"
+      ]
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿",
+        "好",
+        "都"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "ā",
+        "hǎo",
+        "dōu"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_039",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "謝謝",
+      "vi": "cảm ơn"
+    },
+    "reading": {
+      "zh-Hant-TW": "xiè xie"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不客氣",
+        "大家",
+        "對不起"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù kè qì",
+        "dà jiā",
+        "duì bù qǐ"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_041",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "對不起",
+      "vi": "xin lỗi"
+    },
+    "reading": {
+      "zh-Hant-TW": "duì bù qǐ"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不客氣",
+        "沒關係",
+        "謝謝"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù kè qì",
+        "méi guān xì",
+        "xiè xie"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_042",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "沒關係",
+      "vi": "không sao"
+    },
+    "reading": {
+      "zh-Hant-TW": "méi guān xì"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "對不起",
+        "再見",
+        "不客氣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "duì bù qǐ",
+        "zài jiàn",
+        "bù kè qì"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_043",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "再見",
+      "vi": "tạm biệt, hẹn gặp lại"
+    },
+    "reading": {
+      "zh-Hant-TW": "zài jiàn"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "沒關係",
+        "對不起",
+        "不客氣"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "méi guān xì",
+        "duì bù qǐ",
+        "bù kè qì"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "醫生",
+      "vi": "bác sĩ"
+    },
+    "reading": {
+      "zh-Hant-TW": "yī shēng"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "學生",
+        "老師",
+        "人"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "xué shēng",
+        "lǎo shī",
+        "rén"
+      ]
+    }
+  },
+  {
+    "id": "vocaba_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "中國",
+      "vi": "Trung Quốc"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhōng guó"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "越南",
+        "阮文日",
+        "王小明"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yuè nán",
+        "Ruǎn Wén rì",
+        "Wáng Xiǎo míng"
+      ]
+    }
+  },
+  {
     "id": "vocaba_010",
     "level": "A1",
     "frequency": 4,
@@ -316,102 +1062,6 @@
         "bǐ",
         "shū",
         "cí diǎn"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_011",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "是",
-      "vi": "là"
-    },
-    "reading": {
-      "zh-Hant-TW": "shì"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "這",
-        "那",
-        "不"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zhè",
-        "nà",
-        "bù"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_012",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "這",
-      "vi": "này, đây"
-    },
-    "reading": {
-      "zh-Hant-TW": "zhè"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "是",
-        "那",
-        "不"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shì",
-        "nà",
-        "bù"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_013",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "那",
-      "vi": "kia, đó"
-    },
-    "reading": {
-      "zh-Hant-TW": "nà"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "這",
-        "是",
-        "不"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "zhè",
-        "shì",
-        "bù"
       ]
     }
   },
@@ -576,38 +1226,6 @@
     }
   },
   {
-    "id": "vocaba_019",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "臺灣",
-      "vi": "Đài Loan"
-    },
-    "reading": {
-      "zh-Hant-TW": "Tái wān"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "小安",
-        "美國",
-        "瑪麗"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "Xiǎo ān",
-        "Měi guó",
-        "Mǎ lì"
-      ]
-    }
-  },
-  {
     "id": "vocaba_020",
     "level": "A1",
     "frequency": 4,
@@ -736,38 +1354,6 @@
     }
   },
   {
-    "id": "vocaba_024",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "不",
-      "vi": "không"
-    },
-    "reading": {
-      "zh-Hant-TW": "bù"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "而",
-        "嗎",
-        "誰"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "ér",
-        "ma",
-        "shéi"
-      ]
-    }
-  },
-  {
     "id": "vocaba_025",
     "level": "A1",
     "frequency": 4,
@@ -800,166 +1386,6 @@
     }
   },
   {
-    "id": "vocaba_026",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "嗎",
-      "vi": "…à? (trợ từ hỏi)"
-    },
-    "reading": {
-      "zh-Hant-TW": "ma"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "而",
-        "誰",
-        "不"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "ér",
-        "shéi",
-        "bù"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_027",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "誰",
-      "vi": "ai"
-    },
-    "reading": {
-      "zh-Hant-TW": "shéi"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "嗎",
-        "哪",
-        "而"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "ma",
-        "nǎ",
-        "ér"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_028",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "哪",
-      "vi": "nào"
-    },
-    "reading": {
-      "zh-Hant-TW": "nǎ"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "誰",
-        "什麼",
-        "嗎"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "shéi",
-        "shén me",
-        "ma"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_029",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "什麼",
-      "vi": "gì"
-    },
-    "reading": {
-      "zh-Hant-TW": "shén me"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "哪",
-        "誰",
-        "嗎"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "nǎ",
-        "shéi",
-        "ma"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_030",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "中文",
-      "vi": "tiếng Trung"
-    },
-    "reading": {
-      "zh-Hant-TW": "zhōng wén"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "大家",
-        "謝謝",
-        "不客氣"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "dà jiā",
-        "xiè xie",
-        "bù kè qì"
-      ]
-    }
-  },
-  {
     "id": "vocaba_031",
     "level": "A1",
     "frequency": 4,
@@ -988,102 +1414,6 @@
         "bào zhǐ",
         "bǐ",
         "shū"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_032",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "也",
-      "vi": "cũng"
-    },
-    "reading": {
-      "zh-Hant-TW": "yě"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "都",
-        "什麼",
-        "哪"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "dōu",
-        "shén me",
-        "nǎ"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_033",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "都",
-      "vi": "đều"
-    },
-    "reading": {
-      "zh-Hant-TW": "dōu"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "也",
-        "什麼",
-        "哪"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "yě",
-        "shén me",
-        "nǎ"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_034",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "同學",
-      "vi": "bạn học"
-    },
-    "reading": {
-      "zh-Hant-TW": "tóng xué"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "哥哥",
-        "弟弟",
-        "護士"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "gē ge",
-        "dì di",
-        "hù shì"
       ]
     }
   },
@@ -1216,38 +1546,6 @@
     }
   },
   {
-    "id": "vocaba_039",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "謝謝",
-      "vi": "cảm ơn"
-    },
-    "reading": {
-      "zh-Hant-TW": "xiè xie"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "不客氣",
-        "大家",
-        "對不起"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "bù kè qì",
-        "dà jiā",
-        "duì bù qǐ"
-      ]
-    }
-  },
-  {
     "id": "vocaba_040",
     "level": "A1",
     "frequency": 4,
@@ -1281,139 +1579,6 @@
         "xiè xie",
         "duì bù qǐ",
         "méi guān xì"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_041",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "對不起",
-      "vi": "xin lỗi"
-    },
-    "reading": {
-      "zh-Hant-TW": "duì bù qǐ"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "不客氣",
-        "沒關係",
-        "謝謝"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "bù kè qì",
-        "méi guān xì",
-        "xiè xie"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_042",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "沒關係",
-      "vi": "không sao"
-    },
-    "reading": {
-      "zh-Hant-TW": "méi guān xì"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "對不起",
-        "再見",
-        "不客氣"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "duì bù qǐ",
-        "zài jiàn",
-        "bù kè qì"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_043",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "再見",
-      "vi": "tạm biệt, hẹn gặp lại"
-    },
-    "reading": {
-      "zh-Hant-TW": "zài jiàn"
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "沒關係",
-        "對不起",
-        "不客氣"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "méi guān xì",
-        "duì bù qǐ",
-        "bù kè qì"
-      ]
-    }
-  },
-  {
-    "id": "vocaba_044",
-    "level": "A1",
-    "frequency": 4,
-    "text": {
-      "zh-Hant-TW": "和",
-      "vi": "và (liên từ)"
-    },
-    "reading": {
-      "zh-Hant-TW": "hàn"
-    },
-    "readingAlternatives": {
-      "zh-Hant-TW": [
-        "hé"
-      ]
-    },
-    "note": {
-      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
-    },
-    "grammar": {
-      "zh-Hant-TW": "Từ vựng"
-    },
-    "distractors": {
-      "zh-Hant-TW": [
-        "阿",
-        "好",
-        "都"
-      ]
-    },
-    "distractorReadings": {
-      "zh-Hant-TW": [
-        "ā",
-        "hǎo",
-        "dōu"
       ]
     }
   },

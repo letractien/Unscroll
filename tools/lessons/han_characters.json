@@ -132,6 +132,10 @@
     "209": {"glyph": "鼻", "name": "tỵ"}
   },
   "characters": {
+    "我": {"hanViet": "ngã", "radical": 62, "structure": ["Bên trái có nét phẩy, nét ngang, nét sổ móc và nét hất.", "Bên phải có nét móc xiên, nét phẩy và nét chấm."]},
+    "你": {"hanViet": "nhĩ", "radical": 9, "structure": "⿰亻尔"},
+    "他": {"hanViet": "tha", "radical": 9, "structure": "⿰亻也"},
+    "她": {"hanViet": "tha", "radical": 38, "structure": "⿰女也"},
     "一": {"hanViet": "nhất", "radical": 1, "structure": ["Một nét ngang."]},
     "七": {"hanViet": "thất", "radical": 1, "structure": ["Một nét ngang giao với một nét sổ cong có móc."]},
     "三": {"hanViet": "tam", "radical": 1, "structure": ["Ba nét ngang xếp từ trên xuống. Nét dưới cùng dài nhất."]},

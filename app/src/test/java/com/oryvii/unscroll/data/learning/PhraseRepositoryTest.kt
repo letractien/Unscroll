@@ -1,5 +1,6 @@
 package com.oryvii.unscroll.data.learning
 
+import com.oryvii.unscroll.ui.learning.TodayCardStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -85,6 +86,34 @@ class PhraseRepositoryTest {
         assertTrue(shown.filterIndexed { index, _ -> index % 2 == 1 }.all { it.isSentence })
         assertEquals(6, shown.filter { it.isSentence }.distinctBy { it.id }.size)
         assertEquals(6, shown.filter { !it.isSentence }.distinctBy { it.id }.size)
+    }
+
+    @Test
+    fun savedProgressResumesWithTheFirstUnseenPrioritizedWord() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val course = full.studyTrack(chinese, LearningSource.SAMPLES)
+        val lessonWords = course.filter { it.category.lesson == 5 && it.category.kind == CategoryKind.WORD }
+        val previouslySeen = lessonWords.take(1) + lessonWords.last()
+        val yesterday = startOfStudyDay(now) - 60_000L
+        for (card in course.filter { checkNotNull(it.category.lesson) < 5 } + previouslySeen) {
+            dao.upsert(ReviewSchedule.firstSeen(card.id, chinese.tag, yesterday).copy(nextReviewAt = Long.MAX_VALUE))
+        }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+
+        val freshWords = List(12) {
+            val shown = checkNotNull(repo.next())
+            val isNew = shown.progress.seenCount == 1
+            // Give an incorrect answer to confirm advancement is based on being shown the word.
+            repo.rate(shown.phrase.id, chinese.tag, remembered = false)
+            now += 1000L
+            shown.phrase.takeIf { isNew && it.category.kind == CategoryKind.WORD }
+        }.filterNotNull()
+
+        assertTrue(freshWords.size >= 2)
+        assertEquals(lessonWords.filter { it !in previouslySeen }.take(freshWords.size), freshWords)
+        assertTrue(previouslySeen.all { dao.rows.getValue(it.id to chinese.tag).firstSeenAt == yesterday })
     }
 
     @Test
@@ -193,6 +222,40 @@ class PhraseRepositoryTest {
         repo.rate(reading.id, chinese.tag, true)
         assertNotNull(repo.next())
         assertEquals(3, dao.rows.values.count { full.phrase(it.phraseId)?.introducesStudyItem == true })
+    }
+
+    @Test
+    fun aboveLimitHistoryStaysVisibleWithoutIntroducingMoreItems() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val course = full.studyTrack(chinese, LearningSource.SAMPLES)
+        val dayStart = startOfStudyDay(now)
+        now = dayStart + 120_000L
+        val oldIntroductions = course.filter { it.introducesStudyItem }.take(96)
+        val pinyin = course.first { it.category.kind == CategoryKind.TYPING }
+        for (phrase in oldIntroductions + pinyin) {
+            dao.upsert(ReviewSchedule.firstSeen(phrase.id, chinese.tag, dayStart))
+        }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+
+        repeat(12) {
+            val shown = checkNotNull(repo.next())
+            assertTrue(shown.phrase in oldIntroductions || !shown.phrase.introducesStudyItem)
+            repo.rate(shown.phrase.id, chinese.tag, true)
+            now += 1_000L
+        }
+
+        val statuses = dao.rows.values.groupingBy { row ->
+            TodayCardStatus.of(checkNotNull(full.phrase(row.phraseId)), row, dayStart)
+        }.eachCount()
+        assertEquals(96, statuses[TodayCardStatus.NEW])
+        assertTrue(checkNotNull(statuses[TodayCardStatus.PINYIN]) >= 1)
+        assertNull(statuses[TodayCardStatus.REVIEW])
+
+        val earlierCard = ReviewSchedule.firstSeen(oldIntroductions.first().id, chinese.tag, dayStart - 1)
+            .copy(lastSeenAt = now)
+        assertEquals(TodayCardStatus.REVIEW, TodayCardStatus.of(oldIntroductions.first(), earlierCard, dayStart))
     }
 
     @Test
