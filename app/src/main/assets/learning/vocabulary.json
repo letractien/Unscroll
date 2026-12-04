@@ -1,6 +1,10 @@
 {
   "language": "zh-Hant-TW",
   "meaningLanguage": "vi",
+  "slotGroups": [
+    ["我", "你", "他", "她", "它", "您", "我們", "你們", "他們", "她們", "咱們"],
+    ["零", "一", "二", "兩", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "萬"]
+  ],
   "lessons": [
     {
       "number": 1,
@@ -328,6 +332,24 @@
           "pinyin": "bù shì",
           "meaning": "không phải là",
           "hanViet": "bất thị"
+        },
+        {
+          "text": "我們",
+          "pinyin": "wǒ men",
+          "meaning": "chúng tôi, chúng ta",
+          "hanViet": "ngã môn"
+        },
+        {
+          "text": "你們",
+          "pinyin": "nǐ men",
+          "meaning": "các bạn",
+          "hanViet": "nhĩ môn"
+        },
+        {
+          "text": "他們",
+          "pinyin": "tā men",
+          "meaning": "họ, bọn họ",
+          "hanViet": "tha môn"
         }
       ]
     },
@@ -3346,6 +3368,14 @@
       "structure": [
         "Trái 女",
         "Phải 也"
+      ]
+    },
+    "們": {
+      "radical": "人",
+      "radicalName": "nhân",
+      "structure": [
+        "Trái 亻",
+        "Phải 門"
       ]
     },
     "零": {

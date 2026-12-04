@@ -2011,5 +2011,116 @@
       "không sao",
       "xin lỗi"
     ]
+  },
+  {
+    "id": "vocaba_055",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我們",
+      "vi": "chúng tôi, chúng ta"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǒ men"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不是",
+        "你們",
+        "他們"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù shì",
+        "nǐ men",
+        "tā men"
+      ]
+    },
+    "meaningDistractors": [
+      "không phải là",
+      "các bạn",
+      "họ, bọn họ"
+    ]
+  },
+  {
+    "id": "vocaba_056",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你們",
+      "vi": "các bạn"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǐ men"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們",
+        "他們",
+        "不是"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǒ men",
+        "tā men",
+        "bù shì"
+      ]
+    },
+    "meaningDistractors": [
+      "chúng tôi, chúng ta",
+      "họ, bọn họ",
+      "không phải là"
+    ]
+  },
+  {
+    "id": "vocaba_057",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他們",
+      "vi": "họ, bọn họ"
+    },
+    "reading": {
+      "zh-Hant-TW": "tā men"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你們",
+        "我們",
+        "不是"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "nǐ men",
+        "wǒ men",
+        "bù shì"
+      ]
+    },
+    "meaningDistractors": [
+      "các bạn",
+      "chúng tôi, chúng ta",
+      "không phải là"
+    ]
   }
 ]

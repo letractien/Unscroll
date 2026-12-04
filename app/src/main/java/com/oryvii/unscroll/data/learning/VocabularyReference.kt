@@ -37,7 +37,9 @@ data class VocabularyLesson(val number: Int, val words: List<VocabularyWord>)
 class VocabularyReference private constructor(
     val language: String,
     val meaningLanguage: String,
-    val lessons: List<VocabularyLesson>
+    val lessons: List<VocabularyLesson>,
+    /** Groups of words that fill the same slot of a sentence (people, numbers); a blank never offers two of one group. */
+    val slotGroups: List<Set<String>> = emptyList()
 ) {
     private val wordsByText = buildMap {
         lessons.forEach { lesson -> lesson.words.forEach { word -> putIfAbsent(word.text, word) } }
@@ -116,7 +118,8 @@ class VocabularyReference private constructor(
                 }
                 VocabularyLesson(lesson.get("number").asInt, words)
             }
-            return VocabularyReference(root.get("language").asString, root.get("meaningLanguage").asString, lessons)
+            val slotGroups = root.getAsJsonArray("slotGroups")?.map { group -> group.asJsonArray.mapTo(LinkedHashSet()) { it.asString } }.orEmpty()
+            return VocabularyReference(root.get("language").asString, root.get("meaningLanguage").asString, lessons, slotGroups)
         }
     }
 }

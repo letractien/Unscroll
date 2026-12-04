@@ -1741,5 +1741,101 @@
         "duì bù qǐ"
       ]
     }
+  },
+  {
+    "id": "spella_055",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我們",
+      "vi": "chúng tôi, chúng ta"
+    },
+    "reading": {
+      "zh-Hant-TW": "wǒ men"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不是",
+        "你們",
+        "他們"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "bù shì",
+        "nǐ men",
+        "tā men"
+      ]
+    }
+  },
+  {
+    "id": "spella_056",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你們",
+      "vi": "các bạn"
+    },
+    "reading": {
+      "zh-Hant-TW": "nǐ men"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們",
+        "他們",
+        "不是"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "wǒ men",
+        "tā men",
+        "bù shì"
+      ]
+    }
+  },
+  {
+    "id": "spella_057",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "他們",
+      "vi": "họ, bọn họ"
+    },
+    "reading": {
+      "zh-Hant-TW": "tā men"
+    },
+    "note": {
+      "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Gõ pinyin"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你們",
+        "我們",
+        "不是"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "nǐ men",
+        "wǒ men",
+        "bù shì"
+      ]
+    }
   }
 ]

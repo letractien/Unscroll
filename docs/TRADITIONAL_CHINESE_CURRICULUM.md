@@ -46,7 +46,7 @@ Trong các bài nghe có ô trống, phần có chữ và hình được chuyể
 ## Một lượt học
 
 - Thẻ từ xen kẽ với câu ngay từ buổi đầu. Khi giới thiệu từ trong mỗi bài, app đi theo thứ tự từ cốt lõi, từ thứ cấp, rồi các từ còn lại. App chuyển tiếp sau khi thẻ đã xuất hiện. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin sau một lần trả lời đúng.
-- Sau khi khử trùng lặp và thêm năm mục nền tảng ở Bài 1, có 397 từ với 794 thẻ. Giới hạn theo ngày tính từ và câu mới. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
+- Sau khi khử trùng lặp và thêm tám mục nền tảng ở Bài 1 (có thêm 我們, 你們, 他們), có 400 từ với 800 thẻ. Giới hạn theo ngày tính từ mới; câu mới có giới hạn riêng và chỉ mở khi các từ trong câu đã học. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
 - Từ, thẻ pinyin và câu mới cùng đi theo bài đang học. Bài tiếp theo mở khi tất cả thẻ của bài hiện tại đã xuất hiện. Thẻ đến hạn ở bài đã mở vẫn có thể xuất hiện để ôn.
 - Khi chọn câu tiếng Hoa, người học dựa vào nghĩa tiếng Việt và câu dẫn. Cả bốn lựa chọn đều là câu có thể dùng được. Khi gõ chữ, gợi ý yêu cầu cách diễn đạt đã học và hiện câu mẫu sau khi kiểm tra.
 - Một câu được xác nhận sau lần trả lời đúng thứ hai, ở lần ôn đến hạn ít nhất một ngày sau lần đúng đầu. Sau đó app luân phiên gõ chữ phồn thể, gõ cụm bị khuyết, xếp chữ, gõ pinyin, đọc hiểu và nghe. Khi trả lời sai, câu quay về dạng dễ.
