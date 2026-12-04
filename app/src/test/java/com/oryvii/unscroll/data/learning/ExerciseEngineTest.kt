@@ -157,8 +157,10 @@ class ExerciseEngineTest {
         assertEquals(chooseOnly, ExerciseEngine.modesFor(1, 50, chinese = true))
         assertEquals(ExerciseMode.HAN_CLOZE, ExerciseEngine.modesFor(2, 0, chinese = true).first())
         assertEquals(ExerciseMode.HAN, ExerciseEngine.modesFor(2, 1, chinese = true).first())
-        val advanced = (0..5).map { ExerciseEngine.modesFor(3, it, chinese = true).first() }
-        assertEquals(6, advanced.toSet().size)
+        val advanced = (0..7).map { ExerciseEngine.modesFor(3, it, chinese = true).first() }
+        assertEquals(8, advanced.toSet().size)
+        assertTrue(ExerciseMode.ARRANGE_FROM_MEANING in advanced)
+        assertTrue(ExerciseMode.ARRANGE_FROM_PINYIN in advanced)
         assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modesFor(3, 2, chinese = true).last())
     }
 
@@ -172,17 +174,30 @@ class ExerciseEngineTest {
         assertEquals(listOf(ExerciseMode.CLOZE, ExerciseMode.CHOOSE), modes(1, 2))
         assertEquals(
             listOf(
-                ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN, ExerciseMode.MEANING,
+                ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.MEANING,
                 ExerciseMode.PINYIN, ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.CHOOSE
             ),
-            (2..9).map { modes(1, it).first() }
+            (2..8).map { modes(1, it).first() }
         )
-        assertEquals(ExerciseMode.CLOZE, modes(1, 10).first())
+        assertEquals(ExerciseMode.CLOZE, modes(1, 9).first())
         val earlyReview = modes(1, 3, today = false)
-        assertTrue(earlyReview.containsAll(listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN)))
+        assertTrue(earlyReview.containsAll(listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.MEANING)))
         assertFalse(ExerciseMode.HAN in earlyReview)
         val confirmedReview = modes(2, 3, today = false)
         assertTrue(confirmedReview.containsAll(listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.HAN_CLOZE)))
+    }
+
+    @Test
+    fun listeningJoinsOnlyTheAdvancedReviewRotationInEveryLanguage() {
+        for (chinese in listOf(false, true)) {
+            for (seenCount in 0..10) {
+                for (stage in 0..2) {
+                    assertFalse(ExerciseMode.LISTEN in ExerciseEngine.modesFor(stage, seenCount, chinese, lessonPractice = chinese))
+                }
+                assertTrue(ExerciseMode.LISTEN in ExerciseEngine.modesFor(3, seenCount, chinese, lessonPractice = chinese))
+            }
+            assertTrue((0..10).any { ExerciseEngine.modesFor(3, it, chinese, lessonPractice = chinese).first() == ExerciseMode.LISTEN })
+        }
     }
 
     @Test
@@ -235,6 +250,37 @@ class ExerciseEngineTest {
         val cloze = checkNotNull(ExerciseEngine.lessonCloze(phrase, language, reference.lessons.first().words, chunks, Random(7)))
         assertEquals(text.replace(expected.last(), "____"), cloze.maskedSentence)
         assertEquals(expected.last(), cloze.answer)
+    }
+
+    @Test
+    fun wholeSentenceArrangementsShuffleEveryTileWithoutGivingTheFirstAway() {
+        val catalog = TestCatalog.full
+        val language = checkNotNull(catalog.language("zh-Hant-TW"))
+        val phrase = checkNotNull(catalog.phrase("person_001"))
+        val chunks = ExerciseEngine.tileUnits(phrase.text(language))
+        for (seed in 0..10) {
+            val question = checkNotNull(ExerciseEngine.arrange(phrase, language, Random(seed), chunks, wholeSentence = true))
+            assertEquals(null, question.start)
+            assertEquals(chunks, question.answer)
+            assertEquals(chunks.sorted(), question.tiles.sorted())
+            assertFalse(ExerciseEngine.matches(question.tiles, question.answer))
+        }
+        val english = ExerciseEngine.modesFor(2, 0, chinese = false)
+        assertTrue(ExerciseMode.ARRANGE_FROM_MEANING in english)
+        assertFalse(ExerciseMode.ARRANGE_FROM_PINYIN in english)
+    }
+
+    @Test
+    fun clozePinyinMasksOnlyTheMissingCharacters() {
+        val catalog = TestCatalog.full
+        val language = checkNotNull(catalog.language("zh-Hant-TW"))
+        val phrase = checkNotNull(catalog.phrase("react_005"))
+        val sentence = phrase.text(language)
+        val reading = checkNotNull(phrase.reading(language))
+        val blank = checkNotNull(ExerciseEngine.cloze(phrase, language, Random(7)))
+        val expected = reading.substringBefore(',') + ", ____" + reading.last()
+        assertEquals(expected, ExerciseEngine.maskedClozeReading(sentence, blank, reading))
+        assertEquals(null, ExerciseEngine.maskedClozeReading(sentence, blank, reading.replace(" ", "")))
     }
 
     @Test

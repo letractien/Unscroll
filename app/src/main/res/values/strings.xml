@@ -144,6 +144,7 @@ Data stays on your device and is never shared.</string>
     <string name="learning_track_beginner_subtitle">%1$s · Basics</string>
     <string name="learning_focus_daily_title">Today</string>
     <string name="learning_focus_daily_desc">New %1$d · Limit %2$d</string>
+    <string name="learning_focus_daily_words_desc">Words %1$d · Sentences %2$d · Limit %3$d</string>
     <string name="learning_focus_daily_reviews">Review %1$d</string>
     <string name="learning_focus_daily_full">New cards resume tomorrow.</string>
     <string name="learning_focus_week_title">This week</string>
@@ -162,6 +163,9 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_prompt_cloze">Fill the blank</string>
     <string name="exercise_prompt_meaning">Meaning?</string>
     <string name="exercise_prompt_arrange">Build sentence</string>
+    <string name="exercise_prompt_arrange_meaning">Build from meaning</string>
+    <string name="exercise_prompt_arrange_pinyin">Build from pinyin</string>
+    <string name="exercise_arrange_all_instruction">Tap the tiles in order.</string>
     <string name="exercise_prompt_pinyin">Pinyin + tones</string>
     <string name="exercise_reading_input_hint">lǎo shī  or  lao3 shi1</string>
     <string name="exercise_prompt_han">Type in Chinese</string>
@@ -181,7 +185,7 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_listen_prompt">Listen</string>
     <string name="exercise_listen_synthesized">Audio</string>
     <string name="exercise_listen_choices">Show choices</string>
-    <string name="exercise_show_text">Text</string>
+    <string name="exercise_audio_failed">Audio could not play.</string>
     <string name="exercise_use_bonus">Open %1$s (%2$s)</string>
     <string name="exercise_next">Next</string>
     <string name="bonus_title">Bonus time</string>
@@ -200,6 +204,8 @@ Data stays on your device and is never shared.</string>
     <string name="learning_today_review">Review</string>
     <string name="learning_library_header">Library</string>
     <string name="learning_daily_amount_title">New per day</string>
+    <string name="learning_daily_amount_words_title">New words per day</string>
+    <string name="learning_daily_amount_words_note">New sentences: same number.</string>
     <string name="learning_daily_limit_reached">Daily limit for new items reached.</string>
     <string name="exercise_listen_option">Listen</string>
     <string name="learning_daily_amount_value">%1$d / day</string>

@@ -474,6 +474,10 @@
     "高興",
     "鼻子"
   ],
+  "supplementalVocabulary": [
+    ["舒服", "shū fu", "dễ chịu, thoải mái"],
+    ["其實", "qí shí", "thật ra, thực ra"]
+  ],
   "excludedVocabulary": [],
   "grammar": [
     {
@@ -588,7 +592,7 @@
       ]
     },
     {"id": "intensity", "name": "Tả mức độ, phủ định và nói về từng người", "source": "tr. 5–9, 15–19, ngữ pháp và bài tập", "items": ["adj_010", "adjq_010", "b03f_001", "b03f_002", "b03f_003", "b03f_004", "b03f_006", "b03f_007", "b03f_008"]},
-    {"id": "furnishing_and_fit", "name": "Nhận xét phòng, tivi và thử đồ", "source": "tr. 11–12, 20, hội thoại 1–3 và bài đọc", "items": ["room_002", "room_005", "room_006", "room_010", "b03f_005", "b03e_001", "b03e_002", "b03e_010"]},
+    {"id": "furnishing_and_fit", "name": "Nhận xét phòng, tivi và thử đồ", "source": "tr. 11–12, 20, hội thoại 1–3 và bài đọc", "items": ["room_002", "room_005", "room_006", "room_010", "b03f_005", "b03f_009", "b03e_001", "b03e_002", "b03e_010"]},
     {"id": "police", "name": "Báo con bị lạc và mô tả nhận dạng", "source": "tr. 13–14, hội thoại 7", "items": ["b03g_001", "b03g_002", "b03g_003", "b03g_004", "b03g_005", "b03g_006", "meet_007"]},
     {"id": "clinic", "name": "Hỏi thăm người bệnh và hỏi tình hình bác sĩ", "source": "tr. 11, hội thoại 4", "items": ["b03g_007", "b03g_008", "room_008"]},
     {"id": "introductions", "name": "Chào mẹ bạn và làm quen với bạn mới", "source": "tr. 10, 12–14, hội thoại 5–6", "items": ["meet_010", "meet_001", "meet_002", "meet_004", "meet_005", "adj_006"]},

@@ -63,7 +63,7 @@ export function check({ shared, lessons, categories, advancedGroups = new Set(),
   let foundationCount = 0;
   let advancedCount = 0;
   for (const lesson of lessons) {
-    lesson.vocabulary.forEach(([word]) => hanOf(word).forEach((ch) => known.add(ch)));
+    [...lesson.vocabulary, ...(lesson.supplementalVocabulary ?? [])].forEach(([word]) => hanOf(word).forEach((ch) => known.add(ch)));
     (lesson.supportVocabulary ?? []).forEach((word) => hanOf(word).forEach((ch) => known.add(ch)));
     const foundation = lesson.categories.flatMap((id) => content[id] ?? []);
     const advanced = content[lesson.advancedCategory] ?? [];
@@ -105,7 +105,7 @@ export function check({ shared, lessons, categories, advancedGroups = new Set(),
     // Vocabulary: every word of the PDF is studied and comes back, and nothing unknown slips in.
     // A word learned only by its card (see the word cards in docs/CHINESE_CONTENT_RULES.md) need not be in a sentence.
     const excluded = new Set([...(lesson.excludedVocabulary ?? []).map((e) => e.word), ...(lesson.cardOnlyVocabulary ?? [])]);
-    for (const [word] of lesson.vocabulary) {
+    for (const [word] of [...lesson.vocabulary, ...(lesson.supplementalVocabulary ?? [])]) {
       if (excluded.has(word)) continue;
       const answers = items.filter((p) => p.text.includes(word)).length;
       const sentences = items.filter((p) => p.text.includes(word) || p.lead.includes(word)).length;

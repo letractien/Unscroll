@@ -47,9 +47,9 @@ import com.oryvii.unscroll.ui.theme.Motion
 
 private const val DAILY_CHIPS_PER_ROW = 4
 
-/** How many new sentences a day, in each language. */
+/** How many new items a day, in each language. A course with word cards counts words and sentences separately. */
 @Composable
-internal fun DailyAmountContent(dailyNew: Int, onSelect: (Int) -> Unit) {
+internal fun DailyAmountContent(dailyNew: Int, wordsAndSentences: Boolean, onSelect: (Int) -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -57,7 +57,9 @@ internal fun DailyAmountContent(dailyNew: Int, onSelect: (Int) -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.learning_daily_amount_title),
+                text = stringResource(
+                    if (wordsAndSentences) R.string.learning_daily_amount_words_title else R.string.learning_daily_amount_title
+                ),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -67,6 +69,13 @@ internal fun DailyAmountContent(dailyNew: Int, onSelect: (Int) -> Unit) {
                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary
+            )
+        }
+        if (wordsAndSentences) {
+            Text(
+                text = stringResource(R.string.learning_daily_amount_words_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))

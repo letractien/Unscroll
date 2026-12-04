@@ -45,6 +45,7 @@ const WORD_READINGS = {
   有空: ["yǒu", "kòng"],
   沒空: ["méi", "kòng"],
   方便: ["fāng", "biàn"],
+  舒服: ["shū", "fu"],
   家裡: ["jiā", "li"],
   教師: ["jiào", "shī"],
   愛好: ["ài", "hào"],

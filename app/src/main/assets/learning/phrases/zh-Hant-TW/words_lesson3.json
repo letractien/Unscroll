@@ -2889,5 +2889,79 @@
       "đừng",
       "uống"
     ]
+  },
+  {
+    "id": "vocabc_079",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "舒服",
+      "vi": "dễ chịu, thoải mái"
+    },
+    "reading": {
+      "zh-Hant-TW": "shū fu"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "其實",
+        "女兒",
+        "小蘭"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "qí shí",
+        "nǚ ér",
+        "Xiǎo lán"
+      ]
+    },
+    "meaningDistractors": [
+      "thật ra, thực ra",
+      "con gái",
+      "Tiểu Lan"
+    ]
+  },
+  {
+    "id": "vocabc_080",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "其實",
+      "vi": "thật ra, thực ra"
+    },
+    "reading": {
+      "zh-Hant-TW": "qí shí"
+    },
+    "note": {
+      "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Từ vựng"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "舒服",
+        "女兒",
+        "小蘭"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "shū fu",
+        "nǚ ér",
+        "Xiǎo lán"
+      ]
+    },
+    "meaningDistractors": [
+      "dễ chịu, thoải mái",
+      "con gái",
+      "Tiểu Lan"
+    ]
   }
 ]

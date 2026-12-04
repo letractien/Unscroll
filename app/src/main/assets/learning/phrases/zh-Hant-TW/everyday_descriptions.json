@@ -416,5 +416,59 @@
         "太客氣了"
       ]
     }
+  },
+  {
+    "id": "b03f_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這個房間看起來很小，其實很大。",
+      "vi": "Phòng này trông có vẻ nhỏ, thật ra rất rộng."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè gè fáng jiān kàn qǐ lái hěn xiǎo, qí shí hěn dà."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè ge fáng jiān kàn qǐ lái hěn xiǎo, qí shí hěn dà."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nhận xét một nơi trông nhỏ rồi đính chính bằng 其實."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這個 + N + 看起來 + Adj， + 其實 + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這個房間大嗎？",
+      "vi": "Phòng này có rộng không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè gè fáng jiān dà ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那隻貓很大。",
+        "媽媽不是很開心。",
+        "我覺得這輛車非常新。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhī māo hěn dà.",
+        "Mā ma bú shì hěn kāi xīn.",
+        "Wǒ jué de zhè liàng chē fēi cháng xīn."
+      ]
+    },
+    "meaningDistractors": [
+      "Con mèo kia rất to.",
+      "Mẹ không vui lắm.",
+      "Tôi thấy chiếc xe này rất mới."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "其實很大"
+      ]
+    }
   }
 ]

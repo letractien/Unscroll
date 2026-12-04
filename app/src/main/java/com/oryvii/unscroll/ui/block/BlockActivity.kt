@@ -113,7 +113,6 @@ class BlockActivity : ComponentActivity() {
                     exercise = exercise,
                     onReadingToggle = viewModel::setReadingShown,
                     onRevealChoices = viewModel::revealChoices,
-                    onRevealListenText = viewModel::revealListenText,
                     onMeaningToggle = viewModel::setMeaningShown,
                     onListenOption = ::speakText,
                     blockedAppName = blockedAppName,
@@ -197,23 +196,18 @@ class BlockActivity : ComponentActivity() {
     }
 
     private fun speakText(text: String, language: StudyLanguage) {
-        val listening = viewModel.exercise.value?.takeIf { it.mode == ExerciseMode.LISTEN && it.fullSentence == text }
-        fun useReading() {
-            val current = viewModel.exercise.value
-            if (listening != null && current?.fullSentence == listening.fullSentence) viewModel.revealListenText()
+        val listening = viewModel.exercise.value?.let { it.mode == ExerciseMode.LISTEN && it.fullSentence == text } == true
+        val result = speaker.toggle(text, language) {
+            if (listening) Toast.makeText(this, R.string.exercise_audio_failed, Toast.LENGTH_SHORT).show()
         }
-        when (speaker.toggle(text, language, ::useReading)) {
-            SpeakResult.SPOKEN -> if (listening != null) viewModel.listenPlayed()
+        when (result) {
+            SpeakResult.SPOKEN -> if (listening) viewModel.listenPlayed()
             SpeakResult.ENGINE_STARTING ->
                 Toast.makeText(this, R.string.phrase_voice_not_ready, Toast.LENGTH_SHORT).show()
-            SpeakResult.ENGINE_UNAVAILABLE -> {
-                if (listening != null) useReading()
-                else Toast.makeText(this, R.string.phrase_voice_unavailable, Toast.LENGTH_LONG).show()
-            }
-            SpeakResult.VOICE_MISSING -> {
-                if (listening != null) useReading()
-                else Toast.makeText(this, getString(R.string.phrase_voice_missing, language.name), Toast.LENGTH_LONG).show()
-            }
+            SpeakResult.ENGINE_UNAVAILABLE ->
+                Toast.makeText(this, R.string.phrase_voice_unavailable, Toast.LENGTH_LONG).show()
+            SpeakResult.VOICE_MISSING ->
+                Toast.makeText(this, getString(R.string.phrase_voice_missing, language.name), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -345,7 +339,6 @@ private fun BlockActivityContent(
     exercise: ExerciseUi?,
     onReadingToggle: (Boolean) -> Unit,
     onRevealChoices: () -> Unit,
-    onRevealListenText: () -> Unit,
     onMeaningToggle: (Boolean) -> Unit,
     onListenOption: (String) -> Unit,
     blockedAppName: String?,
@@ -383,7 +376,6 @@ private fun BlockActivityContent(
                         exercise = exercise,
                         onReadingToggle = onReadingToggle,
                         onRevealChoices = onRevealChoices,
-                        onRevealListenText = onRevealListenText,
                         onMeaningToggle = onMeaningToggle,
                         speakingKey = speakingKey,
                         onListenOption = onListenOption,

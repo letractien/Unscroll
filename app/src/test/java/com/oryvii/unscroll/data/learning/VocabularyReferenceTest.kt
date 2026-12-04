@@ -14,7 +14,7 @@ class VocabularyReferenceTest {
     fun listsEveryWordInEveryLessonWithCompleteCharacterDetails() {
         val specifications = File("../tools/lessons").listFiles { file -> file.name.matches(Regex("bai_\\d+\\.json")) }
             .orEmpty().sortedBy { it.name }
-        assertEquals(listOf(57, 63, 79, 119, 142), reference.lessons.map { it.words.size })
+        assertEquals(listOf(58, 64, 81, 119, 143), reference.lessons.map { it.words.size })
         assertEquals(specifications.size, reference.lessons.size)
         reference.lessons.zip(specifications).forEachIndexed { index, (lesson, file) ->
             assertEquals(index + 1, lesson.number)

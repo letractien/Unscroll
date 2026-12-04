@@ -127,7 +127,7 @@ The first correct answer schedules confirmation one day later. A second correct 
 
 Built-in Taiwanese Mandarin lines, partner turns and words use bundled offline speech. Playback takes a byte range from `learning/speech/zh-TW/course.mp3` using `index.json`. The clips are synthesized using the Xinran voice from [PrimeTTS v2.1](https://huggingface.co/Luigi/PrimeTTS), released under Apache 2.0.
 
-Other text uses Android text-to-speech. Traditional Chinese requires a locally installed Taiwan voice for this fallback. The listening exercise unlocks its choices after playback starts. The learner can switch to reading, and playback failure switches the current question to reading as well.
+Other text uses Android text-to-speech. Traditional Chinese requires a locally installed Taiwan voice for this fallback. The listening exercise unlocks its choices after playback starts. The learner can turn on pinyin beside the audio while answering. The meaning stays hidden until the result, where both appear automatically. The learner can skip the question even before playback.
 
 To refresh the clips after changing text or pinyin, download the pinned model and symbol table. Python needs `numpy`, `onnxruntime` and `pypinyin==0.55.0`. Put `ffmpeg` on the path.
 
@@ -167,10 +167,12 @@ The first recognition exercise reveals its choices after the learner has a chanc
 | `CLOZE` | Meaning and sentence with a blank | Fill the blank using the sentence's lesson vocabulary or its authored choices. |
 | `MEANING` | Written text | Choose its meaning. |
 | `ARRANGE` | Meaning and the first tile | Build the sentence from shuffled tiles. Chinese lesson tiles keep known words together. |
+| `ARRANGE_FROM_MEANING` | Meaning | Put every tile in order with no starter tile. |
+| `ARRANGE_FROM_PINYIN` | Pinyin | Transcribe the pinyin by putting every Han tile in order. |
 | `PINYIN` | Characters | Type pinyin with tone marks or numbers (1–4, 0 or 5 for neutral tone). Ü can be typed as v or u:. |
-| `LISTEN` | Audio | Play the clip and choose the meaning. |
+| `LISTEN` | Audio | Play the clip and choose the meaning, written sentence, or pinyin. |
 
-A new or missed sentence uses `CHOOSE`. On the first day, repeats of a correctly answered Chinese lesson sentence can move from guided blanks and tiles to listening, reading and typing. Word repeats can reverse the prompt or ask the learner to write the word. The linked pinyin card practises pronunciation. A later spaced confirmation adds harder formats to the scheduled review rotation. Repeating an item on its first day keeps the same progress record and does not increment the review count. The built-in Chinese recognition exercises always show the meaning because multiple natural replies can fit a partner turn. English keeps its Meaning switch for authored choices. The generator validates the boundaries of each authored cloze.
+A new or missed sentence uses `CHOOSE`. On the first day, repeats of a correctly answered Chinese lesson sentence can move from guided blanks and tiles to reading and typing. Full-sentence arrangements join the rotation after confirmation. Listening joins at stage 3. Word repeats can reverse the prompt or ask the learner to write the word. The linked pinyin card practises pronunciation. A later spaced confirmation adds harder formats to the scheduled review rotation. Repeating an item on its first day keeps the same progress record and does not increment the review count. The built-in Chinese recognition exercises always show the meaning because multiple natural replies can fit a partner turn. English keeps its Meaning switch for authored choices. The generator validates the boundaries of each authored cloze.
 
 **Bonus time** (off by default; switch and ratio on the Language learning screen, stored in `learning.xml` by `BonusSettingsStore`). With it on, a right answer adds time to the app that was blocked:
 
@@ -207,8 +209,8 @@ The sentences are kept by `CustomPhraseStore` in the app's private file `learnin
 
 ## 13. Compact track and generated practice
 
-The built-in track contains 340 foundation sentences and 34 advanced conversation turns in 40 groups. Each lesson's conversation group follows its foundation sentences. The checker verifies the size of both parts and the 10% ratio across the course. Each Chinese item has a partner turn, a typed blank and a transfer prompt. [Curriculum and PDF coverage](TRADITIONAL_CHINESE_CURRICULUM.md)
+The built-in track contains 342 foundation sentences and 34 advanced conversation turns in 40 groups. Each lesson's conversation group follows its foundation sentences. The checker verifies the size of both parts and the 10% ratio across the course. Each Chinese item has a partner turn, a typed blank and a transfer prompt. [Curriculum and PDF coverage](TRADITIONAL_CHINESE_CURRICULUM.md)
 
 ## Word cards
 
-The generator creates two cards per distinct vocabulary entry, 800 cards for 400 words. Recognition introduces a word through its meaning and uses one place in the daily allowance. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. The daily allowance counts new words; new sentences have an allowance of their own and open once the words in them are introduced (section 5, item 7). A new sentence that contains a word learned today is chosen before other new sentences (`SentenceUnlock.preferAnchored`). Lesson 1 teaches the plural pronouns 我們, 你們 and 他們 as words (supplemental vocabulary); 您 is not yet a word card because its Hán Việt reading is not settled.
+The generator creates two cards per distinct vocabulary entry, 810 cards for 405 words. Recognition introduces a word through its meaning and uses one place in the daily allowance. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. The daily allowance counts new words; new sentences have an allowance of their own and open once the words in them are introduced (section 5, item 7). A new sentence that contains a word learned today is chosen before other new sentences (`SentenceUnlock.preferAnchored`). Lesson 1 teaches the plural pronouns 我們, 你們 and 他們 and the polite 您 (Hán Việt: nâm, MOE reading ㄋㄧㄣˊ) as words (supplemental vocabulary). Lessons 2, 3 and 5 add 前面, 舒服, 其實 and 方便 the same way; each is checked against the MOE Revised Mandarin Dictionary and appears in at least two sentences of its lesson. 舒服 is read with a neutral second syllable (ㄕㄨ ˙ㄈㄨ, `shū fu`). The words that fill the same slot of a sentence (`slotGroups`) live in `tools/lessons/shared.json` and the generator writes them to `vocabulary.json`.

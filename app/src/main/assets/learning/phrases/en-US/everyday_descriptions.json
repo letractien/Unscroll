@@ -150,5 +150,24 @@
       "en-US": "Thanks for your help!",
       "vi": "Cảm ơn bạn đã giúp!"
     }
+  },
+  {
+    "id": "b03f_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This room looks small, but it is actually very big.",
+      "vi": "Phòng này trông có vẻ nhỏ, thật ra rất rộng."
+    },
+    "note": {
+      "vi": "Hãy nhận xét một nơi trông nhỏ rồi đính chính bằng 其實."
+    },
+    "grammar": {
+      "en-US": "This + N + look + Adj + but + be + actually + Adj"
+    },
+    "leadIn": {
+      "en-US": "Is this room big?",
+      "vi": "Phòng này có rộng không?"
+    }
   }
 ]

@@ -25,15 +25,20 @@ enum class ExerciseMode {
     MEANING,
     /** Build the sentence from word tiles; the first tile is already in place. */
     ARRANGE,
+    /** Build the entire sentence from its meaning or pinyin, with every tile movable. */
+    ARRANGE_FROM_MEANING,
+    ARRANGE_FROM_PINYIN,
     /** See the characters and type their reading with tones. */
     PINYIN,
     /** Produce the traditional characters from the meaning. */
     HAN,
     /** Produce the missing traditional characters from the meaning and the rest of the sentence. */
     HAN_CLOZE,
-    /** Listen to the spoken sentence and pick its meaning. */
+    /** Hear a sentence and pick its meaning, characters, or reading. */
     LISTEN;
 
+    val arrangesWholeSentence: Boolean get() = this == ARRANGE_FROM_MEANING || this == ARRANGE_FROM_PINYIN
+    val usesTiles: Boolean get() = this == ARRANGE || arrangesWholeSentence
     val usesTextInput: Boolean get() = this == PINYIN || this == HAN || this == HAN_CLOZE
 }
 
@@ -63,9 +68,9 @@ data class ClozeQuestion(
     val options: List<String>
 )
 
-/** The tiles of an [ExerciseMode.ARRANGE] question: [start] is given, [tiles] are the rest plus a few that do not belong. */
+/** Shuffled [tiles], the ordered [answer], and an optional starter provided in guided practice. */
 data class ArrangeQuestion(
-    val start: String,
+    val start: String?,
     val tiles: List<String>,
     val answer: List<String>
 )
@@ -105,6 +110,8 @@ object ExerciseEngine {
      */
     const val MEANING_HIDDEN_FROM_STAGE = 2
 
+    private const val LISTEN_FROM_STAGE = 3
+
     fun readingVisible(reviewStage: Int): Boolean = reviewStage < READING_HIDDEN_FROM_STAGE
 
     fun meaningVisible(reviewStage: Int): Boolean = reviewStage < MEANING_HIDDEN_FROM_STAGE
@@ -125,7 +132,7 @@ object ExerciseEngine {
 
     /**
      * Lesson sentences can try harder formats on their first day as the same item reappears.
-     * On later days the review stage also guides format selection.
+     * On later days the review stage guides format selection, with listening reserved for advanced reviews.
      */
     fun modesFor(
         reviewStage: Int,
@@ -142,7 +149,7 @@ object ExerciseEngine {
             return firstDayModes(
                 seenCount,
                 listOf(
-                    ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN, ExerciseMode.MEANING,
+                    ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.MEANING,
                     ExerciseMode.PINYIN, ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.CHOOSE
                 )
             )
@@ -150,15 +157,23 @@ object ExerciseEngine {
         if (reviewStage < ReviewSchedule.CONFIRMED_STAGE && !lessonPractice) return listOf(ExerciseMode.CHOOSE)
         val ladder = when {
             reviewStage < ReviewSchedule.CONFIRMED_STAGE ->
-                listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN, ExerciseMode.MEANING)
+                listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.MEANING)
             chinese && reviewStage == ReviewSchedule.CONFIRMED_STAGE ->
-                listOf(ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.ARRANGE, ExerciseMode.PINYIN, ExerciseMode.LISTEN)
+                listOf(ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.ARRANGE, ExerciseMode.PINYIN)
             chinese ->
-                listOf(ExerciseMode.HAN, ExerciseMode.PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.HAN_CLOZE, ExerciseMode.ARRANGE)
-            else -> listOf(ExerciseMode.ARRANGE, ExerciseMode.CLOZE, ExerciseMode.MEANING, ExerciseMode.LISTEN)
+                listOf(ExerciseMode.HAN, ExerciseMode.PINYIN, ExerciseMode.MEANING, ExerciseMode.HAN_CLOZE, ExerciseMode.ARRANGE)
+            else -> listOf(ExerciseMode.ARRANGE, ExerciseMode.CLOZE, ExerciseMode.MEANING)
         }
-        val formats = if (lessonPractice && ExerciseMode.CLOZE !in ladder) ladder + ExerciseMode.CLOZE else ladder
-        return rotateModes(formats, seenCount)
+        val formats = buildList {
+            addAll(ladder)
+            if (lessonPractice && ExerciseMode.CLOZE !in ladder) add(ExerciseMode.CLOZE)
+            if (reviewStage >= ReviewSchedule.CONFIRMED_STAGE) {
+                add(ExerciseMode.ARRANGE_FROM_MEANING)
+                if (chinese) add(ExerciseMode.ARRANGE_FROM_PINYIN)
+            }
+        }
+        val reviewFormats = if (reviewStage >= LISTEN_FROM_STAGE) formats + ExerciseMode.LISTEN else formats
+        return rotateModes(reviewFormats, seenCount)
     }
 
     /**
@@ -392,6 +407,21 @@ object ExerciseEngine {
         return ClozeQuestion(masked, words.first(), words.shuffled(random))
     }
 
+    private val pinyinSyllables = Regex("[\\p{L}\\p{M}:]+[0-5]?")
+
+    /** Mask the reading of the very same characters as the cloze, preserving punctuation outside the blank. */
+    internal fun maskedClozeReading(sentence: String, blank: ClozeQuestion, reading: String): String? {
+        val start = blank.maskedSentence.indexOf("____")
+        if (start < 0 || blank.maskedSentence.replaceFirst("____", blank.answer) != sentence) return null
+        val firstSyllable = sentence.take(start).count(::isHan)
+        val missingSyllables = blank.answer.count(::isHan)
+        val syllables = pinyinSyllables.findAll(reading).toList()
+        if (missingSyllables == 0 || syllables.size != sentence.count(::isHan)) return null
+        val first = syllables[firstSyllable].range.first
+        val last = syllables[firstSyllable + missingSyllables - 1].range.last
+        return reading.replaceRange(first..last, "____")
+    }
+
     /** Multi-character words of a vocabulary grouped by first character, longest first; build once, cut many sentences. */
     internal class HanIndex(vocabulary: Collection<String>) {
         val wordsByInitial: Map<Char, List<String>> = vocabulary.asSequence()
@@ -480,19 +510,21 @@ object ExerciseEngine {
         target: Phrase,
         language: StudyLanguage,
         random: Random,
-        chunks: List<String> = emptyList()
+        chunks: List<String> = emptyList(),
+        wholeSentence: Boolean = false
     ): ArrangeQuestion? {
         val sentence = target.text(language)
         val all = chunks.ifEmpty { tileUnits(sentence) }
         val max = if (hasHan(sentence)) MAX_ARRANGE_HAN else MAX_ARRANGE_WORDS
-        if (all.size !in 3..max) return null
-        val extras = if (chunks.isNotEmpty()) emptyList() else (target.cloze(language).drop(1) + target.distractors(language))
+        val minimum = if (wholeSentence) 2 else 3
+        if (all.size !in minimum..max) return null
+        val extras = if (wholeSentence || chunks.isNotEmpty()) emptyList() else (target.cloze(language).drop(1) + target.distractors(language))
             .flatMap { tileUnits(it) }
             .distinct()
             .filter { it !in all }
             .shuffled(random)
             .take(MAX_EXTRA_TILES)
-        val rest = all.drop(1)
+        val rest = if (wholeSentence) all else all.drop(1)
         if (rest.distinct().size == 1 && extras.isEmpty()) return null
         val shuffled = (rest + extras).shuffled(random)
         val tiles = if (shuffled == rest) {
@@ -502,7 +534,7 @@ object ExerciseEngine {
                 this[different] = shuffled.first()
             }
         } else shuffled
-        return ArrangeQuestion(all.first(), tiles, rest)
+        return ArrangeQuestion(all.first().takeUnless { wholeSentence }, tiles, rest)
     }
 
     fun matchesHan(input: String, expected: String): Boolean {

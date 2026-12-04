@@ -424,5 +424,54 @@
         "一斤十二元"
       ]
     }
+  },
+  {
+    "id": "b05f_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "在這裡買東西很方便。",
+      "vi": "Mua đồ ở đây rất tiện."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zài zhè lǐ mǎi dōng xi hěn fāng biàn."
+    },
+    "note": {
+      "vi": "Hãy nói một nơi mua sắm tiện hay không bằng 方便."
+    },
+    "grammar": {
+      "zh-Hant-TW": "在 + Place + V + O + 很 + 方便"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "在這裡買東西方便嗎？",
+      "vi": "Mua đồ ở đây có tiện không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zài zhè lǐ mǎi dōng xi fāng biàn ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "綠茶一杯十元。",
+        "香蕉一斤五元。",
+        "蘋果一斤十二元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǜ chá yì bēi shí yuán.",
+        "Xiāng jiāo yì jīn wǔ yuán.",
+        "Píng guǒ yì jīn shí èr yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Trà xanh mười đô la Đài Loan một ly.",
+      "Chuối năm đô la Đài Loan một cân Đài.",
+      "Táo mười hai đô la Đài Loan một cân Đài."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "很方便"
+      ]
+    }
   }
 ]

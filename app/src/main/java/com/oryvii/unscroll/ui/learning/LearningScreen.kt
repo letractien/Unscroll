@@ -179,6 +179,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val trackPhrases = remember(ui.phrases, selectedLanguage) {
             ui.phrases.filter { it.inTrackOf(selectedLanguage) }
         }
+        val hasWordCards = remember(trackPhrases) { trackPhrases.any { it.category.kind == CategoryKind.WORD } }
         val visiblePhrases = remember(trackPhrases, categoryFilter) {
             trackPhrases.filter { phrase ->
                 phrase.isSentence && (categoryFilter == null || phrase.category.id == categoryFilter)
@@ -380,10 +381,13 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
                     categories = trackCategories,
-                    // The daily allowance counts words when the course has word cards.
+                    // A course with word cards has an allowance for new words and one for new sentences.
                     newToday = languageToday.count {
-                        it.status == TodayCardStatus.NEW && (!it.phrase.isSentence || trackPhrases.none { p -> p.category.kind == CategoryKind.WORD })
+                        it.status == TodayCardStatus.NEW && (!it.phrase.isSentence || !hasWordCards)
                     },
+                    newSentencesToday = if (hasWordCards) {
+                        languageToday.count { it.status == TodayCardStatus.NEW && it.phrase.isSentence }
+                    } else null,
                     reviewsToday = todayCounts[TodayCardStatus.REVIEW] ?: 0,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
@@ -477,7 +481,11 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                         color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(Modifier.height(dimensionResource(R.dimen.spacing_medium)))
-                    DailyAmountContent(dailyNew = own.dailyNew, onSelect = { model.setDailyNew(selectedLanguage, it) })
+                    DailyAmountContent(
+                        dailyNew = own.dailyNew,
+                        wordsAndSentences = hasWordCards,
+                        onSelect = { model.setDailyNew(selectedLanguage, it) }
+                    )
                     Spacer(Modifier.height(dimensionResource(R.dimen.spacing_normal)))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     Spacer(Modifier.height(dimensionResource(R.dimen.spacing_normal)))
@@ -896,6 +904,7 @@ private fun FocusPlanCard(
     onToggle: (Boolean) -> Unit,
     categories: List<Category>,
     newToday: Int,
+    newSentencesToday: Int?,
     reviewsToday: Int,
     dailyNew: Int,
     uiLanguage: String,
@@ -972,11 +981,15 @@ private fun FocusPlanCard(
             )
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = stringResource(R.string.learning_focus_daily_desc, newToday, dailyNew),
+                    text = if (newSentencesToday == null) {
+                        stringResource(R.string.learning_focus_daily_desc, newToday, dailyNew)
+                    } else {
+                        stringResource(R.string.learning_focus_daily_words_desc, newToday, newSentencesToday, dailyNew)
+                    },
                     style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.SemiBold
                 )
-                if (newToday >= dailyNew) {
+                if (newToday >= dailyNew && (newSentencesToday ?: dailyNew) >= dailyNew) {
                     Text(
                         text = stringResource(R.string.learning_focus_daily_full),
                         style = MaterialTheme.typography.bodySmall,

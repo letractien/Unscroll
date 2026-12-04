@@ -2,8 +2,12 @@ package com.oryvii.unscroll
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -19,6 +23,7 @@ import com.oryvii.unscroll.ui.block.ExerciseUi
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,6 +37,8 @@ class SentencePracticeCardTest {
     fun selectingAWordFillsTheBlankAndCheckingRevealsTheSentence() {
         val sample = question(ExerciseMode.CLOZE)
         val masked = checkNotNull(sample.clozeSentence)
+        val maskedReading = compose.onNodeWithText(checkNotNull(sample.clozeReading))
+        val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
         val wrong = (sample.step as ExerciseStep.Choosing).options.first { it != sample.target }
         val exercise = mutableStateOf(sample)
         compose.setContent {
@@ -49,13 +56,21 @@ class SentencePracticeCardTest {
                             readingShown = true
                         )
                     },
-                    onGiveUp = {}
+                    onGiveUp = {},
+                    onReadingToggle = { shown -> exercise.value = exercise.value.copy(readingShown = shown) }
                 )
             }
         }
         val check = compose.onNodeWithText(compose.activity.getString(R.string.exercise_check))
         check.assertIsNotEnabled()
         compose.onNodeWithText(masked).assertExists()
+        maskedReading.assertDoesNotExist()
+        pin.assertIsEnabled().assertIsNotSelected().performClick()
+        maskedReading.assertExists()
+        val meaning = compose.onNodeWithText(sample.cue)
+        assertTrue(compose.onNodeWithText(masked).fetchSemanticsNode().boundsInRoot.top < maskedReading.fetchSemanticsNode().boundsInRoot.top)
+        assertTrue(maskedReading.fetchSemanticsNode().boundsInRoot.top < meaning.fetchSemanticsNode().boundsInRoot.top)
+        compose.onNodeWithText(checkNotNull(sample.fullSentenceReading)).assertDoesNotExist()
         compose.onNodeWithText(wrong).performClick()
         compose.onNodeWithText(masked.replace("____", wrong)).assertExists()
         check.assertIsEnabled().performClick()
@@ -64,8 +79,16 @@ class SentencePracticeCardTest {
     }
 
     @Test
-    fun tilesCanBeRemovedAndCheckRequiresTheWholeSentence() {
-        val sample = question(ExerciseMode.ARRANGE)
+    fun tilesCanBeRemovedAndCheckRequiresTheWholeSentence() = verifyArrangement(ExerciseMode.ARRANGE)
+
+    @Test
+    fun buildTheEntireSentenceFromItsMeaning() = verifyArrangement(ExerciseMode.ARRANGE_FROM_MEANING)
+
+    @Test
+    fun buildTheEntireSentenceFromItsPinyin() = verifyArrangement(ExerciseMode.ARRANGE_FROM_PINYIN)
+
+    private fun verifyArrangement(mode: ExerciseMode) {
+        val sample = question(mode)
         val exercise = mutableStateOf(sample)
         val played = mutableStateOf<String?>(null)
         compose.setContent {
@@ -93,21 +116,54 @@ class SentencePracticeCardTest {
         }
         val check = compose.onNodeWithText(compose.activity.getString(R.string.exercise_check))
         check.assertIsNotEnabled()
-        val student = compose.onNodeWithText(sample.arrangeAnswer.last())
-        student.performClick()
+        if (mode.arrangesWholeSentence) {
+            val instruction = compose.activity.getString(R.string.exercise_arrange_all_instruction)
+            compose.onNodeWithText(instruction).assertExists()
+            val pinyinPrompt = mode == ExerciseMode.ARRANGE_FROM_PINYIN
+            val meaning = compose.onNodeWithText(sample.cue)
+            val pinyin = compose.onNodeWithText(checkNotNull(sample.fullSentenceReading))
+            if (pinyinPrompt) {
+                pinyin.assertExists()
+                meaning.assertDoesNotExist()
+            } else {
+                meaning.assertExists()
+                pinyin.assertDoesNotExist()
+            }
+        }
+        val lastTile = compose.onNodeWithText(sample.arrangeAnswer.last())
+        lastTile.performClick()
         check.assertIsNotEnabled()
-        student.performClick()
-        compose.onNodeWithText(sample.arrangeAnswer.first()).performClick()
-        student.performClick()
+        lastTile.performClick()
+        for (tile in sample.arrangeAnswer.dropLast(1)) compose.onNodeWithText(tile).performClick()
+        check.assertIsNotEnabled()
+        lastTile.performClick()
         check.assertIsEnabled().performClick()
-        compose.onNodeWithText(sample.fullSentence).assertExists()
+        val correct = compose.activity.getString(R.string.exercise_correct)
+        compose.onNodeWithText(sample.fullSentence).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, correct))
         compose.onNodeWithText(checkNotNull(sample.fullSentenceReading)).assertExists()
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.exercise_correct)).assertExists()
+        compose.onNodeWithContentDescription(correct).assertDoesNotExist()
         val listen = compose.activity.getString(R.string.exercise_listen_option)
         compose.onNodeWithContentDescription(listen).performClick()
         compose.runOnIdle {
             assertEquals(true, (exercise.value.step as ExerciseStep.Result).correct)
             assertEquals(sample.fullSentence, played.value)
+        }
+    }
+
+    @Test
+    fun typingUsesTheRequiredMeaningWithoutOfferingAnAnswerHint() {
+        val exercise = mutableStateOf(question(ExerciseMode.HAN).copy(meaningShown = false))
+        compose.setContent {
+            UnscrollTheme { ExerciseCard(exercise.value, onSelect = {}, onCheck = {}, onGiveUp = {}) }
+        }
+        val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
+        val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
+        for (mode in listOf(ExerciseMode.HAN, ExerciseMode.HAN_CLOZE)) {
+            val question = question(mode).copy(meaningShown = false, lockMeaningUntilAnswered = true)
+            compose.runOnIdle { exercise.value = question }
+            mean.assertDoesNotExist()
+            pin.assertDoesNotExist()
+            compose.onNodeWithText(question.cue).assertExists()
         }
     }
 
@@ -119,7 +175,10 @@ class SentencePracticeCardTest {
         val reference = checkNotNull(VocabularyReference.load(compose.activity))
         val chunks = ExerciseEngine.hanChunks(sentence, reference.wordTexts)
         val cloze = checkNotNull(ExerciseEngine.lessonCloze(phrase, language, reference.lessons.first().words, chunks, Random(7)))
-        val arrange = checkNotNull(ExerciseEngine.arrange(phrase, language, Random(7), chunks.map { it.text }))
+        val arrange = checkNotNull(ExerciseEngine.arrange(
+            phrase, language, Random(7), chunks.map { it.text }, wholeSentence = mode.arrangesWholeSentence
+        ))
+        val reading = checkNotNull(phrase.reading(language))
         ExerciseUi(
             mode = mode,
             cue = phrase.meaning,
@@ -129,13 +188,22 @@ class SentencePracticeCardTest {
             optionTag = language.tag,
             target = if (mode == ExerciseMode.CLOZE) cloze.answer else sentence,
             fullSentence = sentence,
-            fullSentenceReading = phrase.reading(language),
+            fullSentenceReading = reading,
             readingName = language.readingSystem,
             readingShown = false,
+            lockReadingUntilAnswered = true,
             clozeSentence = cloze.maskedSentence,
+            clozeReading = ExerciseEngine.maskedClozeReading(sentence, cloze, reading),
             arrangeStart = arrange.start,
             arrangeAnswer = arrange.answer,
-            step = ExerciseStep.Choosing(if (mode == ExerciseMode.CLOZE) cloze.options else arrange.tiles, selected = null)
+            step = ExerciseStep.Choosing(
+                when {
+                    mode == ExerciseMode.CLOZE -> cloze.options
+                    mode.usesTiles -> arrange.tiles
+                    else -> emptyList()
+                },
+                selected = null
+            )
         )
     }
 }

@@ -1416,6 +1416,10 @@ export const questions = {
     lead: ["謝謝你幫忙！", "Cảm ơn bạn đã giúp!", "Thanks for your help!"],
     c: ["太客氣了"],
   },
+  b03f_009: {
+    lead: ["這個房間大嗎？", "Phòng này có rộng không?", "Is this room big?"],
+    c: ["其實很大"],
+  },
   b03g_001: {
     lead: ["先生，需要幫忙嗎？", "Thưa ông, ông cần giúp đỡ không?", "Sir, do you need help?"],
     c: ["我女兒不見了"],
@@ -1583,6 +1587,10 @@ export const questions = {
   b05f_008: {
     lead: ["老闆，蘋果今天怎麼賣？", "Ông chủ ơi, hôm nay táo bán thế nào?", "How much are apples today?"],
     c: ["一斤十二元"],
+  },
+  b05f_009: {
+    lead: ["在這裡買東西方便嗎？", "Mua đồ ở đây có tiện không?", "Is it convenient to shop here?"],
+    c: ["很方便"],
   },
   b05g_001: {
     lead: ["阿明每天早上幾點起床？", "Mỗi sáng A Minh thức dậy lúc mấy giờ?", "When does Aming get up each morning?"],

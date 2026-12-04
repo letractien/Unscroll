@@ -150,5 +150,24 @@
       "en-US": "How much are apples today?",
       "vi": "Ông chủ ơi, hôm nay táo bán thế nào?"
     }
+  },
+  {
+    "id": "b05f_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Shopping here is very convenient.",
+      "vi": "Mua đồ ở đây rất tiện."
+    },
+    "note": {
+      "vi": "Hãy nói một nơi mua sắm tiện hay không bằng 方便."
+    },
+    "grammar": {
+      "en-US": "V + O + here + be + very + convenient"
+    },
+    "leadIn": {
+      "en-US": "Is it convenient to shop here?",
+      "vi": "Mua đồ ở đây có tiện không?"
+    }
   }
 ]

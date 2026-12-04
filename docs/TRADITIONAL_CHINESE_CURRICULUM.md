@@ -15,7 +15,7 @@ Phần nền tảng của mỗi bài có 35–70 câu, chia thành 4–7 nhóm. 
 
 ## Hội thoại nâng cao
 
-Khóa học có 374 câu, gồm 340 câu nền tảng và 34 câu hội thoại nâng cao. Mỗi nhóm nâng cao xuất hiện sau khi người học đã gặp các câu nền tảng của bài đó. Mỗi thẻ dùng lại cấu trúc trong bài để thực hiện một việc cụ thể như đính chính thông tin, đề xuất thời gian khác hoặc gọi món theo nhu cầu.
+Khóa học có 376 câu, gồm 342 câu nền tảng và 34 câu hội thoại nâng cao. Mỗi nhóm nâng cao xuất hiện sau khi người học đã gặp các câu nền tảng của bài đó. Mỗi thẻ dùng lại cấu trúc trong bài để thực hiện một việc cụ thể như đính chính thông tin, đề xuất thời gian khác hoặc gọi món theo nhu cầu.
 
 | Bài | Câu thêm | Tình huống |
 | --- | ---: | --- |
@@ -46,12 +46,12 @@ Trong các bài nghe có ô trống, phần có chữ và hình được chuyể
 ## Một lượt học
 
 - Thẻ từ xen kẽ với câu ngay từ buổi đầu. Khi giới thiệu từ trong mỗi bài, app đi theo thứ tự từ cốt lõi, từ thứ cấp, rồi các từ còn lại. App chuyển tiếp sau khi thẻ đã xuất hiện. Mỗi từ có thẻ nhận mặt chữ rồi đến thẻ gõ pinyin sau một lần trả lời đúng.
-- Sau khi khử trùng lặp và thêm tám mục nền tảng ở Bài 1 (có thêm 我們, 你們, 他們), có 400 từ với 800 thẻ. Giới hạn theo ngày tính từ mới; câu mới có giới hạn riêng và chỉ mở khi các từ trong câu đã học. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
+- Sau khi khử trùng lặp và thêm chín mục nền tảng ở Bài 1 (có thêm 我們, 你們, 他們, 您) và bốn từ đã có câu từ trước (前面, 舒服, 其實, 方便), có 405 từ với 810 thẻ. Giới hạn theo ngày tính từ mới; câu mới có giới hạn riêng và chỉ mở khi các từ trong câu đã học. Thẻ ôn và bài gõ pinyin của từ đã gặp vẫn tiếp tục sau khi đạt giới hạn.
 - Từ, thẻ pinyin và câu mới cùng đi theo bài đang học. Bài tiếp theo mở khi tất cả thẻ của bài hiện tại đã xuất hiện. Thẻ đến hạn ở bài đã mở vẫn có thể xuất hiện để ôn.
 - Khi chọn câu tiếng Hoa, người học dựa vào nghĩa tiếng Việt và câu dẫn. Cả bốn lựa chọn đều là câu có thể dùng được. Khi gõ chữ, gợi ý yêu cầu cách diễn đạt đã học và hiện câu mẫu sau khi kiểm tra.
-- Một câu được xác nhận sau lần trả lời đúng thứ hai, ở lần ôn đến hạn ít nhất một ngày sau lần đúng đầu. Sau đó app luân phiên gõ chữ phồn thể, gõ cụm bị khuyết, xếp chữ, gõ pinyin, đọc hiểu và nghe. Khi trả lời sai, câu quay về dạng dễ.
+- Một câu được xác nhận sau lần trả lời đúng thứ hai, ở lần ôn đến hạn ít nhất một ngày sau lần đúng đầu. Sau đó app luân phiên gõ chữ phồn thể, gõ cụm bị khuyết, xếp chữ, gõ pinyin và đọc hiểu. Hai dạng xếp cả câu cho sẵn nghĩa hoặc pinyin và để người học tự đặt mọi thẻ, kể cả thẻ đầu tiên. Từ mức ôn tập 3, app thêm bài nghe vào vòng luân phiên. Khi trả lời sai, câu quay về dạng dễ.
 - Pinyin nhận dấu thanh hoặc số thanh. Thanh nhẹ chấp nhận số 0, số 5 hoặc dạng không dấu. Liên từ 和 hiển thị hàn và chấp nhận cả hé.
-- Âm thanh tổng hợp giọng Đài Loan của nội dung mẫu phát ngoại tuyến. Bài nghe có lựa chọn chuyển sang đọc hiểu.
+- Âm thanh tổng hợp giọng Đài Loan của nội dung mẫu phát ngoại tuyến. Khi làm bài nghe, người học có thể bật pinyin cạnh nút phát. Nghĩa và pinyin tự hiện trên màn hình kết quả. Người học có thể bỏ qua câu ngay cả khi chưa phát âm thanh.
 
 ## Biên soạn
 

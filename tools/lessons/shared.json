@@ -21,6 +21,10 @@
   "grammarMinItems": 3,
   "situationMinItems": 3,
   "wordMinSentences": 2,
+  "slotGroups": [
+    ["我", "你", "他", "她", "它", "您", "我們", "你們", "他們", "她們", "咱們"],
+    ["零", "一", "二", "兩", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "萬"]
+  ],
   "functionWords": {
     "我 你 他 她 們 您": "pronouns the vocabulary tables leave out",
     "的 嗎 呢 吧 很 在 請": "particles and function words needed for a complete sentence"

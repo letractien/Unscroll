@@ -2,8 +2,36 @@
   "language": "zh-Hant-TW",
   "meaningLanguage": "vi",
   "slotGroups": [
-    ["我", "你", "他", "她", "它", "您", "我們", "你們", "他們", "她們", "咱們"],
-    ["零", "一", "二", "兩", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "萬"]
+    [
+      "我",
+      "你",
+      "他",
+      "她",
+      "它",
+      "您",
+      "我們",
+      "你們",
+      "他們",
+      "她們",
+      "咱們"
+    ],
+    [
+      "零",
+      "一",
+      "二",
+      "兩",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七",
+      "八",
+      "九",
+      "十",
+      "百",
+      "千",
+      "萬"
+    ]
   ],
   "lessons": [
     {
@@ -350,6 +378,12 @@
           "pinyin": "tā men",
           "meaning": "họ, bọn họ",
           "hanViet": "tha môn"
+        },
+        {
+          "text": "您",
+          "pinyin": "nín",
+          "meaning": "ngài, bạn (cách nói kính trọng)",
+          "hanViet": "nâm"
         }
       ]
     },
@@ -733,6 +767,12 @@
           "pinyin": "hé",
           "meaning": "sông",
           "hanViet": "hà"
+        },
+        {
+          "text": "前面",
+          "pinyin": "qián miàn",
+          "meaning": "phía trước, đằng trước",
+          "hanViet": "tiền diện"
         }
       ]
     },
@@ -1212,6 +1252,18 @@
           "pinyin": "tā",
           "meaning": "nó (vật)",
           "hanViet": "tha"
+        },
+        {
+          "text": "舒服",
+          "pinyin": "shū fu",
+          "meaning": "dễ chịu, thoải mái",
+          "hanViet": "thư phục"
+        },
+        {
+          "text": "其實",
+          "pinyin": "qí shí",
+          "meaning": "thật ra, thực ra",
+          "hanViet": "kỳ thực"
         }
       ]
     },
@@ -2788,6 +2840,12 @@
           "pinyin": "xǐ huān",
           "meaning": "thích",
           "hanViet": "hỷ hoan"
+        },
+        {
+          "text": "方便",
+          "pinyin": "fāng biàn",
+          "meaning": "tiện, thuận tiện",
+          "hanViet": "phương tiện"
         }
       ]
     }
@@ -3378,6 +3436,14 @@
         "Phải 門"
       ]
     },
+    "您": {
+      "radical": "心",
+      "radicalName": "tâm",
+      "structure": [
+        "Trên 你",
+        "Dưới 心"
+      ]
+    },
     "零": {
       "radical": "雨",
       "radicalName": "vũ",
@@ -3847,6 +3913,22 @@
       "structure": [
         "Thành phần thứ nhất chồng nét 入",
         "Thành phần thứ hai 冂"
+      ]
+    },
+    "前": {
+      "radical": "刀",
+      "radicalName": "đao",
+      "structure": [
+        "Trên 䒑",
+        "Dưới 刖"
+      ]
+    },
+    "面": {
+      "radical": "面",
+      "radicalName": "diện",
+      "structure": [
+        "Phía trên là 丆.",
+        "Phía dưới là 回 (khung trong khung)."
       ]
     },
     "新": {
@@ -4507,6 +4589,30 @@
       "structure": [
         "Trên 宀",
         "Dưới 匕"
+      ]
+    },
+    "舒": {
+      "radical": "舌",
+      "radicalName": "thiệt",
+      "structure": [
+        "Trái 舍",
+        "Phải 予"
+      ]
+    },
+    "其": {
+      "radical": "八",
+      "radicalName": "bát",
+      "structure": [
+        "Trên 甘",
+        "Dưới 丌"
+      ]
+    },
+    "實": {
+      "radical": "宀",
+      "radicalName": "miên",
+      "structure": [
+        "Trên 宀",
+        "Dưới 貫"
       ]
     },
     "習": {
@@ -5575,14 +5681,6 @@
         "Dưới 正"
       ]
     },
-    "前": {
-      "radical": "刀",
-      "radicalName": "đao",
-      "structure": [
-        "Trên 䒑",
-        "Dưới 刖"
-      ]
-    },
     "後": {
       "radical": "彳",
       "radicalName": "xích",
@@ -5899,6 +5997,14 @@
       "structure": [
         "Trái 口",
         "Phải 巴"
+      ]
+    },
+    "方": {
+      "radical": "方",
+      "radicalName": "phương",
+      "structure": [
+        "Phía trên là 亠.",
+        "Phía dưới là nét ngang gập móc và nét phẩy."
       ]
     }
   }

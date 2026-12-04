@@ -831,6 +831,9 @@
     "高興"
   ],
   "cardOnlyReason": "Học bằng thẻ từ: câu luyện chỉ phủ ngữ pháp và tình huống của bài, không đủ chỗ cho mọi từ trong bảng 生詞.",
+  "supplementalVocabulary": [
+    ["方便", "fāng biàn", "tiện, thuận tiện"]
+  ],
   "excludedVocabulary": [],
   "grammar": [
     {
@@ -946,10 +949,10 @@
     {"id": "learning_languages", "name": "Kể việc học ngoại ngữ trong mấy tháng và lý do đi Nhật", "source": "tr. 15, hội thoại 2", "items": ["b05g_009", "b05g_010", "b05e_004"]},
     {"id": "aming_day", "name": "Kể một ngày của A Minh theo hình", "source": "tr. 18, hoạt động 1", "items": ["b05g_001", "b05g_002", "b05g_003", "b05g_004"]},
     {"id": "cafe", "name": "Gọi món và hỏi tổng tiền theo thực đơn", "source": "tr. 19, 24, hoạt động 2 và nghe giá", "items": ["b05f_001", "b05f_002", "b05f_003", "b05f_004"]},
-    {"id": "fruit_stall", "name": "Hỏi giá theo cân và hiểu ưu đãi", "source": "tr. 17, 20, 27, hội thoại 7–8, hoạt động 3 và bài nghe", "items": ["b05f_005", "b05f_006", "b05f_007", "b05f_008", "b05e_007", "b05e_008", "cost_010"]},
+    {"id": "fruit_stall", "name": "Hỏi giá theo cân, hiểu ưu đãi và nhận xét việc mua sắm", "source": "tr. 17, 20, 27, hội thoại 7–8, hoạt động 3 và bài nghe", "items": ["b05f_005", "b05f_006", "b05f_007", "b05f_008", "b05f_009", "b05e_007", "b05e_008", "cost_010"]},
     {"id": "advanced_05", "name": "Đổi lịch hẹn, gọi món, hỏi giá và trả tiền", "source": "Thực hành giao tiếp mở rộng từ tr. 8–27", "items": ["a05_001", "a05_002", "a05_003", "a05_004", "a05_005", "a05_006", "a05_007"]}
   ],
-  "supportVocabulary": ["這所學校", "教師節", "點飲料", "綠茶", "珍珠奶茶", "可樂", "優惠", "阿明", "孩子", "跑步", "原本", "改到", "方便", "約", "才", "內用", "外帶", "冰塊", "正常", "去冰", "秤重", "價錢", "刷卡", "加"],
+  "supportVocabulary": ["這所學校", "教師節", "點飲料", "綠茶", "珍珠奶茶", "可樂", "優惠", "阿明", "孩子", "跑步", "原本", "改到", "約", "才", "內用", "外帶", "冰塊", "正常", "去冰", "秤重", "價錢", "刷卡", "加"],
   "pdfExamples": {
     "qty_010": "7, 26",
     "time_010": "12, 23",

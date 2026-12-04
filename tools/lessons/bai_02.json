@@ -332,6 +332,9 @@
       "sông"
     ]
   ],
+  "supplementalVocabulary": [
+    ["前面", "qián miàn", "phía trước, đằng trước"]
+  ],
   "excludedVocabulary": [],
   "grammar": [
     {

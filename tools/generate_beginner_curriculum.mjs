@@ -542,6 +542,7 @@ const categories = [
       ["我一點也不忙。", null, "Tôi không bận chút nào.", "I'm not busy at all.", "Hãy dùng 一點也不 để nói mình rảnh.", "S + 一點也不 + Adj", "S + be + Adj + at + all"],
       ["我覺得這輛車非常新。", null, "Tôi thấy chiếc xe này rất mới.", "I think this car is very new.", "Hãy đổi 非常新 thành một lời nhận xét khác.", "S + 覺得 + 這輛 + N + 非常 + Adj", "S + think + this + N + be + very + Adj"],
       ["你太客氣了！", null, "Bạn khách sáo quá!", "You are too kind!", "Hãy đáp lại khi một người bạn cảm ơn bạn.", "S + 太 + Adj + 了", "S + be + too + Adj"],
+      ["這個房間看起來很小，其實很大。", null, "Phòng này trông có vẻ nhỏ, thật ra rất rộng.", "This room looks small, but it is actually very big.", "Hãy nhận xét một nơi trông nhỏ rồi đính chính bằng 其實.", "這個 + N + 看起來 + Adj， + 其實 + 很 + Adj", "This + N + look + Adj + but + be + actually + Adj"],
     ],
   },
   {
@@ -673,6 +674,7 @@ const categories = [
       ["請問，西瓜怎麼賣？", null, "Cho tôi hỏi, dưa hấu bán thế nào?", "How much are the watermelons?", "Hãy hỏi giá một loại quả bằng 怎麼賣.", "請問 + N + 怎麼賣", "How + much + be + N"],
       ["今天買三斤送一斤。", null, "Hôm nay mua ba cân Đài, tặng một cân Đài.", "Today, buy three catties and get one free.", "Hãy tập đọc một ưu đãi mua hàng theo cân.", "Time + 買 + Num+M + 送 + Num+M", "Time + buy + Num + N + and + get + one + free"],
       ["蘋果一斤十二元。", null, "Táo mười hai đô la Đài Loan một cân Đài.", "Apples are twelve dollars per catty.", "Hãy đọc giá theo cân rồi đổi sang một loại quả khác.", "N + 一斤 + Num + 元", "N + be + Num + dollars + per + N"],
+      ["在這裡買東西很方便。", null, "Mua đồ ở đây rất tiện.", "Shopping here is very convenient.", "Hãy nói một nơi mua sắm tiện hay không bằng 方便.", "在 + Place + V + O + 很 + 方便", "V + O + here + be + very + convenient"],
     ],
   },
   {
@@ -1035,7 +1037,13 @@ writeLanguage("en-US", (category, [, , vi, en, note, , formula], index) => {
 });
 
 writeWordCards();
-writeFileSync(join(phraseRoot, "..", "vocabulary.json"), `${JSON.stringify(reference, null, 2)}\n`, "utf8");
+// Words that fill the same slot of a sentence: a blank never offers two of them together.
+const { slotGroups } = JSON.parse(readFileSync(join(root, "tools", "lessons", "shared.json"), "utf8"));
+writeFileSync(
+  join(phraseRoot, "..", "vocabulary.json"),
+  `${JSON.stringify({ language: reference.language, meaningLanguage: reference.meaningLanguage, slotGroups, lessons: reference.lessons, characters: reference.characters }, null, 2)}\n`,
+  "utf8",
+);
 
 // The sentences are studied lesson by lesson: every category names the lesson (course file) it belongs to.
 const lessonOf = (categoryId) => {
