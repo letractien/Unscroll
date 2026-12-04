@@ -123,14 +123,14 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那頭羊不是我的。",
+        "那頭山羊不是我的。",
         "那是我朋友阿南。",
         "我有一件事情要問你。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà tóu yáng bú shì wǒ de.",
+        "Nà tóu shān yáng bú shì wǒ de.",
         "Nà shì wǒ péng yǒu Ā nán.",
         "Wǒ yǒu yí jiàn shì qíng yào wèn nǐ."
       ]
@@ -287,14 +287,14 @@
       "zh-Hant-TW": [
         "有，這裡有一張床。",
         "前面是一條路。",
-        "那頭羊不是我的。"
+        "那頭山羊不是我的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Yǒu, zhè lǐ yǒu yì zhāng chuáng.",
         "Qián miàn shì yì tiáo lù.",
-        "Nà tóu yáng bú shì wǒ de."
+        "Nà tóu shān yáng bú shì wǒ de."
       ]
     },
     "meaningDistractors": [
@@ -411,29 +411,29 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "那頭羊不是我的。",
+      "zh-Hant-TW": "那頭山羊不是我的。",
       "vi": "Con dê kia không phải của tôi."
     },
     "reading": {
-      "zh-Hant-TW": "Nà tóu yáng bú shì wǒ de."
+      "zh-Hant-TW": "Nà tóu shān yáng bú shì wǒ de."
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Nà tóu yáng bù shì wǒ de."
+        "Nà tóu shān yáng bù shì wǒ de."
       ]
     },
     "note": {
       "vi": "Hãy nói một con vật không phải của bạn."
     },
     "grammar": {
-      "zh-Hant-TW": "那 + Num+M + N + 不是 + S + 的。"
+      "zh-Hant-TW": "那 + M + N + 不是 + S + 的。"
     },
     "leadIn": {
-      "zh-Hant-TW": "那頭羊是你的嗎？",
+      "zh-Hant-TW": "那頭山羊是你的嗎？",
       "vi": "Con dê kia là của bạn à?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà tóu yáng shì nǐ de ma?"
+      "zh-Hant-TW": "Nà tóu shān yáng shì nǐ de ma?"
     },
     "distractors": {
       "zh-Hant-TW": [

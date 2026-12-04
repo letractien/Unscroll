@@ -92,7 +92,7 @@
     [
       "漢語",
       "hànyǔ",
-      "tiếng Hán"
+      "tiếng Hán (tiếng Trung)"
     ],
     [
       "難",
@@ -277,7 +277,7 @@
     [
       "晚安",
       "wǎnān",
-      "chào buổi tối hoặc chúc ngủ ngon"
+      "chào buổi tối, thường dùng khi chào tạm biệt hoặc chúc ngủ ngon"
     ],
     [
       "高興",
@@ -475,7 +475,7 @@
     "鼻子"
   ],
   "supplementalVocabulary": [
-    ["舒服", "shū fu", "dễ chịu, thoải mái"],
+    ["舒服", "shū fú", "dễ chịu, thoải mái"],
     ["其實", "qí shí", "thật ra, thực ra"]
   ],
   "excludedVocabulary": [],

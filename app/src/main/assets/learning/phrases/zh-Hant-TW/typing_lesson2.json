@@ -1231,6 +1231,11 @@
     "reading": {
       "zh-Hant-TW": "yī fú"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "yī fu"
+      ]
+    },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
     },

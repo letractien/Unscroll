@@ -874,6 +874,11 @@
     "reading": {
       "zh-Hant-TW": "zǎo shàng"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "zǎo shang"
+      ]
+    },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
     },
@@ -937,6 +942,11 @@
     },
     "reading": {
       "zh-Hant-TW": "wǎn shàng"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "wǎn shang"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -1061,7 +1071,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "漢語",
-      "vi": "tiếng Hán"
+      "vi": "tiếng Hán (tiếng Trung)"
     },
     "reading": {
       "zh-Hant-TW": "hàn yǔ"
@@ -1861,7 +1871,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "晚安",
-      "vi": "chào buổi tối hoặc chúc ngủ ngon"
+      "vi": "chào buổi tối, thường dùng khi chào tạm biệt hoặc chúc ngủ ngon"
     },
     "reading": {
       "zh-Hant-TW": "wǎn ān"
@@ -2509,7 +2519,12 @@
       "vi": "dễ chịu, thoải mái"
     },
     "reading": {
-      "zh-Hant-TW": "shū fu"
+      "zh-Hant-TW": "shū fú"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "shū fu"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -2558,7 +2573,7 @@
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "shū fu",
+        "shū fú",
         "nǚ ér",
         "Xiǎo lán"
       ]

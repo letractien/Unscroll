@@ -56,7 +56,7 @@ Trong `bai_NN.json`:
 
 ### Đối chiếu từ vựng 5 bài
 
-Rà soát ngày 04/12/2026 bao gồm 457 lượt từ, tương ứng 397 từ và cụm khác nhau. Cách đọc của 358 mục khớp bản giản biên và 16 mục khớp bản tu đính. 23 mục còn lại được đối chiếu theo thành phần và cách dùng dưới đây. Nghĩa tiếng Việt diễn đạt nghĩa được dạy trong bài. [Bản giản biên 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html), [bản tu đính 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html).
+Rà soát ngày 05/12/2026 bao gồm 465 lượt từ, tương ứng 405 từ và cụm khác nhau. Cách đọc của 366 mục khớp bản giản biên và 16 mục khớp bản tu đính. 23 mục còn lại được đối chiếu theo thành phần và cách dùng dưới đây. Nghĩa tiếng Việt diễn đạt nghĩa được dạy trong bài. [Bản giản biên 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html), [bản tu đính 2026-09-29](https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html).
 
 Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối chiếu theo các thành phần và nghĩa theo ngữ cảnh:
 
@@ -66,7 +66,11 @@ Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối
 
 不客氣 trên thẻ là lời đáp cảm ơn theo kho ngữ liệu của Viện Nghiên cứu Giáo dục Quốc gia Đài Loan (NAER). Thẻ hiện thanh gốc `bù kè qì` và chấp nhận cách nói `bú kè qì`. Nghĩa hỏi tuổi của 多大 được đối chiếu với mẫu hỏi tuổi hiện đại. [Không có gì trong kho ngữ liệu NAER](https://coct.naer.edu.tw/corevoc.jsp?page=39), [cách dùng 多大 của NAER](https://coct.naer.edu.tw/corevoc.jsp?page=2).
 
-Ở lượt kiểm tra toàn bộ 374 câu, công thức của thẻ được sửa để thể hiện chính xác câu hỏi với 嗎, 哪, 誰的, cách dùng 都 và cách nói sở hữu, số lượng, ngày giờ. Câu dẫn ở mọi nhóm được kiểm tra theo thứ tự dạy cấu trúc của năm PDF. Bài 4 giữ câu 你去中國不去？ theo tài liệu và ghi cách thường dùng trong hội thoại Đài Loan là 你去不去中國？. [Bảng ngữ pháp TBCL](https://coct.naer.edu.tw/MTSS/grammar.jsp), [phân tích mẫu câu hỏi chính phản trong tiếng Hoa Đài Loan](https://tdr.lib.ntu.edu.tw/retrieve/9b5cec8b-f4fa-40a7-9552-b1a66d28442a/ntu-113-2.pdf#page=34).
+Phần câu gồm 376 câu, mỗi câu có lời dẫn, bản dịch và ba phương án nhiễu. Câu dẫn ở mọi nhóm được kiểm tra theo thứ tự dạy cấu trúc của năm PDF. Bài 4 giữ câu 你去中國不去？ theo tài liệu và ghi cách thường dùng trong hội thoại Đài Loan là 你去不去中國？. [Bảng ngữ pháp TBCL](https://coct.naer.edu.tw/MTSS/grammar.jsp), [phân tích mẫu câu hỏi chính phản trong tiếng Hoa Đài Loan](https://tdr.lib.ntu.edu.tw/retrieve/9b5cec8b-f4fa-40a7-9552-b1a66d28442a/ntu-113-2.pdf#page=34).
+
+舒服 hiển thị `shū fú` và chấp nhận `shū fu`. Bài gõ pinyin cũng chấp nhận thanh nhẹ ở âm cuối trong 衣服, 早上 và 晚上. [Mục 舒服 trong bản giản biên](https://dict.concised.moe.edu.tw/dictView.jsp?ID=35270), [mục 衣服 trong bản tu đính](https://dict.revised.moe.edu.tw/dictView.jsp?ID=150032), [mục 早上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=37147), [mục 晚上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43749).
+
+Bài 2 dùng 山羊 khi bản dịch gọi cụ thể là dê. Các câu luyện số dân dùng 大約 để thể hiện số làm tròn. [Mục 羊 trong bản giản biên](https://dict.concised.moe.edu.tw/dictView.jsp?ID=42232), [dân số Việt Nam năm 2025](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/), [dân số Đài Loan tháng 10/2026](https://www.moi.gov.tw/News_Content.aspx?n=2&s=342970&sms=9009).
 
 Nghĩa trong thẻ của 叔叔 bao gồm cách xưng hô với nam giới cùng thế hệ và nhỏ tuổi hơn bố. 顆 dùng cho vật dạng hạt hoặc tròn, gồm cả quả như trong 一顆西瓜. 了 trong khóa đọc nhẹ `le` và được giải thích theo sự việc đã xảy ra, tình trạng thay đổi hoặc sắc thái cảm thán. [叔叔](https://dict.concised.moe.edu.tw/dictView.jsp?ID=35367), [顆](https://dict.concised.moe.edu.tw/dictView.jsp?ID=17960), [了 trong tài liệu NAER](https://coct.naer.edu.tw/grammar.jsp?page=3).
 

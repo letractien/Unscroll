@@ -148,7 +148,7 @@
     "meaningDistractors": [
       "Bạn có quen cô ấy không?",
       "Anh ấy có phải đang ngủ không?",
-      "Bạn uống trà hay cà phê?"
+      "Bạn dùng trà hay cà phê?"
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -211,14 +211,16 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "這件衣服是給媽媽的，我另外送你一本書。",
-      "vi": "Bộ đồ này dành cho mẹ, còn tôi tặng bạn một quyển sách."
+      "vi": "Bộ đồ này dành cho mẹ, còn bạn thì tôi tặng riêng một quyển sách."
     },
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú shì gěi mā ma de, wǒ lìng wài sòng nǐ yì běn shū."
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú shì gěi mā ma de, wǒ lìng wài sòng nǐ yī běn shū."
+        "Zhè jiàn yī fu shì gěi mā ma de, wǒ lìng wài sòng nǐ yì běn shū.",
+        "Zhè jiàn yī fú shì gěi mā ma de, wǒ lìng wài sòng nǐ yī běn shū.",
+        "Zhè jiàn yī fu shì gěi mā ma de, wǒ lìng wài sòng nǐ yī běn shū."
       ]
     },
     "note": {

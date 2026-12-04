@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú piào liàng ma?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fu piào liàng ma?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi về một món đồ khác bằng 嗎."
     },
@@ -115,7 +120,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú piào liàng bù piào liàng?"
+        "Zhè jiàn yī fu piào liàng bú piào liàng?",
+        "Zhè jiàn yī fú piào liàng bù piào liàng?",
+        "Zhè jiàn yī fu piào liàng bù piào liàng?"
       ]
     },
     "note": {
@@ -264,6 +271,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú zěn me yàng?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fu zěn me yàng?"
+      ]
     },
     "note": {
       "vi": "Hãy hỏi về một món đồ bạn định mua."

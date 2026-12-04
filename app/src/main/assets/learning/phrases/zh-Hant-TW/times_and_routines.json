@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Ā míng zǎo shàng liù diǎn qǐ chuáng."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Ā míng zǎo shang liù diǎn qǐ chuáng."
+      ]
+    },
     "note": {
       "vi": "Hãy nói giờ thức dậy của bạn bằng cấu trúc này."
     },
@@ -58,6 +63,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Tā zǎo shàng liù diǎn bàn chī zǎo cān."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā zǎo shang liù diǎn bàn chī zǎo cān."
+      ]
     },
     "note": {
       "vi": "Hãy nói giờ ăn sáng của bạn bằng 點半 nếu phù hợp."
@@ -156,6 +166,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Ā míng wǎn shàng shí diǎn shuì jiào."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Ā míng wǎn shang shí diǎn shuì jiào."
+      ]
     },
     "note": {
       "vi": "Hãy nói giờ đi ngủ của mình theo cùng mẫu câu."

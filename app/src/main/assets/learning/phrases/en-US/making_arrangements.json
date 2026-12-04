@@ -80,14 +80,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "This outfit is for Mom, and I'm giving you a book.",
-      "vi": "Bộ đồ này dành cho mẹ, còn tôi tặng bạn một quyển sách."
+      "en-US": "This outfit is for Mom. I'm giving you a book instead.",
+      "vi": "Bộ đồ này dành cho mẹ, còn bạn thì tôi tặng riêng một quyển sách."
     },
     "note": {
       "vi": "Hãy nói rõ mỗi món quà dành cho ai."
     },
     "grammar": {
-      "en-US": "This + N + be + for + O + and + S + V-ing + O + N"
+      "en-US": "This + N + be + for + O + S + be + V-ing + O + N + instead"
     },
     "leadIn": {
       "en-US": "Is this outfit for me? What are you giving me?",

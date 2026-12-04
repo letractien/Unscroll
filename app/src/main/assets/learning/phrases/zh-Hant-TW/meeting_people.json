@@ -316,6 +316,11 @@
     "reading": {
       "zh-Hant-TW": "Tā chuān hóng sè de yī fú."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā chuān hóng sè de yī fu."
+      ]
+    },
     "note": {
       "vi": "Hãy nói một người bạn thường mặc màu gì."
     },
@@ -372,11 +377,11 @@
       "zh-Hant-TW": "這 + 是 + N， + 你們 + 喝吧， + 別客氣！"
     },
     "leadIn": {
-      "zh-Hant-TW": "謝謝阿姨。",
-      "vi": "Cháu cảm ơn dì ạ."
+      "zh-Hant-TW": "阿姨，這是什麼？",
+      "vi": "Cô ơi, đây là gì ạ?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiè xie ā yí."
+      "zh-Hant-TW": "Ā yí, zhè shì shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [

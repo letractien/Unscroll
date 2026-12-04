@@ -2,7 +2,7 @@
 // Use the Taiwan MOE Concised Mandarin Chinese Dictionary for modern readings.
 
 const SYLLABLES = {
-  "光": "guāng", "冰": "bīng", "刷": "shuā", "卡": "kǎ", "另": "lìng", "外": "wài", "帶": "dài",
+  "光": "guāng", "冰": "bīng", "刷": "shuā", "卡": "kǎ", "另": "lìng", "外": "wài", "帶": "dài", "山": "shān",
   "價": "jià", "原": "yuán", "才": "cái", "改": "gǎi", "方": "fāng", "正": "zhèng", "短": "duǎn",
   "秤": "chèng", "約": "yuē", "線": "xiàn", "重": "zhòng",
   "優": "yōu", "合": "hé", "孩": "hái", "惠": "huì", "步": "bù", "珍": "zhēn", "珠": "zhū",
@@ -45,7 +45,7 @@ const WORD_READINGS = {
   有空: ["yǒu", "kòng"],
   沒空: ["méi", "kòng"],
   方便: ["fāng", "biàn"],
-  舒服: ["shū", "fu"],
+  哎呀: ["āi", "yā"],
   家裡: ["jiā", "li"],
   教師: ["jiào", "shī"],
   愛好: ["ài", "hào"],

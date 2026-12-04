@@ -2144,20 +2144,20 @@
       "zh-Hant-TW": [
         "她",
         "他",
-        "你"
+        "我"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "tā",
         "tā",
-        "nǐ"
+        "wǒ"
       ]
     },
     "meaningDistractors": [
       "cô ấy",
       "anh ấy",
-      "bạn (ngôi thứ hai)"
+      "tôi, mình"
     ]
   }
 ]

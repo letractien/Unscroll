@@ -14,7 +14,7 @@
       "en-US": "Hello + may + S + ask + if + S + be + N"
     },
     "leadIn": {
-      "en-US": "Hello, I'm your teacher.",
+      "en-US": "Hello, everyone. I'm your teacher.",
       "vi": "Chào các em, tôi là giáo viên của các em."
     }
   },
@@ -109,8 +109,8 @@
       "en-US": "S + be + N + too + be + S + also + N"
     },
     "leadIn": {
-      "en-US": "Hello, I'm Vietnamese. What about you?",
-      "vi": "Chào bạn, tôi là người Việt Nam, còn bạn?"
+      "en-US": "Hello, I'm Vietnamese and I'm a student. What about you?",
+      "vi": "Chào bạn, tôi là người Việt Nam và cũng là học sinh. Còn bạn?"
     }
   },
   {

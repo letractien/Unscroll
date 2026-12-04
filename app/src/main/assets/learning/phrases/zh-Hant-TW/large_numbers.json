@@ -85,20 +85,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我家有三百零七本書。",
-        "臺灣有兩千三百萬人。",
+        "臺灣大約有兩千三百萬人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ jiā yǒu sān bǎi líng qī běn shū.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Nhà tôi có ba trăm linh bảy quyển sách.",
-      "Đài Loan có hai mươi ba triệu người.",
+      "Đài Loan có khoảng hai mươi ba triệu người.",
       "Tôi có một trăm linh hai tờ giấy."
     ],
     "cloze": {
@@ -134,20 +134,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我們學校有兩千個學生。",
-        "臺灣有兩千三百萬人。",
+        "臺灣大約有兩千三百萬人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Trường chúng tôi có hai nghìn học sinh.",
-      "Đài Loan có hai mươi ba triệu người.",
+      "Đài Loan có khoảng hai mươi ba triệu người.",
       "Tôi có một trăm linh hai tờ giấy."
     ],
     "cloze": {
@@ -190,20 +190,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我家有一百一十本書。",
-        "臺灣有兩千三百萬人。",
+        "臺灣大約有兩千三百萬人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Nhà tôi có một trăm mười quyển sách.",
-      "Đài Loan có hai mươi ba triệu người.",
+      "Đài Loan có khoảng hai mươi ba triệu người.",
       "Tôi có một trăm linh hai tờ giấy."
     ],
     "cloze": {
@@ -244,20 +244,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我們學校有一千兩百個學生。",
-        "臺灣有兩千三百萬人。",
+        "臺灣大約有兩千三百萬人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ men xué xiào yǒu yì qiān liǎng bǎi gè xué shēng.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Trường chúng tôi có một nghìn hai trăm học sinh.",
-      "Đài Loan có hai mươi ba triệu người.",
+      "Đài Loan có khoảng hai mươi ba triệu người.",
       "Tôi có một trăm linh hai tờ giấy."
     ],
     "cloze": {
@@ -271,47 +271,47 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "越南有一億人。",
-      "vi": "Việt Nam có một trăm triệu người."
+      "zh-Hant-TW": "越南大約有一億人。",
+      "vi": "Việt Nam có khoảng một trăm triệu người."
     },
     "reading": {
-      "zh-Hant-TW": "Yuè nán yǒu yí yì rén."
+      "zh-Hant-TW": "Yuè nán dà yuē yǒu yí yì rén."
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Yuè nán yǒu yī yì rén."
+        "Yuè nán dà yuē yǒu yī yì rén."
       ]
     },
     "note": {
-      "vi": "Hãy đọc số dân của một nước bằng đơn vị 億."
+      "vi": "Hãy dùng 億 để nói số dân ước chừng của một nước."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + Num + 人。"
+      "zh-Hant-TW": "S + 大約 + 有 + Num + 人。"
     },
     "leadIn": {
-      "zh-Hant-TW": "臺灣有兩千三百萬人，越南呢？",
-      "vi": "Đài Loan có hai mươi ba triệu dân, còn Việt Nam thì sao?"
+      "zh-Hant-TW": "臺灣大約有兩千三百萬人，越南呢？",
+      "vi": "Đài Loan có khoảng hai mươi ba triệu dân, còn Việt Nam thì sao?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tái wān yǒu liǎng qiān sān bǎi wàn rén, Yuè nán ne?"
+      "zh-Hant-TW": "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén, Yuè nán ne?"
     },
     "distractors": {
       "zh-Hant-TW": [
         "我有一百零二張紙。",
-        "臺灣有兩千三百萬人。",
+        "臺灣大約有兩千三百萬人。",
         "我們學校有兩千個學生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng."
       ]
     },
     "meaningDistractors": [
       "Tôi có một trăm linh hai tờ giấy.",
-      "Đài Loan có hai mươi ba triệu người.",
+      "Đài Loan có khoảng hai mươi ba triệu người.",
       "Trường chúng tôi có hai nghìn học sinh."
     ],
     "cloze": {
@@ -325,17 +325,17 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "臺灣有兩千三百萬人。",
-      "vi": "Đài Loan có hai mươi ba triệu người."
+      "zh-Hant-TW": "臺灣大約有兩千三百萬人。",
+      "vi": "Đài Loan có khoảng hai mươi ba triệu người."
     },
     "reading": {
-      "zh-Hant-TW": "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
+      "zh-Hant-TW": "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén."
     },
     "note": {
       "vi": "Hãy đọc 兩千三百萬 theo từng đơn vị: nghìn, trăm, vạn."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + Num + 人。"
+      "zh-Hant-TW": "S + 大約 + 有 + Num + 人。"
     },
     "leadIn": {
       "zh-Hant-TW": "臺灣有多少人？",
@@ -348,20 +348,20 @@
       "zh-Hant-TW": [
         "我們學校有兩千個學生。",
         "我有一百零二張紙。",
-        "越南有一億人。"
+        "越南大約有一億人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ.",
-        "Yuè nán yǒu yí yì rén."
+        "Yuè nán dà yuē yǒu yí yì rén."
       ]
     },
     "meaningDistractors": [
       "Trường chúng tôi có hai nghìn học sinh.",
       "Tôi có một trăm linh hai tờ giấy.",
-      "Việt Nam có một trăm triệu người."
+      "Việt Nam có khoảng một trăm triệu người."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -400,22 +400,22 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "臺灣有兩千三百萬人。",
+        "臺灣大約有兩千三百萬人。",
         "我們學校有兩千個學生。",
-        "越南有一億人。"
+        "越南大約有一億人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén.",
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén.",
         "Wǒ men xué xiào yǒu liǎng qiān gè xué shēng.",
-        "Yuè nán yǒu yí yì rén."
+        "Yuè nán dà yuē yǒu yí yì rén."
       ]
     },
     "meaningDistractors": [
-      "Đài Loan có hai mươi ba triệu người.",
+      "Đài Loan có khoảng hai mươi ba triệu người.",
       "Trường chúng tôi có hai nghìn học sinh.",
-      "Việt Nam có một trăm triệu người."
+      "Việt Nam có khoảng một trăm triệu người."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -451,20 +451,20 @@
       "zh-Hant-TW": [
         "也可以說一百二。",
         "一千萬不是一億。",
-        "臺灣有兩千三百萬人。"
+        "臺灣大約有兩千三百萬人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Yě kě yǐ shuō yì bǎi èr.",
         "Yì qiān wàn bú shì yí yì.",
-        "Tái wān yǒu liǎng qiān sān bǎi wàn rén."
+        "Tái wān dà yuē yǒu liǎng qiān sān bǎi wàn rén."
       ]
     },
     "meaningDistractors": [
       "Cũng có thể nói gọn là “một trăm hai”.",
       "Mười triệu không phải một trăm triệu.",
-      "Đài Loan có hai mươi ba triệu người."
+      "Đài Loan có khoảng hai mươi ba triệu người."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -504,20 +504,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "也可以說一百二。",
-        "越南有一億人。",
+        "越南大約有一億人。",
         "我有一百零二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Yě kě yǐ shuō yì bǎi èr.",
-        "Yuè nán yǒu yí yì rén.",
+        "Yuè nán dà yuē yǒu yí yì rén.",
         "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Cũng có thể nói gọn là “một trăm hai”.",
-      "Việt Nam có một trăm triệu người.",
+      "Việt Nam có khoảng một trăm triệu người.",
       "Tôi có một trăm linh hai tờ giấy."
     ],
     "cloze": {

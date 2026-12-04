@@ -38,7 +38,7 @@
       ]
     },
     "meaningDistractors": [
-      "Anh ấy rất không vui.",
+      "Anh ấy buồn lắm.",
       "Cái giường này hơi cũ.",
       "Người này không tốt lắm."
     ],
@@ -107,6 +107,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú tài piào liàng le!"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fu tài piào liàng le!"
+      ]
     },
     "note": {
       "vi": "Hãy khen một món đồ bạn thích bằng 太 và 了."
@@ -360,7 +365,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "他很不開心。",
-      "vi": "Anh ấy rất không vui."
+      "vi": "Anh ấy buồn lắm."
     },
     "reading": {
       "zh-Hant-TW": "Tā hěn bù kāi xīn."

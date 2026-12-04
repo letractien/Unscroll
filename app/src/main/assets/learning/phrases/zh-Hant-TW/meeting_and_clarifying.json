@@ -17,11 +17,11 @@
       "zh-Hant-TW": "您好 + 請問 + S + 是 + N + 嗎"
     },
     "leadIn": {
-      "zh-Hant-TW": "您好，我是你們的老師。",
+      "zh-Hant-TW": "大家好，我是你們的老師。",
       "vi": "Chào các em, tôi là giáo viên của các em."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nín hǎo, wǒ shì nǐ men de lǎo shī."
+      "zh-Hant-TW": "Dà jiā hǎo, wǒ shì nǐ men de lǎo shī."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -282,11 +282,11 @@
       "zh-Hant-TW": "S + 也是 + N + S + 也是 + N + 嗎"
     },
     "leadIn": {
-      "zh-Hant-TW": "你好，我是越南人，你呢？",
-      "vi": "Chào bạn, tôi là người Việt Nam, còn bạn?"
+      "zh-Hant-TW": "你好，我是越南人，也是學生。你呢？",
+      "vi": "Chào bạn, tôi là người Việt Nam và cũng là học sinh. Còn bạn?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ hǎo, wǒ shì Yuè nán rén, nǐ ne?"
+      "zh-Hant-TW": "Nǐ hǎo, wǒ shì Yuè nán rén, yě shì xué shēng. Nǐ ne?"
     },
     "distractors": {
       "zh-Hant-TW": [

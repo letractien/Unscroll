@@ -4,7 +4,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "I'd like to move it to Friday at three thirty. Does that work?",
+      "en-US": "I'd like to move it to 3:30 Friday afternoon. Does that work?",
       "vi": "Tôi muốn đổi sang ba giờ rưỡi chiều thứ Sáu, bạn có tiện không?"
     },
     "note": {
@@ -43,7 +43,7 @@
     "frequency": 5,
     "text": {
       "en-US": "There are three of us, and we'd like to eat in.",
-      "vi": "Chúng tôi có ba người, muốn dùng tại chỗ."
+      "vi": "Chúng tôi có ba người và muốn ăn tại chỗ."
     },
     "note": {
       "vi": "Hãy nói số người và chọn dùng tại chỗ hoặc mang đi."

@@ -14,8 +14,8 @@
       "en-US": "Time, + do + S + want + to + V + with + O?"
     },
     "leadIn": {
-      "en-US": "Are you free tomorrow at noon?",
-      "vi": "Trưa mai bạn rảnh không?"
+      "en-US": "I'm free tomorrow at noon. What are you all doing?",
+      "vi": "Trưa mai tôi rảnh. Các bạn định làm gì?"
     },
     "distractors": {
       "en-US": [
@@ -265,14 +265,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "I'd like to take our teacher out to eat and give him a gift.",
+      "en-US": "I want to treat him to a meal and give him a small gift.",
       "vi": "Tôi muốn mời thầy ăn cơm và tặng thầy một món quà nhỏ."
     },
     "note": {
       "vi": "Hãy nói bạn muốn làm gì khi tới thăm thầy cô."
     },
     "grammar": {
-      "en-US": "S + like + to + take + O + out + to + eat + and + give + O + N"
+      "en-US": "S + want + to + treat + O + to + N + and + give + O + N"
     },
     "leadIn": {
       "en-US": "Teachers' Day is next week. How would you like to thank Teacher Wang?",

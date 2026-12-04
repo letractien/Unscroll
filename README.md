@@ -35,7 +35,7 @@ After installing, grant Usage Access, Display over other apps and notifications 
 | [Usage scanning](docs/USAGE_SCANNING.md) | How the monitor reads usage events while staying cheap on battery |
 | [Earned time and auto-resume](docs/EARNED_TIME_AND_AUTO_RESUME.md) | Reward rules and automatic re-enabling of limits |
 | [Learning content](docs/LEARNING_CONTENT.md) | Data file formats, content rules, review algorithm, how to add sentences or languages |
-| [Traditional Chinese curriculum](docs/TRADITIONAL_CHINESE_CURRICULUM.md) | The 8 beginner lessons rebuilt from the two source PDFs and the reflex–application flow |
+| [Traditional Chinese curriculum](docs/TRADITIONAL_CHINESE_CURRICULUM.md) | Five beginner lessons adapted from the five source PDFs and the order of study |
 | [On-device test plan](docs/ON_DEVICE_TEST_PLAN.md) | Manual checks to run on a real phone, and the pre-upload checklist |
 | [Privacy policy](docs/PRIVACY_POLICY.md) | What the app accesses and stores |
 | [Play Console declarations](docs/PLAY_CONSOLE_DECLARATIONS.md) | Ready answers for the store forms |

@@ -312,10 +312,12 @@
       "vi": "Hôm nay cô ấy thấy không khỏe lắm."
     },
     "reading": {
-      "zh-Hant-TW": "Tā jīn tiān bú tài shū fu."
+      "zh-Hant-TW": "Tā jīn tiān bú tài shū fú."
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
+        "Tā jīn tiān bú tài shū fu.",
+        "Tā jīn tiān bù tài shū fú.",
         "Tā jīn tiān bù tài shū fu."
       ]
     },
@@ -379,7 +381,7 @@
       "vi": "Cô ấy không khỏe lắm, nhưng đông người quá."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā bú tài shū fu, kě shì rén tài duō le."
+      "zh-Hant-TW": "Tā bú tài shū fú, kě shì rén tài duō le."
     },
     "distractors": {
       "zh-Hant-TW": [

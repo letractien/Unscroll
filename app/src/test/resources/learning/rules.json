@@ -45,7 +45,11 @@
     "哎呀": ["āi yā", "āi ya"],
     "一共": ["yī gòng", "yí gòng"],
     "不用": ["bù yòng", "bú yòng"],
-    "差": ["chā"]
+    "差": ["chā"],
+    "舒服": ["shū fú", "shū fu"],
+    "衣服": ["yī fú", "yī fu"],
+    "早上": ["zǎo shàng", "zǎo shang"],
+    "晚上": ["wǎn shàng", "wǎn shang"]
   },
   "pinyinSandhi": {
     "erhuaWords": ["這兒"],

@@ -255,6 +255,11 @@
     "reading": {
       "zh-Hant-TW": "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Hǎo a, wǒ jīn tiān wǎn shang yǒu kòng."
+      ]
+    },
     "note": {
       "vi": "Hãy nhận lời hẹn và nói khi nào bạn rảnh."
     },
@@ -435,7 +440,7 @@
       ]
     },
     "meaningDistractors": [
-      "Bạn uống trà hay cà phê?",
+      "Bạn dùng trà hay cà phê?",
       "Tối nay bạn có rảnh không?",
       "Bạn có đi Trung Quốc không?"
     ],

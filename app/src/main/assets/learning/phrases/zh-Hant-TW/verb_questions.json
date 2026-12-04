@@ -201,7 +201,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "你喝茶還是咖啡？",
-      "vi": "Bạn uống trà hay cà phê?"
+      "vi": "Bạn dùng trà hay cà phê?"
     },
     "reading": {
       "zh-Hant-TW": "Nǐ hē chá hái shì kā fēi?"
@@ -414,11 +414,11 @@
       "zh-Hant-TW": "S + V + 不 + V + 這 + 部 + N？"
     },
     "leadIn": {
-      "zh-Hant-TW": "我想看這部電影。",
-      "vi": "Tôi muốn xem bộ phim này."
+      "zh-Hant-TW": "我昨天看了這部電影。",
+      "vi": "Hôm qua tôi đã xem bộ phim này."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Wǒ xiǎng kàn zhè bù diàn yǐng."
+      "zh-Hant-TW": "Wǒ zuó tiān kàn le zhè bù diàn yǐng."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -437,7 +437,7 @@
     "meaningDistractors": [
       "Các bạn đều đi Nhật Bản, phải không?",
       "Ngày mai bạn đi Bắc Kinh à?",
-      "Bạn uống trà hay cà phê?"
+      "Bạn dùng trà hay cà phê?"
     ],
     "cloze": {
       "zh-Hant-TW": [

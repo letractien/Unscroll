@@ -597,7 +597,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "上班",
-      "vi": "đi làm"
+      "vi": "đi làm, vào ca làm"
     },
     "reading": {
       "zh-Hant-TW": "shàng bān"
@@ -919,7 +919,7 @@
       ]
     },
     "meaningDistractors": [
-      "a lô, này (tiếng gọi)",
+      "alô, này (tiếng gọi)",
       "mời",
       "vẫn"
     ]
@@ -957,7 +957,7 @@
     },
     "meaningDistractors": [
       "tìm",
-      "a lô, này (tiếng gọi)",
+      "alô, này (tiếng gọi)",
       "món ăn"
     ]
   },
@@ -3183,7 +3183,7 @@
     "meaningDistractors": [
       "rảnh",
       "có việc",
-      "đi làm"
+      "đi làm, vào ca làm"
     ]
   },
   {
@@ -3255,7 +3255,7 @@
       ]
     },
     "meaningDistractors": [
-      "đi làm",
+      "đi làm, vào ca làm",
       "nhà hàng",
       "siêu thị"
     ]
@@ -3294,7 +3294,7 @@
     "meaningDistractors": [
       "công ty",
       "siêu thị",
-      "đi làm"
+      "đi làm, vào ca làm"
     ]
   },
   {
@@ -3811,7 +3811,7 @@
     },
     "meaningDistractors": [
       "vẫn",
-      "a lô, này (tiếng gọi)",
+      "alô, này (tiếng gọi)",
       "tìm"
     ]
   },
@@ -3884,7 +3884,7 @@
       ]
     },
     "meaningDistractors": [
-      "a lô, này (tiếng gọi)",
+      "alô, này (tiếng gọi)",
       "họ, mang họ",
       "tìm"
     ]
@@ -3895,7 +3895,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "喂",
-      "vi": "a lô, này (tiếng gọi)"
+      "vi": "alô, này (tiếng gọi)"
     },
     "reading": {
       "zh-Hant-TW": "wèi"

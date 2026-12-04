@@ -140,14 +140,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Do you drink tea or coffee?",
-      "vi": "Bạn uống trà hay cà phê?"
+      "en-US": "Would you like tea or coffee?",
+      "vi": "Bạn dùng trà hay cà phê?"
     },
     "note": {
       "vi": "Hãy hỏi một người chọn một trong hai thức uống bằng 還是."
     },
     "grammar": {
-      "en-US": "Do + S + V + N + or + N?"
+      "en-US": "Would + S + like + N + or + N?"
     },
     "leadIn": {
       "en-US": "Let us have something to drink.",
@@ -155,15 +155,15 @@
     },
     "distractors": {
       "en-US": [
-        "Do you drink tea or coffees?",
-        "Do you drinks tea or coffee?",
-        "Do you drink or tea coffee?"
+        "Would you likes tea or coffee?",
+        "Would you like or tea coffee?",
+        "Would you like tea or of coffee?"
       ]
     },
     "cloze": {
       "en-US": [
         "tea or coffee",
-        "tea or coffees",
+        "tea or of coffee",
         "or tea coffee",
         "tea coffee or"
       ]
@@ -286,8 +286,8 @@
       "en-US": "Do + S + like + this + N?"
     },
     "leadIn": {
-      "en-US": "I want to see this movie.",
-      "vi": "Tôi muốn xem bộ phim này."
+      "en-US": "I saw this movie yesterday.",
+      "vi": "Hôm qua tôi đã xem bộ phim này."
     },
     "distractors": {
       "en-US": [

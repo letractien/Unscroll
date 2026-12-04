@@ -103,7 +103,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "我們有三位，想內用。",
-      "vi": "Chúng tôi có ba người, muốn dùng tại chỗ."
+      "vi": "Chúng tôi có ba người và muốn ăn tại chỗ."
     },
     "reading": {
       "zh-Hant-TW": "Wǒ men yǒu sān wèi, xiǎng nèi yòng."
@@ -192,7 +192,7 @@
     "meaningDistractors": [
       "Cái tivi này giá 899 đô la Đài Loan.",
       "Chuối năm đô la Đài Loan một cân Đài.",
-      "Chúng tôi có ba người, muốn dùng tại chỗ."
+      "Chúng tôi có ba người và muốn ăn tại chỗ."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -267,7 +267,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú yǒu diǎn guì, yǒu méi yǒu pián yí yī diǎn de?"
+        "Zhè jiàn yī fu yǒu diǎn guì, yǒu méi yǒu pián yí yì diǎn de?",
+        "Zhè jiàn yī fú yǒu diǎn guì, yǒu méi yǒu pián yí yī diǎn de?",
+        "Zhè jiàn yī fu yǒu diǎn guì, yǒu méi yǒu pián yí yī diǎn de?"
       ]
     },
     "note": {

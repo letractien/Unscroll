@@ -23,7 +23,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "Green tea is ten dollars a cup.",
+      "en-US": "Green tea is ten Taiwan dollars a cup.",
       "vi": "Trà xanh mười đô la Đài Loan một ly."
     },
     "note": {
@@ -80,7 +80,7 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Bananas are five dollars per catty.",
+      "en-US": "Bananas are five Taiwan dollars per catty.",
       "vi": "Chuối năm đô la Đài Loan một cân Đài."
     },
     "note": {
@@ -137,7 +137,7 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Apples are twelve dollars per catty.",
+      "en-US": "Apples are twelve Taiwan dollars per catty.",
       "vi": "Táo mười hai đô la Đài Loan một cân Đài."
     },
     "note": {

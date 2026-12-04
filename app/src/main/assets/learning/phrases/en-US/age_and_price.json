@@ -280,7 +280,7 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "This pen costs two dollars.",
+      "en-US": "This pen costs two Taiwan dollars.",
       "vi": "Cây bút này giá hai đô la Đài Loan."
     },
     "note": {
@@ -291,7 +291,7 @@
     },
     "leadIn": {
       "en-US": "How much is this pen?",
-      "vi": "Cây bút này giá mấy đồng?"
+      "vi": "Cây bút này giá bao nhiêu đô la Đài Loan?"
     }
   }
 ]

@@ -407,6 +407,11 @@
     "reading": {
       "zh-Hant-TW": "Jiě jie mǎi yī fú, mèi mei qù xué xiào."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Jiě jie mǎi yī fu, mèi mei qù xué xiào."
+      ]
+    },
     "note": {
       "vi": "Hãy nói hai chị em làm hai việc khác nhau."
     },
@@ -451,7 +456,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "小麗唱歌，小蘭跳舞。",
-      "vi": "Tiểu Lệ hát, Tiểu Lan nhảy múa."
+      "vi": "Tiểu Lệ đang hát, Tiểu Lan đang nhảy múa."
     },
     "reading": {
       "zh-Hant-TW": "Xiǎo lì chàng gē, Xiǎo lán tiào wǔ."

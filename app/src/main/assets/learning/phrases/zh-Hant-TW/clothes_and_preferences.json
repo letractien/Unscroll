@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú yǒu diǎn xiǎo."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fu yǒu diǎn xiǎo."
+      ]
+    },
     "note": {
       "vi": "Hãy nêu một điểm chưa vừa ý khi thử đồ bằng 有點."
     },
@@ -108,6 +113,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ xǐ huān hóng sè de yī fú."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ xǐ huān hóng sè de yī fu."
+      ]
+    },
     "note": {
       "vi": "Hãy nói bạn thích quần áo màu gì."
     },
@@ -156,6 +166,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú zhēn de hěn piào liàng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fu zhēn de hěn piào liàng."
+      ]
     },
     "note": {
       "vi": "Hãy dùng 真的 rất tự nhiên để khen một món đồ."
@@ -309,6 +324,11 @@
     "reading": {
       "zh-Hant-TW": "Nà jiàn yī fú xīn bù xīn?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà jiàn yī fu xīn bù xīn?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi một đồ vật có mới không theo mẫu 新不新."
     },
@@ -458,7 +478,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Wǒ bù shì hěn gāo, zhè jiàn yī fú tài cháng le."
+        "Wǒ bú shì hěn gāo, zhè jiàn yī fu tài cháng le.",
+        "Wǒ bù shì hěn gāo, zhè jiàn yī fú tài cháng le.",
+        "Wǒ bù shì hěn gāo, zhè jiàn yī fu tài cháng le."
       ]
     },
     "note": {

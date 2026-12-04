@@ -309,6 +309,11 @@
     "reading": {
       "zh-Hant-TW": "Mā ma yǒu qī jiàn yī fú."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Mā ma yǒu qī jiàn yī fu."
+      ]
+    },
     "note": {
       "vi": "Hãy nói bạn có bao nhiêu món quần áo."
     },
@@ -317,7 +322,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "媽媽有幾件衣服？",
-      "vi": "Mẹ có mấy chiếc áo?"
+      "vi": "Mẹ có mấy món quần áo?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Mā ma yǒu jǐ jiàn yī fú?"

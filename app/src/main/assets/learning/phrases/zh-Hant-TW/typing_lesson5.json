@@ -261,7 +261,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "先",
-      "vi": "trước"
+      "vi": "trước tiên"
     },
     "reading": {
       "zh-Hant-TW": "xiān"
@@ -276,14 +276,14 @@
       "zh-Hant-TW": [
         "到",
         "就",
-        "上"
+        "下"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "dào",
         "jiù",
-        "shàng"
+        "xià"
       ]
     }
   },
@@ -404,14 +404,14 @@
       "zh-Hant-TW": [
         "角",
         "毛",
-        "元"
+        "斤"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "jiǎo",
         "máo",
-        "yuán"
+        "jīn"
       ]
     }
   },
@@ -1058,15 +1058,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "角",
-        "塊",
-        "毛"
+        "毛",
+        "斤"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "jiǎo",
-        "kuài",
-        "máo"
+        "máo",
+        "jīn"
       ]
     }
   },
@@ -2100,7 +2100,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "上",
-      "vi": "trên, trước"
+      "vi": "trên, kỳ trước (như tuần trước)"
     },
     "reading": {
       "zh-Hant-TW": "shàng"
@@ -2114,15 +2114,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "下",
-        "先",
-        "到"
+        "到",
+        "就"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "xià",
-        "xiān",
-        "dào"
+        "dào",
+        "jiù"
       ]
     }
   },
@@ -2132,7 +2132,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "下",
-      "vi": "dưới, sau"
+      "vi": "dưới, kỳ sau (như tuần sau)"
     },
     "reading": {
       "zh-Hant-TW": "xià"
@@ -2472,14 +2472,14 @@
       "zh-Hant-TW": [
         "元",
         "塊",
-        "毛"
+        "斤"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "yuán",
         "kuài",
-        "máo"
+        "jīn"
       ]
     }
   },
@@ -2503,15 +2503,15 @@
     "distractors": {
       "zh-Hant-TW": [
         "塊",
-        "角",
-        "斤"
+        "斤",
+        "元"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "kuài",
-        "jiǎo",
-        "jīn"
+        "jīn",
+        "yuán"
       ]
     }
   },

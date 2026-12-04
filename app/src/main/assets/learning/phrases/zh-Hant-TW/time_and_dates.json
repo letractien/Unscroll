@@ -206,6 +206,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ zuó tiān wǎn shang jiǔ diǎn shuì jiào."
+      ]
+    },
     "note": {
       "vi": "Hãy nói tối qua bạn ngủ lúc mấy giờ."
     },
@@ -254,6 +259,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā měi tiān zǎo shang bā diǎn bàn shàng bān."
+      ]
     },
     "note": {
       "vi": "Hãy nói bạn bắt đầu làm việc hoặc học lúc mấy giờ."

@@ -67,7 +67,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "那位太太做什麼工作？",
-      "vi": "Vị phu nhân kia làm nghề gì?"
+      "vi": "Người phụ nữ kia làm nghề gì?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Nà wèi tài tai zuò shén me gōng zuò?"
@@ -407,6 +407,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú shì gē ge de."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fu shì gē ge de."
+      ]
+    },
     "note": {
       "vi": "Hãy nói về một chiếc áo thật của bạn."
     },
@@ -415,7 +420,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "這件衣服是誰的？",
-      "vi": "Chiếc áo này là của ai?"
+      "vi": "Món quần áo này là của ai?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Zhè jiàn yī fú shì shéi de?"

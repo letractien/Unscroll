@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Nǐ jīn tiān wǎn shàng yǒu kòng ma?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ jīn tiān wǎn shang yǒu kòng ma?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi người khác có rảnh vào một buổi khác không."
     },
@@ -192,7 +197,7 @@
     "meaningDistractors": [
       "Tối nay bạn có rảnh không?",
       "Các bạn đều đi Nhật Bản, phải không?",
-      "Bạn uống trà hay cà phê?"
+      "Bạn dùng trà hay cà phê?"
     ],
     "cloze": {
       "zh-Hant-TW": [

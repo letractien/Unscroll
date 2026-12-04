@@ -456,6 +456,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ de yī fú hěn duō."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ de yī fu hěn duō."
+      ]
+    },
     "note": {
       "vi": "Hãy dùng 很多 để nói về đồ đạc trong phòng."
     },

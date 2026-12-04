@@ -91,7 +91,7 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "My sister's birthday is October tenth.",
+      "en-US": "My younger sister's birthday is October tenth.",
       "vi": "Sinh nhật em gái là ngày 10 tháng 10."
     },
     "note": {
@@ -101,14 +101,14 @@
       "en-US": "S + be + Time."
     },
     "leadIn": {
-      "en-US": "What date is your sister's birthday?",
+      "en-US": "What date is your younger sister's birthday?",
       "vi": "Sinh nhật em gái là ngày mấy tháng mấy?"
     },
     "distractors": {
       "en-US": [
-        "My sister birthday's is October tenth.",
-        "My sister's birthday are October tenth.",
-        "My sister's birthday has October tenth."
+        "My younger sister birthday's is October tenth.",
+        "My younger sister's birthday are October tenth.",
+        "My younger sister's birthday has October tenth."
       ]
     },
     "cloze": {

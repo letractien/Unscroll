@@ -22,11 +22,11 @@
       "zh-Hant-TW": "Time + S + 要不要 + 跟 + O + 一起 + V？"
     },
     "leadIn": {
-      "zh-Hant-TW": "明天中午你有空嗎？",
-      "vi": "Trưa mai bạn rảnh không?"
+      "zh-Hant-TW": "明天中午我有空，你們要做什麼？",
+      "vi": "Trưa mai tôi rảnh. Các bạn định làm gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Míng tiān zhōng wǔ nǐ yǒu kòng ma?"
+      "zh-Hant-TW": "Míng tiān zhōng wǔ wǒ yǒu kòng, nǐ men yào zuò shén me?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -66,9 +66,13 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
+        "Wǒ hàn mèi mei měi tiān zǎo shang dōu yì qǐ qù shàng kè.",
         "Wǒ hé mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
+        "Wǒ hé mèi mei měi tiān zǎo shang dōu yì qǐ qù shàng kè.",
         "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yī qǐ qù shàng kè.",
-        "Wǒ hé mèi mei měi tiān zǎo shàng dōu yī qǐ qù shàng kè."
+        "Wǒ hàn mèi mei měi tiān zǎo shang dōu yī qǐ qù shàng kè.",
+        "Wǒ hé mèi mei měi tiān zǎo shàng dōu yī qǐ qù shàng kè.",
+        "Wǒ hé mèi mei měi tiān zǎo shang dōu yī qǐ qù shàng kè."
       ]
     },
     "note": {
@@ -169,6 +173,13 @@
     "reading": {
       "zh-Hant-TW": "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Mā ma zǎo shàng zài yī yuàn shàng bān, wǎn shang jiāo zhōng wén.",
+        "Mā ma zǎo shang zài yī yuàn shàng bān, wǎn shàng jiāo zhōng wén.",
+        "Mā ma zǎo shang zài yī yuàn shàng bān, wǎn shang jiāo zhōng wén."
+      ]
+    },
     "note": {
       "vi": "Hãy kể hai hoạt động của một người vào hai buổi khác nhau."
     },
@@ -218,6 +229,11 @@
     "reading": {
       "zh-Hant-TW": "Xiǎo huā zǎo shàng xué xí, xià wǔ gōng zuò."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Xiǎo huā zǎo shang xué xí, xià wǔ gōng zuò."
+      ]
+    },
     "note": {
       "vi": "Hãy kể một ngày của bạn theo từng buổi."
     },
@@ -266,6 +282,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Míng tiān wǎn shàng bā diǎn jiàn!"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Míng tiān wǎn shang bā diǎn jiàn!"
+      ]
     },
     "note": {
       "vi": "Hãy hẹn gặp một người vào một giờ cụ thể."

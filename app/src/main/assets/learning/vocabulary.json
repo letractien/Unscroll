@@ -866,7 +866,7 @@
         {
           "text": "漢語",
           "pinyin": "hàn yǔ",
-          "meaning": "tiếng Hán",
+          "meaning": "tiếng Hán (tiếng Trung)",
           "hanViet": "hán ngữ"
         },
         {
@@ -1088,7 +1088,7 @@
         {
           "text": "晚安",
           "pinyin": "wǎn ān",
-          "meaning": "chào buổi tối hoặc chúc ngủ ngon",
+          "meaning": "chào buổi tối, thường dùng khi chào tạm biệt hoặc chúc ngủ ngon",
           "hanViet": "vãn an"
         },
         {
@@ -1255,7 +1255,7 @@
         },
         {
           "text": "舒服",
-          "pinyin": "shū fu",
+          "pinyin": "shū fú",
           "meaning": "dễ chịu, thoải mái",
           "hanViet": "thư phục"
         },
@@ -1747,7 +1747,7 @@
         {
           "text": "上班",
           "pinyin": "shàng bān",
-          "meaning": "đi làm",
+          "meaning": "đi làm, vào ca làm",
           "hanViet": "thượng ban"
         },
         {
@@ -1885,7 +1885,7 @@
         {
           "text": "喂",
           "pinyin": "wèi",
-          "meaning": "a lô, này (tiếng gọi)",
+          "meaning": "alô, này (tiếng gọi)",
           "hanViet": "uy"
         },
         {
@@ -2370,7 +2370,7 @@
         {
           "text": "先",
           "pinyin": "xiān",
-          "meaning": "trước",
+          "meaning": "trước tiên",
           "hanViet": "tiên"
         },
         {
@@ -2388,13 +2388,13 @@
         {
           "text": "上",
           "pinyin": "shàng",
-          "meaning": "trên, trước",
+          "meaning": "trên, kỳ trước (như tuần trước)",
           "hanViet": "thượng"
         },
         {
           "text": "下",
           "pinyin": "xià",
-          "meaning": "dưới, sau",
+          "meaning": "dưới, kỳ sau (như tuần sau)",
           "hanViet": "hạ"
         },
         {
@@ -2646,7 +2646,7 @@
         {
           "text": "上班",
           "pinyin": "shàng bān",
-          "meaning": "đi làm",
+          "meaning": "đi làm, vào ca làm",
           "hanViet": "thượng ban"
         },
         {
