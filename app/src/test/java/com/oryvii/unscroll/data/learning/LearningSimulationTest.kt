@@ -69,17 +69,17 @@ class LearningSimulationTest {
     fun reset() = PhraseRepository.forgetRecent()
 
     @Test
-    fun newItemsComeLessonByLessonAndOnlyIntroductionsUseTheDailyAllowance() {
-        val lessonOf = catalog.categories.associate { it.id to (it.lesson ?: Int.MAX_VALUE) }
-        val newSentences = steps.filter { it.firstTime && it.phrase.isSentence }
-        val lessons = newSentences.map { lessonOf.getValue(it.phrase.category.id) }
-        assertEquals("lesson order of new sentences", lessons.sorted(), lessons)
+    fun newWordsAndNewSentencesEachUseTheirOwnDailyAllowance() {
         steps.groupBy { it.day }.forEach { (day, list) ->
-            val introductions = list.count { it.firstTime && it.phrase.introducesStudyItem }
-            assertTrue("day $day introduced $introductions new items", introductions <= dailyLimit)
+            val words = list.count { it.firstTime && it.phrase.introducesStudyItem && !it.phrase.isSentence }
+            val sentences = list.count { it.firstTime && it.phrase.isSentence }
+            assertTrue("day $day introduced $words new words", words <= dailyLimit)
+            assertTrue("day $day introduced $sentences new sentences", sentences <= dailyLimit)
         }
         val firstDay = steps.filter { it.day == 0 }
-        assertEquals(dailyLimit, firstDay.count { it.firstTime && it.phrase.introducesStudyItem })
+        val firstDayWords = firstDay.count { it.firstTime && it.phrase.introducesStudyItem && !it.phrase.isSentence }
+        // The day's blocks are shared with readings and sentences, so the allowance is a ceiling.
+        assertTrue("first day introduced $firstDayWords new words", firstDayWords in 10..dailyLimit)
         assertEquals(blocksPerDay, firstDay.size)
     }
 
@@ -98,13 +98,21 @@ class LearningSimulationTest {
     }
 
     @Test
-    fun vocabularyAndSentencesUnlockTheNextLessonTogether() {
+    fun lessonsOpenWithTheirWordsAndASentenceFollowsAllItsWords() {
         val firstSeen = steps.filter { it.firstTime }.map { it.phrase }
-        val lessons = firstSeen.map { checkNotNull(it.category.lesson) }
-        assertEquals(lessons.sorted(), lessons)
-        assertTrue("simulation reached at least the third lesson", lessons.max() >= 3)
-        val firstLesson = catalog.studyTrack(chinese, LearningSource.SAMPLES).filter { it.category.lesson == 1 }
-        assertEquals(firstLesson.map { it.id }.toSet(), firstSeen.take(firstLesson.size).map { it.id }.toSet())
+        val wordLessons = firstSeen.filter { !it.isSentence }.map { checkNotNull(it.category.lesson) }
+        assertEquals(wordLessons.sorted(), wordLessons)
+        assertTrue("simulation reached at least the third lesson", wordLessons.max() >= 3)
+        val lexicon = SentenceUnlock.lexicon(catalog.studyTrack(chinese, LearningSource.SAMPLES), chinese)
+        val introduced = HashSet<String>()
+        for (phrase in firstSeen) {
+            if (phrase.isSentence) {
+                val required = SentenceUnlock.requiredWordIds(phrase, chinese, lexicon)
+                assertTrue("${phrase.id} opened before its words", introduced.containsAll(required))
+            }
+            introduced += phrase.id
+        }
+        assertTrue("sentences open as words do", firstSeen.count { it.isSentence } > 20)
     }
 
     @Test

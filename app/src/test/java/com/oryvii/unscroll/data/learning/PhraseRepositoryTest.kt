@@ -80,12 +80,16 @@ class PhraseRepositoryTest {
             phrase
         }
         assertEquals(CategoryKind.WORD, shown[0].category.kind)
-        assertEquals(CategoryKind.SENTENCE, shown[1].category.kind)
-        assertEquals(CategoryKind.TYPING, shown[2].category.kind)
-        assertEquals(shown[0].text(chinese), shown[2].text(chinese))
-        assertTrue(shown.filterIndexed { index, _ -> index % 2 == 1 }.all { it.isSentence })
-        assertEquals(6, shown.filter { it.isSentence }.distinctBy { it.id }.size)
-        assertEquals(6, shown.filter { !it.isSentence }.distinctBy { it.id }.size)
+        // A sentence opens only once every course word it contains has been introduced.
+        val lexicon = SentenceUnlock.lexicon(full.studyTrack(chinese, LearningSource.SAMPLES), chinese)
+        shown.forEachIndexed { index, phrase ->
+            if (phrase.isSentence) {
+                val before = shown.take(index).map { it.id }.toSet()
+                assertTrue(phrase.id, before.containsAll(SentenceUnlock.requiredWordIds(phrase, chinese, lexicon)))
+            }
+        }
+        val firstWord = shown.first()
+        assertTrue(shown.any { it.category.kind == CategoryKind.TYPING && it.text(chinese) == firstWord.text(chinese) })
     }
 
     @Test
@@ -142,7 +146,8 @@ class PhraseRepositoryTest {
 
         // The current lesson remains open while its vocabulary still has a reading to introduce.
         val seen = dao.rows.values.mapTo(HashSet()) { it.phraseId }
-        val items = firstLesson.count { it.introducesStudyItem }
+        // Sentences do not hold a lesson back: it is vocabulary and readings that open the next one.
+        val items = firstLesson.count { it.introducesStudyItem && !it.isSentence }
         assertEquals(CourseLesson(1, items, items), CourseLesson.active(course, seen))
         val shown = checkNotNull(repo.next()).phrase
         assertEquals(lastReading.id, shown.id)
@@ -186,7 +191,9 @@ class PhraseRepositoryTest {
         val chinese = full.languages.first { it.readingSystem == "pinyin" }
         val firstLesson = full.studyTrack(chinese, LearningSource.SAMPLES).filter { it.category.lesson == 1 }
         val dayStart = startOfStudyDay(now)
-        val newToday = firstLesson.filter { it.introducesStudyItem }.take(30).mapTo(HashSet()) { it.id }
+        // Both allowances are used up: 30 new words and 30 new sentences.
+        val newToday = (firstLesson.filter { it.category.kind == CategoryKind.WORD }.take(30) +
+            firstLesson.filter { it.isSentence }.take(30)).mapTo(HashSet()) { it.id }
         for (phrase in firstLesson) {
             val firstSeen = if (phrase.id in newToday) dayStart else dayStart - 1
             dao.upsert(ReviewSchedule.firstSeen(phrase.id, chinese.tag, firstSeen).copy(nextReviewAt = Long.MAX_VALUE))
@@ -227,12 +234,13 @@ class PhraseRepositoryTest {
             return card
         }
 
+        // The allowance counts new words; new sentences have an allowance of their own and open with their words.
         fun introductionsSince(start: Long) = dao.rows.values.filter {
-            it.firstSeenAt >= start && full.phrase(it.phraseId)?.introducesStudyItem == true
+            it.firstSeenAt >= start && full.phrase(it.phraseId)?.let { card -> card.introducesStudyItem && !card.isSentence } == true
         }.mapTo(HashSet()) { it.phraseId }
 
         val shown = mutableListOf<Phrase>()
-        while (introductionsSince(today).size < 30 && shown.size < 90) shown += pick()
+        while (introductionsSince(today).size < 30 && shown.size < 300) shown += pick()
         assertEquals(30, introductionsSince(today).size)
         assertEquals(CategoryKind.entries.toSet(), shown.map { it.category.kind }.toSet())
         val earlier = shown.mapTo(HashSet()) { it.id }
@@ -257,7 +265,7 @@ class PhraseRepositoryTest {
         val course = full.studyTrack(chinese, LearningSource.SAMPLES)
         val word = course.first { it.category.kind == CategoryKind.WORD }
         val reading = course.first { it.category.kind == CategoryKind.TYPING && it.text(chinese) == word.text(chinese) }
-        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 3) }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 1) }
         val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
         val today = Calendar.getInstance().apply { timeInMillis = now; set(Calendar.HOUR_OF_DAY, 0) }.timeInMillis
         now = today + 120_000L
@@ -272,7 +280,7 @@ class PhraseRepositoryTest {
         assertEquals(reading.id, pinyinPractice.phrase.id)
         assertNull(TodayCardStatus.of(reading, pinyinPractice.progress, today))
         val seen = dao.rows.values.mapTo(HashSet()) { it.phraseId }
-        assertEquals(CourseLesson(1, 3, 131), CourseLesson.active(course, seen))
+        assertEquals(CourseLesson(1, 1, course.count { it.category.lesson == 1 && it.introducesStudyItem && !it.isSentence }), CourseLesson.active(course, seen))
         repo.rate(reading.id, chinese.tag, true)
         val repeat = checkNotNull(repo.next())
         assertTrue(repeat.phrase.isSentence)
@@ -291,7 +299,8 @@ class PhraseRepositoryTest {
         val course = full.studyTrack(chinese, LearningSource.SAMPLES)
         val dayStart = startOfStudyDay(now)
         now = dayStart + 120_000L
-        val oldIntroductions = course.filter { it.introducesStudyItem }.take(96)
+        val oldIntroductions = course.filter { it.category.kind == CategoryKind.WORD }.take(48) +
+            course.filter { it.isSentence }.take(48)
         val pinyin = course.first { it.category.kind == CategoryKind.TYPING }
         for (phrase in oldIntroductions + pinyin) {
             dao.upsert(ReviewSchedule.firstSeen(phrase.id, chinese.tag, dayStart))

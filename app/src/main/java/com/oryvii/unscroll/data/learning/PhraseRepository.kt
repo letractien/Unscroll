@@ -92,22 +92,35 @@ class PhraseRepository(
                 val own = config.of(language.tag)
                 val course = data.studyTrack(language, own.source)
                 val activeLesson = CourseLesson.active(course, progress.keys)?.number
-                val newToday = progress.values.count { row ->
-                    data.phrase(row.phraseId)?.introducedSince(row, dayStart) == true
+                val introducedToday = progress.values.mapNotNull { row ->
+                    data.phrase(row.phraseId)?.takeIf { it.introducedSince(row, dayStart) }
                 }
-                val canIntroduce = newToday < own.dailyNew
                 val (sentences, vocabulary) = course.partition { it.isSentence }
                 val words = WordPractice.cards(vocabulary, language, progress)
+                // With word cards, new words and new sentences have an allowance each, and a sentence opens with its words.
+                val wordsFirst = SentenceUnlock.usesWordsFirst(course)
+                val lexicon = SentenceUnlock.lexicon(if (wordsFirst) vocabulary else emptyList(), language)
+                val canIntroduceWord = introducedToday.count { !wordsFirst || !it.isSentence } < own.dailyNew
+                val canIntroduceSentence = introducedToday.count { !wordsFirst || it.isSentence } < own.dailyNew
                 fun canShow(card: Phrase): Boolean {
                     val row = progress[card.id]
+                    if (wordsFirst && card.isSentence && row == null) {
+                        return canIntroduceSentence &&
+                            SentenceUnlock.isUnlocked(card, language, lexicon, progress.keys, activeLesson)
+                    }
                     if (activeLesson != null && card.category.lesson != activeLesson) {
                         return row != null && row.nextReviewAt <= now
                     }
                     // An unseen typing card practices a word already introduced by its recognition card.
-                    return row != null || canIntroduce || !card.introducesStudyItem
+                    return row != null || canIntroduceWord || !card.introducesStudyItem
                 }
 
-                val eligibleSentences = sentences.filter(::canShow)
+                val shownSentences = sentences.filter(::canShow)
+                val eligibleSentences = if (!wordsFirst) shownSentences else {
+                    // A new sentence that uses a word learned today comes before the others.
+                    val (seen, unseen) = shownSentences.partition { it.id in progress }
+                    seen + SentenceUnlock.preferAnchored(unseen, language, lexicon, progress, dayStart)
+                }
                 val eligibleWords = words.filter(::canShow)
                 val (sentenceCards, wordCards) = if (eligibleSentences.isEmpty() && eligibleWords.isEmpty() && activeLesson != null) {
                     // If the next lesson cannot introduce items today, keep earlier cards available for practice.
@@ -122,7 +135,8 @@ class PhraseRepository(
                     progress,
                     if (wordTurn) wordCards else sentenceCards,
                     if (wordTurn) words else sentences,
-                    activeLesson,
+                    // Unlocked sentences are not tied to the lesson in progress: their words decide.
+                    if (wordsFirst && !wordTurn) null else activeLesson,
                     wordTurn
                 )
             }.filterValues { it.cards.isNotEmpty() }
