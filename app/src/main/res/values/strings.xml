@@ -190,8 +190,9 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_next">Next</string>
     <string name="bonus_title">Bonus time</string>
     <string name="bonus_description">Max %1$d min/day</string>
-    <string name="bonus_ratio">Per answer</string>
+    <string name="bonus_ratio">Base per correct answer</string>
     <string name="bonus_ratio_value">%1$ds</string>
+    <string name="bonus_hint_free_preview">Up to %1$ds for a correct answer when %2$s or %3$s is available and you don’t use any hints.</string>
     <string name="learning_saved_title">Saved</string>
     <string name="learning_saved_empty">Nothing saved yet.</string>
     <string name="learning_remove_saved">Unsave</string>

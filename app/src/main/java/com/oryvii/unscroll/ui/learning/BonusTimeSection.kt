@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.BonusSettings
+import com.oryvii.unscroll.data.learning.ExerciseEngine
 import com.oryvii.unscroll.ui.components.PresetChip
 import com.oryvii.unscroll.ui.theme.Motion
 
@@ -76,11 +77,12 @@ internal fun BonusTimeContent(
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = stringResource(R.string.bonus_ratio),
+                        modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -106,6 +108,16 @@ internal fun BonusTimeContent(
                         }
                     }
                 }
+                Text(
+                    text = stringResource(
+                        R.string.bonus_hint_free_preview,
+                        ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree = true),
+                        stringResource(R.string.exercise_toggle_meaning),
+                        stringResource(R.string.exercise_toggle_reading)
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
