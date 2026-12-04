@@ -22,8 +22,8 @@ data class LearningSettings(
     val enabled: Boolean,
     val languages: Set<String>,
     val perLanguage: Map<String, LanguageSettings> = emptyMap(),
-    /** Shows the reading (pinyin) of a sentence in a language that has one; off = characters only. */
-    val showReading: Boolean = true
+    /** Shows the reading (pinyin) of a sentence in a language that has one; off (the default) = characters first, pinyin only on a tap. */
+    val showReading: Boolean = DEFAULT_SHOW_READING
 ) {
     init {
         require(languages.isNotEmpty()) { "At least one study language is required" }
@@ -47,6 +47,9 @@ data class LearningSettings(
         val DAILY_CHOICES = listOf(3, 5, 8, 10, 15, 20, 25, 30)
         const val DEFAULT_DAILY_NEW = 5
 
+        /** Characters first: the reading appears only when the learner turns it on or taps it. */
+        const val DEFAULT_SHOW_READING = false
+
         /** A learner who has not chosen yet: the first language of the registry, feature on. */
         fun default(available: List<StudyLanguage>) = LearningSettings(true, setOf(available.first().tag))
 
@@ -61,7 +64,7 @@ data class LearningSettings(
             available: List<StudyLanguage>,
             dailyNew: (tag: String) -> Int = { DEFAULT_DAILY_NEW },
             source: (tag: String) -> String? = { null },
-            showReading: Boolean = true
+            showReading: Boolean = DEFAULT_SHOW_READING
         ): LearningSettings {
             val valid = available.map { it.tag }.filterTo(LinkedHashSet()) { it in stored.orEmpty() }
             val perLanguage = available.associate { language ->
@@ -84,7 +87,7 @@ class LearningSettingsStore(context: Context) {
 
     fun isEnabled(): Boolean = prefs.getBoolean(KEY_ENABLED, true)
 
-    fun showReading(): Boolean = prefs.getBoolean(KEY_SHOW_READING, true)
+    fun showReading(): Boolean = prefs.getBoolean(KEY_SHOW_READING, LearningSettings.DEFAULT_SHOW_READING)
 
     internal fun showExerciseReading(tag: String, phase: ExerciseHintPhase, default: Boolean): Boolean =
         prefs.getBoolean(hintKey(KEY_SHOW_READING, tag, phase), default)

@@ -76,6 +76,19 @@ class BonusBankTest {
     }
 
     @Test
+    fun anAnswerWithoutHintsEarnsHalfAgainAsMuch() {
+        assertEquals(4, ExerciseEngine.bonusSecondsFor(4, hintFree = false))
+        assertEquals(6, ExerciseEngine.bonusSecondsFor(4, hintFree = true))
+        assertEquals(30, ExerciseEngine.bonusSecondsFor(20, hintFree = true))
+        BonusSettings.BONUS_SECONDS_CHOICES.forEach {
+            assertTrue(ExerciseEngine.bonusSecondsFor(it, hintFree = true) > it)
+        }
+        // The credit uses the same amount as the ticker: a hint-free right answer at once pays the boosted seconds.
+        assertEquals(6_000L, ExerciseEngine.choiceBonusMsForSeconds(true, 0, ExerciseEngine.bonusSecondsFor(4, true)))
+        assertEquals(0L, ExerciseEngine.choiceBonusMsForSeconds(false, 0, ExerciseEngine.bonusSecondsFor(4, true)))
+    }
+
+    @Test
     fun onlyTheTimeBetweenTwoCloseChecksIsSpent() {
         assertEquals(0L, BonusSpending.spentMs(null, 10_000))
         assertEquals(1_000L, BonusSpending.spentMs(9_000, 10_000))

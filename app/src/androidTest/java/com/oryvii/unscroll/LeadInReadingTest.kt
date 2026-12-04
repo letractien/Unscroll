@@ -33,19 +33,20 @@ class LeadInReadingTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun eachPhaseRemembersItsOwnHintsForTheNextQuestion() {
+    fun eachPhaseRemembersItsMeaningButPinyinOnlyLastsForTheCardUntilTheAnswer() {
         val settings = LearningSettingsStore(compose.activity)
         val tag = "zh-Hant-TW-x-hinttest"
-        for (phase in ExerciseHintPhase.entries) {
-            settings.setExerciseMeaning(tag, phase, true)
-            settings.setExerciseReading(tag, phase, true)
-        }
+        for (phase in ExerciseHintPhase.entries) settings.setExerciseMeaning(tag, phase, true)
+        settings.setExerciseReading(tag, ExerciseHintPhase.RESULT, true)
         val question = question().copy(studyLanguageTag = tag)
         val next = question("react_001").copy(studyLanguageTag = tag)
         val options = (question.step as ExerciseStep.Choosing).options
         val exercise = mutableStateOf(question.afterAnswer().withSavedHints(settings))
         val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
         val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
+        // Before the answer the pinyin follows the learning switch, whatever the learner tapped on an earlier card.
+        val pinBefore = settings.showReading()
+        fun pinBeforeTheAnswer() = if (pinBefore) pin.assertIsSelected() else pin.assertIsNotSelected()
         showExercise(exercise, settings)
 
         mean.assertIsSelected().performClick()
@@ -55,11 +56,12 @@ class LeadInReadingTest {
 
         compose.runOnIdle { exercise.value = question.copy(step = ExerciseStep.Recall(options)).withSavedHints(settings) }
         mean.assertIsSelected().performClick()
-        pin.assertIsSelected()
+        pinBeforeTheAnswer()
 
         compose.runOnIdle { exercise.value = question.withSavedHints(settings) }
         mean.assertIsSelected()
-        pin.assertIsSelected().performClick()
+        pinBeforeTheAnswer()
+        pin.performClick()
 
         val reopened = LearningSettingsStore(compose.activity)
         compose.runOnIdle { exercise.value = next.afterAnswer().withSavedHints(reopened) }
@@ -69,18 +71,15 @@ class LeadInReadingTest {
         compose.onNodeWithText(checkNotNull(next.previousTurnReading)).assertDoesNotExist()
         compose.runOnIdle { exercise.value = next.withSavedHints(reopened) }
         mean.assertIsSelected()
-        pin.assertIsNotSelected()
+        pinBeforeTheAnswer()
         compose.runOnIdle { exercise.value = next.copy(step = ExerciseStep.Recall(options)).withSavedHints(reopened) }
         mean.assertIsNotSelected()
-        pin.assertIsSelected()
+        pinBeforeTheAnswer()
     }
 
     @Test
-    fun savedReadingInListeningRecallCanBeVisibleBeforeChoices() {
-        val settings = LearningSettingsStore(compose.activity)
+    fun aTappedReadingInListeningRecallIsVisibleBeforeChoices() {
         val tag = "zh-Hant-TW-x-listenhints"
-        settings.setExerciseReading(tag, ExerciseHintPhase.RECALL, true)
-        settings.setExerciseReading(tag, ExerciseHintPhase.CHOOSING, false)
         val question = question()
         val options = (question.step as ExerciseStep.Choosing).options
         val recall = question.copy(
@@ -89,15 +88,16 @@ class LeadInReadingTest {
             step = ExerciseStep.Recall(options),
             reviewing = true,
             previousTurnText = null,
-            optionReadings = emptyMap()
-        ).withSavedHints(settings)
+            optionReadings = emptyMap(),
+            readingShown = true
+        )
         val exercise = mutableStateOf(recall)
         val reading = compose.onNodeWithText(checkNotNull(recall.fullSentenceReading))
         showExercise(exercise)
 
         reading.assertExists()
         assertTrue(recall.showsReadingBeforeAnswer)
-        val choosing = recall.copy(step = ExerciseStep.Choosing(options, selected = null)).withSavedHints(settings)
+        val choosing = recall.copy(step = ExerciseStep.Choosing(options, selected = null), readingShown = false)
         compose.runOnIdle { exercise.value = choosing }
         reading.assertDoesNotExist()
         assertFalse(choosing.showsReadingBeforeAnswer)
@@ -195,7 +195,7 @@ class LeadInReadingTest {
     }
 
     @Test
-    fun bothHintsStayEnabledThroughEarlyReviewsAndUnlockAfterChecking() {
+    fun hintsLockOneByOneAndUnlockAfterChecking() {
         val question = question().copy(reviewing = true, meaningShown = false, meaningSwitchable = true)
         val exercise = mutableStateOf(question)
         val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
@@ -204,14 +204,23 @@ class LeadInReadingTest {
         val meaning = compose.onNodeWithText(checkNotNull(question.previousTurnMeaning))
         showExercise(exercise)
 
-        for (stage in 1..2) {
-            compose.runOnIdle { exercise.value = question.copy(lockHintsUntilAnswered = !ExerciseEngine.readingVisible(stage)) }
-            pin.assertIsEnabled().performClick()
-            mean.assertIsEnabled().performClick()
-            reading.assertExists()
-            meaning.assertExists()
-        }
-        val established = question.copy(lockHintsUntilAnswered = !ExerciseEngine.readingVisible(3))
+        fun atStage(stage: Int) = question.copy(
+            lockReadingUntilAnswered = !ExerciseEngine.readingVisible(stage),
+            lockMeaningUntilAnswered = !ExerciseEngine.meaningVisible(stage)
+        )
+        // Stage 1: both hints are free to use.
+        compose.runOnIdle { exercise.value = atStage(1) }
+        pin.assertIsEnabled().performClick()
+        mean.assertIsEnabled().performClick()
+        reading.assertExists()
+        meaning.assertExists()
+        // Stage 2: only the meaning is locked off.
+        compose.runOnIdle { exercise.value = atStage(2) }
+        pin.assertIsEnabled().performClick()
+        mean.assertIsNotEnabled()
+        reading.assertExists()
+        meaning.assertDoesNotExist()
+        val established = atStage(3)
         compose.runOnIdle { exercise.value = established }
         pin.assertIsNotEnabled()
         mean.assertIsNotEnabled()

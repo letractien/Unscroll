@@ -199,7 +199,7 @@ Data stays on your device and is never shared.</string>
     <string name="learning_today_new">New</string>
     <string name="learning_today_review">Review</string>
     <string name="learning_library_header">Library</string>
-    <string name="learning_daily_amount_title">New items per day</string>
+    <string name="learning_daily_amount_title">New per day</string>
     <string name="learning_daily_limit_reached">Daily limit for new items reached.</string>
     <string name="exercise_listen_option">Listen</string>
     <string name="learning_daily_amount_value">%1$d / day</string>

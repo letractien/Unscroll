@@ -37,6 +37,25 @@ enum class ExerciseMode {
     val usesTextInput: Boolean get() = this == PINYIN || this == HAN || this == HAN_CLOZE
 }
 
+/** What the learner picks after hearing the sentence in [ExerciseMode.LISTEN]. */
+enum class ListenAnswer {
+    /** What the sentence means. */
+    MEANING,
+    /** The characters of the sentence. */
+    HAN,
+    /** The reading (pinyin) of the sentence. */
+    PINYIN
+}
+
+/** A listening question answered by the written sentence or its reading: [options] hold the [target]. */
+data class ListenQuestion(
+    val answer: ListenAnswer,
+    val options: List<String>,
+    val target: String,
+    /** The reading of each sentence option by its text; empty when the options are the readings themselves. */
+    val readings: Map<String, String>
+)
+
 /** A fill-in-the-blank question written with the sentence. */
 data class ClozeQuestion(
     val maskedSentence: String,
@@ -80,7 +99,21 @@ object ExerciseEngine {
      */
     const val READING_HIDDEN_FROM_STAGE = 3
 
+    /**
+     * Hints are taken away one at a time as an item is remembered: stages below this one have meaning and reading,
+     * from this stage the meaning is locked off (reading only), and from [READING_HIDDEN_FROM_STAGE] the reading is too (characters only).
+     */
+    const val MEANING_HIDDEN_FROM_STAGE = 2
+
     fun readingVisible(reviewStage: Int): Boolean = reviewStage < READING_HIDDEN_FROM_STAGE
+
+    fun meaningVisible(reviewStage: Int): Boolean = reviewStage < MEANING_HIDDEN_FROM_STAGE
+
+    /** A missed sentence comes back (practice only) once more after this many questions about other sentences. */
+    const val REASK_AFTER_QUESTIONS = 3
+
+    /** At most this many missed sentences wait for their re-ask; the oldest is dropped first. */
+    const val MAX_PENDING_REASKS = 3
 
     /** Seconds the learner has to try to say the sentence before the choices can be shown (retrieval before recognition). */
     const val RECALL_SECONDS = 1
@@ -212,6 +245,16 @@ object ExerciseEngine {
         return bonusMs(QUESTION_STUDY_SECONDS * speedShare(thinkingMs), ratio)
     }
 
+    /** A right answer given with no optional hint shown earns this share (in percent) of the normal per-answer bonus. */
+    const val HINT_FREE_BONUS_PERCENT = 150
+
+    /**
+     * The most bonus seconds one right answer can earn: [baseSeconds] from the settings, or [HINT_FREE_BONUS_PERCENT] of it
+     * (rounded half up) for a [hintFree] answer. The live ticker and the credit both use this, so they cannot disagree.
+     */
+    fun bonusSecondsFor(baseSeconds: Int, hintFree: Boolean): Int =
+        if (hintFree) (baseSeconds * HINT_FREE_BONUS_PERCENT + 50) / 100 else baseSeconds
+
     /** Bonus milliseconds for a direct [maxSeconds] per-answer reward, scaled down by [speedShare]. */
     fun choiceBonusMsForSeconds(correct: Boolean, thinkingMs: Long, maxSeconds: Int): Long {
         if (!correct || maxSeconds <= 0 || thinkingMs < TOO_FAST_MS) return 0L
@@ -280,6 +323,53 @@ object ExerciseEngine {
         return chosen.values.toList().shuffled(random)
     }
 
+    /** The ways a heard sentence can be answered, in the order they take turns; only a language with a reading can be answered in writing. */
+    fun listenAnswersFor(seenCount: Int, hasReading: Boolean): List<ListenAnswer> {
+        if (!hasReading) return listOf(ListenAnswer.MEANING)
+        val all = listOf(ListenAnswer.HAN, ListenAnswer.MEANING, ListenAnswer.PINYIN)
+        val first = Math.floorMod(seenCount, all.size)
+        return all.drop(first) + all.take(first)
+    }
+
+    /**
+     * A question answered after hearing [target]: its four sentences ([ListenAnswer.HAN]) or their four readings
+     * ([ListenAnswer.PINYIN]). By ear a sentence that sounds the same as the right one (the same toned reading, or one
+     * of its accepted alternatives) would be a second right answer, so such a set is refused; so is a set where a
+     * sentence has no reading, or (for readings) where two options sound the same. Null when the set cannot be made.
+     */
+    fun listenByEar(
+        target: Phrase,
+        pool: List<Phrase>,
+        language: StudyLanguage,
+        answer: ListenAnswer,
+        random: Random
+    ): ListenQuestion? {
+        if (answer == ListenAnswer.MEANING) return null
+        val sentence = target.text(language)
+        val targetReading = target.reading(language)?.takeIf { it.isNotBlank() } ?: return null
+        val sentences = options(target, pool, language, hard = false, random)
+        if (sentences.size != OPTION_COUNT || sentence !in sentences) return null
+        val known = HashMap<String, String>()
+        known[sentence] = targetReading
+        target.distractors(language).zip(target.distractorReadings(language)).forEach { (text, reading) -> known.putIfAbsent(text, reading) }
+        for (phrase in pool) {
+            val text = phrase.text(language)
+            if (text in sentences && text !in known) phrase.reading(language)?.let { known[text] = it }
+        }
+        val readings = LinkedHashMap<String, String>()
+        for (text in sentences) readings[text] = known[text]?.takeIf { it.isNotBlank() } ?: return null
+        val accepted = listOf(targetReading) + target.alternativeReadings(language)
+        if (sentences.any { it != sentence && PinyinAnswer.matches(readings.getValue(it), accepted) }) return null
+        if (answer == ListenAnswer.HAN) return ListenQuestion(answer, sentences, sentence, readings)
+        val spoken = sentences.map { readings.getValue(it) }
+        for (i in spoken.indices) {
+            for (j in i + 1 until spoken.size) {
+                if (PinyinAnswer.matches(spoken[i], listOf(spoken[j])) || PinyinAnswer.matches(spoken[j], listOf(spoken[i]))) return null
+            }
+        }
+        return ListenQuestion(answer, spoken, targetReading, emptyMap())
+    }
+
     /** Where [word] stands in [sentence] (a whole word in a Latin sentence), or null when it is not there. */
     fun blankRange(sentence: String, word: String): IntRange? {
         if (hasHan(sentence)) {
@@ -302,24 +392,31 @@ object ExerciseEngine {
         return ClozeQuestion(masked, words.first(), words.shuffled(random))
     }
 
-    /** Uses known words as units before falling back to a single Han character. Ranges preserve the original punctuation. */
-    internal fun hanChunks(sentence: String, vocabulary: Set<String>): List<HanChunk> {
-        val wordsByInitial = vocabulary.asSequence()
+    /** Multi-character words of a vocabulary grouped by first character, longest first; build once, cut many sentences. */
+    internal class HanIndex(vocabulary: Collection<String>) {
+        val wordsByInitial: Map<Char, List<String>> = vocabulary.asSequence()
             .filter { it.length > 1 && it.all(::isHan) }
             .sortedByDescending { it.length }
             .groupBy { it.first() }
+    }
+
+    /** Uses known words as units before falling back to a single Han character. Ranges preserve the original punctuation. */
+    internal fun hanChunks(sentence: String, vocabulary: Set<String>): List<HanChunk> = hanChunks(sentence, HanIndex(vocabulary))
+
+    internal fun hanChunks(sentence: String, index: HanIndex): List<HanChunk> {
+        val wordsByInitial = index.wordsByInitial
         return buildList {
-            var index = 0
-            while (index < sentence.length) {
-                val initial = sentence[index]
+            var at = 0
+            while (at < sentence.length) {
+                val initial = sentence[at]
                 if (!isHan(initial)) {
-                    index++
+                    at++
                     continue
                 }
-                val word = wordsByInitial[initial]?.firstOrNull { sentence.startsWith(it, index) } ?: initial.toString()
-                val end = index + word.length
-                add(HanChunk(word, index until end))
-                index = end
+                val word = wordsByInitial[initial]?.firstOrNull { sentence.startsWith(it, at) } ?: initial.toString()
+                val end = at + word.length
+                add(HanChunk(word, at until end))
+                at = end
             }
         }
     }
@@ -330,7 +427,8 @@ object ExerciseEngine {
         language: StudyLanguage,
         lessonWords: List<VocabularyWord>,
         chunks: List<HanChunk>,
-        random: Random
+        random: Random,
+        slotGroups: List<Set<String>> = emptyList()
     ): ClozeQuestion? {
         val sentence = target.text(language)
         val words = lessonWords.associateBy { it.text }
@@ -343,7 +441,8 @@ object ExerciseEngine {
         val wrong = lessonWords.asSequence()
             .filter { word ->
                 word.text.isNotBlank() && word.text !in sentence && answer.text !in word.text &&
-                    word.text !in answer.text && glosses(word.meaning).none { it in answerGlosses }
+                    word.text !in answer.text && glosses(word.meaning).none { it in answerGlosses } &&
+                    !sameSlot(answer.text, word.text, slotGroups)
             }
             .map { it.text }
             .distinct()
@@ -354,6 +453,12 @@ object ExerciseEngine {
         if (wrong.size != OPTION_COUNT - 1) return null
         return ClozeQuestion(sentence.replaceRange(blank.range, "____"), answer.text, (wrong + answer.text).shuffled(random))
     }
+
+    /**
+     * Whether two words fill the same slot of a sentence ([slotGroups], from the vocabulary data): swapping one for the other still
+     * gives a correct sentence, so offering both as choices would give a blank two right answers when the meaning is hidden.
+     */
+    internal fun sameSlot(a: String, b: String, slotGroups: List<Set<String>>): Boolean = slotGroups.any { a in it && b in it }
 
     private fun glosses(meaning: String): Sequence<String> =
         meaning.splitToSequence(',', ';', '/').map { it.trim().lowercase() }

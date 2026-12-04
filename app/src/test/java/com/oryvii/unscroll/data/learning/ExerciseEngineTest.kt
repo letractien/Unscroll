@@ -238,6 +238,28 @@ class ExerciseEngineTest {
     }
 
     @Test
+    fun noVocabularyBlankOffersTwoWordsThatFillTheSameSlot() {
+        val full = TestCatalog.full
+        val language = checkNotNull(full.language("zh-Hant-TW"))
+        val reference = File("src/main/assets/learning/vocabulary.json").reader().use(VocabularyReference::parse)
+        val index = ExerciseEngine.HanIndex(reference.wordTexts)
+        var checked = 0
+        for (lesson in reference.lessons) {
+            for (phrase in full.phrases.filter { it.isSentence && it.category.lesson == lesson.number && it.supports(language) }) {
+                val chunks = ExerciseEngine.hanChunks(phrase.text(language), index)
+                for (seed in 1..5) {
+                    val cloze = ExerciseEngine.lessonCloze(phrase, language, lesson.words, chunks, Random(seed), reference.slotGroups) ?: continue
+                    checked++
+                    val rivals = cloze.options.filter { it != cloze.answer && ExerciseEngine.sameSlot(cloze.answer, it, reference.slotGroups) }
+                    assertTrue("${phrase.id}: ${cloze.answer} vs $rivals", rivals.isEmpty())
+                }
+            }
+        }
+        assertTrue(reference.slotGroups.isNotEmpty())
+        assertTrue(checked > 100)
+    }
+
+    @Test
     fun everyBuiltInSentenceHasABlankTilesAndMeaningChoices() {
         catalog.languages.forEach { language ->
             val track = catalog.phrases.filter { it.inTrackOf(language) }

@@ -77,6 +77,7 @@ import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.ExerciseEngine
 import com.oryvii.unscroll.data.learning.ExerciseHintPhase
 import com.oryvii.unscroll.data.learning.ExerciseMode
+import com.oryvii.unscroll.data.learning.ListenAnswer
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.VocabularyWord
 import com.oryvii.unscroll.ui.components.localizedText
@@ -175,53 +176,87 @@ data class ExerciseUi(
     val meaningSwitchable: Boolean = false,
     /** The learner has already answered this item correctly in an earlier session. */
     val reviewing: Boolean = false,
-    /** Hints remain visible but disabled until this established item has been checked. */
-    val lockHintsUntilAnswered: Boolean = false,
+    /** The reading hint stays visible but disabled (and off) until this established item has been checked. */
+    val lockReadingUntilAnswered: Boolean = false,
+    /** Same for the meaning hint, which locks at an earlier stage than the reading ([ExerciseEngine.MEANING_HIDDEN_FROM_STAGE]). */
+    val lockMeaningUntilAnswered: Boolean = false,
     val vocabulary: VocabularyWord? = null,
     /** A single-word card can use its meaning as the prompt. */
-    val wordCard: Boolean = false
+    val wordCard: Boolean = false,
+    /** What a [ExerciseMode.LISTEN] question asks for after the sentence is heard. */
+    val listenAnswer: ListenAnswer = ListenAnswer.MEANING
 ) {
+    /** The options are written sentences, as in a choice: picked by sight, or by ear after [ExerciseMode.LISTEN] with [ListenAnswer.HAN]. */
+    val choosesSentence: Boolean
+        get() = mode == ExerciseMode.CHOOSE || (mode == ExerciseMode.LISTEN && listenAnswer == ListenAnswer.HAN)
+
     val hasPreviousTurnReading: Boolean
         get() = previousTurnText != null && !previousTurnReading.isNullOrBlank()
 
-    val hintsLocked: Boolean
-        get() = lockHintsUntilAnswered && step !is ExerciseStep.Result
+    val readingLocked: Boolean
+        get() = lockReadingUntilAnswered && step !is ExerciseStep.Result
+
+    val meaningLocked: Boolean
+        get() = lockMeaningUntilAnswered && step !is ExerciseStep.Result
+
+    /** The meaning IS the answer of these cards (pick what it means), so it is never offered before the answer is checked. */
+    private val meaningIsAnswer: Boolean
+        get() = step !is ExerciseStep.Result &&
+            (mode == ExerciseMode.MEANING || mode == ExerciseMode.LISTEN && listenAnswer == ListenAnswer.MEANING)
+
+    /** Same for the reading on a card that asks for the reading. */
+    private val readingIsAnswer: Boolean
+        get() = step !is ExerciseStep.Result &&
+            (mode == ExerciseMode.PINYIN || mode == ExerciseMode.LISTEN && listenAnswer == ListenAnswer.PINYIN)
 
     val showsReadingToggle: Boolean
-        get() = readingName != null && ((reviewing || step is ExerciseStep.Result) && !fullSentenceReading.isNullOrBlank() ||
+        get() = !readingIsAnswer && readingName != null && ((reviewing || step is ExerciseStep.Result) && !fullSentenceReading.isNullOrBlank() ||
             optionReadings.isNotEmpty() || hasPreviousTurnReading)
 
+    /** A fill-the-blank card can be answered from the Chinese alone, so its meaning is only an optional hint. */
+    private val clozeMode: Boolean
+        get() = mode == ExerciseMode.CLOZE || mode == ExerciseMode.HAN_CLOZE
+
+    // Only where the meaning is the sole prompt (arrange, Han, single word) there is nothing to switch, so no chip.
     val showsMeaningToggle: Boolean
-        get() = when (step) {
-            is ExerciseStep.Recall -> reviewing || !wordCard && (mode == ExerciseMode.CHOOSE || mode == ExerciseMode.CLOZE)
-            is ExerciseStep.Choosing -> reviewing || !wordCard && meaningSwitchable
+        get() = !needsMeaningPrompt && !meaningIsAnswer && when (step) {
+            is ExerciseStep.Recall -> reviewing || !wordCard && (mode == ExerciseMode.CHOOSE || clozeMode)
+            is ExerciseStep.Choosing -> reviewing || !wordCard && (meaningSwitchable || clozeMode)
             is ExerciseStep.Result -> true
         }
 
+    /** The question has at least one optional hint (meaning or reading), so answering without any is a real choice. */
+    val offersHints: Boolean
+        get() = showsMeaningToggle || showsReadingToggle
+
+    /** An optional meaning is on screen while choosing: forced meanings and the answer phase do not count. */
+    val optionalMeaningShown: Boolean
+        get() = step is ExerciseStep.Choosing && showsMeaningToggle && translationVisible
+
     val canToggleReading: Boolean
-        get() = showsReadingToggle && !hintsLocked
+        get() = showsReadingToggle && !readingLocked
 
     private val needsMeaningPrompt: Boolean
         get() = step !is ExerciseStep.Result && when (mode) {
             ExerciseMode.CHOOSE -> wordCard || !meaningSwitchable
-            ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> true
-            ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
+            ExerciseMode.ARRANGE, ExerciseMode.HAN -> true
+            ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
         }
 
     val canToggleMeaning: Boolean
-        get() = showsMeaningToggle && !hintsLocked && !needsMeaningPrompt
+        get() = showsMeaningToggle && !meaningLocked
 
     val translationVisible: Boolean
-        get() = meaningShown || needsMeaningPrompt
+        get() = !meaningIsAnswer && (!meaningLocked && meaningShown || needsMeaningPrompt)
 
     internal val showsFullReadingHint: Boolean
-        get() = readingShown && reviewing && !hintsLocked && step !is ExerciseStep.Result &&
-            mode != ExerciseMode.CHOOSE && !hasPreviousTurnReading && !fullSentenceReading.isNullOrBlank()
+        get() = readingShown && reviewing && !readingLocked && step !is ExerciseStep.Result &&
+            !choosesSentence && !readingIsAnswer && !hasPreviousTurnReading && !fullSentenceReading.isNullOrBlank()
 
     internal val showsReadingBeforeAnswer: Boolean
         get() = step !is ExerciseStep.Result && readingShown &&
             (hasPreviousTurnReading || showsFullReadingHint ||
-                step is ExerciseStep.Choosing && mode == ExerciseMode.CHOOSE && optionReadings.isNotEmpty())
+                step is ExerciseStep.Choosing && choosesSentence && optionReadings.isNotEmpty())
 
     internal val hintPhase: ExerciseHintPhase
         get() = when (step) {
@@ -234,11 +269,14 @@ data class ExerciseUi(
 internal fun ExerciseUi.withSavedHints(settings: LearningSettingsStore): ExerciseUi {
     val phase = hintPhase
     val reviewingAnswer = phase == ExerciseHintPhase.RESULT
-    val defaultMeaning = reviewingAnswer || meaningSwitchable && settings.questionMeaningDefault(studyLanguageTag)
-    val defaultReading = reviewingAnswer || settings.showReading() && (mode == ExerciseMode.CHOOSE || hasPreviousTurnReading)
+    val defaultMeaning = reviewingAnswer || (meaningSwitchable || mode == ExerciseMode.CLOZE || mode == ExerciseMode.HAN_CLOZE) && settings.questionMeaningDefault(studyLanguageTag)
+    val defaultReading = reviewingAnswer || settings.showReading() && (choosesSentence || hasPreviousTurnReading)
     return copy(
         meaningShown = canToggleMeaning && settings.showExerciseMeaning(studyLanguageTag, phase, defaultMeaning),
-        readingShown = canToggleReading && settings.showExerciseReading(studyLanguageTag, phase, defaultReading)
+        // Before the answer the pinyin follows the learning switch (off by default: characters first) and a tap lasts for that
+        // card only; only the answer phase remembers the learner's choice.
+        readingShown = canToggleReading &&
+            if (reviewingAnswer) settings.showExerciseReading(studyLanguageTag, phase, defaultReading) else defaultReading
     )
 }
 
@@ -359,7 +397,7 @@ fun ExerciseCard(
                         exercise = exercise,
                         speakingKey = speakingKey,
                         onListenOption = onListenOption,
-                        translated = translated && !exercise.hintsLocked
+                        translated = translated && !exercise.meaningLocked
                     )
                 }
                 val showsFormula = exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE
@@ -514,7 +552,8 @@ fun ExerciseCard(
                                             )
                                         }
                                     }
-                                    if (!isResult) {
+                                    // Showing the text would give a reading answer away, so it is offered for the other kinds only.
+                                    if (!isResult && exercise.listenAnswer != ListenAnswer.PINYIN) {
                                         Surface(
                                             onClick = onRevealListenText,
                                             shape = CircleShape,
@@ -545,7 +584,7 @@ fun ExerciseCard(
                         }
                     }
                 }
-                if (exercise.reviewing && !exercise.hintsLocked && step !is ExerciseStep.Result) {
+                if (exercise.reviewing && step !is ExerciseStep.Result) {
                     val mode = exercise.mode
                     if (exercise.showsFullReadingHint) {
                         exercise.fullSentenceReading?.let { reading ->
@@ -574,7 +613,7 @@ fun ExerciseCard(
                     val isCorrectOption = isResult && option == exercise.target
                     val isWrongPicked = isResult && step.selected == index && option != exercise.target
                     val isDimmed = isResult && !isCorrectOption && !isWrongPicked
-                    val showOptionReading = exercise.mode == ExerciseMode.CHOOSE && exercise.readingShown
+                    val showOptionReading = exercise.choosesSentence && exercise.readingShown
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         OptionButton(
                             text = localizedText(option, exercise.optionTag),

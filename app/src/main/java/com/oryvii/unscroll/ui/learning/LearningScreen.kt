@@ -380,7 +380,10 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
                     categories = trackCategories,
-                    newToday = todayCounts[TodayCardStatus.NEW] ?: 0,
+                    // The daily allowance counts words when the course has word cards.
+                    newToday = languageToday.count {
+                        it.status == TodayCardStatus.NEW && (!it.phrase.isSentence || trackPhrases.none { p -> p.category.kind == CategoryKind.WORD })
+                    },
                     reviewsToday = todayCounts[TodayCardStatus.REVIEW] ?: 0,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,

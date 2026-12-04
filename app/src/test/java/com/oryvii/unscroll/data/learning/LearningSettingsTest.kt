@@ -83,10 +83,11 @@ class LearningSettingsTest {
     }
 
     @Test
-    fun readingSwitchIsOnByDefaultAndKept() {
-        assertTrue(LearningSettings.fromStored(true, listOf(first.tag), languages).showReading)
-        val off = LearningSettings.fromStored(true, listOf(first.tag), languages, showReading = false)
-        assertEquals(false, off.showReading)
-        assertEquals(false, off.withLanguage(second.tag, true).showReading)
+    fun readingSwitchIsOffByDefaultAndKept() {
+        assertEquals(false, LearningSettings.fromStored(true, listOf(first.tag), languages).showReading)
+        assertEquals(false, LearningSettings(enabled = true, languages = setOf(first.tag)).showReading)
+        val on = LearningSettings.fromStored(true, listOf(first.tag), languages, showReading = true)
+        assertTrue(on.showReading)
+        assertTrue(on.withLanguage(second.tag, true).showReading)
     }
 }

@@ -137,6 +137,20 @@ class CustomPhrasesTest {
     }
 
     @Test
+    fun theMeaningLocksOneStageBeforeTheReading() {
+        assertTrue(ExerciseEngine.meaningVisible(0))
+        assertTrue(ExerciseEngine.meaningVisible(ExerciseEngine.MEANING_HIDDEN_FROM_STAGE - 1))
+        assertFalse(ExerciseEngine.meaningVisible(ExerciseEngine.MEANING_HIDDEN_FROM_STAGE))
+        assertTrue(ExerciseEngine.MEANING_HIDDEN_FROM_STAGE < ExerciseEngine.READING_HIDDEN_FROM_STAGE)
+        // At the stages between the two cutoffs only the reading is left.
+        for (stage in ExerciseEngine.MEANING_HIDDEN_FROM_STAGE until ExerciseEngine.READING_HIDDEN_FROM_STAGE) {
+            assertTrue(ExerciseEngine.readingVisible(stage))
+            assertFalse(ExerciseEngine.meaningVisible(stage))
+        }
+        assertFalse(ExerciseEngine.meaningVisible(ReviewSchedule.MASTERED_STAGE))
+    }
+
+    @Test
     fun theReadingStaysAvailableUntilTwoScheduledReviewsSucceed() {
         assertTrue(ExerciseEngine.readingVisible(0))
         assertFalse(ExerciseEngine.readingVisible(ExerciseEngine.READING_HIDDEN_FROM_STAGE))
