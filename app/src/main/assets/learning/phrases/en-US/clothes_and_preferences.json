@@ -169,5 +169,24 @@
       "en-US": "Do you think these shoes look nice?",
       "vi": "Bạn thấy đôi giày này có đẹp không?"
     }
+  },
+  {
+    "id": "b03e_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'm not very tall, and this outfit is too long.",
+      "vi": "Tôi không cao lắm, bộ đồ này dài quá."
+    },
+    "note": {
+      "vi": "Hãy dùng 不是很 để giải thích vì sao đồ không vừa."
+    },
+    "grammar": {
+      "en-US": "S + be + not + very + Adj + and + S + be + too + Adj"
+    },
+    "leadIn": {
+      "en-US": "Does this outfit fit you?",
+      "vi": "Bạn mặc bộ đồ này có vừa không?"
+    }
   }
 ]

@@ -274,5 +274,24 @@
         "also very hardworkingly"
       ]
     }
+  },
+  {
+    "id": "adj_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Chinese isn't difficult at all.",
+      "vi": "Tiếng Trung không khó chút nào."
+    },
+    "note": {
+      "vi": "Hãy dùng 一點也不 để nói một việc dễ với bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + Adj + at + all"
+    },
+    "leadIn": {
+      "en-US": "Is Chinese difficult?",
+      "vi": "Tiếng Trung có khó không?"
+    }
   }
 ]

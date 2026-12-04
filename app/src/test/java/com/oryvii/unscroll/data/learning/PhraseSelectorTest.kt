@@ -30,6 +30,18 @@ class PhraseSelectorTest {
     }
 
     @Test
+    fun newAdvancedConversationWaitsForFoundationButDueReviewsRemainAvailable() {
+        val lessonOne = catalog.phrases.filter { it.category.lesson == 1 }
+        val foundation = lessonOne.first { !it.category.advanced }
+        val advanced = lessonOne.first { it.category.advanced }
+        val candidates = listOf(advanced, foundation)
+
+        assertEquals(foundation, pick(1, emptyList(), candidates))
+        assertEquals(advanced, pick(1, listOf(row(foundation.id, now - day, now + day)), candidates))
+        assertEquals(advanced, pick(1, listOf(row(advanced.id, now - day, now - 1)), candidates))
+    }
+
+    @Test
     fun theDailyAmountOfNewSentencesCanBeChosen() {
         val picker = { amount: Int, seen: List<PhraseProgress> ->
             PhraseSelector(catalog.poolWeights, Random(3)).pick(catalog.phrases, seen.associateBy { it.phraseId }, now, dayStart, dailyNew = amount)

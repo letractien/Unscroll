@@ -38,33 +38,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "My birthday is on June eighth.",
-      "vi": "Sinh nhật tôi là ngày 8 tháng 6."
+      "en-US": "I was born on December eighth, nineteen ninety-five.",
+      "vi": "Tôi sinh ngày 8 tháng 12 năm 1995."
     },
     "note": {
-      "vi": "Hãy nói ngày sinh thật của bạn."
+      "vi": "Hãy đọc từng chữ số của năm sinh rồi thay ngày sinh của bạn."
     },
     "grammar": {
-      "en-US": "S + be + Time."
+      "en-US": "S + was + born + on + Time"
     },
     "leadIn": {
-      "en-US": "What date is your birthday?",
-      "vi": "Sinh nhật bạn là ngày mấy tháng mấy?"
-    },
-    "distractors": {
-      "en-US": [
-        "My birthday is in June eighth.",
-        "Your birthday is on June eighth.",
-        "My birthday has on June eighth."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "on June eighth",
-        "in June eighth",
-        "at June eighth",
-        "on eighth June of"
-      ]
+      "en-US": "What is your full date of birth?",
+      "vi": "Bạn sinh ngày mấy, tháng mấy, năm nào?"
     }
   },
   {
@@ -147,7 +132,7 @@
       "vi": "Hãy hỏi một người thật rồi nghe câu trả lời."
     },
     "grammar": {
-      "en-US": "S + be + Time."
+      "en-US": "What + date + be + your + birthday?"
     },
     "leadIn": {
       "en-US": "My birthday is next month.",
@@ -181,7 +166,7 @@
       "vi": "Hãy đổi anh ấy thành bạn và hỏi lại."
     },
     "grammar": {
-      "en-US": "S + be + Time."
+      "en-US": "What + be + his + telephone + number?"
     },
     "leadIn": {
       "en-US": "I want to call him.",
@@ -276,33 +261,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "The year 2026 has three hundred sixty-five days.",
-      "vi": "Năm 2026 có 365 ngày."
+      "en-US": "She was born on February second, nineteen ninety-two.",
+      "vi": "Cô ấy sinh ngày 2 tháng 2 năm 1992."
     },
     "note": {
-      "vi": "Hãy đổi năm bằng năm hiện tại và đọc từng chữ số."
+      "vi": "Hãy dùng 二 để đọc ngày, tháng và chữ số cuối của năm."
     },
     "grammar": {
-      "en-US": "S + be + Time."
+      "en-US": "S + was + born + on + Time"
     },
     "leadIn": {
-      "en-US": "How many days does the year 2026 have?",
-      "vi": "Năm 2026 có bao nhiêu ngày?"
-    },
-    "distractors": {
-      "en-US": [
-        "The year 2026 have three hundred sixty-five days.",
-        "The year 2026 has three hundred sixty-five day.",
-        "The year 2026 is having three hundred sixty-five days."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "The year 2026",
-        "The 2026 of year",
-        "Year the 2026",
-        "The 2026th years"
-      ]
+      "en-US": "What is her full date of birth?",
+      "vi": "Cô ấy sinh năm nào, ngày mấy tháng mấy?"
     }
   },
   {
@@ -310,18 +280,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "My phone number is 0912 345 678.",
-      "vi": "Số điện thoại của tôi là 0912 345 678."
+      "en-US": "The last three digits of my phone number are three, one, five.",
+      "vi": "Ba số cuối điện thoại của tôi là ba, một, năm."
     },
     "note": {
-      "vi": "Hãy đọc số điện thoại theo từng chữ số, ngắt sau mỗi cụm."
+      "vi": "Hãy đọc ba số cuối điện thoại của bạn theo từng chữ số."
     },
     "grammar": {
-      "en-US": "S + phone + number + be + Num."
+      "en-US": "The + last + three + digits + of + N + be + Num"
     },
     "leadIn": {
-      "en-US": "What is your phone number?",
-      "vi": "Số điện thoại của bạn là bao nhiêu?"
+      "en-US": "What are the last three digits of your phone number?",
+      "vi": "Ba số cuối điện thoại của bạn là gì?"
     }
   }
 ]

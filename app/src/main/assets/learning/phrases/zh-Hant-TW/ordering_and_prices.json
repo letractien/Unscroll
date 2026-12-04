@@ -1,0 +1,428 @@
+[
+  {
+    "id": "b05f_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "請問，您想點什麼？",
+      "vi": "Xin hỏi, quý khách muốn gọi món gì?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, nín xiǎng diǎn shén me?"
+    },
+    "note": {
+      "vi": "Hãy đóng vai nhân viên và mời khách gọi món."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問 + S + 想 + 點 + 什麼"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "您好，我想點一杯喝的。",
+      "vi": "Xin chào, tôi muốn gọi một ly nước uống."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nín hǎo, wǒ xiǎng diǎn yì bēi hē de."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，林先生多大年紀了？",
+        "這臺電視多少錢？",
+        "你什麼時候去中國？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Zhè tái diàn shì duō shǎo qián?",
+        "Nǐ shén me shí hòu qù Zhōng guó?"
+      ]
+    },
+    "meaningDistractors": [
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
+      "Cái tivi này giá bao nhiêu?",
+      "Khi nào bạn đi Trung Quốc?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "想點什麼"
+      ]
+    }
+  },
+  {
+    "id": "b05f_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "綠茶一杯十元。",
+      "vi": "Trà xanh mười đô la Đài Loan một ly."
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǜ chá yì bēi shí yuán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Lǜ chá yī bēi shí yuán."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đọc giá một ly khác trên thực đơn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 一杯 + Num + 元"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，綠茶一杯多少錢？",
+      "vi": "Xin hỏi, trà xanh một ly bao nhiêu tiền?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, lǜ chá yì bēi duō shǎo qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "蘋果一斤五十塊。",
+        "這支筆兩塊錢。",
+        "香蕉一斤五元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Píng guǒ yì jīn wǔ shí kuài.",
+        "Zhè zhī bǐ liǎng kuài qián.",
+        "Xiāng jiāo yì jīn wǔ yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Táo giá năm mươi đô la Đài Loan một cân Đài.",
+      "Cây bút này giá hai đô la Đài Loan.",
+      "Chuối năm đô la Đài Loan một cân Đài."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一杯十元"
+      ]
+    }
+  },
+  {
+    "id": "b05f_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我要一杯綠茶和一杯珍珠奶茶。",
+      "vi": "Tôi muốn một ly trà xanh và một ly trà sữa trân châu."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yào yì bēi lǜ chá hàn yì bēi zhēn zhū nǎi chá."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yào yì bēi lǜ chá hé yì bēi zhēn zhū nǎi chá.",
+        "Wǒ yào yī bēi lǜ chá hàn yī bēi zhēn zhū nǎi chá.",
+        "Wǒ yào yī bēi lǜ chá hé yī bēi zhēn zhū nǎi chá."
+      ]
+    },
+    "note": {
+      "vi": "Hãy gọi hai loại đồ uống bằng lượng từ 杯."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 要 + Num+M + N + 和 + Num+M + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，這兩位要喝什麼？",
+      "vi": "Xin hỏi, hai vị muốn uống gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, zhè liǎng wèi yào hē shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "綠茶一杯十元。",
+        "蘋果一斤五十塊。",
+        "香蕉一斤五元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Lǜ chá yì bēi shí yuán.",
+        "Píng guǒ yì jīn wǔ shí kuài.",
+        "Xiāng jiāo yì jīn wǔ yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Trà xanh mười đô la Đài Loan một ly.",
+      "Táo giá năm mươi đô la Đài Loan một cân Đài.",
+      "Chuối năm đô la Đài Loan một cân Đài."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一杯珍珠奶茶"
+      ]
+    }
+  },
+  {
+    "id": "b05f_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "一杯綠茶和一杯可樂總共多少錢？",
+      "vi": "Một ly trà xanh và một ly cola tổng cộng bao nhiêu tiền?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Yì bēi lǜ chá hàn yì bēi kě lè zǒng gòng duō shǎo qián?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yì bēi lǜ chá hé yì bēi kě lè zǒng gòng duō shǎo qián?",
+        "Yī bēi lǜ chá hàn yī bēi kě lè zǒng gòng duō shǎo qián?",
+        "Yī bēi lǜ chá hé yī bēi kě lè zǒng gòng duō shǎo qián?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy hỏi tổng giá của hai thức uống bạn chọn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Num+M + N + 和 + Num+M + N + 總共 + 多少錢"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是您的綠茶和可樂。",
+      "vi": "Đây là trà xanh và cola của quý khách."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì nín de lǜ chá hàn kě lè."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視多少錢？",
+        "請問，西瓜怎麼賣？",
+        "我們幾點見？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì duō shǎo qián?",
+        "Qǐng wèn, xī guā zěn me mài?",
+        "Wǒ men jǐ diǎn jiàn?"
+      ]
+    },
+    "meaningDistractors": [
+      "Cái tivi này giá bao nhiêu?",
+      "Cho tôi hỏi, dưa hấu bán thế nào?",
+      "Mấy giờ chúng ta gặp nhau?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "總共多少錢"
+      ]
+    }
+  },
+  {
+    "id": "b05f_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "香蕉一斤五元。",
+      "vi": "Chuối năm đô la Đài Loan một cân Đài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiāng jiāo yì jīn wǔ yuán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Xiāng jiāo yī jīn wǔ yuán."
+      ]
+    },
+    "note": {
+      "vi": "Hãy thay chuối bằng trái cây khác và đọc giá một cân."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 一斤 + Num + 元"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，香蕉怎麼賣？",
+      "vi": "Xin hỏi, chuối bán giá thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, xiāng jiāo zěn me mài?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "蘋果一斤五十塊。",
+        "綠茶一杯十元。",
+        "蘋果一斤十二元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Píng guǒ yì jīn wǔ shí kuài.",
+        "Lǜ chá yì bēi shí yuán.",
+        "Píng guǒ yì jīn shí èr yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Táo giá năm mươi đô la Đài Loan một cân Đài.",
+      "Trà xanh mười đô la Đài Loan một ly.",
+      "Táo mười hai đô la Đài Loan một cân Đài."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一斤五元"
+      ]
+    }
+  },
+  {
+    "id": "b05f_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請問，西瓜怎麼賣？",
+      "vi": "Cho tôi hỏi, dưa hấu bán thế nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, xī guā zěn me mài?"
+    },
+    "note": {
+      "vi": "Hãy hỏi giá một loại quả bằng 怎麼賣."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問 + N + 怎麼賣"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "老闆說今天水果很便宜。",
+      "vi": "Chủ cửa hàng nói hôm nay trái cây rất rẻ."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Lǎo bǎn shuō jīn tiān shuǐ guǒ hěn pián yí."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我們幾點見？",
+        "請問，林先生多大年紀了？",
+        "你有幾個中國朋友？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ men jǐ diǎn jiàn?",
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?"
+      ]
+    },
+    "meaningDistractors": [
+      "Mấy giờ chúng ta gặp nhau?",
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
+      "Bạn có mấy người bạn Trung Quốc?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "西瓜怎麼賣"
+      ]
+    }
+  },
+  {
+    "id": "b05f_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "今天買三斤送一斤。",
+      "vi": "Hôm nay mua ba cân Đài, tặng một cân Đài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jīn tiān mǎi sān jīn sòng yì jīn."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Jīn tiān mǎi sān jīn sòng yī jīn."
+      ]
+    },
+    "note": {
+      "vi": "Hãy tập đọc một ưu đãi mua hàng theo cân."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + 買 + Num+M + 送 + Num+M"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "老闆，今天買香蕉有優惠嗎？",
+      "vi": "Ông chủ ơi, hôm nay mua chuối có ưu đãi không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Lǎo bǎn, jīn tiān mǎi xiāng jiāo yǒu yōu huì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這支筆兩塊錢。",
+        "蘋果一斤十二元。",
+        "綠茶一杯十元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè zhī bǐ liǎng kuài qián.",
+        "Píng guǒ yì jīn shí èr yuán.",
+        "Lǜ chá yì bēi shí yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Cây bút này giá hai đô la Đài Loan.",
+      "Táo mười hai đô la Đài Loan một cân Đài.",
+      "Trà xanh mười đô la Đài Loan một ly."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "三斤送一斤"
+      ]
+    }
+  },
+  {
+    "id": "b05f_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "蘋果一斤十二元。",
+      "vi": "Táo mười hai đô la Đài Loan một cân Đài."
+    },
+    "reading": {
+      "zh-Hant-TW": "Píng guǒ yì jīn shí èr yuán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Píng guǒ yī jīn shí èr yuán."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đọc giá theo cân rồi đổi sang một loại quả khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 一斤 + Num + 元"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "老闆，蘋果今天怎麼賣？",
+      "vi": "Ông chủ ơi, hôm nay táo bán thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Lǎo bǎn, píng guǒ jīn tiān zěn me mài?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "香蕉一斤五元。",
+        "綠茶一杯十元。",
+        "這支筆兩塊錢。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiāng jiāo yì jīn wǔ yuán.",
+        "Lǜ chá yì bēi shí yuán.",
+        "Zhè zhī bǐ liǎng kuài qián."
+      ]
+    },
+    "meaningDistractors": [
+      "Chuối năm đô la Đài Loan một cân Đài.",
+      "Trà xanh mười đô la Đài Loan một ly.",
+      "Cây bút này giá hai đô la Đài Loan."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一斤十二元"
+      ]
+    }
+  }
+]

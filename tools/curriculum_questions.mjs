@@ -36,19 +36,19 @@ export const questions = {
     ec: ["you are very welcome", "you is very welcome", "you are very welcoming", "your are very welcome"],
   },
   react_006: {
-    lead: ["你今天遲到了。", "Hôm nay em đến muộn.", "You are late today."],
+    lead: ["你今天怎麼這麼晚？", "Sao hôm nay em đến muộn vậy?", "Why are you so late today?"],
     c: ["對不起"],
     e: ["Teacher, I is very sorry!", "Teacher, I am very sorrow!", "Teacher, I very am sorry!"],
     ec: ["I am very sorry", "I is very sorry", "I am very sorrow", "I very am sorry"],
   },
   react_007: {
-    lead: ["對不起，我來晚了。", "Xin lỗi, mình đến muộn.", "Sorry, I am late."],
+    lead: ["對不起，我今天遲到。", "Xin lỗi vì hôm nay mình đến muộn.", "Sorry for being late today."],
     c: ["沒關係"],
     e: ["Classmate, that are quite alright!", "Classmate, that is alright quite!", "Classmate, that quite is alright!"],
     ec: ["that is quite alright", "that are quite alright", "that quite is alright", "that is alright quite"],
   },
   react_008: {
-    lead: ["今天的課上完了。", "Bài học hôm nay xong rồi.", "Class is over for today."],
+    lead: ["好，同學們，下課！", "Được rồi, cả lớp nghỉ nhé!", "All right, class dismissed!"],
     c: ["再見"],
     e: ["Goodbye you to, teacher!", "Goodbye to your, teacher!", "Goodbye at you, teacher!"],
     ec: ["Goodbye to you", "Goodbye you to", "Goodbye to your", "Goodbye at you"],
@@ -79,10 +79,8 @@ export const questions = {
     ec: ["is a nurse", "has a nurse", "are a nurse", "is an nurse"],
   },
   person_005: {
-    lead: ["小安做什麼工作？", "Tiểu An làm công việc gì?", "What is Xiao An's job?"],
+    lead: ["阿南做什麼工作？", "A Nam làm công việc gì?", "What is Anan's job?"],
     c: ["是工程師"],
-    e: ["Xiao An has an engineer.", "Xiao An is a engineer.", "Xiao An are an engineer."],
-    ec: ["is an engineer", "has an engineer", "is a engineer", "are an engineer"],
   },
   person_006: {
     lead: ["王小明是誰？", "Vương Tiểu Minh là ai?", "Who is Wang Xiaoming?"],
@@ -208,10 +206,8 @@ export const questions = {
     ec: ["have one book", "has one book", "have one books", "am one book"],
   },
   count_002: {
-    lead: ["他有幾本辭典？", "Anh ấy có mấy quyển từ điển?", "How many dictionaries does he have?"],
-    c: ["兩本辭典"],
-    e: ["He have two dictionaries.", "He has two dictionary.", "He is two dictionaries."],
-    ec: ["has two dictionaries", "have two dictionaries", "has two dictionary", "is two dictionaries"],
+    lead: ["王太太有幾本中文辭典？", "Bà Vương có mấy quyển từ điển tiếng Trung?", "How many Chinese dictionaries does Mrs. Wang have?"],
+    c: ["三本中文辭典"],
   },
   count_003: {
     lead: ["她有幾支筆？", "Cô ấy có mấy cây bút?", "How many pens does she have?"],
@@ -232,10 +228,8 @@ export const questions = {
     ec: ["five Chinese books", "five Chinese book", "five books Chinese", "five Chinese's books"],
   },
   count_006: {
-    lead: ["小安有幾隻貓？", "Tiểu An có mấy con mèo?", "How many cats does Xiao An have?"],
-    c: ["有六隻貓"],
-    e: ["Xiao An have six cats.", "Xiao An has six cat.", "Xiao An is six cats."],
-    ec: ["has six cats", "have six cats", "has six cat", "is six cats"],
+    lead: ["阮小明有幾隻貓？", "Nguyễn Tiểu Minh có mấy con mèo?", "How many cats does Ruan Xiaoming have?"],
+    c: ["六隻貓"],
   },
   count_007: {
     lead: ["媽媽有幾件衣服？", "Mẹ có mấy chiếc áo?", "How many pieces of clothing does Mother have?"],
@@ -269,10 +263,8 @@ export const questions = {
     ec: ["the second of May", "the May of second", "second the of May", "the second at May"],
   },
   date_002: {
-    lead: ["你的生日是幾月幾日？", "Sinh nhật bạn là ngày mấy tháng mấy?", "What date is your birthday?"],
-    c: ["六月八日"],
-    e: ["My birthday is in June eighth.", "Your birthday is on June eighth.", "My birthday has on June eighth."],
-    ec: ["on June eighth", "in June eighth", "at June eighth", "on eighth June of"],
+    lead: ["你的生日是幾年幾月幾日？", "Bạn sinh ngày mấy, tháng mấy, năm nào?", "What is your full date of birth?"],
+    c: ["一九九五年"],
   },
   date_003: {
     lead: ["媽媽的生日是幾月幾日？", "Sinh nhật mẹ là ngày mấy tháng mấy?", "What date is Mother's birthday?"],
@@ -315,21 +307,13 @@ export const questions = {
     ec: ["three hundred sixty-five days", "three hundreds sixty-five days", "three hundred sixty-five day", "sixty-five three hundred days"],
   },
   date_009: {
-    lead: ["二零二六年有多少天？", "Năm 2026 có bao nhiêu ngày?", "How many days does the year 2026 have?"],
-    c: ["二零二六年"],
-    e: [
-      "The year 2026 have three hundred sixty-five days.",
-      "The year 2026 has three hundred sixty-five day.",
-      "The year 2026 is having three hundred sixty-five days.",
-    ],
-    ec: ["The year 2026", "The 2026 of year", "Year the 2026", "The 2026th years"],
+    lead: ["她的生日是哪一年、幾月幾日？", "Cô ấy sinh năm nào, ngày mấy tháng mấy?", "What is her full date of birth?"],
+    c: ["二月二日"],
   },
 
   measure_001: {
-    lead: ["這位先生做什麼工作？", "Vị tiên sinh này làm nghề gì?", "What does this gentleman do?"],
-    c: ["這位先生"],
-    e: ["This gentleman has a doctor.", "These gentleman is a doctor.", "This gentleman are a doctor."],
-    ec: ["This gentleman", "These gentleman", "This gentlemen", "Gentleman this"],
+    lead: ["那位先生是誰？", "Người đàn ông kia là ai?", "Who is that gentleman?"],
+    c: ["那位先生"],
   },
   measure_002: {
     lead: ["那位太太做什麼工作？", "Vị phu nhân kia làm nghề gì?", "What does that lady do?"],
@@ -338,10 +322,8 @@ export const questions = {
     ec: ["That lady", "Those lady", "That ladies", "Lady that"],
   },
   measure_003: {
-    lead: ["這個學生是誰？", "Học sinh này là ai?", "Who is this student?"],
-    c: ["這個學生"],
-    e: ["This student has Xiao An.", "These student is Xiao An.", "This student are Xiao An."],
-    ec: ["This student", "These student", "This students", "Student this"],
+    lead: ["這三位先生是誰？", "Ba ông này là ai?", "Who are these three gentlemen?"],
+    c: ["都是醫生"],
   },
   measure_004: {
     lead: ["這本書是誰的？", "Quyển sách này là của ai?", "Whose book is this?"],
@@ -366,10 +348,8 @@ export const questions = {
     ec: ["belongs to Mother", "belong to Mother", "belongs of Mother", "is belongs to Mother"],
   },
   measure_007: {
-    lead: ["那張床是我的，桌子呢？", "Chiếc giường kia là của tôi, còn cái bàn thì sao?", "That bed is mine. What about the table?"],
-    c: ["那張桌子"],
-    e: ["That table belong to Xiaoming.", "That table belongs of Xiaoming.", "That table is belongs to Xiaoming."],
-    ec: ["belongs to Xiaoming", "belong to Xiaoming", "belongs of Xiaoming", "is belongs to Xiaoming"],
+    lead: ["這是床嗎？那個呢？", "Đây là giường phải không? Còn cái kia?", "Is this a bed? What about that one?"],
+    c: ["一張桌子"],
   },
   measure_008: {
     lead: ["這把椅子是誰的？", "Cái ghế này là của ai?", "Whose chair is this?"],
@@ -395,10 +375,8 @@ export const questions = {
   },
 
   have_001: {
-    lead: ["你家有什麼動物？", "Nhà bạn có con vật gì?", "What animal do you have at home?"],
-    c: ["一隻貓"],
-    e: ["I has one cat.", "I have one cats.", "I am one cat."],
-    ec: ["have one cat", "has one cat", "have one cats", "am one cat"],
+    lead: ["小明，你有貓嗎？", "Tiểu Minh, bạn có mèo không?", "Xiaoming, do you have any cats?"],
+    c: ["兩隻貓"],
   },
   have_002: {
     lead: ["你有狗嗎？", "Bạn có chó không?", "Do you have a dog?"],
@@ -449,10 +427,8 @@ export const questions = {
     ec: ["has one snake", "have one snake", "has one snakes", "is one snake"],
   },
   have_010: {
-    lead: ["小安有貓嗎？", "Tiểu An có mèo không?", "Does Xiao An have a cat?"],
-    c: ["沒有貓"],
-    e: ["Xiao An do not have a cat.", "Xiao An does not has a cat.", "Xiao An not have a cat."],
-    ec: ["does not have a cat", "do not have a cat", "does not has a cat", "not does have a cat"],
+    lead: ["那你有中文辭典嗎？", "Vậy bạn có từ điển tiếng Trung không?", "Do you have a Chinese dictionary, then?"],
+    c: ["沒有中文辭典"],
   },
 
 
@@ -469,7 +445,7 @@ export const questions = {
     ec: ["a student", "an student", "a students", "student a"],
   },
   ask_003: {
-    lead: ["那位先生也在學校教中文。", "Vị kia cũng dạy tiếng Trung ở trường.", "That man also teaches Chinese at the school."],
+    lead: ["那是文日。", "Kia là Văn Nhật.", "That's Wenri over there."],
     c: ["是不是阮老師"],
     e: ["Are he Teacher Ruan?", "Is him Teacher Ruan?", "Is he Ruan Teacher?"],
     ec: ["Teacher Ruan", "Ruan Teacher", "a Teacher Ruan", "Teacher the Ruan"],
@@ -535,10 +511,8 @@ export const questions = {
     ec: ["do not know", "does not know", "not do know", "do not knows"],
   },
   word_004: {
-    lead: ["你家有床嗎？", "Nhà bạn có giường không?", "Is there a bed in your home?"],
+    lead: ["這裡有床嗎？", "Ở đây có giường không?", "Is there a bed here?"],
     c: ["一張床"],
-    e: ["My home have one bed.", "My home has one beds.", "My home is one bed."],
-    ec: ["has one bed", "have one bed", "has one beds", "is one bed"],
   },
   word_005: {
     lead: ["前面是什麼？", "Phía trước là gì?", "What is ahead of us?"],
@@ -625,10 +599,8 @@ export const questions = {
     ec: ["in Taiwan", "at Taiwan", "to Taiwan", "Taiwan in"],
   },
   name_003: {
-    lead: ["小安是英國人嗎？", "Tiểu An là người Anh à?", "Is Xiao An from Britain?"],
-    c: ["小安是美國人"],
-    e: ["No, Xiao An is America.", "No, Xiao An has from America.", "No, Xiao An is from American."],
-    ec: ["is from America", "is America", "is from American", "are from America"],
+    lead: ["小安是美國人嗎？", "Tiểu An là người Mỹ phải không?", "Is Xiao An American?"],
+    c: ["小安是臺灣人"],
   },
   name_004: {
     lead: ["那是書嗎？", "Đó là sách à?", "Is that a book?"],
@@ -679,10 +651,8 @@ export const questions = {
     ec: ["There is a river", "There are a river", "There have a river", "Is there a river"],
   },
   object_004: {
-    lead: ["這本書有多少張紙？", "Quyển sách này có bao nhiêu tờ giấy?", "How many sheets of paper does this book have?"],
-    c: ["一百張紙"],
-    e: ["This book have one hundred sheets of paper.", "This book has one hundred sheet of paper.", "This book is one hundred sheets of paper."],
-    ec: ["one hundred sheets of paper", "one hundred sheet of paper", "one hundred sheets paper of", "one hundred papers of sheet"],
+    lead: ["那三本是什麼書？", "Ba quyển kia là sách gì?", "What are those three books?"],
+    c: ["都是中文書"],
   },
   num_003: {
     lead: ["你家有多少本書？", "Nhà bạn có bao nhiêu quyển sách?", "How many books do you have at home?"],
@@ -1076,7 +1046,7 @@ export const questions = {
   life_003: {
     lead: ["不下雨的時候，你爸爸怎麼去上班？", "Khi trời không mưa, bố bạn đi làm bằng cách nào?", "How does your dad get to work when it is not raining?"],
     c: ["走路去上班"],
-    e: ["He walk to work every day.", "He walks work to every day.", "He walks to works every day."],
+    e: ["He usually walk to work.", "He usually walks work to.", "He usually walks to works."],
     ec: ["walks to work", "walk to work", "walks work to", "walks to works"],
   },
   life_004: {lead: ["下雨他也走路嗎？", "Trời mưa anh ấy cũng đi bộ à?", "Does he walk when it rains too?"], c: ["搭公車"]},
@@ -1298,7 +1268,6 @@ export const questions = {
   },
   sched_008: {lead: ["你喜歡和我在一起嗎？", "Bạn có thích ở bên tôi không?", "Do you like being with me?"], c: ["每分每秒都很開心"]},
   ask_009: {lead: ["這是報紙嗎？", "Đây có phải là báo không?", "Is this a newspaper?"], c: ["而是中文書"]},
-  date_010: {lead: ["你的電話號碼是多少？", "Số điện thoại của bạn là bao nhiêu?", "What is your phone number?"], c: ["電話號碼"]},
   num_008: {lead: ["你有多少張紙？", "Bạn có bao nhiêu tờ giấy?", "How many sheets of paper do you have?"], c: ["一百零二張紙"]},
   num_009: {lead: ["三千五百還可以怎麼說？", "Ba nghìn năm trăm còn nói thế nào?", "What is another way to say three thousand five hundred?"], c: ["三千五"]},
   num_010: {lead: ["十萬有五個零。那一千萬是一億嗎？", "Một trăm nghìn có năm số 0. Vậy mười triệu có phải một trăm triệu không?", "One hundred thousand has five zeros. Is ten million the same as one hundred million?"], c: ["不是一億"]},
@@ -1337,4 +1306,460 @@ export const questions = {
   b05e_010: {lead: ["我們下禮拜一一起吃飯吧！", "Thứ Hai tuần sau chúng ta cùng ăn nhé!", "Let's have a meal together next Monday!"], c: ["幾月幾號"]},
   word_009: {lead: ["那頭羊是你的嗎？", "Con dê kia là của bạn à?", "Is that goat yours?"], c: ["不是我的"]},
   word_010: {lead: ["我家有一條蛇。你家有魚嗎？", "Nhà tôi nuôi một con rắn. Nhà bạn có nuôi cá không?", "I have a pet snake. Do you keep fish at home?"], c: ["沒有魚"]},
+
+  // Additional dialogues adapted from the five course PDFs.
+  react_009: {
+    lead: ["王小姐，你好！", "Chào cô Vương!", "Hello, Ms. Wang!"],
+    c: ["阮太太"],
+  },
+  react_010: {
+    lead: ["小明好！", "Chào Tiểu Minh!", "Hello, Xiaoming!"],
+    c: ["先生"],
+  },
+  person_009: {
+    lead: ["大衛是哪國人？他做什麼工作？", "David là người nước nào? Anh ấy làm nghề gì?", "Where is David from, and what does he do?"],
+    c: ["也是工程師"],
+  },
+  person_010: {
+    lead: ["王小明是哪國人？他是醫生嗎？", "Vương Tiểu Minh là người nước nào? Anh ấy là bác sĩ phải không?", "Where is Wang Xiaoming from? Is he a doctor?"],
+    c: ["也是醫生"],
+  },
+  country_009: {
+    lead: ["小安是哪國人？他是學生嗎？", "Tiểu An là người nước nào? Bạn ấy là học sinh phải không?", "Where is Xiao An from? Is he a student?"],
+    c: ["也是學生"],
+  },
+  country_010: {
+    lead: ["瑪麗是哪國人？她是護士嗎？", "Mary là người nước nào? Cô ấy là y tá phải không?", "Where is Mary from? Is she a nurse?"],
+    c: ["也是護士"],
+  },
+  thing_009: {
+    lead: ["那是報紙嗎？", "Kia là báo phải không?", "Is that a newspaper?"],
+    c: ["不是報紙"],
+  },
+  thing_010: {
+    lead: ["這是筆嗎？", "Đây là bút phải không?", "Is this a pen?"],
+    c: ["而不是筆"],
+  },
+  ask_010: {
+    lead: ["同學，你是不是小美？", "Em có phải Tiểu Mỹ không?", "Are you Xiaomei?"],
+    c: ["我是瑪麗"],
+  },
+  title_009: {
+    lead: ["這是你哥哥嗎？", "Đây là anh trai bạn phải không?", "Is this your older brother?"],
+    c: ["我弟弟"],
+  },
+  title_010: {
+    lead: ["你也是醫生嗎？", "Anh cũng là bác sĩ phải không?", "Are you a doctor too?"],
+    c: ["都是醫生"],
+  },
+  name_009: {
+    lead: ["我也不是，我是阿南。", "Tôi cũng không phải, tôi là A Nam.", "I'm not either. I'm Anan."],
+    c: ["都不是小明"],
+  },
+  name_010: {
+    lead: ["王醫生是哪國人？他是你同學嗎？", "Bác sĩ Vương là người nước nào? Anh ấy là bạn học của bạn phải không?", "Where is Doctor Wang from? Is he your classmate?"],
+    c: ["是我同學"],
+  },
+  date_010: {
+    lead: ["你的電話號碼末三碼是多少？", "Ba số cuối điện thoại của bạn là gì?", "What are the last three digits of your phone number?"],
+    c: ["末三碼"],
+  },
+  adj_010: {
+    lead: ["中文難不難？", "Tiếng Trung có khó không?", "Is Chinese difficult?"],
+    c: ["一點也不難"],
+  },
+  adjq_010: {
+    lead: ["這是學校前面那條路。", "Đây là con đường trước trường.", "This is the road in front of the school."],
+    c: ["長不長"],
+  },
+  room_010: {
+    lead: ["你的衣服多不多？", "Bạn có nhiều quần áo không?", "Do you have a lot of clothes?"],
+    c: ["衣服很多"],
+  },
+  meet_010: {
+    lead: ["你們好！我是小花的媽媽。", "Chào các cháu! Cô là mẹ của Tiểu Hoa.", "Hello! I'm Xiaohua's mother."],
+    c: ["認識您"],
+  },
+  b03e_010: {
+    lead: ["你穿這件衣服合適嗎？", "Bạn mặc bộ đồ này có vừa không?", "Does this outfit fit you?"],
+    c: ["衣服太長了"],
+  },
+  b03f_001: {
+    lead: ["你的學生怎麼樣？", "Học sinh của bạn thế nào?", "What are your students like?"],
+    c: ["都很認真"],
+  },
+  b03f_002: {
+    lead: ["這隻狗有點小。那隻貓呢？", "Con chó này hơi nhỏ. Còn con mèo kia thì sao?", "This dog is a little small. What about that cat?"],
+    c: ["貓很大"],
+  },
+  b03f_003: {
+    lead: ["這兩隻狗一樣大嗎？", "Hai con chó này có to bằng nhau không?", "Are these two dogs the same size?"],
+    c: ["那隻小"],
+  },
+  b03f_004: {
+    lead: ["媽媽今天開不開心？", "Hôm nay mẹ có vui không?", "Is Mom happy today?"],
+    c: ["不是很開心"],
+  },
+  b03f_005: {
+    lead: ["這個房間亮不亮？", "Căn phòng này có sáng không?", "Is this room bright?"],
+    c: ["有一個大窗戶"],
+  },
+  b03f_006: {
+    lead: ["不好意思，你很忙嗎？", "Xin lỗi, bạn có bận lắm không?", "Excuse me, are you very busy?"],
+    c: ["一點也不忙"],
+  },
+  b03f_007: {
+    lead: ["你覺得這輛車怎麼樣呢？", "Bạn thấy chiếc xe này thế nào?", "What do you think of this car?"],
+    c: ["這輛車非常新"],
+  },
+  b03f_008: {
+    lead: ["謝謝你幫忙！", "Cảm ơn bạn đã giúp!", "Thanks for your help!"],
+    c: ["太客氣了"],
+  },
+  b03g_001: {
+    lead: ["先生，需要幫忙嗎？", "Thưa ông, ông cần giúp đỡ không?", "Sir, do you need help?"],
+    c: ["我女兒不見了"],
+  },
+  b03g_002: {
+    lead: ["我女兒不見了。", "Con gái tôi bị lạc rồi.", "My daughter is missing."],
+    c: ["你女兒幾歲"],
+  },
+  b03g_003: {
+    lead: ["你女兒幾歲了？", "Con gái anh mấy tuổi rồi?", "How old is your daughter?"],
+    c: ["今年五歲"],
+  },
+  b03g_004: {
+    lead: ["我女兒五歲，她不見了。", "Con gái tôi năm tuổi, bé bị lạc rồi.", "My daughter is five, and she's missing."],
+    c: ["長什麼樣子"],
+  },
+  b03g_005: {
+    lead: ["她的眼睛和鼻子是什麼樣子？", "Mắt và mũi bé trông thế nào?", "What do her eyes and nose look like?"],
+    c: ["眼睛不太大"],
+  },
+  b03g_006: {
+    lead: ["請問，你女兒叫什麼名字？", "Xin hỏi, con gái anh tên gì?", "May I ask your daughter's name?"],
+    c: ["王小美"],
+  },
+  b03g_007: {
+    lead: ["阿姨，她怎麼樣了？", "Cô ơi, cô ấy sao rồi ạ?", "How is she doing now, ma'am?"],
+    c: ["不太舒服"],
+  },
+  b03g_008: {
+    lead: ["她不太舒服，可是人太多了。", "Cô ấy không khỏe lắm, nhưng đông người quá.", "She's not feeling well, but there are too many people."],
+    c: ["醫生呢"],
+  },
+  verb_010: {
+    lead: ["小麗和小蘭在做什麼？", "Tiểu Lệ và Tiểu Lan đang làm gì?", "What are Xiaoli and Xiaolan doing?"],
+    c: ["小蘭跳舞"],
+  },
+  verbq_010: {
+    lead: ["我也想去中國，可是明天有課。", "Tôi cũng muốn đi Trung Quốc, nhưng ngày mai có lớp.", "I want to go to China too, but I have class tomorrow."],
+    c: ["中國不去"],
+  },
+  verbp_010: {
+    lead: ["誰教大衛漢語？", "Ai dạy David tiếng Trung?", "Who teaches David Mandarin?"],
+    c: ["教大衛漢語"],
+  },
+  life_009: {
+    lead: ["您好，我是這裡的新同事。", "Chào anh, tôi là đồng nghiệp mới ở đây.", "Hello, I'm a new colleague here."],
+    c: ["怎麼稱呼"],
+  },
+  life_010: {
+    lead: ["王太太週末在家喜歡做什麼？", "Cuối tuần bà Vương thích làm gì ở nhà?", "What does Mrs. Wang enjoy doing at home on weekends?"],
+    c: ["在家做飯"],
+  },
+  b04f_001: {
+    lead: ["喂，我找瑪麗，請問她在家嗎？", "Alô, cháu tìm Mary, bạn ấy có ở nhà không ạ?", "Hello, I'm calling for Mary. Is she home?"],
+    c: ["我去叫她"],
+  },
+  b04f_002: {
+    lead: ["喂，大衛。你找我有什麼事嗎？", "Alô David, bạn tìm mình có việc gì không?", "Hi, David. What did you call me about?"],
+    c: ["晚上有空"],
+  },
+  b04f_003: {
+    lead: ["我也在學越文，你可以介紹你的老師給我嗎？", "Tôi cũng đang học tiếng Việt, bạn giới thiệu giáo viên của bạn cho tôi được không?", "I'm learning Vietnamese too. Could you introduce me to your teacher?"],
+    c: ["介紹我的老師"],
+  },
+  b04f_004: {
+    lead: ["我的老師也知道很多好看的越文書。", "Giáo viên của tôi cũng biết nhiều sách tiếng Việt hay.", "My teacher also knows a lot of good Vietnamese books."],
+    c: ["一兩本越文書"],
+  },
+  b04f_005: {
+    lead: ["你知道哪裡有好吃的中國餐廳嗎？", "Bạn có biết ở đâu có nhà hàng Trung Hoa ngon không?", "Do you know where there's a good Chinese restaurant?"],
+    c: ["中國餐廳"],
+  },
+  b04f_006: {
+    lead: ["我們明天怎麼去餐廳？", "Ngày mai mình đi đến nhà hàng bằng cách nào?", "How should we get to the restaurant tomorrow?"],
+    c: ["開車來接你"],
+  },
+  b04f_007: {
+    lead: ["你已經買車了嗎？", "Bạn đã mua xe rồi à?", "Have you bought a car already?"],
+    c: ["我爸借給我的"],
+  },
+  b04f_008: {
+    lead: ["明天你去北京嗎？", "Ngày mai bạn có đi Bắc Kinh không?", "Are you going to Beijing tomorrow?"],
+    c: ["不去北京"],
+  },
+  b04g_001: {
+    lead: ["你媽媽做什麼工作？", "Mẹ bạn làm nghề gì?", "What does your mother do?"],
+    c: ["我媽開餐廳"],
+  },
+  b04g_002: {
+    lead: ["他現在在吃飯嗎？", "Bây giờ anh ấy có đang ăn cơm không?", "Is he eating right now?"],
+    c: ["沒有在吃飯"],
+  },
+  b04g_003: {
+    lead: ["你不想跟我們一起吃飯嗎？", "Bạn không muốn ăn cùng chúng tôi à?", "Don't you want to eat with us?"],
+    c: ["不是不想吃"],
+  },
+  b04g_004: {
+    lead: ["小聲一點，我爸在房間裡。", "Nói nhỏ thôi, bố tôi đang ở trong phòng.", "Keep your voice down. My dad is in the room."],
+    c: ["是不是在睡覺"],
+  },
+  b04g_005: {
+    lead: ["她是不是每天都上課？", "Có phải ngày nào cô ấy cũng lên lớp không?", "Does she go to class every day?"],
+    c: ["每天都上課"],
+  },
+  b04g_006: {
+    lead: ["學生們在做什麼？", "Các học sinh đang làm gì?", "What are the students doing?"],
+    c: ["在寫漢字"],
+  },
+  b04g_007: {
+    lead: ["每位同學有幾個本子、幾支筆？", "Mỗi bạn học có mấy quyển vở và mấy cây bút?", "How many notebooks and pens does each classmate have?"],
+    c: ["兩個本子和一支筆"],
+  },
+  b04g_008: {
+    lead: ["爸爸買花送給誰？", "Bố mua hoa tặng ai?", "Who did Dad buy flowers for?"],
+    c: ["送給媽媽"],
+  },
+  qty_010: {
+    lead: ["我是這所學校的老師。", "Tôi là giáo viên của trường này.", "I teach at this school."],
+    c: ["多少個學生"],
+  },
+  time_010: {
+    lead: ["越南教師節是什麼時候？", "Ngày Nhà giáo Việt Nam là khi nào?", "When is Vietnamese Teachers' Day?"],
+    c: ["十一月二十日"],
+  },
+  cost_010: {
+    lead: ["這支筆幾塊錢？", "Cây bút này giá mấy đồng?", "How much is this pen?"],
+    c: ["兩塊錢"],
+  },
+  sched_009: {
+    lead: ["明天我沒事，你想幾點見？", "Ngày mai tôi rảnh. Bạn muốn gặp lúc mấy giờ?", "I'm free tomorrow. When do you want to meet?"],
+    c: ["七點見"],
+  },
+  sched_010: {
+    lead: ["教師節下禮拜就到了，你想怎麼謝謝王老師？", "Tuần sau đến ngày Nhà giáo rồi. Bạn muốn cảm ơn thầy Vương thế nào?", "Teachers' Day is next week. How would you like to thank Teacher Wang?"],
+    c: ["送他一點小禮物"],
+  },
+  b05f_001: {
+    lead: ["您好，我想點一杯喝的。", "Xin chào, tôi muốn gọi một ly nước uống.", "Hello, I'd like to order a drink."],
+    c: ["想點什麼"],
+  },
+  b05f_002: {
+    lead: ["請問，綠茶一杯多少錢？", "Xin hỏi, trà xanh một ly bao nhiêu tiền?", "How much is a cup of green tea?"],
+    c: ["一杯十元"],
+  },
+  b05f_003: {
+    lead: ["請問，這兩位要喝什麼？", "Xin hỏi, hai vị muốn uống gì?", "What would you both like to drink?"],
+    c: ["一杯珍珠奶茶"],
+  },
+  b05f_004: {
+    lead: ["這是您的綠茶和可樂。", "Đây là trà xanh và cola của quý khách.", "Here's your green tea and cola."],
+    c: ["總共多少錢"],
+  },
+  b05f_005: {
+    lead: ["請問，香蕉怎麼賣？", "Xin hỏi, chuối bán giá thế nào?", "How much are the bananas?"],
+    c: ["一斤五元"],
+  },
+  b05f_006: {
+    lead: ["老闆說今天水果很便宜。", "Chủ cửa hàng nói hôm nay trái cây rất rẻ.", "The shopkeeper says fruit is cheap today."],
+    c: ["西瓜怎麼賣"],
+  },
+  b05f_007: {
+    lead: ["老闆，今天買香蕉有優惠嗎？", "Ông chủ ơi, hôm nay mua chuối có ưu đãi không?", "Is there a deal on bananas today?"],
+    c: ["三斤送一斤"],
+  },
+  b05f_008: {
+    lead: ["老闆，蘋果今天怎麼賣？", "Ông chủ ơi, hôm nay táo bán thế nào?", "How much are apples today?"],
+    c: ["一斤十二元"],
+  },
+  b05g_001: {
+    lead: ["阿明每天早上幾點起床？", "Mỗi sáng A Minh thức dậy lúc mấy giờ?", "When does Aming get up each morning?"],
+    c: ["六點起床"],
+  },
+  b05g_002: {
+    lead: ["阿明幾點吃早餐？", "A Minh ăn sáng lúc mấy giờ?", "When does Aming eat breakfast?"],
+    c: ["六點半吃早餐"],
+  },
+  b05g_003: {
+    lead: ["阿明下午幾點接孩子？", "A Minh đón con lúc mấy giờ chiều?", "What time does Aming pick up his child in the afternoon?"],
+    c: ["接孩子"],
+  },
+  b05g_004: {
+    lead: ["阿明晚上幾點睡覺？", "A Minh đi ngủ lúc mấy giờ tối?", "What time does Aming go to bed at night?"],
+    c: ["十點睡覺"],
+  },
+  b05g_005: {
+    lead: ["星期六你來我家吃飯吧。", "Thứ Bảy bạn đến nhà tôi ăn cơm nhé.", "Come to my place for dinner on Saturday."],
+    c: ["是幾號"],
+  },
+  b05g_006: {
+    lead: ["你去中國幾次了？", "Bạn đã đi Trung Quốc mấy lần rồi?", "How many times have you been to China?"],
+    c: ["去中國三次"],
+  },
+  b05g_007: {
+    lead: ["跑步用了幾分幾秒？", "Chạy hết mấy phút mấy giây?", "How many minutes and seconds did the run take?"],
+    c: ["零三秒"],
+  },
+  b05g_008: {
+    lead: ["一天有多少個小時？", "Một ngày có bao nhiêu giờ?", "How many hours are there in a day?"],
+    c: ["二十四個小時"],
+  },
+  b05g_009: {
+    lead: ["小蘭最近在學什麼？", "Gần đây Tiểu Lan đang học gì?", "What has Xiaolan been studying lately?"],
+    c: ["在學日文"],
+  },
+  b05g_010: {
+    lead: ["小蘭去年去日本做什麼？", "Năm ngoái Tiểu Lan đến Nhật làm gì?", "Why did Xiaolan go to Japan last year?"],
+    c: ["看朋友"],
+  },
+
+  // Advanced conversation turns for the five lessons.
+  a01_001: {
+    lead: ["您好，我是你們的老師。", "Chào các em, tôi là giáo viên của các em.", "Hello, I'm your teacher."],
+    c: ["您是王老師嗎"],
+  },
+  a01_002: {
+    lead: ["請問，您是老師嗎？", "Cho hỏi thầy có phải là giáo viên không ạ?", "Excuse me, are you a teacher?"],
+    c: ["王老師的同學"],
+  },
+  a01_003: {
+    lead: ["你妹妹是英國人嗎？", "Em gái bạn là người Anh phải không?", "Is your younger sister British?"],
+    c: ["她是臺灣人"],
+  },
+  a01_004: {
+    lead: ["我是醫生，王先生是我哥哥。", "Tôi là bác sĩ, ông Vương là anh trai tôi.", "I'm a doctor, and Mr Wang is my older brother."],
+    c: ["都是醫生嗎"],
+  },
+  a01_005: {
+    lead: ["這是你的筆嗎？", "Đây là bút của bạn phải không?", "Is this your pen?"],
+    c: ["王小姐的筆"],
+  },
+  a01_006: {
+    lead: ["你好，我是越南人，你呢？", "Chào bạn, tôi là người Việt Nam, còn bạn?", "Hello, I'm Vietnamese. What about you?"],
+    c: ["也是學生嗎"],
+  },
+  a01_007: {
+    lead: ["你好，請問你是王小明嗎？", "Chào bạn, cho hỏi bạn là Vương Tiểu Minh phải không?", "Hello, are you Wang Xiaoming?"],
+    c: ["我是他弟弟"],
+  },
+  a02_001: {
+    lead: ["你有幾支筆？你也有辭典嗎？", "Bạn có mấy cây bút? Bạn cũng có từ điển không?", "How many pens do you have? Do you have a dictionary too?"],
+    c: ["兩支筆"],
+  },
+  a02_002: {
+    lead: ["這三本中文書都是你的嗎？", "Cả ba quyển sách tiếng Trung này đều là của bạn phải không?", "Are all three of these Chinese books yours?"],
+    c: ["那本是老師的"],
+  },
+  a02_003: {
+    lead: ["你家有貓嗎？也有狗嗎？", "Nhà bạn có mèo không? Có chó nữa không?", "Do you have a cat at home? Do you have a dog too?"],
+    c: ["沒有貓"],
+  },
+  a02_004: {
+    lead: ["這兩位先生是誰？", "Hai ông này là ai?", "Who are these two gentlemen?"],
+    c: ["王老師的學生"],
+  },
+  a02_005: {
+    lead: ["家裡有床嗎？有幾把椅子？有桌子嗎？", "Trong nhà có giường không? Có mấy cái ghế? Có bàn không?", "Is there a bed at home? How many chairs are there? Is there a table?"],
+    c: ["兩把椅子"],
+  },
+  a02_006: {
+    lead: ["你和你妹妹的生日都是二月二日嗎？", "Sinh nhật bạn và em gái đều là ngày 2 tháng 2 phải không?", "Are both your birthdays on February second?"],
+    c: ["二月十二日"],
+  },
+  a02_007: {
+    lead: ["這個號碼是二三零嗎？", "Số này là hai, ba, không phải không?", "Is this number two three zero?"],
+    c: ["二零三"],
+  },
+  a03_001: {
+    lead: ["這雙鞋你穿起來怎麼樣？", "Đôi giày này bạn mang thấy thế nào?", "How do these shoes feel when you try them on?"],
+    c: ["有點小"],
+  },
+  a03_002: {
+    lead: ["你今天不太說話，是不是不開心？", "Hôm nay bạn ít nói, có phải bạn không vui không?", "You aren't saying much today. Are you unhappy?"],
+    c: ["今天很忙"],
+  },
+  a03_003: {
+    lead: ["你覺得那張床怎麼樣？", "Bạn thấy cái giường kia thế nào?", "What do you think of that bed?"],
+    c: ["不太新"],
+  },
+  a03_004: {
+    lead: ["這件衣服你穿起來合適嗎？", "Bạn mặc bộ đồ này có vừa không?", "Does this outfit fit you?"],
+    c: ["短一點的"],
+  },
+  a03_005: {
+    lead: ["你覺得中文和英文哪個難？", "Bạn thấy tiếng Trung và tiếng Anh, tiếng nào khó hơn?", "Which do you find harder, Chinese or English?"],
+    c: ["英文有點難"],
+  },
+  a03_006: {
+    lead: ["你女兒的頭髮和眼睛是什麼樣子？", "Tóc và mắt con gái anh trông như thế nào?", "What do your daughter's hair and eyes look like?"],
+    c: ["眼睛也很大"],
+  },
+  a03_007: {
+    lead: ["你覺得這間房間的大小和光線怎麼樣？", "Bạn thấy kích thước và ánh sáng của phòng này thế nào?", "What do you think of this room's size and lighting?"],
+    c: ["可是很亮"],
+  },
+  a04_001: {
+    lead: ["你現在在上課嗎？", "Bạn đang học trên lớp phải không?", "Are you in class right now?"],
+    c: ["我在公車上"],
+  },
+  a04_002: {
+    lead: ["今天晚上你要不要一起吃飯？", "Tối nay bạn có muốn ăn cùng nhau không?", "Do you want to have dinner together tonight?"],
+    c: ["一起吃飯"],
+  },
+  a04_003: {
+    lead: ["我常去日本餐廳吃飯。", "Tôi thường đến nhà hàng Nhật ăn cơm.", "I often eat at Japanese restaurants."],
+    c: ["介紹一家日本餐廳"],
+  },
+  a04_004: {
+    lead: ["你今天先去哪裡買書？買書以後呢？", "Hôm nay bạn đi đâu mua sách trước? Mua sách xong thì sao?", "Where will you buy a book first today? What will you do afterward?"],
+    c: ["先去書店買書"],
+  },
+  a04_005: {
+    lead: ["這件衣服是送我的嗎？你要送我什麼？", "Bộ đồ này tặng tôi à? Bạn định tặng tôi gì vậy?", "Is this outfit for me? What are you giving me?"],
+    c: ["另外送你一本書"],
+  },
+  a04_006: {
+    lead: ["明天你怎麼來接我？我要在哪裡等你？", "Ngày mai bạn đến đón tôi bằng cách nào? Tôi đợi bạn ở đâu?", "How will you pick me up tomorrow? Where should I wait?"],
+    c: ["開車去接你"],
+  },
+  a05_001: {
+    lead: ["原本約禮拜四，你想改到哪天、幾點？", "Ban đầu hẹn thứ Năm. Bạn muốn đổi sang ngày nào, mấy giờ?", "We planned on Thursday. What new day and time work for you?"],
+    c: ["禮拜五下午三點半"],
+  },
+  a05_002: {
+    lead: ["你今天幾點下班？六點半見面可以嗎？", "Hôm nay bạn mấy giờ tan làm? Gặp lúc sáu giờ rưỡi được không?", "When do you get off work? Can we meet at six thirty?"],
+    c: ["六點才下班"],
+  },
+  a05_003: {
+    lead: ["請問幾位？要內用還是外帶？", "Xin hỏi mấy vị? Dùng tại chỗ hay mang đi ạ?", "How many people? For here or to go?"],
+    c: ["想內用"],
+  },
+  a05_004: {
+    lead: ["您想喝什麼？要正常冰還是去冰？", "Quý khách muốn uống gì? Đá bình thường hay bỏ đá ạ?", "What would you like to drink? Regular ice or no ice?"],
+    c: ["去冰的綠茶"],
+  },
+  a05_005: {
+    lead: ["蘋果秤重賣，西瓜可以整顆買。您需要什麼？", "Táo bán theo cân, dưa hấu mua nguyên quả được. Quý khách cần gì ạ?", "Apples are sold by weight, and you can buy whole watermelons. What would you like?"],
+    c: ["一共多少錢"],
+  },
+  a05_006: {
+    lead: ["您覺得這件衣服的價錢怎麼樣？", "Quý khách thấy giá bộ đồ này thế nào ạ?", "What do you think of the price of this outfit?"],
+    c: ["便宜一點的"],
+  },
+  a05_007: {
+    lead: ["香蕉一斤五元，您要買幾斤？", "Chuối giá năm đô la Đài Loan một cân Đài, quý khách mua mấy cân ạ?", "Bananas are five Taiwan dollars a catty. How many catties would you like?"],
+    c: ["可以刷卡嗎"],
+  },
 };

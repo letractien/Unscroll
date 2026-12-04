@@ -32,20 +32,20 @@
       "zh-Hant-TW": [
         "沒關係，我們都是同學。",
         "阮文日在臺灣學中文。",
-        "不是，小安是美國人。"
+        "不是，小安是臺灣人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Méi guān xì, wǒ men dōu shì tóng xué.",
         "Ruǎn Wén rì zài Tái wān xué zhōng wén.",
-        "Bú shì, Xiǎo ān shì Měi guó rén."
+        "Bú shì, Xiǎo ān shì Tái wān rén."
       ]
     },
     "meaningDistractors": [
       "Không sao, chúng ta đều là bạn học.",
       "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan.",
-      "Không phải, Tiểu An là người Mỹ."
+      "Không, Tiểu An là người Đài Loan."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -80,20 +80,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "大衛和瑪麗是同學。",
-        "不是，小安是美國人。",
+        "不是，小安是臺灣人。",
         "沒關係，我們都是同學。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Dà wèi hàn Mǎ lì shì tóng xué.",
-        "Bú shì, Xiǎo ān shì Měi guó rén.",
+        "Bú shì, Xiǎo ān shì Tái wān rén.",
         "Méi guān xì, wǒ men dōu shì tóng xué."
       ]
     },
     "meaningDistractors": [
       "David và Mary là bạn học.",
-      "Không phải, Tiểu An là người Mỹ.",
+      "Không, Tiểu An là người Đài Loan.",
       "Không sao, chúng ta đều là bạn học."
     ],
     "cloze": {
@@ -107,47 +107,52 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "不是，小安是美國人。",
-      "vi": "Không phải, Tiểu An là người Mỹ."
+      "zh-Hant-TW": "不是，小安是臺灣人。",
+      "vi": "Không, Tiểu An là người Đài Loan."
     },
     "reading": {
-      "zh-Hant-TW": "Bú shì, Xiǎo ān shì Měi guó rén."
+      "zh-Hant-TW": "Bú shì, Xiǎo ān shì Tái wān rén."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Bù shì, Xiǎo ān shì Tái wān rén."
+      ]
     },
     "note": {
-      "vi": "Hãy đính chính quốc tịch của một người bạn."
+      "vi": "Hãy đính chính một quốc tịch theo thông tin đã biết."
     },
     "grammar": {
-      "zh-Hant-TW": "不是， + N + 是 + N。"
+      "zh-Hant-TW": "不是 + S + 是 + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "小安是英國人嗎？",
-      "vi": "Tiểu An là người Anh à?"
+      "zh-Hant-TW": "小安是美國人嗎？",
+      "vi": "Tiểu An là người Mỹ phải không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo ān shì Yīng guó rén ma?"
+      "zh-Hant-TW": "Xiǎo ān shì Měi guó rén ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "大衛和瑪麗是同學。",
-        "不是，那是報紙。",
-        "她是護士，也是我妹妹。"
+        "大衛是美國人，也是工程師。",
+        "瑪麗是英國人，也是護士。",
+        "王小明是中國人，也是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Dà wèi hàn Mǎ lì shì tóng xué.",
-        "Bú shì, nà shì bào zhǐ.",
-        "Tā shì hù shì, yě shì wǒ mèi mei."
+        "Dà wèi shì Měi guó rén, yě shì gōng chéng shī.",
+        "Mǎ lì shì Yīng guó rén, yě shì hù shì.",
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng."
       ]
     },
     "meaningDistractors": [
-      "David và Mary là bạn học.",
-      "Không phải, đó là tờ báo.",
-      "Cô ấy là y tá, cũng là em gái tôi."
+      "David là người Mỹ và cũng là kỹ sư.",
+      "Mary là người Anh và cũng là y tá.",
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "小安是美國人"
+        "小安是臺灣人"
       ]
     }
   },
@@ -161,6 +166,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Bú shì, nà shì bào zhǐ."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Bù shì, nà shì bào zhǐ."
+      ]
     },
     "note": {
       "vi": "Hãy chỉ một đồ vật và đính chính bằng đúng tên của nó."
@@ -211,6 +221,11 @@
     "reading": {
       "zh-Hant-TW": "Wáng Xiǎo míng yǒu yì zhī bǐ."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wáng Xiǎo míng yǒu yī zhī bǐ."
+      ]
+    },
     "note": {
       "vi": "Hãy đổi tên người và số cây bút rồi nói lại."
     },
@@ -228,20 +243,20 @@
       "zh-Hant-TW": [
         "不是，那是報紙。",
         "大衛和瑪麗是同學。",
-        "不是，小安是美國人。"
+        "不是，小安是臺灣人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Bú shì, nà shì bào zhǐ.",
         "Dà wèi hàn Mǎ lì shì tóng xué.",
-        "Bú shì, Xiǎo ān shì Měi guó rén."
+        "Bú shì, Xiǎo ān shì Tái wān rén."
       ]
     },
     "meaningDistractors": [
       "Không phải, đó là tờ báo.",
       "David và Mary là bạn học.",
-      "Không phải, Tiểu An là người Mỹ."
+      "Không, Tiểu An là người Đài Loan."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -276,20 +291,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "沒關係，我們都是同學。",
-        "不是，小安是美國人。",
+        "不是，小安是臺灣人。",
         "大衛和瑪麗是同學。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Méi guān xì, wǒ men dōu shì tóng xué.",
-        "Bú shì, Xiǎo ān shì Měi guó rén.",
+        "Bú shì, Xiǎo ān shì Tái wān rén.",
         "Dà wèi hàn Mǎ lì shì tóng xué."
       ]
     },
     "meaningDistractors": [
       "Không sao, chúng ta đều là bạn học.",
-      "Không phải, Tiểu An là người Mỹ.",
+      "Không, Tiểu An là người Đài Loan.",
       "David và Mary là bạn học."
     ],
     "cloze": {
@@ -308,6 +323,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Bú kè qì, zài jiàn!"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Bù kè qì, zài jiàn!"
+      ]
     },
     "note": {
       "vi": "Hãy đáp lời cảm ơn rồi chào tạm biệt ngay."
@@ -393,6 +413,109 @@
     "cloze": {
       "zh-Hant-TW": [
         "我們都是同學"
+      ]
+    }
+  },
+  {
+    "id": "name_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你們都不是小明，那誰是小明？",
+      "vi": "Cả hai bạn đều không phải Tiểu Minh, vậy ai là Tiểu Minh?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ men dōu bú shì Xiǎo míng, nà shéi shì Xiǎo míng?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ men dōu bù shì Xiǎo míng, nà shéi shì Xiǎo míng?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy đổi tên người mà bạn đang tìm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 都不是 + N + 那 + 誰 + 是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我也不是，我是阿南。",
+      "vi": "Tôi cũng không phải, tôi là A Nam."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yě bú shì, wǒ shì Ā nán."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮文日是哪國人？",
+        "這是誰的書？",
+        "那是什麼？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn Wén rì shì nǎ guó rén?",
+        "Zhè shì shéi de shū?",
+        "Nà shì shén me?"
+      ]
+    },
+    "meaningDistractors": [
+      "Nguyễn Văn Nhật là người nước nào?",
+      "Đây là sách của ai?",
+      "Kia là cái gì?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "都不是小明"
+      ]
+    }
+  },
+  {
+    "id": "name_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王醫生是中國人，他是我同學。",
+      "vi": "Bác sĩ Vương là người Trung Quốc, anh ấy là bạn học của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng yī shēng shì Zhōng guó rén, tā shì wǒ tóng xué."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu quốc tịch và mối quan hệ với một người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N + 他 + 是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王醫生是哪國人？他是你同學嗎？",
+      "vi": "Bác sĩ Vương là người nước nào? Anh ấy là bạn học của bạn phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng yī shēng shì nǎ guó rén? Tā shì nǐ tóng xué ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王小明是中國人，也是醫生。",
+        "小安是臺灣人，也是學生。",
+        "大衛是美國人，也是工程師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng.",
+        "Xiǎo ān shì Tái wān rén, yě shì xué shēng.",
+        "Dà wèi shì Měi guó rén, yě shì gōng chéng shī."
+      ]
+    },
+    "meaningDistractors": [
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ.",
+      "Tiểu An là người Đài Loan và cũng là học sinh.",
+      "David là người Mỹ và cũng là kỹ sư."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "是我同學"
       ]
     }
   }

@@ -77,6 +77,8 @@ data class LearningSettings(
     }
 }
 
+internal enum class ExerciseHintPhase { RECALL, CHOOSING, RESULT }
+
 class LearningSettingsStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -84,16 +86,21 @@ class LearningSettingsStore(context: Context) {
 
     fun showReading(): Boolean = prefs.getBoolean(KEY_SHOW_READING, true)
 
-    fun setShowReading(shown: Boolean) = prefs.edit {
-        putBoolean(KEY_SHOW_READING, shown)
+    internal fun showExerciseReading(tag: String, phase: ExerciseHintPhase, default: Boolean): Boolean =
+        prefs.getBoolean(hintKey(KEY_SHOW_READING, tag, phase), default)
+
+    internal fun showExerciseMeaning(tag: String, phase: ExerciseHintPhase, default: Boolean): Boolean =
+        prefs.getBoolean(hintKey(KEY_SHOW_MEANING, tag, phase), default)
+
+    internal fun setExerciseReading(tag: String, phase: ExerciseHintPhase, shown: Boolean) = prefs.edit {
+        putBoolean(hintKey(KEY_SHOW_READING, tag, phase), shown)
     }
 
-    /** Whether the translation is shown with the question and its lead-in, set per study language. */
-    fun showMeaning(tag: String): Boolean = prefs.getBoolean(keyOf(KEY_SHOW_MEANING, tag), true)
-
-    fun setShowMeaning(tag: String, shown: Boolean) = prefs.edit {
-        putBoolean(keyOf(KEY_SHOW_MEANING, tag), shown)
+    internal fun setExerciseMeaning(tag: String, phase: ExerciseHintPhase, shown: Boolean) = prefs.edit {
+        putBoolean(hintKey(KEY_SHOW_MEANING, tag, phase), shown)
     }
+
+    internal fun questionMeaningDefault(tag: String): Boolean = prefs.getBoolean(keyOf(KEY_SHOW_MEANING, tag), true)
 
     fun read(available: List<StudyLanguage>): LearningSettings =
         LearningSettings.fromStored(
@@ -119,6 +126,9 @@ class LearningSettingsStore(context: Context) {
     }
 
     private fun keyOf(key: String, tag: String) = "${key}_$tag"
+
+    private fun hintKey(key: String, tag: String, phase: ExerciseHintPhase) =
+        keyOf("${key}_${phase.name.lowercase()}", tag)
 
     private companion object {
         const val FILE = "learning"

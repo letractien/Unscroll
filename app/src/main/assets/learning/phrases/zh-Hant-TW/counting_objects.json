@@ -10,11 +10,16 @@
     "reading": {
       "zh-Hant-TW": "Wǒ yǒu yì běn shū."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yī běn shū."
+      ]
+    },
     "note": {
       "vi": "Hãy nhìn quanh và nói số sách thật bạn có."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "你有幾本書？",
@@ -25,22 +30,22 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他有兩本辭典。",
+        "王太太有三本中文辭典。",
         "她有三支筆。",
-        "小安有六隻貓。"
+        "阮小明有六隻貓。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā yǒu liǎng běn cí diǎn.",
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn.",
         "Tā yǒu sān zhī bǐ.",
-        "Xiǎo ān yǒu liù zhī māo."
+        "Ruǎn Xiǎo míng yǒu liù zhī māo."
       ]
     },
     "meaningDistractors": [
-      "Anh ấy có hai quyển từ điển.",
+      "Bà Vương có ba quyển từ điển tiếng Trung.",
       "Cô ấy có ba cây bút.",
-      "Tiểu An có sáu con mèo."
+      "Nguyễn Tiểu Minh có sáu con mèo."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -53,47 +58,47 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "他有兩本辭典。",
-      "vi": "Anh ấy có hai quyển từ điển."
+      "zh-Hant-TW": "王太太有三本中文辭典。",
+      "vi": "Bà Vương có ba quyển từ điển tiếng Trung."
     },
     "reading": {
-      "zh-Hant-TW": "Tā yǒu liǎng běn cí diǎn."
+      "zh-Hant-TW": "Wáng tài tai yǒu sān běn zhōng wén cí diǎn."
     },
     "note": {
-      "vi": "Hãy đổi 兩 thành một số khác và nói lại."
+      "vi": "Hãy đổi số lượng từ điển rồi nói lại."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "他有幾本辭典？",
-      "vi": "Anh ấy có mấy quyển từ điển?"
+      "zh-Hant-TW": "王太太有幾本中文辭典？",
+      "vi": "Bà Vương có mấy quyển từ điển tiếng Trung?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Tā yǒu jǐ běn cí diǎn?"
+      "zh-Hant-TW": "Wáng tài tai yǒu jǐ běn zhōng wén cí diǎn?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一本書。",
-        "小安有六隻貓。",
-        "妹妹有八隻狗。"
+        "小明有五本中文書。",
+        "媽媽的生日是七月九日。",
+        "王先生有五頭牛。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì běn shū.",
-        "Xiǎo ān yǒu liù zhī māo.",
-        "Mèi mei yǒu bā zhī gǒu."
+        "Xiǎo míng yǒu wǔ běn zhōng wén shū.",
+        "Mā ma de shēng rì shì qī yuè jiǔ rì.",
+        "Wáng xiān shēng yǒu wǔ tóu niú."
       ]
     },
     "meaningDistractors": [
-      "Tôi có một quyển sách.",
-      "Tiểu An có sáu con mèo.",
-      "Em gái có tám con chó."
+      "Tiểu Minh có năm quyển sách tiếng Trung.",
+      "Sinh nhật mẹ là ngày 9 tháng 7.",
+      "Ông Vương có năm con bò."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "兩本辭典"
+        "三本中文辭典"
       ]
     }
   },
@@ -112,7 +117,7 @@
       "vi": "Hãy đếm bút gần bạn và tạo câu đúng với thực tế."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "她有幾支筆？",
@@ -124,21 +129,21 @@
     "distractors": {
       "zh-Hant-TW": [
         "我有一本書。",
-        "他有兩本辭典。",
-        "小安有六隻貓。"
+        "王太太有三本中文辭典。",
+        "阮小明有六隻貓。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ yǒu yì běn shū.",
-        "Tā yǒu liǎng běn cí diǎn.",
-        "Xiǎo ān yǒu liù zhī māo."
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn.",
+        "Ruǎn Xiǎo míng yǒu liù zhī māo."
       ]
     },
     "meaningDistractors": [
       "Tôi có một quyển sách.",
-      "Anh ấy có hai quyển từ điển.",
-      "Tiểu An có sáu con mèo."
+      "Bà Vương có ba quyển từ điển tiếng Trung.",
+      "Nguyễn Tiểu Minh có sáu con mèo."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -161,7 +166,7 @@
       "vi": "Hãy thay người, số và đồ vật để tạo câu mới."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "王老師有幾張紙？",
@@ -210,7 +215,7 @@
       "vi": "Hãy nói số sách tiếng Trung bạn muốn có."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "小明有幾本中文書？",
@@ -223,20 +228,20 @@
       "zh-Hant-TW": [
         "王老師有十個學生。",
         "我有一本書。",
-        "他有兩本辭典。"
+        "王太太有三本中文辭典。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wáng lǎo shī yǒu shí gè xué shēng.",
         "Wǒ yǒu yì běn shū.",
-        "Tā yǒu liǎng běn cí diǎn."
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn."
       ]
     },
     "meaningDistractors": [
       "Thầy/cô Vương có mười học sinh.",
       "Tôi có một quyển sách.",
-      "Anh ấy có hai quyển từ điển."
+      "Bà Vương có ba quyển từ điển tiếng Trung."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -249,47 +254,47 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "小安有六隻貓。",
-      "vi": "Tiểu An có sáu con mèo."
+      "zh-Hant-TW": "阮小明有六隻貓。",
+      "vi": "Nguyễn Tiểu Minh có sáu con mèo."
     },
     "reading": {
-      "zh-Hant-TW": "Xiǎo ān yǒu liù zhī māo."
+      "zh-Hant-TW": "Ruǎn Xiǎo míng yǒu liù zhī māo."
     },
     "note": {
-      "vi": "Hãy đổi mèo thành chó và tự chọn số lượng."
+      "vi": "Hãy đếm số mèo rồi đổi số trong câu."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "小安有幾隻貓？",
-      "vi": "Tiểu An có mấy con mèo?"
+      "zh-Hant-TW": "阮小明有幾隻貓？",
+      "vi": "Nguyễn Tiểu Minh có mấy con mèo?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo ān yǒu jǐ zhī māo?"
+      "zh-Hant-TW": "Ruǎn Xiǎo míng yǒu jǐ zhī māo?"
     },
     "distractors": {
       "zh-Hant-TW": [
         "妹妹有八隻狗。",
-        "他有兩本辭典。",
-        "我有一本書。"
+        "小明有兩隻雞。",
+        "她有三支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Mèi mei yǒu bā zhī gǒu.",
-        "Tā yǒu liǎng běn cí diǎn.",
-        "Wǒ yǒu yì běn shū."
+        "Xiǎo míng yǒu liǎng zhī jī.",
+        "Tā yǒu sān zhī bǐ."
       ]
     },
     "meaningDistractors": [
       "Em gái có tám con chó.",
-      "Anh ấy có hai quyển từ điển.",
-      "Tôi có một quyển sách."
+      "Tiểu Minh có hai con gà.",
+      "Cô ấy có ba cây bút."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "有六隻貓"
+        "六隻貓"
       ]
     }
   },
@@ -308,7 +313,7 @@
       "vi": "Hãy nói bạn có bao nhiêu món quần áo."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "媽媽有幾件衣服？",
@@ -321,20 +326,20 @@
       "zh-Hant-TW": [
         "王老師有四張紙。",
         "老師有九把椅子。",
-        "他有兩本辭典。"
+        "王太太有三本中文辭典。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wáng lǎo shī yǒu sì zhāng zhǐ.",
         "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
-        "Tā yǒu liǎng běn cí diǎn."
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn."
       ]
     },
     "meaningDistractors": [
       "Thầy/cô Vương có bốn tờ giấy.",
       "Giáo viên có chín cái ghế.",
-      "Anh ấy có hai quyển từ điển."
+      "Bà Vương có ba quyển từ điển tiếng Trung."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -357,7 +362,7 @@
       "vi": "Hãy đổi chủ ngữ và con vật rồi nói lại."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "妹妹有幾隻狗？",
@@ -368,21 +373,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小安有六隻貓。",
-        "他有兩本辭典。",
+        "阮小明有六隻貓。",
+        "王太太有三本中文辭典。",
         "我有一本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo ān yǒu liù zhī māo.",
-        "Tā yǒu liǎng běn cí diǎn.",
+        "Ruǎn Xiǎo míng yǒu liù zhī māo.",
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn.",
         "Wǒ yǒu yì běn shū."
       ]
     },
     "meaningDistractors": [
-      "Tiểu An có sáu con mèo.",
-      "Anh ấy có hai quyển từ điển.",
+      "Nguyễn Tiểu Minh có sáu con mèo.",
+      "Bà Vương có ba quyển từ điển tiếng Trung.",
       "Tôi có một quyển sách."
     ],
     "cloze": {
@@ -406,7 +411,7 @@
       "vi": "Hãy nhìn một căn phòng và thay bằng số hợp lý hơn."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "老師有幾把椅子？",
@@ -460,7 +465,7 @@
       "vi": "Hãy đổi mười thành số học sinh trong một nhóm bạn biết."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "S + 有 + Num+M + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "王老師有幾個學生？",

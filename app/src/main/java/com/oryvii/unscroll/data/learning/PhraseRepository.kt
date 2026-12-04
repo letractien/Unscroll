@@ -52,8 +52,7 @@ class PhraseRepository(
     /**
      * Picks the next card and records it as seen. Returns null when learning is off or no track has eligible cards.
      * Reopening the block screen within [REUSE_WINDOW_MS] (the learner retries the blocked app) keeps the
-     * same sentence: no extra database work and none of the daily target is spent. The kept sentence is
-     * dropped as soon as its language is switched off or the feature is disabled.
+     * same card if it is still in the selected study track. Reopening spends none of the daily allowance.
      */
     suspend fun next(): ShownPhrase? = progressMutex.withLock { selectNext() }
 
@@ -73,40 +72,59 @@ class PhraseRepository(
         if (recent != null) {
             val phrase = data.phrase(recent.shown.phrase.id)
             val language = enabled.first { it.tag == recent.shown.language.tag }
-            val progress = dao.get(recent.shown.phrase.id, recent.shown.language.tag)
-            if (phrase != null && progress != null) {
-                return@coroutineScope ShownPhrase(phrase, language, progress, emptyList()).also {
-                    lastShown = Recent(it, recent.shownAt)
+            if (phrase != null && phrase in data.studyTrack(language, config.of(language.tag).source)) {
+                val progress = dao.get(phrase.id, language.tag)
+                if (progress != null) {
+                    return@coroutineScope ShownPhrase(phrase, language, progress, emptyList()).also {
+                        lastShown = Recent(it, recent.shownAt)
+                    }
                 }
             }
         }
 
         val loads = enabled.associateWith { language -> async { dao.getAll(language.tag) } }
-        val rowsByLanguage = loads.mapValues { (language, load) ->
-            load.await().filter { data.phrase(it.phraseId)?.supports(language) == true }
-        }
         val (language, rows, phrase) = withContext(Dispatchers.Default) {
+            val rowsByLanguage = loads.mapValues { (language, load) ->
+                load.await().filter { data.phrase(it.phraseId)?.supports(language) == true }
+            }
             val available = enabled.associateWith { language ->
                 val progress = rowsByLanguage.getValue(language).associateBy { it.phraseId }
                 val own = config.of(language.tag)
                 val course = data.studyTrack(language, own.source)
                 val activeLesson = CourseLesson.active(course, progress.keys)?.number
-                val unlocked = if (activeLesson == null) course else course.filter {
-                    (it.category.lesson ?: Int.MAX_VALUE) <= activeLesson
-                }
                 val newToday = progress.values.count { row ->
                     data.phrase(row.phraseId)?.introducedSince(row, dayStart) == true
                 }
                 val canIntroduce = newToday < own.dailyNew
-                val (sentences, vocabulary) = unlocked.partition { it.isSentence }
-                val eligibleSentences = if (canIntroduce) sentences else sentences.filter { it.id in progress }
-                // A typing card practices a word introduced by its recognition card.
-                val words = WordPractice.cards(vocabulary, language, progress).filter {
-                    canIntroduce || it.id in progress || !it.introducesStudyItem
+                val (sentences, vocabulary) = course.partition { it.isSentence }
+                val words = WordPractice.cards(vocabulary, language, progress)
+                fun canShow(card: Phrase): Boolean {
+                    val row = progress[card.id]
+                    if (activeLesson != null && card.category.lesson != activeLesson) {
+                        return row != null && row.nextReviewAt <= now
+                    }
+                    // An unseen typing card practices a word already introduced by its recognition card.
+                    return row != null || canIntroduce || !card.introducesStudyItem
                 }
-                val wordTurn = words.isNotEmpty() &&
-                    (eligibleSentences.isEmpty() || WordPractice.wordTurn(words, eligibleSentences, progress))
-                StudyTrack(progress, if (wordTurn) words else eligibleSentences, activeLesson, wordTurn)
+
+                val eligibleSentences = sentences.filter(::canShow)
+                val eligibleWords = words.filter(::canShow)
+                val (sentenceCards, wordCards) = if (eligibleSentences.isEmpty() && eligibleWords.isEmpty() && activeLesson != null) {
+                    // If the next lesson cannot introduce items today, keep earlier cards available for practice.
+                    fun earlierPractice(card: Phrase) =
+                        (card.category.lesson ?: Int.MAX_VALUE) < activeLesson && card.id in progress
+                    sentences.filter(::earlierPractice) to words.filter(::earlierPractice)
+                } else eligibleSentences to eligibleWords
+                // A review can leave the eligible set as soon as it is rated. Keep its turn in the history.
+                val wordTurn = wordCards.isNotEmpty() &&
+                    (sentenceCards.isEmpty() || WordPractice.wordTurn(words, sentences, progress))
+                StudyTrack(
+                    progress,
+                    if (wordTurn) wordCards else sentenceCards,
+                    if (wordTurn) words else sentences,
+                    activeLesson,
+                    wordTurn
+                )
             }.filterValues { it.cards.isNotEmpty() }
             if (available.isEmpty()) return@withContext null
 
@@ -128,7 +146,8 @@ class PhraseRepository(
                 dailyNew = own.dailyNew,
                 lessonOrder = if (own.source == LearningSource.SAMPLES) chosenLanguage.startWith else emptyList(),
                 grammarOf = { it.grammar(chosenLanguage) },
-                activeLesson = track.activeLesson
+                activeLesson = track.activeLesson,
+                trackHistory = track.history
             )
             Triple(chosenLanguage, track.progress, picked)
         } ?: return@coroutineScope null
@@ -166,6 +185,7 @@ class PhraseRepository(
     private data class StudyTrack(
         val progress: Map<String, PhraseProgress>,
         val cards: List<Phrase>,
+        val history: List<Phrase>,
         val activeLesson: Int?,
         val inOrder: Boolean
     )

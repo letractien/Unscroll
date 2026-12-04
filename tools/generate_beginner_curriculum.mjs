@@ -23,6 +23,8 @@ const categories = [
       ["老師，對不起！", "Lǎo shī, duì bù qǐ!", "Thưa thầy/cô, em xin lỗi!", "Teacher, I am very sorry!", "Hãy nghĩ ra một tình huống đi muộn và nói câu này."],
       ["同學，沒關係！", "Tóng xué, méi guān xì!", "Bạn học, không sao đâu!", "Classmate, that is quite alright!", "Hãy đáp lại ngay khi tưởng tượng một bạn vừa xin lỗi."],
       ["老師，再見！", "Lǎo shī, zài jiàn!", "Tạm biệt thầy/cô!", "Goodbye to you, teacher!", "Hãy đổi người nghe rồi nói lại câu tạm biệt một lần."],
+      ["阮先生、阮太太，你們好！", null, "Chào ông Nguyễn và bà Nguyễn!", "Hello to you both, Mr and Mrs Ruan!", "Hãy chào hai người bằng họ và cách xưng hô phù hợp.", "N + 你們 + 好", "Hello + to + O"],
+      ["先生，您好！", null, "Thưa ông, xin chào!", "Hello to you, sir!", "Hãy chào một người lớn tuổi bằng 您.", "N + 您好", "Hello + to + O"],
     ],
   },
   {
@@ -32,13 +34,15 @@ const categories = [
     title: { en: "People and identity", vi: "Người và thân phận" },
     items: [
       ["我是學生。", "Wǒ shì xué shēng.", "Tôi là học sinh.", "I am a student.", "Hãy thay học sinh bằng nghề hoặc vai trò thật của bạn."],
-      ["你是老師嗎？", "Nǐ shì lǎo shī ma?", "Bạn là giáo viên phải không?", "Are you a teacher?", "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại."],
+      ["你是老師嗎？", "Nǐ shì lǎo shī ma?", "Bạn là giáo viên phải không?", "Are you a teacher?", "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại.", "S + 是 + N + 嗎？", "Be + S + N?"],
       ["他不是醫生。", "Tā bú shì yī shēng.", "Anh ấy không phải bác sĩ.", "He is not a doctor.", "Hãy đổi anh ấy thành cô ấy và nói lại câu phủ định."],
       ["她是護士。", "Tā shì hù shì.", "Cô ấy là y tá.", "She is a nurse.", "Hãy tự chọn một nghề khác trong bài và thay vào câu."],
-      ["小安是工程師。", "Xiǎo ān shì gōng chéng shī.", "Tiểu An là kỹ sư.", "Xiao An is an engineer.", "Hãy đổi tên người và giữ nguyên nghề nghiệp."],
+      ["阿南是工程師。", null, "A Nam là kỹ sư.", "Anan is an engineer.", "Hãy đổi tên người và giữ nguyên nghề nghiệp.", "S + 是 + N", "S + be + N"],
       ["王小明是我同學。", "Wáng xiǎo míng shì wǒ tóng xué.", "Vương Tiểu Minh là bạn học của tôi.", "Wang Xiaoming is my classmate.", "Hãy dùng tên một người thật và nói quan hệ của họ với bạn."],
       ["他是我哥哥。", "Tā shì wǒ gē ge.", "Anh ấy là anh trai tôi.", "He is my older brother.", "Hãy đổi anh trai thành em trai rồi nói lại."],
       ["她是我妹妹。", "Tā shì wǒ mèi mei.", "Cô ấy là em gái tôi.", "She is my younger sister.", "Hãy đổi em gái thành một người thân khác."],
+      ["大衛是美國人，也是工程師。", null, "David là người Mỹ và cũng là kỹ sư.", "David is American and is also an engineer.", "Hãy giới thiệu quốc tịch và nghề của một người bạn.", "S + 是 + N + 也是 + N", "S + be + N + and + be + also + N"],
+      ["王小明是中國人，也是醫生。", null, "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ.", "Wang Xiaoming is Chinese and is also a doctor.", "Hãy giới thiệu một người khác bằng cùng mẫu câu.", "S + 是 + N + 也是 + N", "S + be + N + and + be + also + N"],
     ],
   },
   {
@@ -52,9 +56,11 @@ const categories = [
       ["她是臺灣人。", "Tā shì tái wān rén.", "Cô ấy là người Đài Loan.", "She is from Taiwan.", "Hãy hỏi lại câu này dưới dạng câu hỏi có 嗎."],
       ["大衛是美國人。", "Dà wèi shì měi guó rén.", "David là người Mỹ.", "David is from America.", "Hãy đổi David thành một tên khác trong bài."],
       ["瑪麗是英國人。", "Mǎ lì shì yīng guó rén.", "Mary là người Anh.", "Mary is from Britain.", "Hãy phủ định trước, rồi nói lại câu đúng."],
-      ["阮文日是哪國人？", "Ruǎn wén rì shì nǎ guó rén?", "Nguyễn Văn Nhật là người nước nào?", "Which country is Ruan Wenri from?", "Hãy thay tên bằng một người bạn và hỏi lại."],
-      ["王老師也是越南人。", "Wáng lǎo shī yě shì yuè nán rén.", "Thầy/cô Vương cũng là người Việt Nam.", "Teacher Wang is also Vietnamese.", "Hãy dùng 也 để thêm một người cùng quốc tịch."],
-      ["他們都是中國人。", "Tā men dōu shì zhōng guó rén.", "Họ đều là người Trung Quốc.", "They are all from China.", "Hãy dùng 都 để nói về một nhóm khác."],
+      ["阮文日是哪國人？", "Ruǎn wén rì shì nǎ guó rén?", "Nguyễn Văn Nhật là người nước nào?", "Which country is Ruan Wenri from?", "Hãy thay tên bằng một người bạn và hỏi lại.", "S + 是 + 哪國人？", "Which + country + be + S + from?"],
+      ["王老師也是越南人。", "Wáng lǎo shī yě shì yuè nán rén.", "Thầy/cô Vương cũng là người Việt Nam.", "Teacher Wang is also Vietnamese.", "Hãy dùng 也 để thêm một người cùng quốc tịch.", "S + 也是 + N。", "S + be + also + N."],
+      ["他們都是中國人。", "Tā men dōu shì zhōng guó rén.", "Họ đều là người Trung Quốc.", "They are all from China.", "Hãy dùng 都 để nói về một nhóm khác.", "S + 都是 + N。", "S + be + all + from + Place."],
+      ["小安是臺灣人，也是學生。", null, "Tiểu An là người Đài Loan và cũng là học sinh.", "Xiao An is Taiwanese and is also a student.", "Hãy thay Tiểu An bằng tên và quốc tịch của bạn.", "S + 是 + N + 也是 + N", "S + be + N + and + be + also + N"],
+      ["瑪麗是英國人，也是護士。", null, "Mary là người Anh và cũng là y tá.", "Mary is British and is also a nurse.", "Hãy giới thiệu một người có nghề và quốc tịch khác.", "S + 是 + N + 也是 + N", "S + be + N + and + be + also + N"],
     ],
   },
   {
@@ -67,11 +73,13 @@ const categories = [
       ["這是中文書。", "Zhè shì zhōng wén shū.", "Đây là sách tiếng Trung.", "This is a Chinese book.", "Hãy chỉ vào một đồ vật thật và thay danh từ cuối câu."],
       ["那是中文辭典。", "Nà shì zhōng wén cí diǎn.", "Kia là từ điển tiếng Trung.", "That is a Chinese dictionary.", "Hãy đổi 那 thành 這 rồi nói lại."],
       ["這不是報紙。", "Zhè bú shì bào zhǐ.", "Đây không phải là báo.", "This is not a newspaper.", "Hãy nói tiếp một câu khẳng định cho biết đây là gì."],
-      ["那是王老師的筆。", "Nà shì wáng lǎo shī de bǐ.", "Kia là bút của thầy/cô Vương.", "That pen belongs to Teacher Wang.", "Hãy thay chủ sở hữu bằng một người khác."],
-      ["這是誰的書？", "Zhè shì shéi de shū?", "Đây là sách của ai?", "Whose book is this?", "Hãy nhìn một đồ vật gần bạn và hỏi nó của ai."],
-      ["那是什麼？", "Nà shì shén me?", "Kia là cái gì?", "What is that thing?", "Hãy tự trả lời bằng một đồ vật trong bài."],
-      ["這是哪本書？", "Zhè shì nǎ běn shū?", "Đây là quyển sách nào?", "Which book is this?", "Hãy đổi sách thành từ điển rồi hỏi lại."],
-      ["這是書嗎？", "Zhè shì shū ma?", "Đây có phải là sách không?", "Is this a book?", "Hãy trả lời một lần bằng 是 và một lần bằng 不是."],
+      ["那是王老師的筆。", "Nà shì wáng lǎo shī de bǐ.", "Kia là bút của thầy/cô Vương.", "That pen belongs to Teacher Wang.", "Hãy thay chủ sở hữu bằng một người khác.", "那 + 是 + S + 的 + N。", "That + N + belongs + to + S."],
+      ["這是誰的書？", "Zhè shì shéi de shū?", "Đây là sách của ai?", "Whose book is this?", "Hãy nhìn một đồ vật gần bạn và hỏi nó của ai.", "這 + 是 + 誰的 + N？", "Whose + N + be + this?"],
+      ["那是什麼？", "Nà shì shén me?", "Kia là cái gì?", "What is that thing?", "Hãy tự trả lời bằng một đồ vật trong bài.", "那 + 是 + 什麼？", "What + be + that + N?"],
+      ["這是哪本書？", "Zhè shì nǎ běn shū?", "Đây là quyển sách nào?", "Which book is this?", "Hãy đổi sách thành từ điển rồi hỏi lại.", "這 + 是 + 哪 + 本 + N？", "Which + N + be + this?"],
+      ["這是書嗎？", "Zhè shì shū ma?", "Đây có phải là sách không?", "Is this a book?", "Hãy trả lời một lần bằng 是 và một lần bằng 不是.", "這 + 是 + N + 嗎？", "Be + this + N?"],
+      ["那是書，不是報紙。", null, "Kia là sách, không phải là báo.", "That is a book, not a newspaper.", "Hãy chỉ một vật ở xa rồi nói đúng tên của nó.", "那 + 是 + N + 不是 + N", "That + be + N + not + N"],
+      ["這是報紙，而不是筆。", null, "Đây là báo chứ không phải bút.", "This is a newspaper, not a pen.", "Hãy đính chính tên một đồ vật bằng 而不是.", "這 + 是 + N + 而不是 + N", "This + be + N + not + N"],
     ],
   },
   {
@@ -80,16 +88,16 @@ const categories = [
     pool: "application",
     title: { en: "Counting objects", vi: "Đếm đồ vật" },
     items: [
-      ["我有一本書。", "Wǒ yǒu yì běn shū.", "Tôi có một quyển sách.", "I have one book.", "Hãy nhìn quanh và nói số sách thật bạn có."],
-      ["他有兩本辭典。", "Tā yǒu liǎng běn cí diǎn.", "Anh ấy có hai quyển từ điển.", "He has two dictionaries.", "Hãy đổi 兩 thành một số khác và nói lại."],
-      ["她有三支筆。", "Tā yǒu sān zhī bǐ.", "Cô ấy có ba cây bút.", "She has three pens.", "Hãy đếm bút gần bạn và tạo câu đúng với thực tế."],
-      ["王老師有四張紙。", "Wáng lǎo shī yǒu sì zhāng zhǐ.", "Thầy/cô Vương có bốn tờ giấy.", "Teacher Wang has four sheets of paper.", "Hãy thay người, số và đồ vật để tạo câu mới."],
-      ["小明有五本中文書。", "Xiǎo míng yǒu wǔ běn zhōng wén shū.", "Tiểu Minh có năm quyển sách tiếng Trung.", "Xiaoming has five Chinese books.", "Hãy nói số sách tiếng Trung bạn muốn có."],
-      ["小安有六隻貓。", "Xiǎo ān yǒu liù zhī māo.", "Tiểu An có sáu con mèo.", "Xiao An has six cats.", "Hãy đổi mèo thành chó và tự chọn số lượng."],
-      ["媽媽有七件衣服。", "Mā ma yǒu qī jiàn yī fú.", "Mẹ có bảy món quần áo.", "Mother has seven pieces of clothing.", "Hãy nói bạn có bao nhiêu món quần áo."],
-      ["妹妹有八隻狗。", "Mèi mei yǒu bā zhī gǒu.", "Em gái có tám con chó.", "My younger sister has eight dogs.", "Hãy đổi chủ ngữ và con vật rồi nói lại."],
-      ["老師有九把椅子。", "Lǎo shī yǒu jiǔ bǎ yǐ zi.", "Giáo viên có chín cái ghế.", "The teacher has nine chairs.", "Hãy nhìn một căn phòng và thay bằng số hợp lý hơn."],
-      ["王老師有十個學生。", "Wáng lǎo shī yǒu shí gè xué shēng.", "Thầy/cô Vương có mười học sinh.", "Teacher Wang has ten students.", "Hãy đổi mười thành số học sinh trong một nhóm bạn biết."],
+      ["我有一本書。", "Wǒ yǒu yì běn shū.", "Tôi có một quyển sách.", "I have one book.", "Hãy nhìn quanh và nói số sách thật bạn có.", "S + 有 + Num+M + N。"],
+      ["王太太有三本中文辭典。", null, "Bà Vương có ba quyển từ điển tiếng Trung.", "Mrs. Wang has three Chinese dictionaries.", "Hãy đổi số lượng từ điển rồi nói lại.", "S + 有 + Num+M + N", "S + have + Num + N"],
+      ["她有三支筆。", "Tā yǒu sān zhī bǐ.", "Cô ấy có ba cây bút.", "She has three pens.", "Hãy đếm bút gần bạn và tạo câu đúng với thực tế.", "S + 有 + Num+M + N。"],
+      ["王老師有四張紙。", "Wáng lǎo shī yǒu sì zhāng zhǐ.", "Thầy/cô Vương có bốn tờ giấy.", "Teacher Wang has four sheets of paper.", "Hãy thay người, số và đồ vật để tạo câu mới.", "S + 有 + Num+M + N。"],
+      ["小明有五本中文書。", "Xiǎo míng yǒu wǔ běn zhōng wén shū.", "Tiểu Minh có năm quyển sách tiếng Trung.", "Xiaoming has five Chinese books.", "Hãy nói số sách tiếng Trung bạn muốn có.", "S + 有 + Num+M + N。"],
+      ["阮小明有六隻貓。", null, "Nguyễn Tiểu Minh có sáu con mèo.", "Ruan Xiaoming has six cats.", "Hãy đếm số mèo rồi đổi số trong câu.", "S + 有 + Num+M + N", "S + have + Num + N"],
+      ["媽媽有七件衣服。", "Mā ma yǒu qī jiàn yī fú.", "Mẹ có bảy món quần áo.", "Mother has seven pieces of clothing.", "Hãy nói bạn có bao nhiêu món quần áo.", "S + 有 + Num+M + N。"],
+      ["妹妹有八隻狗。", "Mèi mei yǒu bā zhī gǒu.", "Em gái có tám con chó.", "My younger sister has eight dogs.", "Hãy đổi chủ ngữ và con vật rồi nói lại.", "S + 有 + Num+M + N。"],
+      ["老師有九把椅子。", "Lǎo shī yǒu jiǔ bǎ yǐ zi.", "Giáo viên có chín cái ghế.", "The teacher has nine chairs.", "Hãy nhìn một căn phòng và thay bằng số hợp lý hơn.", "S + 有 + Num+M + N。"],
+      ["王老師有十個學生。", "Wáng lǎo shī yǒu shí gè xué shēng.", "Thầy/cô Vương có mười học sinh.", "Teacher Wang has ten students.", "Hãy đổi mười thành số học sinh trong một nhóm bạn biết.", "S + 有 + Num+M + N。"],
     ],
   },
   {
@@ -98,16 +106,16 @@ const categories = [
     pool: "application",
     title: { en: "Dates and phone numbers", vi: "Ngày và điện thoại" },
     items: [
-      ["今天是五月二日。", "Jīn tiān shì wǔ yuè èr rì.", "Hôm nay là ngày 2 tháng 5.", "Today is the second of May.", "Hãy thay bằng ngày hôm nay và nói lại."],
-      ["我的生日是六月八日。", "Wǒ de shēng rì shì liù yuè bā rì.", "Sinh nhật tôi là ngày 8 tháng 6.", "My birthday is on June eighth.", "Hãy nói ngày sinh thật của bạn."],
-      ["媽媽的生日是七月九日。", "Mā ma de shēng rì shì qī yuè jiǔ rì.", "Sinh nhật mẹ là ngày 9 tháng 7.", "Mother's birthday is on July ninth.", "Hãy thay bằng ngày sinh của một người thân."],
-      ["妹妹的生日是十月十日。", "Mèi mei de shēng rì shì shí yuè shí rì.", "Sinh nhật em gái là ngày 10 tháng 10.", "My sister's birthday is October tenth.", "Hãy đổi người và ngày tháng để tạo câu thật."],
-      ["你的生日是幾月幾日？", "Nǐ de shēng rì shì jǐ yuè jǐ rì?", "Sinh nhật bạn là ngày mấy tháng mấy?", "What date is your birthday?", "Hãy hỏi một người thật rồi nghe câu trả lời."],
-      ["他的電話號碼是多少？", "Tā de diàn huà hào mǎ shì duō shǎo?", "Số điện thoại của anh ấy là bao nhiêu?", "What is his telephone number?", "Hãy đổi anh ấy thành bạn và hỏi lại."],
-      ["這個號碼是三一五。", "Zhè gè hào mǎ shì sān yī wǔ.", "Số này là 315.", "This number is three one five.", "Hãy tự nghĩ một số có ba chữ số rồi đọc từng số."],
-      ["平年有三百六十五天。", "Píng nián yǒu sān bǎi liù shí wǔ tiān.", "Một năm không nhuận có 365 ngày.", "A common year has three hundred sixty-five days.", "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại."],
-      ["二零二六年有三百六十五天。", "Èr líng èr liù nián yǒu sān bǎi liù shí wǔ tiān.", "Năm 2026 có 365 ngày.", "The year 2026 has three hundred sixty-five days.", "Hãy đổi năm bằng năm hiện tại và đọc từng chữ số."],
-      ["我的電話號碼是零九一二、三四五、六七八。", null, "Số điện thoại của tôi là 0912 345 678.", "My phone number is 0912 345 678.", "Hãy đọc số điện thoại theo từng chữ số, ngắt sau mỗi cụm.", "S + 的 + 電話號碼 + 是 + Num。", "S + phone + number + be + Num."],
+      ["今天是五月二日。", "Jīn tiān shì wǔ yuè èr rì.", "Hôm nay là ngày 2 tháng 5.", "Today is the second of May.", "Hãy thay bằng ngày hôm nay và nói lại.", "Time + 是 + Num + 月 + Num + 日。"],
+      ["我的生日是一九九五年十二月八日。", null, "Tôi sinh ngày 8 tháng 12 năm 1995.", "I was born on December eighth, nineteen ninety-five.", "Hãy đọc từng chữ số của năm sinh rồi thay ngày sinh của bạn.", "S + 的 + 生日 + 是 + Time", "S + was + born + on + Time"],
+      ["媽媽的生日是七月九日。", "Mā ma de shēng rì shì qī yuè jiǔ rì.", "Sinh nhật mẹ là ngày 9 tháng 7.", "Mother's birthday is on July ninth.", "Hãy thay bằng ngày sinh của một người thân.", "S + 的 + 生日 + 是 + Time。"],
+      ["妹妹的生日是十月十日。", "Mèi mei de shēng rì shì shí yuè shí rì.", "Sinh nhật em gái là ngày 10 tháng 10.", "My sister's birthday is October tenth.", "Hãy đổi người và ngày tháng để tạo câu thật.", "S + 的 + 生日 + 是 + Time。"],
+      ["你的生日是幾月幾日？", "Nǐ de shēng rì shì jǐ yuè jǐ rì?", "Sinh nhật bạn là ngày mấy tháng mấy?", "What date is your birthday?", "Hãy hỏi một người thật rồi nghe câu trả lời.", "S + 的 + 生日 + 是 + 幾月幾日？", "What + date + be + your + birthday?"],
+      ["他的電話號碼是多少？", "Tā de diàn huà hào mǎ shì duō shǎo?", "Số điện thoại của anh ấy là bao nhiêu?", "What is his telephone number?", "Hãy đổi anh ấy thành bạn và hỏi lại.", "S + 的 + 電話號碼 + 是 + 多少？", "What + be + his + telephone + number?"],
+      ["這個號碼是三一五。", "Zhè gè hào mǎ shì sān yī wǔ.", "Số này là 315.", "This number is three one five.", "Hãy tự nghĩ một số có ba chữ số rồi đọc từng số.", "這個 + N + 是 + Num。"],
+      ["平年有三百六十五天。", "Píng nián yǒu sān bǎi liù shí wǔ tiān.", "Một năm không nhuận có 365 ngày.", "A common year has three hundred sixty-five days.", "Hãy tách số 365 thành trăm, chục và đơn vị rồi đọc lại.", "N + 有 + Num + 天。"],
+      ["她的生日是一九九二年二月二日。", null, "Cô ấy sinh ngày 2 tháng 2 năm 1992.", "She was born on February second, nineteen ninety-two.", "Hãy dùng 二 để đọc ngày, tháng và chữ số cuối của năm.", "S + 的 + 生日 + 是 + Time", "S + was + born + on + Time"],
+      ["我的電話號碼末三碼是三一五。", null, "Ba số cuối điện thoại của tôi là ba, một, năm.", "The last three digits of my phone number are three, one, five.", "Hãy đọc ba số cuối điện thoại của bạn theo từng chữ số.", "S + 的 + 電話號碼 + 末三碼 + 是 + Num", "The + last + three + digits + of + N + be + Num"],
     ],
   },
   {
@@ -116,15 +124,15 @@ const categories = [
     pool: "application",
     title: { en: "Measure words", vi: "Lượng từ trong đời sống" },
     items: [
-      ["這位先生是醫生。", "Zhè wèi xiān shēng shì yī shēng.", "Người đàn ông này là bác sĩ.", "This gentleman is a doctor.", "Hãy thay bác sĩ bằng một nghề khác."],
+      ["那位先生是王老師。", null, "Người đàn ông kia là thầy Vương.", "That gentleman is Teacher Wang.", "Hãy dùng 那位 để chỉ một người lớn ở xa.", "那位 + N + 是 + N", "That + N + be + N"],
       ["那位太太是老師。", "Nà wèi tài tai shì lǎo shī.", "Người phụ nữ kia là giáo viên.", "That lady is a teacher.", "Hãy đổi 那 thành 這 và nói lại."],
-      ["這個學生是小安。", "Zhè gè xué shēng shì xiǎo ān.", "Học sinh này là Tiểu An.", "This student is Xiao An.", "Hãy dùng tên một người thật thay cho Tiểu An."],
-      ["這本書是我的。", "Zhè běn shū shì wǒ de.", "Quyển sách này là của tôi.", "This book belongs to me.", "Hãy chỉ vào một đồ vật của bạn và nói câu tương ứng."],
-      ["那張紙是老師的。", "Nà zhāng zhǐ shì lǎo shī de.", "Tờ giấy kia là của giáo viên.", "That sheet of paper belongs to the teacher.", "Hãy đổi giấy thành một đồ vật phẳng khác trong bài."],
-      ["這把刀是媽媽的。", "Zhè bǎ dāo shì mā ma de.", "Con dao này là của mẹ.", "This knife belongs to Mother.", "Hãy thay chủ sở hữu và giữ đúng lượng từ."],
-      ["那張桌子是小明的。", "Nà zhāng zhuō zi shì xiǎo míng de.", "Cái bàn kia là của Tiểu Minh.", "That table belongs to Xiaoming.", "Hãy đổi bàn thành giấy và nói lại với 張."],
-      ["這把椅子是妹妹的。", "Zhè bǎ yǐ zi shì mèi mei de.", "Cái ghế này là của em gái.", "This chair belongs to my younger sister.", "Hãy đổi em gái thành một người thân khác."],
-      ["這件衣服是哥哥的。", "Zhè jiàn yī fú shì gē ge de.", "Món quần áo này là của anh trai.", "This piece of clothing belongs to my older brother.", "Hãy nói về một chiếc áo thật của bạn."],
+      ["他們都是醫生。", null, "Họ đều là bác sĩ.", "They are all doctors.", "Hãy chỉ ba người rồi nói một nghề chung của họ.", "S + 都是 + N", "S + be + all + N"],
+      ["這本書是我的。", "Zhè běn shū shì wǒ de.", "Quyển sách này là của tôi.", "This book belongs to me.", "Hãy chỉ vào một đồ vật của bạn và nói câu tương ứng.", "這本 + N + 是 + S + 的。"],
+      ["那張紙是老師的。", "Nà zhāng zhǐ shì lǎo shī de.", "Tờ giấy kia là của giáo viên.", "That sheet of paper belongs to the teacher.", "Hãy đổi giấy thành một đồ vật phẳng khác trong bài.", "那張 + N + 是 + S + 的。"],
+      ["這把刀是媽媽的。", "Zhè bǎ dāo shì mā ma de.", "Con dao này là của mẹ.", "This knife belongs to Mother.", "Hãy thay chủ sở hữu và giữ đúng lượng từ.", "這把 + N + 是 + S + 的。"],
+      ["這是一張桌子，那是一把椅子。", null, "Đây là một cái bàn, kia là một cái ghế.", "This is a table, and that is a chair.", "Hãy chỉ bàn và ghế rồi nói đúng lượng từ.", "這 + 是 + Num+M + N + 那 + 是 + Num+M + N", "This + be + N + and + that + be + N"],
+      ["這把椅子是妹妹的。", "Zhè bǎ yǐ zi shì mèi mei de.", "Cái ghế này là của em gái.", "This chair belongs to my younger sister.", "Hãy đổi em gái thành một người thân khác.", "這把 + N + 是 + S + 的。"],
+      ["這件衣服是哥哥的。", "Zhè jiàn yī fú shì gē ge de.", "Món quần áo này là của anh trai.", "This piece of clothing belongs to my older brother.", "Hãy nói về một chiếc áo thật của bạn.", "這件 + N + 是 + S + 的。"],
       ["在河內，我看到七條河。", "Zài hé nèi, wǒ kàn dào qī tiáo hé.", "Ở Hà Nội, tôi thấy bảy con sông.", "I saw seven rivers in Hanoi.", "Hãy thay địa điểm và số lượng để tạo một câu mới.", "在 + Place， + S + 看到 + Num + 條 + 河。", "S + saw + Num + N + in + Place."],
     ],
   },
@@ -134,7 +142,7 @@ const categories = [
     pool: "thinking",
     title: { en: "Have and do not have", vi: "Có và không có" },
     items: [
-      ["我有一隻貓。", "Wǒ yǒu yì zhī māo.", "Tôi có một con mèo.", "I have one cat.", "Hãy trả lời bằng con vật bạn có hoặc muốn có."],
+      ["有，我有兩隻貓。", null, "Có, tôi có hai con mèo.", "Yes, I have two cats.", "Hãy đếm vật nuôi của bạn và trả lời bằng 有.", "有 + S + 有 + Num+M + N", "Yes + S + have + Num + N"],
       ["我沒有狗。", "Wǒ méi yǒu gǒu.", "Tôi không có chó.", "I do not have a dog.", "Hãy nói một thứ bạn thật sự không có."],
       ["小明有兩隻雞。", "Xiǎo míng yǒu liǎng zhī jī.", "Tiểu Minh có hai con gà.", "Xiaoming has two chickens.", "Hãy đổi con vật và tự chọn số lượng."],
       ["小麗有三隻鴨。", "Xiǎo lì yǒu sān zhī yā.", "Tiểu Lệ có ba con vịt.", "Xiao Li has three ducks.", "Hãy hỏi ngược lại Tiểu Lệ có vịt không."],
@@ -143,7 +151,7 @@ const categories = [
       ["阮太太有六頭豬。", "Ruǎn tài tai yǒu liù tóu zhū.", "Bà Nguyễn có sáu con heo.", "Mrs Ruan has six pigs.", "Hãy đổi số sáu thành một số khác rồi nói lại."],
       ["媽媽有七頭羊。", "Mā ma yǒu qī tóu yáng.", "Mẹ có bảy con cừu.", "Mother has seven sheep.", "Hãy tạo một câu mới với 頭 và một con vật lớn."],
       ["弟弟有一條蛇。", "Dì di yǒu yì tiáo shé.", "Em trai có một con rắn.", "My younger brother has one snake.", "Hãy đổi câu này sang phủ định bằng 沒有."],
-      ["小安沒有貓。", "Xiǎo ān méi yǒu māo.", "Tiểu An không có mèo.", "Xiao An does not have a cat.", "Hãy nói tiếp một câu cho biết Tiểu An có con gì."],
+      ["我沒有中文辭典。", null, "Tôi không có từ điển tiếng Trung.", "I don't have a Chinese dictionary.", "Hãy đổi món đồ rồi trả lời bằng 沒有.", "S + 沒有 + N", "S + don't + have + N"],
     ],
   },
   {
@@ -161,6 +169,7 @@ const categories = [
       ["我們兩個人也都是越南人。", null, "Hai chúng tôi cũng đều là người Việt Nam.", "The two of us are Vietnamese too.", "Hãy dùng 兩 để nói về hai người bạn khác.", "S + 兩 + M + 人 + 也 + 都是 + N。", "N + of + us + be + N + too."],
       ["你們是不是同學？", null, "Các bạn có phải là bạn học không?", "Are you two classmates?", "Hãy hỏi về hai người khác bằng cùng cách hỏi này.", "S + 是不是 + N？", "Be + S + N?"],
       ["這不是報紙，而是中文書。", null, "Đây không phải báo mà là sách tiếng Trung.", "This is not a newspaper but a Chinese book.", "Hãy đính chính tên một đồ vật với 不是 và 而是.", "這 + 不是 + N， + 而是 + N。", "This + be + not + N + but + N."],
+      ["老師，不是，我是瑪麗。", null, "Thưa thầy cô, không ạ, em là Mary.", "No, teacher, I'm Mary.", "Hãy dùng tên mình để đính chính khi bị gọi nhầm.", "N + 不是 + 我是 + N", "No + teacher + S + be + N"],
     ],
   },
   {
@@ -174,8 +183,8 @@ const categories = [
       ["我家有三百零七本書。", null, "Nhà tôi có ba trăm linh bảy quyển sách.", "My home has three hundred and seven books.", "Hãy đọc một số có chữ số không ở giữa, chỉ đọc một lần 零.", "S + 有 + 三百零七 + M + N。", "S + have + Num + N."],
       ["我們學校有一千兩百個學生。", null, "Trường chúng tôi có một nghìn hai trăm học sinh.", "Our school has one thousand two hundred students.", "Hãy đọc 1200 và 2200 theo cách này.", "S + 有 + 一千兩百 + M + N。", "S + have + Num + N."],
       ["我家有一百一十本書。", null, "Nhà tôi có một trăm mười quyển sách.", "My home has one hundred and ten books.", "Hãy đọc 210 và 310, nhớ đọc đủ chữ 一 trước 十.", "S + 有 + 一百一十 + M + N。", "S + have + Num + N."],
-      ["越南有一億人。", null, "Việt Nam có một trăm triệu người.", "Vietnam has one hundred million people.", "Hãy đọc số dân của một nước bằng đơn vị 億.", "S + 有 + Num+M + N。", "S + have + Num + N."],
-      ["臺灣有兩千三百萬人。", null, "Đài Loan có hai mươi ba triệu người.", "Taiwan has twenty-three million people.", "Hãy đọc 兩千三百萬 theo từng đơn vị: nghìn, trăm, vạn.", "S + 有 + Num+M + N。", "S + have + Num + N."],
+      ["越南有一億人。", null, "Việt Nam có một trăm triệu người.", "Vietnam has one hundred million people.", "Hãy đọc số dân của một nước bằng đơn vị 億.", "S + 有 + Num + 人。", "S + have + Num + N."],
+      ["臺灣有兩千三百萬人。", null, "Đài Loan có hai mươi ba triệu người.", "Taiwan has twenty-three million people.", "Hãy đọc 兩千三百萬 theo từng đơn vị: nghìn, trăm, vạn.", "S + 有 + Num + 人。", "S + have + Num + N."],
       ["我有一百零二張紙。", null, "Tôi có một trăm linh hai tờ giấy.", "I have one hundred and two sheets of paper.", "Hãy đọc 102, sau đó đổi số tờ giấy.", "S + 有 + Num+M + N。", "S + have + Num + N."],
       ["也可以說三千五。", null, "Cũng có thể nói gọn là ba nghìn rưỡi.", "You can also say thirty-five hundred.", "Hãy đọc 3500 theo dạng đầy đủ rồi đọc rút gọn.", "也 + 可以 + 說 + Num。", "S + can + also + say + Num."],
       ["一千萬不是一億。", null, "Mười triệu không phải một trăm triệu.", "Ten million is not one hundred million.", "Hãy đọc 10.000.000 và 100.000.000 thành hai số riêng.", "Num + 不是 + Num。", "Num + be + not + Num."],
@@ -190,7 +199,7 @@ const categories = [
       ["那位是王小姐。", null, "Người kia là cô Vương.", "That lady is Miss Wang.", "Hãy giới thiệu một người phụ nữ trẻ bằng họ của người đó.", "那 + 位 + 是 + N。", "N + be + Miss + N."],
       ["那是我朋友阿南。", null, "Đó là bạn của tôi, A Nam.", "That is my friend A Nan.", "Hãy giới thiệu một người bạn bằng tên thân mật.", "那 + 是 + 我 + 朋友 + N。", "S + be + my + friend + N."],
       ["對不起，我不知道。", null, "Xin lỗi, tôi không biết.", "Sorry, I do not know.", "Hãy trả lời một câu hỏi mà bạn chưa biết đáp án.", "S + 不 + 知道。", "S + do + not + know."],
-      ["我家有一張床。", null, "Nhà tôi có một cái giường.", "My home has one bed.", "Hãy kể một đồ đạc khác trong nhà cùng lượng từ của nó.", "S + 有 + Num+M + N。", "S + have + Num + N."],
+      ["有，這裡有一張床。", null, "Có, ở đây có một cái giường.", "Yes, there is a bed here.", "Hãy dùng 張 để nói có một cái giường ở đây.", "有 + 這裡 + 有 + Num+M + N", "Yes + there + be + N + here"],
       ["前面是一條路。", null, "Phía trước là một con đường.", "There is a road ahead.", "Hãy nói phía trước bạn đang có gì.", "Place + 是 + Num+M + N。", "There + be + N + Place."],
       ["我有一件事情要問你。", null, "Tôi có một việc muốn hỏi bạn.", "I have something to ask you.", "Hãy mở lời hỏi một người bạn bằng câu này.", "S + 有 + Num+M + N + 要 + V + O。", "S + have + O + to + V + O."],
       ["這是第二課。", null, "Đây là bài thứ hai.", "This is the second lesson.", "Hãy nói số thứ tự của bài bạn sẽ học tiếp theo.", "這 + 是 + 第 + Num + 課。", "This + be + N."],
@@ -213,6 +222,8 @@ const categories = [
       ["對不起，我不知道他是誰。", null, "Xin lỗi, tôi không biết anh ấy là ai.", "Sorry, I do not know who he is.", "Hãy dùng câu này khi bạn không biết một người là ai.", "S + 不知道 + S + 是誰。", "S + do + not + know + who + S + be."],
       ["知道，大家都知道王老師。", null, "Biết, mọi người đều biết thầy Vương.", "Yes, everyone knows Teacher Wang.", "Hãy thay thầy Vương bằng một người nổi tiếng trong lớp.", "大家 + 都 + 知道 + N。", "Everyone + knows + N."],
       ["太太，這是您的書。", null, "Thưa bà, đây là sách của bà.", "Madam, this is your book.", "Hãy đưa một đồ vật cho người lớn bằng 您.", "N， + 這 + 是 + 您的 + N。", "N, + this + be + your + N."],
+      ["不是，他是我弟弟，王小明。", null, "Không, đây là em trai tôi, Vương Tiểu Minh.", "No, he's my younger brother, Wang Xiaoming.", "Hãy đổi tên người em và giới thiệu lại.", "不是 + S + 是 + N", "No + S + be + N"],
+      ["是，我們都是醫生。", null, "Vâng, chúng tôi đều là bác sĩ.", "Yes, we're both doctors.", "Hãy đổi nghề rồi nói về hai người bằng 都.", "是 + S + 都是 + N", "Yes + S + be + both + N"],
     ],
   },
   {
@@ -223,12 +234,30 @@ const categories = [
     items: [
       ["大衛和瑪麗是同學。", null, "David và Mary là bạn học.", "David and Mary are classmates.", "Hãy nối hai tên người bằng 和 rồi nói họ là ai của nhau.", "N + 和 + N + 是 + N。", "N + and + N + be + N."],
       ["阮文日在臺灣學中文。", null, "Nguyễn Văn Nhật học tiếng Trung ở Đài Loan.", "Ruan Wenri studies Chinese in Taiwan.", "Hãy đổi tên người và nơi học rồi nói lại.", "N + 在 + Place + 學 + N。", "N + studies + N + in + Place."],
-      ["不是，小安是美國人。", null, "Không phải, Tiểu An là người Mỹ.", "No, Xiao An is from America.", "Hãy đính chính quốc tịch của một người bạn.", "不是， + N + 是 + N。", "No, + N + be + from + Place."],
+      ["不是，小安是臺灣人。", null, "Không, Tiểu An là người Đài Loan.", "No, Xiao An is Taiwanese.", "Hãy đính chính một quốc tịch theo thông tin đã biết.", "不是 + S + 是 + N", "No + S + be + N"],
       ["不是，那是報紙。", null, "Không phải, đó là tờ báo.", "No, that is a newspaper.", "Hãy chỉ một đồ vật và đính chính bằng đúng tên của nó.", "不是， + 那 + 是 + N。", "No, + that + be + N."],
       ["王小明有一支筆。", null, "Vương Tiểu Minh có một cây bút.", "Wang Xiaoming has a pen.", "Hãy đổi tên người và số cây bút rồi nói lại.", "N + 有 + Num+M + N。", "N + have + Num + N."],
       ["她是護士，也是我妹妹。", null, "Cô ấy là y tá, cũng là em gái tôi.", "She is a nurse and also my younger sister.", "Hãy giới thiệu một người qua hai vai trò bằng 也.", "S + 是 + N， + 也 + 是 + N。", "S + be + N + and + also + N."],
       ["不客氣，再見！", null, "Không có gì, tạm biệt!", "You are welcome, goodbye!", "Hãy đáp lời cảm ơn rồi chào tạm biệt ngay.", "不客氣， + 再見！", "You + be + welcome, + goodbye!"],
       ["沒關係，我們都是同學。", null, "Không sao, chúng ta đều là bạn học.", "It is alright, we are all classmates.", "Hãy đáp lại lời xin lỗi bằng câu này.", "沒關係， + S + 都是 + N。", "It + be + alright, + S + be + all + N."],
+      ["你們都不是小明，那誰是小明？", null, "Cả hai bạn đều không phải Tiểu Minh, vậy ai là Tiểu Minh?", "Neither of you is Xiaoming, so who is Xiaoming?", "Hãy đổi tên người mà bạn đang tìm.", "S + 都不是 + N + 那 + 誰 + 是 + N", "Neither + of + S + be + N + so + who + be + N"],
+      ["王醫生是中國人，他是我同學。", null, "Bác sĩ Vương là người Trung Quốc, anh ấy là bạn học của tôi.", "Doctor Wang is Chinese, and he's my classmate.", "Hãy giới thiệu quốc tịch và mối quan hệ với một người.", "S + 是 + N + 他 + 是 + N", "S + be + N + and + S + be + N"],
+    ],
+  },
+  {
+    id: "meeting_and_clarifying",
+    prefix: "a01",
+    pool: "application",
+    title: { en: "Meeting and clarifying" },
+    shortTitle: { en: "Introductions" },
+    items: [
+      ["您好，請問您是王老師嗎？", null, "Xin chào, cho hỏi thầy có phải là thầy Vương không ạ?", "Hello, may I ask if you're Teacher Wang?", "Hãy dùng 您 và 請問 khi xác nhận tên của một giáo viên.", "您好 + 請問 + S + 是 + N + 嗎", "Hello + may + S + ask + if + S + be + N"],
+      ["我不是老師，我是王老師的同學。", null, "Tôi không phải giáo viên, tôi là bạn học của thầy Vương.", "I'm not a teacher. I'm Teacher Wang's classmate.", "Hãy đính chính nghề nghiệp rồi cho biết mối quan hệ của bạn.", "S + 不是 + N + S + 是 + N + 的 + N", "S + be + not + N + S + be + N"],
+      ["不是，她不是英國人，她是臺灣人。", null, "Không, cô ấy không phải người Anh, cô ấy là người Đài Loan.", "No, she's not British. She's Taiwanese.", "Hãy phủ định một quốc tịch rồi nói quốc tịch đúng.", "不是 + S + 不是 + N + S + 是 + N", "No + S + be + not + N + S + be + N"],
+      ["你和王先生都是醫生嗎？", null, "Bạn và ông Vương đều là bác sĩ phải không?", "Are you and Mr Wang both doctors?", "Hãy dùng 都 khi hỏi về nghề của hai người.", "S + 和 + N + 都是 + N + 嗎", "be + S + and + N + both + N"],
+      ["這是王小姐的筆，不是我的。", null, "Đây là bút của cô Vương, không phải của tôi.", "This is Ms Wang's pen, not mine.", "Hãy dùng 的 để nói đồ vật thuộc về ai rồi phủ định sở hữu.", "這 + 是 + N + 的 + N + 不是 + S + 的", "This + be + N + not + mine"],
+      ["我也是越南人，你也是學生嗎？", null, "Tôi cũng là người Việt Nam, bạn cũng là học sinh phải không?", "I'm Vietnamese too. Are you also a student?", "Hãy xác nhận điểm chung rồi hỏi thêm về vai trò của người kia.", "S + 也是 + N + S + 也是 + N + 嗎", "S + be + N + too + be + S + also + N"],
+      ["對不起，我不是小明，我是他弟弟。", null, "Xin lỗi, tôi không phải Tiểu Minh, tôi là em trai anh ấy.", "Sorry, I'm not Xiaoming. I'm his younger brother.", "Hãy xin lỗi rồi sửa tên và quan hệ khi bị nhận nhầm.", "對不起 + S + 不是 + N + S + 是 + N", "Sorry + S + be + not + N + S + be + N"],
     ],
   },
   {
@@ -240,13 +269,29 @@ const categories = [
       ["有，我家有一把刀。", null, "Có, nhà tôi có một con dao.", "Yes, my home has a knife.", "Hãy kể một vật có tay cầm trong nhà, dùng 把.", "有， + S + 有 + Num+M + N。", "Yes, + S + have + N."],
       ["這件事情我不知道。", null, "Việc này tôi không biết.", "I do not know about this matter.", "Hãy đổi việc rồi nói bạn không biết về nó.", "這 + 件 + N + S + 不知道。", "S + do + not + know + about + N."],
       ["我家前面有一條河。", null, "Phía trước nhà tôi có một con sông.", "There is a river in front of my home.", "Hãy tả phía trước nhà bạn có gì, nhớ lượng từ.", "Place + 有 + Num+M + N。", "There + be + N + Place."],
-      ["這本書有一百張紙。", null, "Quyển sách này có một trăm tờ giấy.", "This book has one hundred sheets of paper.", "Hãy đổi số tờ giấy rồi nói lại, nhớ dùng 張.", "這 + 本 + N + 有 + Num+M + N。", "This + N + have + Num + N."],
+      ["那三本都是中文書。", null, "Ba quyển kia đều là sách tiếng Trung.", "Those three are all Chinese books.", "Hãy chỉ mấy quyển sách ở xa rồi dùng 本 và 都.", "那 + Num+M + 都是 + N", "Those + Num + be + all + N"],
       ["我們學校有三百位老師。", null, "Trường chúng tôi có ba trăm giáo viên.", "Our school has three hundred teachers.", "Hãy đọc số giáo viên bằng 位, không dùng 個.", "S + 有 + Num+M + N。", "S + have + Num + N."],
       ["那個學校有五千零二個學生。", null, "Trường kia có năm nghìn lẻ hai học sinh.", "That school has five thousand and two students.", "Hãy đọc 5002 và nhớ chỉ đọc một chữ 零.", "那 + M + N + 有 + Num+M + N。", "That + N + have + Num + N."],
       ["我有一百一十二張紙。", null, "Tôi có một trăm mười hai tờ giấy.", "I have one hundred and twelve sheets of paper.", "Hãy đọc 112, giữ cả chữ 一 trước 十.", "S + 有 + Num+M + N。", "S + have + Num + N."],
       ["我家有兩百一十五本書。", null, "Nhà tôi có hai trăm mười lăm quyển sách.", "I have two hundred and fifteen books at home.", "Hãy nói số sách ở nhà bạn và nhớ dùng 本.", "S + 家 + 有 + Num+M + N。", "S + have + Num + N + at + home."],
       ["我有三百五張紙。", null, "Tôi có ba trăm năm mươi tờ giấy.", "I have three hundred and fifty sheets of paper.", "Hãy nói 350 với đầy đủ đơn vị rồi đọc gọn.", "S + 有 + Num+M + N。", "S + have + Num + N."],
       ["十萬有五個零。", null, "Một trăm nghìn có năm chữ số 0.", "One hundred thousand has five zeros.", "Hãy nói số chữ số 0 trong 10.000 và 100.000.", "Num + 有 + Num+M + 零。", "Num + have + Num + N."],
+    ],
+  },
+  {
+    id: "counting_and_confirming",
+    prefix: "a02",
+    pool: "application",
+    title: { en: "Counting and confirming" },
+    shortTitle: { en: "Quantities" },
+    items: [
+      ["我只有兩支筆，沒有辭典。", null, "Tôi chỉ có hai cây bút, không có từ điển.", "I only have two pens. I don't have a dictionary.", "Hãy nói số bút mình có rồi xác nhận có từ điển hay không.", "S + 只有 + Num+M + N + 沒有 + N", "S + only + have + Num + N + S + don't + have + N"],
+      ["這兩本中文書是我的，那本是老師的。", null, "Hai quyển sách tiếng Trung này là của tôi, quyển kia là của giáo viên.", "These two Chinese books are mine. That one's the teacher's.", "Hãy chia sách của hai người rồi dùng 本 để chỉ từng nhóm.", "這 + Num+M + N + 是 + S + 的 + 那本 + 是 + N + 的", "These + Num + N + be + mine + That + one + be + N"],
+      ["我家有一隻狗，沒有貓。", null, "Nhà tôi có một con chó, không có mèo.", "We have a dog at home, but we don't have a cat.", "Hãy kể về hai vật nuôi bằng 有 và 沒有.", "S + 有 + Num+M + N + 沒有 + N", "S + have + N + at + home + but + S + don't + have + N"],
+      ["這兩位都是王老師的學生。", null, "Hai vị này đều là học sinh của thầy Vương.", "These two are both Teacher Wang's students.", "Hãy dùng 位 khi giới thiệu lịch sự hai người.", "這 + Num+M + 都是 + N + 的 + N", "These + Num + be + both + N"],
+      ["家裡有一張床和兩把椅子，沒有桌子。", null, "Trong nhà có một cái giường và hai cái ghế, không có bàn.", "At home there's a bed and two chairs, but no table.", "Hãy mô tả đồ đạc có và thiếu bằng đúng lượng từ.", "Place + 有 + Num+M + N + 和 + Num+M + N + 沒有 + N", "At + home + there + be + N + and + Num + N + but + no + N"],
+      ["我生日是二月二日，妹妹的是二月十二日。", null, "Sinh nhật tôi là ngày 2 tháng 2, của em gái tôi là ngày 12 tháng 2.", "My birthday is February second. My younger sister's is February twelfth.", "Hãy phân biệt 二 và 兩 khi nói hai ngày sinh gần nhau.", "S + 生日 + 是 + Time + N + 的 + 是 + Time", "My + birthday + be + Time + My + N + be + Time"],
+      ["這個號碼是二零三，不是二三零。", null, "Số này là hai, không, ba, không phải hai, ba, không.", "This number is two zero three, not two three zero.", "Hãy đọc chậm từng chữ số để sửa thứ tự của một mã.", "這個 + N + 是 + Num + 不是 + Num", "This + N + be + Num + not + Num"],
     ],
   },
   {
@@ -264,6 +309,7 @@ const categories = [
       ["這個人不太好。", null, "Người này không tốt lắm.", "This person is not too good.", "Hãy dùng 不太 để nói nhẹ một điều chưa tốt.", "S + 不太 + Adj。", "S + be + not + too + Adj."],
       ["他很不開心。", null, "Anh ấy rất không vui.", "He is very unhappy.", "Hãy dùng 很不 để nói mức độ cao hơn 不太.", "S + 很 + 不 + Adj。", "S + be + very + unhappy."],
       ["小明很聰明，也很認真。", null, "Tiểu Minh rất thông minh, cũng rất chăm chỉ.", "Xiaoming is very smart and also very hardworking.", "Hãy dùng 也 để khen thêm một điểm tốt nữa.", "S + 很 + Adj， + 也 + 很 + Adj。", "S + be + very + Adj + and + also + very + Adj."],
+      ["中文一點也不難。", null, "Tiếng Trung không khó chút nào.", "Chinese isn't difficult at all.", "Hãy dùng 一點也不 để nói một việc dễ với bạn.", "S + 一點也不 + Adj", "S + be + Adj + at + all"],
     ],
   },
   {
@@ -281,6 +327,7 @@ const categories = [
       ["我很好，你呢？", null, "Tôi rất khỏe, còn bạn?", "I am very well, and you?", "Hãy dùng 呢 để hỏi lại người đối diện.", "S + 很 + Adj， + 你呢？", "S + be + very + Adj, + and + you?"],
       ["這是什麼樣的書？", null, "Đây là loại sách thế nào?", "What kind of book is this?", "Hãy dùng 什麼樣 để hỏi về loại của một đồ vật.", "這 + 是 + 什麼樣 + 的 + N？", "What + kind + of + N + be + this?"],
       ["學中文難不難？", null, "Học tiếng Trung có khó không?", "Is learning Chinese difficult?", "Hãy hỏi về một môn học bạn đang học.", "S + Adj + 不 + Adj？", "Be + S + Adj?"],
+      ["這條路長不長？", null, "Con đường này có dài không?", "Is this road very long?", "Hãy hỏi bằng mẫu tính từ lặp lại, rồi tự trả lời.", "這 + 條 + N + 長不長？", "be + this + N + Adj"],
     ],
   },
   {
@@ -298,6 +345,7 @@ const categories = [
       ["這件太小了，那件太長了。", null, "Cái này nhỏ quá, cái kia dài quá.", "This one is too small, and that one is too long.", "Hãy chê hai món đồ bằng hai lần 太 và 了.", "這 + M + 太 + Adj + 了， + 那 + M + 太 + Adj + 了。", "This + one + be + too + Adj, + and + that + one + be + too + Adj."],
       ["人太多，醫生都太忙了。", null, "Đông người quá, các bác sĩ đều bận quá.", "There are too many people and the doctors are all too busy.", "Hãy dùng 太 để nói về một nơi đông người.", "N + 太 + 多， + N + 都 + 太 + Adj + 了。", "There + be + too + many + N + and + the + N + be + all + too + Adj."],
       ["我有兩隻貓，它們都很可愛。", null, "Tôi có hai con mèo, chúng đều rất dễ thương.", "I have two cats, and they are all very cute.", "Hãy khen vật nuôi của bạn bằng 都 và 很.", "S + 有 + Num+M + N， + 它們 + 都 + 很 + Adj。", "S + have + Num + N, + and + they + be + all + very + Adj."],
+      ["我的衣服很多。", null, "Tôi có rất nhiều quần áo.", "I have lots of clothes.", "Hãy dùng 很多 để nói về đồ đạc trong phòng.", "S + 的 + N + 很多", "S + have + lots + of + N"],
     ],
   },
   {
@@ -312,9 +360,10 @@ const categories = [
       ["我今年十歲了。", null, "Năm nay tôi mười tuổi rồi.", "I am ten years old this year.", "Hãy nói tuổi thật của bạn theo mẫu này.", "S + 今年 + Num + 歲 + 了。", "S + be + Num + years + old."],
       ["我家有四口人和一隻狗。", null, "Nhà tôi có bốn người và một con chó.", "My family has four people and a dog.", "Hãy kể gia đình bạn có mấy người và nuôi gì.", "S + 家 + 有 + Num + 口人 + 和 + Num+M + N。", "My + family + have + Num + people + and + Num + N."],
       ["她不是很高，頭髮很長。", null, "Cô ấy không cao lắm, tóc rất dài.", "She is not very tall, and her hair is very long.", "Hãy tả một người bằng 不是很 và 很.", "S + 不是 + 很 + Adj， + N + 很 + Adj。", "S + be + not + very + Adj, + and + her + N + be + very + Adj."],
-      ["她穿紅色的衣服。", null, "Cô bé mặc áo màu đỏ.", "She is wearing red clothes.", "Hãy nói một người bạn thường mặc màu gì.", "S + 穿 + Adj + 的 + 衣服。", "S + wear + Adj + clothes."],
+      ["她穿紅色的衣服。", null, "Cô bé mặc trang phục màu đỏ.", "She is wearing red clothes.", "Hãy nói một người bạn thường mặc màu gì.", "S + 穿 + Adj + 的 + 衣服。", "S + wear + Adj + clothes."],
       ["這是牛奶，你們喝吧，別客氣！", null, "Đây là sữa bò, các cháu uống đi, đừng khách sáo!", "This is milk, please drink it, do not be shy!", "Hãy mời khách dùng đồ uống bằng 別客氣.", "這 + 是 + N， + 你們 + 喝吧， + 別客氣！", "This + be + N, + please + drink, + do + not + be + shy!"],
       ["不好意思，請問您今年多大了？", null, "Xin lỗi, xin hỏi năm nay bác bao nhiêu tuổi rồi?", "Excuse me, how old are you this year?", "Hãy hỏi tuổi một người lớn một cách lịch sự.", "不好意思，請問 + 您 + 多大 + 了？", "Excuse + me, + how + old + be + you?"],
+      ["阿姨，早安！很高興認識您。", null, "Cháu chào cô buổi sáng! Rất vui được gặp cô.", "Good morning, ma'am! Nice to meet you.", "Hãy chào mẹ của một người bạn lần đầu gặp.", "N + 早安 + 很高興 + 認識 + N", "Good + morning + N + Nice + to + meet + O"],
     ],
   },
   {
@@ -332,6 +381,7 @@ const categories = [
       ["昨天我沒睡覺。", null, "Hôm qua tôi đã không ngủ.", "I did not sleep yesterday.", "Hãy kể một việc hôm qua bạn đã không làm.", "Time + S + 沒 + V。", "S + did + not + V + Time."],
       ["小明看電視，小王讀書。", null, "Tiểu Minh xem tivi, Tiểu Vương học bài.", "Xiaoming watches TV, and Xiaowang studies.", "Hãy nói hai người đang làm hai việc khác nhau.", "S + 看 + O， + S + 讀書。", "S + V + O, + and + S + V."],
       ["姐姐買衣服，妹妹去學校。", null, "Chị mua quần áo, em gái đi học.", "Older sister buys clothes, and younger sister goes to school.", "Hãy nói hai chị em làm hai việc khác nhau.", "S + 買 + O， + S + 去 + O。", "S + V + O, + and + S + V + O."],
+      ["小麗唱歌，小蘭跳舞。", null, "Tiểu Lệ hát, Tiểu Lan nhảy múa.", "Xiaoli sings, and Xiaolan dances.", "Hãy kể hai người đang làm hai việc khác nhau.", "S + 唱歌 + S + 跳舞", "S + V + and + S + V"],
     ],
   },
   {
@@ -349,6 +399,7 @@ const categories = [
       ["你明天有空嗎？", null, "Ngày mai bạn có rảnh không?", "Are you free tomorrow?", "Hãy hỏi một người có rảnh vào cuối tuần không.", "S + Time + 有空 + 嗎？", "Be + S + free + Time?"],
       ["你們都去日本，是嗎？", null, "Các bạn đều đi Nhật Bản, phải không?", "You are all going to Japan, right?", "Hãy xác nhận lại một việc bằng 是嗎.", "S + 都 + V + O， + 是嗎？", "S + be + all + V + O, + right?"],
       ["你喜歡不喜歡這部電影？", null, "Bạn có thích bộ phim này không?", "Do you like this movie?", "Hãy hỏi cảm nhận về một bộ phim bằng 部.", "S + V + 不 + V + 這 + 部 + N？", "Do + S + like + this + N?"],
+      ["你去中國不去？", null, "Bạn đi Trung Quốc hay không?", "Are you going to China or not?", "Bài có mẫu đặt tân ngữ trước 不去. Trong hội thoại Đài Loan, cách hỏi 你去不去中國？ phổ biến hơn.", "S + 去 + Place + 不去", "be + S + going + to + Place + or + not"],
     ],
   },
   {
@@ -366,6 +417,7 @@ const categories = [
       ["我爸爸在醫院工作。", null, "Bố tôi làm việc ở bệnh viện.", "My father works at a hospital.", "Hãy nói người thân của bạn làm việc ở đâu bằng 在.", "S + 在 + Place + V。", "S + V + at + Place."],
       ["我在看電影。", null, "Tôi đang xem phim.", "I am watching a movie.", "Hãy nói bây giờ bạn đang làm gì bằng 在.", "S + 在 + V + O。", "S + be + V-ing + O."],
       ["我給你看照片。", null, "Tôi cho bạn xem ảnh nhé.", "I'll show you the photos.", "Hãy mời ai đó xem ảnh, dùng 給 và 看.", "S + 給 + O + 看 + N。", "S + will + show + O + the + N."],
+      ["陳老師教大衛漢語。", null, "Cô Trần dạy David tiếng Trung.", "Teacher Chen teaches David Mandarin.", "Hãy đổi người học và ngôn ngữ mà giáo viên dạy.", "S + 教 + N + N", "S + teaches + O + N"],
     ],
   },
   {
@@ -376,12 +428,14 @@ const categories = [
     items: [
       ["請問，您貴姓？", null, "Xin hỏi, ông họ gì ạ?", "Excuse me, what is your surname?", "Hãy hỏi họ của một người lớn tuổi một cách lịch sự.", "請問， + 您貴姓？", "Excuse + me, + what + be + your + surname?"],
       ["我姓阮，叫阮明越。", null, "Tôi họ Nguyễn, tên là Nguyễn Minh Việt.", "My surname is Ruan, and I am called Ruan Mingyue.", "Hãy nói họ và tên của bạn theo mẫu này.", "S + 姓 + N， + 叫 + N。", "My + surname + be + N, + and + I + be + called + N."],
-      ["他每天走路去上班。", null, "Mỗi ngày ông ấy đi bộ đi làm.", "He walks to work every day.", "Hãy kể bố hoặc mẹ bạn đi làm bằng cách nào.", "S + 每天 + 走路去上班。", "S + walk + to + work + every + day."],
+      ["平常他走路去上班。", null, "Bình thường ông ấy đi bộ đi làm.", "He usually walks to work.", "Hãy kể bố hoặc mẹ bạn đi làm bằng cách nào.", "平常 + S + 走路 + 去 + 上班。", "S + usually + walks + to + work."],
       ["下雨的時候，他搭公車。", null, "Khi trời mưa, anh ấy đi xe buýt.", "When it rains, he takes the bus.", "Hãy nói khi trời mưa bạn đi làm bằng gì.", "下雨 + 的 + 時候， + S + 搭 + N。", "When + it + rains, + S + takes + the + N."],
       ["週末，我喜歡跟朋友聊天。", null, "Cuối tuần tôi thích trò chuyện với bạn bè.", "On weekends, I like to chat with friends.", "Hãy nói cuối tuần bạn thích làm gì với bạn bè.", "S + 喜歡 + 跟 + N + V。", "S + like + to + V + with + N."],
       ["好啊，我今天晚上有空。", null, "Được đấy, tối nay tôi rảnh.", "Sure, I'm free tonight.", "Hãy nhận lời hẹn và nói khi nào bạn rảnh.", "好啊， + S + Time + 有空。", "Sure, + S + be + free + Time."],
       ["喂，我找瑪麗。", null, "Alô, tôi tìm Mary.", "Hello, I am looking for Mary.", "Hãy gọi điện và nói bạn tìm ai.", "喂， + S + 找 + O。", "Hello, + I + be + looking + for + O."],
       ["明天我們一起去吃飯，好嗎？", null, "Ngày mai chúng ta cùng đi ăn nhé?", "Shall we go eat together tomorrow?", "Hãy rủ một người bạn đi ăn bằng 好嗎.", "Time + S + 一起 + 去 + V + O， + 好嗎？", "Shall + we + go + V + together + Time?"],
+      ["請問，您怎麼稱呼？", null, "Xin hỏi, tôi nên xưng hô với anh thế nào ạ?", "May I ask how to address you?", "Hãy dùng 您 khi hỏi cách xưng hô trong lần đầu gặp mặt.", "請問 + S + 怎麼 + 稱呼", "May + S + ask + how + to + V + O"],
+      ["王太太週末喜歡在家做飯。", null, "Cuối tuần bà Vương thích nấu ăn ở nhà.", "Mrs. Wang likes to cook at home on weekends.", "Hãy kể một việc bạn thích làm ở nhà cuối tuần.", "S + 週末 + 喜歡 + 在 + Place + 做飯", "S + likes + to + V + at + Place + on + Time"],
     ],
   },
   {
@@ -393,12 +447,13 @@ const categories = [
       ["你有幾個中國朋友？", null, "Bạn có mấy người bạn Trung Quốc?", "How many Chinese friends do you have?", "Hãy hỏi một người bạn có mấy người bạn nước ngoài.", "S + 有 + 幾 + M + N？", "How + many + N + do + S + have?"],
       ["我只認識一個。", null, "Tôi chỉ quen một người.", "I only know one.", "Hãy trả lời một câu hỏi số lượng bằng 只.", "S + 只 + V + Num+M。", "S + only + V + Num."],
       ["你要幾杯咖啡？", null, "Bạn muốn mấy ly cà phê?", "How many cups of coffee do you want?", "Hãy hỏi một người muốn mấy ly đồ uống.", "S + 要 + 幾 + 杯 + N？", "How + many + cups + of + N + do + S + want?"],
-      ["你來北京多少年了？", null, "Bạn đến Bắc Kinh bao nhiêu năm rồi?", "How many years have you been in Beijing?", "Hãy hỏi một người ở một nơi đã bao lâu.", "S + 來 + Place + 多少 + 年 + 了？", "How + many + years + have + S + been + Place?"],
+      ["你來北京多少年了？", null, "Bạn đến Bắc Kinh được bao nhiêu năm rồi?", "How many years have you been in Beijing?", "Hãy hỏi một người ở một nơi đã bao lâu.", "S + 來 + Place + 多少 + 年 + 了？", "How + many + years + have + S + been + Place?"],
       ["這幾天我很累。", null, "Mấy ngày nay tôi rất mệt.", "I am very tired these days.", "Hãy dùng 這幾天 để nói về mấy ngày gần đây.", "這 + 幾 + N + S + 很 + Adj。", "S + be + very + Adj + these + days."],
       ["他認識十幾個中國朋友。", null, "Anh ấy quen mười mấy người bạn Trung Quốc.", "He knows a dozen or so Chinese friends.", "Hãy dùng 十幾 để nói một số lượng từ mười một đến mười chín.", "S + V + 十幾 + M + N。", "S + V + a + dozen + or + so + N."],
       ["請問，這個多少？", null, "Xin hỏi, cái này bao nhiêu?", "Excuse me, how much is this one?", "Hãy hỏi giá một món đồ đang cầm trên tay.", "請問， + 這個 + 多少？", "Excuse + me, + how + much + be + this + one?"],
-      ["沒有多少人認識他。", null, "Không có bao nhiêu người biết anh ấy.", "Not many people know him.", "Hãy dùng 沒有多少 để nói là có rất ít.", "沒有 + 多少 + N + V + O。", "Not + many + N + V + O."],
+      ["沒有多少人認識他。", null, "Ít người biết anh ấy.", "Not many people know him.", "Hãy dùng 沒有多少 để nói là có rất ít.", "沒有 + 多少 + N + V + O。", "Not + many + N + V + O."],
       ["你一天喝幾杯水？", null, "Một ngày bạn uống mấy ly nước?", "How many glasses of water do you drink a day?", "Hãy hỏi một người uống bao nhiêu ly nước mỗi ngày.", "S + 一天 + V + 幾 + 杯 + N？", "How + many + glasses + of + N + do + S + V + a + day?"],
+      ["這所學校有多少個學生？", null, "Trường này có bao nhiêu học sinh?", "How many students attend this school?", "Hãy đổi ngành học hoặc lớp để hỏi về một nhóm đông.", "這所 + N + 有 + 多少 + M + N", "How + many + N + attend + this + N"],
     ],
   },
   {
@@ -416,6 +471,7 @@ const categories = [
       ["現在差十分就九點了。", null, "Bây giờ còn mười phút nữa là chín giờ.", "It's ten to nine now.", "Hãy dùng 差十分 để nói một giờ còn thiếu mười phút.", "現在 + 差 + Num + 分 + 就 + Num + 點 + 了。", "It + be + Num + to + Num + now."],
       ["你什麼時候去中國？", null, "Khi nào bạn đi Trung Quốc?", "When are you going to China?", "Hãy hỏi một người khi nào làm một việc bằng 什麼時候.", "S + 什麼時候 + V + O？", "When + be + S + going + to + Place?"],
       ["後天是星期六。", null, "Ngày kia là thứ Bảy.", "The day after tomorrow is Saturday.", "Hãy nói ngày kia là thứ mấy.", "Time + 是 + 星期 + Num。", "The + day + after + tomorrow + be + Day."],
+      ["越南教師節是十一月二十日。", null, "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11.", "Vietnamese Teachers' Day is on November twentieth.", "Hãy đọc ngày lễ theo thứ tự tháng rồi đến ngày.", "N + 是 + Time", "N + be + on + Time"],
     ],
   },
   {
@@ -433,6 +489,7 @@ const categories = [
       ["這兩本辭典一共一千兩百塊。", null, "Hai quyển từ điển này giá tổng cộng một nghìn hai trăm đô la Đài Loan.", "These two dictionaries cost twelve hundred Taiwan dollars in total.", "Hãy nói tổng giá của hai món bằng 一共.", "這 + Num+M + N + 一共 + Num + 塊。", "These + Num + N + cost + Num + Taiwan + dollars + in + total."],
       ["那把椅子不貴，三十九元。", null, "Cái ghế kia không đắt, 39 đô la Đài Loan.", "That chair is not expensive, 39 Taiwan dollars.", "Hãy nói một món đồ không đắt và giá của nó.", "那 + 把 + N + 不貴， + Num + 元。", "That + N + be + not + expensive, + Num + Taiwan + dollars."],
       ["蘋果和西瓜總共十五元。", null, "Táo và dưa hấu tổng cộng 15 đô la Đài Loan.", "The apples and watermelon cost fifteen Taiwan dollars in total.", "Hãy nói tổng tiền của hai món bằng 總共.", "N + 和 + N + 總共 + Num + 元。", "N + and + N + cost + Num + Taiwan + dollars + in + total."],
+      ["這支筆兩塊錢。", null, "Cây bút này giá hai đô la Đài Loan.", "This pen costs two dollars.", "Hãy nói giá một món đồ nhỏ bằng 塊錢.", "這支 + N + Num + 塊錢", "This + N + costs + Num + N"],
     ],
   },
   {
@@ -449,6 +506,8 @@ const categories = [
       ["明天晚上八點見！", null, "Hẹn tám giờ tối mai gặp!", "See you at eight tomorrow night!", "Hãy hẹn gặp một người vào một giờ cụ thể.", "Time + Num + 點見！", "See + you + at + Num + Time!"],
       ["我十月二十一號生日。", null, "Sinh nhật tôi là ngày hai mươi mốt tháng mười.", "My birthday is on October 21st.", "Hãy nói sinh nhật của bạn bằng tháng và số.", "S + N + Num + 號 + 生日。", "My + birthday + be + on + N + Num."],
       ["和你在一起，每分每秒都很開心。", null, "Ở bên bạn, từng phút từng giây tôi đều thấy vui.", "I'm happy every minute I'm with you.", "Hãy nói bạn thấy thế nào khi ở bên một người bằng 每分每秒.", "和 + 你 + 在一起， + 每分每秒 + 都 + 很 + Adj。", "S + be + Adj + every + minute + S + be + with + O."],
+      ["我們七點見，好嗎？", null, "Mình gặp nhau lúc bảy giờ nhé?", "Shall we meet at seven?", "Hãy đề xuất một giờ khác để gặp bạn.", "S + Num + 點 + 見 + 好嗎", "Shall + S + meet + at + Num"],
+      ["我想請老師吃飯，送他一點小禮物。", null, "Tôi muốn mời thầy ăn cơm và tặng thầy một món quà nhỏ.", "I'd like to take our teacher out to eat and give him a gift.", "Hãy nói bạn muốn làm gì khi tới thăm thầy cô.", "S + 想 + 請 + N + 吃飯 + 送 + O + Num+M + N", "S + like + to + take + O + out + to + eat + and + give + O + N"],
     ],
   },
   {
@@ -466,6 +525,55 @@ const categories = [
       ["那件衣服新不新？", null, "Chiếc áo kia có mới không?", "Is that shirt new?", "Hãy hỏi một đồ vật có mới không theo mẫu 新不新.", "那 + M + N + Adj + 不 + Adj？", "Be + that + N + Adj?"],
       ["這雙鞋有點舊。", null, "Đôi giày này hơi cũ.", "These shoes are a little worn.", "Hãy dùng 雙 và 有點 để tả một đôi giày.", "這 + M + N + 有點 + Adj。", "These + N + be + a + little + Adj."],
       ["這雙鞋非常好看。", null, "Đôi giày này rất đẹp.", "These shoes look great.", "Hãy dùng 非常 để khen mạnh hơn 很.", "這 + M + N + 非常 + Adj。", "These + N + look + Adj."],
+      ["我不是很高，這件衣服太長了。", null, "Tôi không cao lắm, bộ đồ này dài quá.", "I'm not very tall, and this outfit is too long.", "Hãy dùng 不是很 để giải thích vì sao đồ không vừa.", "S + 不是很 + Adj + 這件 + N + 太 + Adj + 了", "S + be + not + very + Adj + and + S + be + too + Adj"],
+    ],
+  },
+  {
+    id: "everyday_descriptions",
+    prefix: "b03f",
+    pool: "application",
+    title: { en: "Everyday descriptions" },
+    items: [
+      ["每個學生都很認真。", null, "Học sinh nào cũng rất chăm chỉ.", "Every student is very diligent.", "Hãy đổi nhóm người rồi dùng 每個 và 都.", "每個 + N + 都 + 很 + Adj", "Every + N + be + very + Adj"],
+      ["那隻貓很大。", null, "Con mèo kia rất to.", "That cat is very big.", "Hãy dùng 大 hoặc 小 để tả một con vật.", "那隻 + N + 很 + Adj", "That + N + be + very + Adj"],
+      ["這隻狗大，那隻小。", null, "Con chó này to, con kia nhỏ.", "This dog is big, and that one is small.", "Hãy so sánh hai con vật bằng 大 và 小.", "這隻 + N + 大 + 那隻 + 小", "This + N + be + Adj + and + that + one + be + Adj"],
+      ["媽媽不是很開心。", null, "Mẹ không vui lắm.", "Mom isn't very happy.", "Hãy dùng 不是很 để nói về tâm trạng của một người.", "S + 不是很 + Adj", "S + be + very + Adj"],
+      ["這個房間很亮，有一個大窗戶。", null, "Phòng này rất sáng, có một cửa sổ lớn.", "This room is very bright and has a big window.", "Hãy miêu tả căn phòng của bạn bằng 亮 và 大.", "這個 + N + 很 + Adj + 有 + Num+M + N", "This + N + be + very + Adj + and + has + N"],
+      ["我一點也不忙。", null, "Tôi không bận chút nào.", "I'm not busy at all.", "Hãy dùng 一點也不 để nói mình rảnh.", "S + 一點也不 + Adj", "S + be + Adj + at + all"],
+      ["我覺得這輛車非常新。", null, "Tôi thấy chiếc xe này rất mới.", "I think this car is very new.", "Hãy đổi 非常新 thành một lời nhận xét khác.", "S + 覺得 + 這輛 + N + 非常 + Adj", "S + think + this + N + be + very + Adj"],
+      ["你太客氣了！", null, "Bạn khách sáo quá!", "You are too kind!", "Hãy đáp lại khi một người bạn cảm ơn bạn.", "S + 太 + Adj + 了", "S + be + too + Adj"],
+    ],
+  },
+  {
+    id: "health_and_safety",
+    prefix: "b03g",
+    pool: "application",
+    title: { en: "Health and safety" },
+    items: [
+      ["警察先生，我女兒不見了。", null, "Thưa anh cảnh sát, con gái tôi bị lạc rồi.", "Officer, my daughter is missing.", "Hãy nói bạn cần tìm ai khi nhờ cảnh sát giúp.", "N + 我女兒 + 不見了", "N + S + be + missing"],
+      ["請問，你女兒幾歲了？", null, "Xin hỏi, con gái anh mấy tuổi rồi?", "May I ask how old your daughter is?", "Hãy thay con gái bằng một người khác rồi hỏi tuổi.", "請問 + N + 幾歲 + 了", "May + S + ask + how + old + N + be"],
+      ["她今年五歲了。", null, "Năm nay bé năm tuổi rồi.", "She's five years old this year.", "Hãy thay năm tuổi bằng số tuổi khác.", "S + 今年 + Num + 歲 + 了", "S + be + Num + years + old + this + year"],
+      ["你女兒長什麼樣子？", null, "Con gái anh trông như thế nào?", "What does your daughter look like?", "Hãy tập hỏi đặc điểm nhận dạng của một người.", "S + 長 + 什麼樣子", "What + does + N + look + like"],
+      ["她眼睛不太大，鼻子很高。", null, "Bé có mắt không to lắm và sống mũi cao.", "Her eyes aren't very big, and her nose has a high bridge.", "Hãy dùng 不太 để tả một đặc điểm nhận dạng.", "S + N + 不太 + Adj + N + 很 + Adj", "S + be + very + Adj + and + S + has + N"],
+      ["她叫王小美。", null, "Bé tên là Vương Tiểu Mỹ.", "Her name is Wang Xiaomei.", "Hãy nói họ tên đầy đủ khi được hỏi tên của bé.", "S + 叫 + N", "Her + name + be + N"],
+      ["她今天不太舒服。", null, "Hôm nay cô ấy thấy không khỏe lắm.", "She's not feeling very well today.", "Hãy đổi 她 thành người bạn muốn hỏi thăm.", "S + 今天 + 不太 + Adj", "S + be + feeling + very + well + Time"],
+      ["那醫生呢？他們忙不忙？", null, "Còn các bác sĩ thì sao? Họ có bận không?", "What about the doctors? Are they busy?", "Hãy dùng 呢 để hỏi thêm về một người khác.", "那 + N + 呢 + S + 忙不忙", "What + about + N + be + S + busy"],
+    ],
+  },
+  {
+    id: "describing_and_choosing",
+    prefix: "a03",
+    pool: "application",
+    title: { en: "Describing and choosing" },
+    shortTitle: { en: "Descriptions" },
+    items: [
+      ["這雙鞋很好看，可是有點小。", null, "Đôi giày này đẹp, nhưng hơi chật.", "These shoes look great, but they're a little tight.", "Hãy nhận xét một món đồ rồi nói điểm khiến bạn còn phân vân.", "這雙 + N + 很 + Adj + 可是 + 有點 + Adj", "These + N + look + Adj + but + S + be + a + little + Adj"],
+      ["我不是不開心，只是今天很忙。", null, "Tôi không buồn, chỉ là hôm nay rất bận.", "I'm not unhappy. I'm just really busy today.", "Hãy nói rõ cảm xúc của bạn và nguyên nhân người kia có thể hiểu nhầm.", "S + 不是 + 不 + Adj + 只是 + Time + 很 + Adj", "S + be + not + Adj + S + be + just + really + Adj + Time"],
+      ["那張床不太新，但很舒服。", null, "Cái giường kia không mới lắm, nhưng rất thoải mái.", "That bed isn't very new, but it's really comfortable.", "Hãy mô tả một món đồ bằng hai tính chất khác nhau.", "那張 + N + 不太 + Adj + 但 + 很 + Adj", "That + N + be + very + Adj + but + S + be + really + Adj"],
+      ["這件太長了，有沒有短一點的？", null, "Cái này dài quá, có cái nào ngắn hơn chút không?", "This one is too long. Do you have a shorter one?", "Hãy nhờ người bán đưa một món đồ có kích cỡ phù hợp hơn.", "這件 + 太 + Adj + 了 + 有沒有 + Adj + 一點 + 的", "This + one + be + too + Adj + do + S + have + N"],
+      ["我覺得中文不難，英文有點難。", null, "Tôi thấy tiếng Trung không khó, tiếng Anh hơi khó.", "I don't find Chinese hard, but English is a little difficult.", "Hãy nói ngôn ngữ nào dễ và ngôn ngữ nào hơi khó với bạn.", "S + 覺得 + N + 不難 + N + 有點 + Adj", "S + don't + find + N + Adj + but + N + be + a + little + Adj"],
+      ["她的頭髮很長，眼睛也很大。", null, "Tóc bé rất dài, mắt bé cũng rất to.", "Her hair is very long, and her eyes are big too.", "Hãy miêu tả hai đặc điểm để người nghe nhận ra một người.", "S + 的 + N + 很 + Adj + N + 也 + 很 + Adj", "Her + N + be + very + Adj + and + her + N + be + Adj + too"],
+      ["這間房間不太大，可是很亮。", null, "Phòng này không rộng lắm, nhưng rất sáng.", "This room isn't very big, but it's really bright.", "Hãy nhận xét cả kích thước và ánh sáng của một căn phòng.", "這間 + N + 不太 + Adj + 可是 + 很 + Adj", "This + N + be + very + Adj + but + S + be + really + Adj"],
     ],
   },
   {
@@ -487,6 +595,53 @@ const categories = [
     ],
   },
   {
+    id: "calls_and_plans",
+    prefix: "b04f",
+    pool: "application",
+    title: { en: "Calls and plans" },
+    items: [
+      ["她在，我去叫她。", null, "Bạn ấy ở nhà, để cô gọi bạn ấy.", "She's home. I'll go get her.", "Hãy đáp lại khi có người gọi điện tìm người nhà.", "S + 在 + S + 去 + 叫 + O", "S + be + home + S + go + get + O"],
+      ["你今天晚上有空嗎？", null, "Tối nay bạn có rảnh không?", "Are you free this evening?", "Hãy hỏi người khác có rảnh vào một buổi khác không.", "S + 今天晚上 + 有空 + 嗎", "be + S + free + Time"],
+      ["我給你介紹我的老師。", null, "Tôi sẽ giới thiệu bạn với giáo viên của tôi.", "I'll introduce you to my teacher.", "Hãy thay giáo viên bằng người bạn muốn giới thiệu.", "S + 給 + O + 介紹 + N", "S + introduce + O + to + N"],
+      ["你可以給我介紹一兩本越文書嗎？", null, "Bạn có thể giới thiệu cho tôi một hai quyển sách tiếng Việt không?", "Could you recommend a Vietnamese book or two?", "Hãy dùng 一兩本 khi nhờ giới thiệu một hai quyển sách.", "S + 可以 + 給 + O + 介紹 + Num+M + N + 嗎", "could + S + recommend + N + or + two"],
+      ["和平路有一家很好吃的中國餐廳。", null, "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon.", "There's a great Chinese restaurant on Heping Road.", "Hãy giới thiệu chỗ ăn ngon gần nhà cho bạn.", "Place + 有 + Num+M + 很好吃 + 的 + N", "There + be + N + on + Place"],
+      ["我開車來接你，好不好？", null, "Tôi lái xe đến đón bạn nhé?", "How about I come pick you up by car?", "Hãy đề nghị đón một người bạn đi ăn cùng.", "S + 開車 + 來 + 接 + O + 好不好", "How + about + S + come + pick + O + up + by + N"],
+      ["這輛車是我爸借給我的。", null, "Chiếc xe này là bố tôi cho mượn.", "My dad lent me this car.", "Hãy nói người nào đã cho bạn mượn một món đồ.", "這輛 + N + 是 + S + 借給 + O + 的", "S + lent + O + this + N"],
+      ["明天我上課，所以不去北京。", null, "Ngày mai tôi có lớp nên không đi Bắc Kinh.", "I have class tomorrow, so I'm not going to Beijing.", "Hãy nêu một lý do khiến bạn không thể đi cùng.", "Time + S + 上課 + 所以 + 不去 + Place", "S + have + N + Time + so + S + be + going + to + Place"],
+    ],
+  },
+  {
+    id: "actions_and_reasons",
+    prefix: "b04g",
+    pool: "application",
+    title: { en: "Actions and reasons" },
+    items: [
+      ["我媽開餐廳，她是老闆。", null, "Mẹ tôi mở nhà hàng, bà là chủ quán.", "My mom runs a restaurant. She's the owner.", "Hãy nói người nhà làm công việc gì và ở đâu.", "S + 開 + N + S + 是 + N", "S + runs + N + S + be + N"],
+      ["他沒有在吃飯。", null, "Bây giờ anh ấy không ăn cơm.", "He isn't eating right now.", "Hãy phủ định một hành động đang diễn ra bằng 沒有在.", "S + 沒有在 + 吃飯", "S + be + V-ing + right + now"],
+      ["我是沒有空，不是不想吃。", null, "Tôi bận chứ không phải không muốn ăn.", "It's that I'm busy, not that I don't want to eat.", "Hãy giải thích lý do thật khi từ chối một lời mời.", "S + 是 + 沒有空 + 不是 + 不想吃", "S + be + busy + not + that + S + don't + want + to + eat"],
+      ["他是不是在睡覺？", null, "Anh ấy có phải đang ngủ không?", "Is he sleeping right now?", "Hãy hỏi xem ai đó có đang làm một việc không.", "S + 是不是 + 在 + 睡覺", "be + S + V-ing + right + now"],
+      ["她每天都上課。", null, "Ngày nào cô ấy cũng lên lớp.", "She goes to class every day.", "Hãy đổi hoạt động để nói việc bạn làm hằng ngày.", "S + 每天 + 都 + 上課", "S + goes + to + N + every + day"],
+      ["學生們在寫漢字。", null, "Các học sinh đang viết chữ Hán.", "The students are writing Chinese characters.", "Hãy đổi chủ ngữ và nói ai đang viết chữ Hán.", "S + 在 + 寫 + N", "S + be + V-ing + N"],
+      ["每位同學都有兩個本子和一支筆。", null, "Mỗi bạn học đều có hai quyển vở và một cây bút.", "Each classmate has two notebooks and a pen.", "Hãy đếm hai loại đồ dùng rồi nói mỗi bạn có bao nhiêu.", "每位 + N + 都有 + Num+M + N + 和 + Num+M + N", "Each + N + has + Num + N + and + N"],
+      ["爸爸買花送給媽媽。", null, "Bố mua hoa tặng mẹ.", "Dad bought flowers for Mom.", "Hãy đổi người nhận và đồ vật được tặng.", "S + 買 + N + 送給 + O", "S + bought + N + for + O"],
+    ],
+  },
+  {
+    id: "making_arrangements",
+    prefix: "a04",
+    pool: "application",
+    title: { en: "Making arrangements" },
+    shortTitle: { en: "Arrangements" },
+    items: [
+      ["我沒在上課，我在公車上。", null, "Tôi không ở trong lớp. Tôi đang đi xe buýt.", "I'm not in class. I'm on the bus.", "Hãy đính chính mình đang ở đâu khi có người gọi điện hỏi.", "S + 沒在 + 上課 + S + 在 + Place", "S + be + not + in + N + S + be + on + N"],
+      ["今天我沒空，明天再一起吃飯，好嗎？", null, "Hôm nay tôi không rảnh, ngày mai ăn cùng nhau nhé?", "I'm busy today. Shall we eat together tomorrow instead?", "Hãy từ chối lịch hôm nay rồi đề xuất một ngày khác.", "Time + S + 沒空 + Time + 再 + 一起 + 吃飯 + 好嗎", "S + be + busy + Time + shall + S + V + together + Time + instead"],
+      ["你可以給我介紹一家日本餐廳嗎？", null, "Bạn có thể giới thiệu cho tôi một nhà hàng Nhật không?", "Could you recommend a Japanese restaurant to me?", "Hãy nhờ người quen giới thiệu một chỗ ăn theo món bạn thích.", "S + 可以 + 給 + O + 介紹 + Num+M + N + 嗎", "Could + S + recommend + N + to + O"],
+      ["我先去書店買書，再去學校上課。", null, "Tôi đến hiệu sách mua sách trước, sau đó đến trường học.", "I'll buy a book at the bookstore, then go to school for class.", "Hãy dùng 先 và 再 để nói hai việc theo thứ tự.", "S + 先 + 去 + Place + 買 + N + 再 + 去 + Place + 上課", "S + buy + N + at + Place + then + go + to + Place + for + N"],
+      ["這件衣服是給媽媽的，我另外送你一本書。", null, "Bộ đồ này dành cho mẹ, còn tôi tặng bạn một quyển sách.", "This outfit is for Mom, and I'm giving you a book.", "Hãy nói rõ mỗi món quà dành cho ai.", "這件 + N + 是 + 給 + O + 的 + S + 另外 + 送 + O + Num+M + N", "This + N + be + for + O + and + S + V-ing + O + N"],
+      ["你在家等我，我開車去接你。", null, "Bạn đợi tôi ở nhà, tôi sẽ lái xe qua đón.", "Wait for me at home. I'll pick you up by car.", "Hãy thống nhất chỗ đợi và cách đón khi đi cùng bạn.", "S + 在 + Place + 等 + O + S + 開車 + 去 + 接 + O", "Wait + for + O + at + Place + S + pick + O + up + by + N"],
+    ],
+  },
+  {
     id: "appointments_and_market",
     prefix: "b05e",
     pool: "application",
@@ -502,6 +657,56 @@ const categories = [
       ["那我要買三斤蘋果。", null, "Vậy tôi muốn mua ba cân Đài táo.", "Then I would like to buy three Taiwanese catties of apples.", "Hãy nói bạn muốn mua bao nhiêu cân trái cây.", "那 + S + 要 + 買 + Num+M + N。", "Then + S + would + like + to + buy + Num + M + of + N."],
       ["今天我沒時間去看老師。", null, "Hôm nay tôi không có thời gian đi thăm thầy cô.", "I don't have time to visit my teacher today.", "Hãy nói hôm nay bạn không có thời gian làm việc gì.", "Time + S + 沒時間 + 去 + 看 + O。", "S + don't + have + time + to + visit + O + Time."],
       ["下禮拜一是幾月幾號？", null, "Thứ Hai tuần sau là ngày mấy tháng mấy?", "What is the date next Monday?", "Hãy hỏi ngày tháng của một ngày trong tuần.", "下 + 禮拜一 + 是 + 幾月幾號？", "What + be + the + date + Time?"],
+    ],
+  },
+  {
+    id: "ordering_and_prices",
+    prefix: "b05f",
+    pool: "application",
+    title: { en: "Ordering and prices" },
+    items: [
+      ["請問，您想點什麼？", null, "Xin hỏi, quý khách muốn gọi món gì?", "What would you like to order?", "Hãy đóng vai nhân viên và mời khách gọi món.", "請問 + S + 想 + 點 + 什麼", "What + would + S + like + to + order"],
+      ["綠茶一杯十元。", null, "Trà xanh mười đô la Đài Loan một ly.", "Green tea is ten dollars a cup.", "Hãy đọc giá một ly khác trên thực đơn.", "N + 一杯 + Num + 元", "N + be + Num + dollars + a + cup"],
+      ["我要一杯綠茶和一杯珍珠奶茶。", null, "Tôi muốn một ly trà xanh và một ly trà sữa trân châu.", "I'd like a green tea and a bubble milk tea.", "Hãy gọi hai loại đồ uống bằng lượng từ 杯.", "S + 要 + Num+M + N + 和 + Num+M + N", "S + like + N + and + N"],
+      ["一杯綠茶和一杯可樂總共多少錢？", null, "Một ly trà xanh và một ly cola tổng cộng bao nhiêu tiền?", "How much are a green tea and a cola altogether?", "Hãy hỏi tổng giá của hai thức uống bạn chọn.", "Num+M + N + 和 + Num+M + N + 總共 + 多少錢", "How + much + be + N + and + N + altogether"],
+      ["香蕉一斤五元。", null, "Chuối năm đô la Đài Loan một cân Đài.", "Bananas are five dollars per catty.", "Hãy thay chuối bằng trái cây khác và đọc giá một cân.", "N + 一斤 + Num + 元", "N + be + Num + dollars + per + N"],
+      ["請問，西瓜怎麼賣？", null, "Cho tôi hỏi, dưa hấu bán thế nào?", "How much are the watermelons?", "Hãy hỏi giá một loại quả bằng 怎麼賣.", "請問 + N + 怎麼賣", "How + much + be + N"],
+      ["今天買三斤送一斤。", null, "Hôm nay mua ba cân Đài, tặng một cân Đài.", "Today, buy three catties and get one free.", "Hãy tập đọc một ưu đãi mua hàng theo cân.", "Time + 買 + Num+M + 送 + Num+M", "Time + buy + Num + N + and + get + one + free"],
+      ["蘋果一斤十二元。", null, "Táo mười hai đô la Đài Loan một cân Đài.", "Apples are twelve dollars per catty.", "Hãy đọc giá theo cân rồi đổi sang một loại quả khác.", "N + 一斤 + Num + 元", "N + be + Num + dollars + per + N"],
+    ],
+  },
+  {
+    id: "times_and_routines",
+    prefix: "b05g",
+    pool: "application",
+    title: { en: "Times and routines" },
+    items: [
+      ["阿明早上六點起床。", null, "A Minh thức dậy lúc sáu giờ sáng.", "Aming gets up at six in the morning.", "Hãy nói giờ thức dậy của bạn bằng cấu trúc này.", "S + 早上 + Num + 點 + 起床", "S + gets + up + at + Time"],
+      ["他早上六點半吃早餐。", null, "Anh ấy ăn sáng lúc sáu giờ rưỡi.", "He has breakfast at six thirty in the morning.", "Hãy nói giờ ăn sáng của bạn bằng 點半 nếu phù hợp.", "S + 早上 + Num + 點半 + 吃早餐", "S + has + breakfast + at + Time"],
+      ["阿明下午四點四十五分接孩子。", null, "A Minh đón con lúc bốn giờ bốn mươi lăm chiều.", "Aming picks up his child at four forty-five in the afternoon.", "Hãy nói giờ đón con hoặc một giờ hẹn khác.", "S + 下午 + Num + 點 + Num + 分 + 接 + O", "S + picks + up + O + at + Time"],
+      ["阿明晚上十點睡覺。", null, "A Minh đi ngủ lúc mười giờ tối.", "Aming goes to bed at ten at night.", "Hãy nói giờ đi ngủ của mình theo cùng mẫu câu.", "S + 晚上 + Num + 點 + 睡覺", "S + goes + to + bed + at + Time"],
+      ["請問，你家是幾號？", null, "Cho hỏi, nhà bạn số mấy?", "What's your house number, please?", "Hãy dùng 幾號 để hỏi số nhà khi tới thăm bạn.", "請問 + N + 是 + 幾號", "What + be + N + please"],
+      ["我去中國三次了。", null, "Tôi đã đi Trung Quốc ba lần rồi.", "I've been to China three times.", "Hãy thay số lần và địa điểm trong câu.", "S + 去 + Place + Num + 次 + 了", "S + have + been + to + Place + Num + times"],
+      ["六分零三秒。", null, "Sáu phút lẻ ba giây.", "Six minutes and three seconds.", "Hãy đọc số phút và giây của một lần bấm giờ.", "Num + 分 + 零 + Num + 秒", "Num + minutes + and + Num + seconds"],
+      ["一天有二十四個小時。", null, "Một ngày có hai mươi bốn giờ.", "There are twenty-four hours in a day.", "Hãy phân biệt giờ trên đồng hồ với số giờ kéo dài.", "一天 + 有 + Num+M + 小時", "There + be + Num + hours + in + N"],
+      ["她這幾個月在學日文。", null, "Mấy tháng nay cô ấy đang học tiếng Nhật.", "She's been studying Japanese these past few months.", "Hãy dùng 這幾個月 để kể một việc bạn đang học.", "S + 這 + 幾個月 + 在 + 學 + N", "S + have + been + V-ing + N + these + past + few + months"],
+      ["她去年去日本看朋友。", null, "Năm ngoái cô ấy đến Nhật thăm bạn.", "She went to Japan last year to visit a friend.", "Hãy đổi địa điểm và nói mục đích một chuyến đi.", "S + 去年 + 去 + Place + 看 + O", "S + went + to + Place + Time + to + visit + O"],
+    ],
+  },
+  {
+    id: "appointments_and_orders",
+    prefix: "a05",
+    pool: "application",
+    title: { en: "Appointments and orders" },
+    shortTitle: { en: "Orders" },
+    items: [
+      ["我想改到禮拜五下午三點半，你方便嗎？", null, "Tôi muốn đổi sang ba giờ rưỡi chiều thứ Sáu, bạn có tiện không?", "I'd like to move it to Friday at three thirty. Does that work?", "Hãy đề xuất một lịch mới và hỏi người kia có tiện không.", "S + 想 + 改到 + Time + S + 方便 + 嗎", "S + like + to + move + it + to + Time + does + that + work"],
+      ["我六點才下班，可以約七點嗎？", null, "Tôi đến sáu giờ mới tan làm, hẹn bảy giờ được không?", "I don't get off until six. Can we meet at seven?", "Hãy giải thích lúc nào mới rảnh rồi đề xuất một giờ gặp.", "S + Time + 才 + 下班 + 可以 + 約 + Time + 嗎", "S + don't + get + off + until + Time + can + S + meet + at + Time"],
+      ["我們有三位，想內用。", null, "Chúng tôi có ba người, muốn dùng tại chỗ.", "There are three of us, and we'd like to eat in.", "Hãy nói số người và chọn dùng tại chỗ hoặc mang đi.", "S + 有 + Num+M + 想 + 內用", "There + be + Num + of + us + and + S + like + to + eat + in"],
+      ["我要一杯去冰的綠茶，謝謝。", null, "Cho tôi một ly trà xanh không đá, cảm ơn.", "I'd like a green tea without ice, please. Thank you.", "Hãy đổi loại đồ uống và thêm yêu cầu về đá khi gọi món.", "S + 要 + Num+M + 去冰 + 的 + N + 謝謝", "S + like + N + without + ice + please + Thank + you"],
+      ["請問，兩斤蘋果加一顆西瓜一共多少錢？", null, "Xin hỏi, hai cân Đài táo và một quả dưa hấu hết bao nhiêu tiền?", "How much are two catties of apples and one watermelon altogether?", "Hãy hỏi tổng tiền của hai món dùng hai loại lượng từ khác nhau.", "請問 + Num+M + N + 加 + Num+M + N + 一共 + 多少錢", "How + much + be + Num + N + of + N + and + one + N + altogether"],
+      ["這件衣服有點貴，有沒有便宜一點的？", null, "Bộ đồ này hơi đắt, có bộ nào rẻ hơn một chút không?", "This outfit is a bit expensive. Is there a cheaper one?", "Hãy hỏi một lựa chọn rẻ hơn bằng cách nói lịch sự.", "這件 + N + 有點 + Adj + 有沒有 + Adj + 一點 + 的", "This + N + be + a + bit + Adj + be + there + N"],
+      ["我想買兩斤香蕉，可以刷卡嗎？", null, "Tôi muốn mua hai cân Đài chuối. Tôi trả bằng thẻ được không?", "I'd like two catties of bananas. Can I pay by card?", "Hãy nói món muốn mua rồi hỏi cách thanh toán.", "S + 想 + 買 + Num+M + N + 可以 + 刷卡 + 嗎", "S + like + Num + N + of + N + can + S + pay + by + card"],
     ],
   },
 ];
@@ -610,16 +815,17 @@ function wrongWords(word, lesson) {
 const hanCharacters = JSON.parse(readFileSync(join(root, "tools", "lessons", "han_characters.json"), "utf8"));
 const reference = vocabularyReference(lessons, hanCharacters, readingOf, (word, meaning) => MEANING[word] ?? meaning);
 
-function readingAlternatives(text, reading, spokenReading = reading) {
+function readingAlternatives(text, reading, otherReading) {
   const chars = [...text.replaceAll("這兒", "這")].filter((ch) => /\p{Script=Han}/u.test(ch));
   const alternates = { 和: ["hàn", "hé"], 個: ["gè", "ge"] };
-  const variants = reading.split(" ").reduce((prefixes, syllable, index) => {
+  const variants = (form) => form.split(" ").reduce((prefixes, syllable, index) => {
     const pair = alternates[chars[index]];
     const alternate = pair ? syllable.replace(new RegExp(`^${pair[0]}`, "iu"), (match) =>
       match === pair[0] ? pair[1] : pair[1][0].toUpperCase() + pair[1].slice(1)) : syllable;
     return prefixes.flatMap((prefix) => [...new Set([syllable, alternate])].map((variant) => [...prefix, variant]));
   }, [[]]).map((syllables) => syllables.join(" "));
-  const accepted = new Set([...variants, spokenReading]);
+  const forms = new Set([reading, otherReading]);
+  const accepted = new Set([...forms].flatMap(variants));
   accepted.delete(reading);
   return accepted.size ? { readingAlternatives: { "zh-Hant-TW": [...accepted] } } : {};
 }
@@ -688,7 +894,8 @@ const equivalentCues = [
 ];
 const dialogueChoices = JSON.parse(readFileSync(join(root, "tools", "dialogue_choices.json"), "utf8"));
 const byCategory = new Map(categories.map((category) => [category.id, category]));
-const choicesByLesson = new Map(lessons.flatMap(({ categories: groupIds }) => {
+const choicesByLesson = new Map(lessons.flatMap(({ categories: foundation, advancedCategory }) => {
+  const groupIds = advancedCategory ? [...foundation, advancedCategory] : foundation;
   const replies = groupIds.flatMap((group) => {
     const category = byCategory.get(group);
     return category.items.flatMap((row, index) => {
@@ -798,7 +1005,7 @@ writeLanguage("zh-Hant-TW", (category, [zh, reading, vi, , note, formula], index
     frequency: index < 4 ? 5 : 4,
     text: { "zh-Hant-TW": zh, vi },
     reading: { "zh-Hant-TW": derived },
-    ...readingAlternatives(zh, derived),
+    ...readingAlternatives(zh, derived, pinyin(zh, { toneSandhi: false })),
     note: { vi: note },
     grammar: { "zh-Hant-TW": formula ?? chineseGrammar(zh) },
     leadIn: { "zh-Hant-TW": lead[0], vi: lead[1] },
@@ -832,10 +1039,11 @@ writeFileSync(join(phraseRoot, "..", "vocabulary.json"), `${JSON.stringify(refer
 
 // The sentences are studied lesson by lesson: every category names the lesson (course file) it belongs to.
 const lessonOf = (categoryId) => {
-  const index = lessons.findIndex((lesson) => lesson.categories.includes(categoryId));
+  const index = lessons.findIndex((lesson) => lesson.categories.includes(categoryId) || lesson.advancedCategory === categoryId);
   if (index < 0) throw new Error(`category ${categoryId} belongs to no lesson in tools/lessons`);
   return index + 1;
 };
+const advancedGroups = new Set(lessons.map((lesson) => lesson.advancedCategory));
 
 const manifest = {
   formatVersion: 1,
@@ -860,7 +1068,7 @@ const manifest = {
   levelPools: {},
   categories: [
     ...categories.map(({ id, prefix, pool, title, shortTitle }) => ({
-      id, idPrefix: prefix, pool, title: { en: title.en }, shortTitle, lesson: lessonOf(id),
+      id, idPrefix: prefix, pool, title: { en: title.en }, shortTitle, lesson: lessonOf(id), advanced: advancedGroups.has(id) || undefined,
     })),
     ...wordCategories.map(({ id, prefix, kind, title }, index) => ({ id, idPrefix: prefix, pool: "reflex", title: { en: title.en }, kind, languages: ["zh-Hant-TW"], lesson: Math.floor(index / 2) + 1 })),
   ],

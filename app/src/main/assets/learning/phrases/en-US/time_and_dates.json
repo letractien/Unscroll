@@ -289,5 +289,24 @@
         "Saturday is"
       ]
     }
+  },
+  {
+    "id": "time_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Vietnamese Teachers' Day is on November twentieth.",
+      "vi": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11."
+    },
+    "note": {
+      "vi": "Hãy đọc ngày lễ theo thứ tự tháng rồi đến ngày."
+    },
+    "grammar": {
+      "en-US": "N + be + on + Time"
+    },
+    "leadIn": {
+      "en-US": "When is Vietnamese Teachers' Day?",
+      "vi": "Ngày Nhà giáo Việt Nam là khi nào?"
+    }
   }
 ]

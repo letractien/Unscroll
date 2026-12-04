@@ -1,0 +1,116 @@
+[
+  {
+    "id": "a04_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'm not in class. I'm on the bus.",
+      "vi": "Tôi không ở trong lớp. Tôi đang đi xe buýt."
+    },
+    "note": {
+      "vi": "Hãy đính chính mình đang ở đâu khi có người gọi điện hỏi."
+    },
+    "grammar": {
+      "en-US": "S + be + not + in + N + S + be + on + N"
+    },
+    "leadIn": {
+      "en-US": "Are you in class right now?",
+      "vi": "Bạn đang học trên lớp phải không?"
+    }
+  },
+  {
+    "id": "a04_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'm busy today. Shall we eat together tomorrow instead?",
+      "vi": "Hôm nay tôi không rảnh, ngày mai ăn cùng nhau nhé?"
+    },
+    "note": {
+      "vi": "Hãy từ chối lịch hôm nay rồi đề xuất một ngày khác."
+    },
+    "grammar": {
+      "en-US": "S + be + busy + Time + shall + S + V + together + Time + instead"
+    },
+    "leadIn": {
+      "en-US": "Do you want to have dinner together tonight?",
+      "vi": "Tối nay bạn có muốn ăn cùng nhau không?"
+    }
+  },
+  {
+    "id": "a04_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Could you recommend a Japanese restaurant to me?",
+      "vi": "Bạn có thể giới thiệu cho tôi một nhà hàng Nhật không?"
+    },
+    "note": {
+      "vi": "Hãy nhờ người quen giới thiệu một chỗ ăn theo món bạn thích."
+    },
+    "grammar": {
+      "en-US": "Could + S + recommend + N + to + O"
+    },
+    "leadIn": {
+      "en-US": "I often eat at Japanese restaurants.",
+      "vi": "Tôi thường đến nhà hàng Nhật ăn cơm."
+    }
+  },
+  {
+    "id": "a04_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'll buy a book at the bookstore, then go to school for class.",
+      "vi": "Tôi đến hiệu sách mua sách trước, sau đó đến trường học."
+    },
+    "note": {
+      "vi": "Hãy dùng 先 và 再 để nói hai việc theo thứ tự."
+    },
+    "grammar": {
+      "en-US": "S + buy + N + at + Place + then + go + to + Place + for + N"
+    },
+    "leadIn": {
+      "en-US": "Where will you buy a book first today? What will you do afterward?",
+      "vi": "Hôm nay bạn đi đâu mua sách trước? Mua sách xong thì sao?"
+    }
+  },
+  {
+    "id": "a04_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This outfit is for Mom, and I'm giving you a book.",
+      "vi": "Bộ đồ này dành cho mẹ, còn tôi tặng bạn một quyển sách."
+    },
+    "note": {
+      "vi": "Hãy nói rõ mỗi món quà dành cho ai."
+    },
+    "grammar": {
+      "en-US": "This + N + be + for + O + and + S + V-ing + O + N"
+    },
+    "leadIn": {
+      "en-US": "Is this outfit for me? What are you giving me?",
+      "vi": "Bộ đồ này tặng tôi à? Bạn định tặng tôi gì vậy?"
+    }
+  },
+  {
+    "id": "a04_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Wait for me at home. I'll pick you up by car.",
+      "vi": "Bạn đợi tôi ở nhà, tôi sẽ lái xe qua đón."
+    },
+    "note": {
+      "vi": "Hãy thống nhất chỗ đợi và cách đón khi đi cùng bạn."
+    },
+    "grammar": {
+      "en-US": "Wait + for + O + at + Place + S + pick + O + up + by + N"
+    },
+    "leadIn": {
+      "en-US": "How will you pick me up tomorrow? Where should I wait?",
+      "vi": "Ngày mai bạn đến đón tôi bằng cách nào? Tôi đợi bạn ở đâu?"
+    }
+  }
+]

@@ -1,0 +1,360 @@
+[
+  {
+    "id": "a05_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我想改到禮拜五下午三點半，你方便嗎？",
+      "vi": "Tôi muốn đổi sang ba giờ rưỡi chiều thứ Sáu, bạn có tiện không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xiǎng gǎi dào lǐ bài wǔ xià wǔ sān diǎn bàn, nǐ fāng biàn ma?"
+    },
+    "note": {
+      "vi": "Hãy đề xuất một lịch mới và hỏi người kia có tiện không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 想 + 改到 + Time + S + 方便 + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "原本約禮拜四，你想改到哪天、幾點？",
+      "vi": "Ban đầu hẹn thứ Năm. Bạn muốn đổi sang ngày nào, mấy giờ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Yuán běn yuē lǐ bài sì, nǐ xiǎng gǎi dào nǎ tiān, jǐ diǎn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視多少錢？",
+        "你有幾個中國朋友？",
+        "請問，西瓜怎麼賣？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì duō shǎo qián?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Qǐng wèn, xī guā zěn me mài?"
+      ]
+    },
+    "meaningDistractors": [
+      "Cái tivi này giá bao nhiêu?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Cho tôi hỏi, dưa hấu bán thế nào?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "禮拜五下午三點半"
+      ]
+    }
+  },
+  {
+    "id": "a05_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我六點才下班，可以約七點嗎？",
+      "vi": "Tôi đến sáu giờ mới tan làm, hẹn bảy giờ được không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ liù diǎn cái xià bān, kě yǐ yuē qī diǎn ma?"
+    },
+    "note": {
+      "vi": "Hãy giải thích lúc nào mới rảnh rồi đề xuất một giờ gặp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Time + 才 + 下班 + 可以 + 約 + Time + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你今天幾點下班？六點半見面可以嗎？",
+      "vi": "Hôm nay bạn mấy giờ tan làm? Gặp lúc sáu giờ rưỡi được không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jīn tiān jǐ diǎn xià bān? Liù diǎn bàn jiàn miàn kě yǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視多少錢？",
+        "你有幾個中國朋友？",
+        "下禮拜一是幾月幾號？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì duō shǎo qián?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Xià lǐ bài yī shì jǐ yuè jǐ hào?"
+      ]
+    },
+    "meaningDistractors": [
+      "Cái tivi này giá bao nhiêu?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Thứ Hai tuần sau là ngày mấy tháng mấy?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "六點才下班"
+      ]
+    }
+  },
+  {
+    "id": "a05_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我們有三位，想內用。",
+      "vi": "Chúng tôi có ba người, muốn dùng tại chỗ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men yǒu sān wèi, xiǎng nèi yòng."
+    },
+    "note": {
+      "vi": "Hãy nói số người và chọn dùng tại chỗ hoặc mang đi."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + 想 + 內用"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問幾位？要內用還是外帶？",
+      "vi": "Xin hỏi mấy vị? Dùng tại chỗ hay mang đi ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn jǐ wèi? Yào nèi yòng hái shì wài dài?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "明天是星期五。",
+        "蘋果一斤十二元。",
+        "我去中國三次了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Míng tiān shì xīng qí wǔ.",
+        "Píng guǒ yì jīn shí èr yuán.",
+        "Wǒ qù Zhōng guó sān cì le."
+      ]
+    },
+    "meaningDistractors": [
+      "Ngày mai là thứ Sáu.",
+      "Táo mười hai đô la Đài Loan một cân Đài.",
+      "Tôi đã đi Trung Quốc ba lần rồi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "想內用"
+      ]
+    }
+  },
+  {
+    "id": "a05_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我要一杯去冰的綠茶，謝謝。",
+      "vi": "Cho tôi một ly trà xanh không đá, cảm ơn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yào yì bēi qù bīng de lǜ chá, xiè xie."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yào yī bēi qù bīng de lǜ chá, xiè xie."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đổi loại đồ uống và thêm yêu cầu về đá khi gọi món."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 要 + Num+M + 去冰 + 的 + N + 謝謝"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "您想喝什麼？要正常冰還是去冰？",
+      "vi": "Quý khách muốn uống gì? Đá bình thường hay bỏ đá ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nín xiǎng hē shén me? Yào zhèng cháng bīng hái shì qù bīng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視八百九十九元。",
+        "香蕉一斤五元。",
+        "我們有三位，想內用。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Xiāng jiāo yì jīn wǔ yuán.",
+        "Wǒ men yǒu sān wèi, xiǎng nèi yòng."
+      ]
+    },
+    "meaningDistractors": [
+      "Cái tivi này giá 899 đô la Đài Loan.",
+      "Chuối năm đô la Đài Loan một cân Đài.",
+      "Chúng tôi có ba người, muốn dùng tại chỗ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "去冰的綠茶"
+      ]
+    }
+  },
+  {
+    "id": "a05_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請問，兩斤蘋果加一顆西瓜一共多少錢？",
+      "vi": "Xin hỏi, hai cân Đài táo và một quả dưa hấu hết bao nhiêu tiền?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, liǎng jīn píng guǒ jiā yì kē xī guā yí gòng duō shǎo qián?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, liǎng jīn píng guǒ jiā yī kē xī guā yī gòng duō shǎo qián?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy hỏi tổng tiền của hai món dùng hai loại lượng từ khác nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問 + Num+M + N + 加 + Num+M + N + 一共 + 多少錢"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "蘋果秤重賣，西瓜可以整顆買。您需要什麼？",
+      "vi": "Táo bán theo cân, dưa hấu mua nguyên quả được. Quý khách cần gì ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Píng guǒ chèng zhòng mài, xī guā kě yǐ zhěng kē mǎi. Nín xū yào shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，林先生多大年紀了？",
+        "請問，你家是幾號？",
+        "我們幾點見？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Qǐng wèn, nǐ jiā shì jǐ hào?",
+        "Wǒ men jǐ diǎn jiàn?"
+      ]
+    },
+    "meaningDistractors": [
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
+      "Cho hỏi, nhà bạn số mấy?",
+      "Mấy giờ chúng ta gặp nhau?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一共多少錢"
+      ]
+    }
+  },
+  {
+    "id": "a05_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這件衣服有點貴，有沒有便宜一點的？",
+      "vi": "Bộ đồ này hơi đắt, có bộ nào rẻ hơn một chút không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú yǒu diǎn guì, yǒu méi yǒu pián yí yì diǎn de?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú yǒu diǎn guì, yǒu méi yǒu pián yí yī diǎn de?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy hỏi một lựa chọn rẻ hơn bằng cách nói lịch sự."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這件 + N + 有點 + Adj + 有沒有 + Adj + 一點 + 的"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "您覺得這件衣服的價錢怎麼樣？",
+      "vi": "Quý khách thấy giá bộ đồ này thế nào ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nín jué de zhè jiàn yī fú de jià qián zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你要幾杯咖啡？",
+        "請問，林先生多大年紀了？",
+        "請問，你家是幾號？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ yào jǐ bēi kā fēi?",
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Qǐng wèn, nǐ jiā shì jǐ hào?"
+      ]
+    },
+    "meaningDistractors": [
+      "Bạn muốn mấy ly cà phê?",
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
+      "Cho hỏi, nhà bạn số mấy?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "便宜一點的"
+      ]
+    }
+  },
+  {
+    "id": "a05_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我想買兩斤香蕉，可以刷卡嗎？",
+      "vi": "Tôi muốn mua hai cân Đài chuối. Tôi trả bằng thẻ được không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xiǎng mǎi liǎng jīn xiāng jiāo, kě yǐ shuā kǎ ma?"
+    },
+    "note": {
+      "vi": "Hãy nói món muốn mua rồi hỏi cách thanh toán."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 想 + 買 + Num+M + N + 可以 + 刷卡 + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "香蕉一斤五元，您要買幾斤？",
+      "vi": "Chuối giá năm đô la Đài Loan một cân Đài, quý khách mua mấy cân ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiāng jiāo yì jīn wǔ yuán, nín yào mǎi jǐ jīn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視多少錢？",
+        "你有幾個中國朋友？",
+        "我們幾點見？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì duō shǎo qián?",
+        "Nǐ yǒu jǐ gè Zhōng guó péng yǒu?",
+        "Wǒ men jǐ diǎn jiàn?"
+      ]
+    },
+    "meaningDistractors": [
+      "Cái tivi này giá bao nhiêu?",
+      "Bạn có mấy người bạn Trung Quốc?",
+      "Mấy giờ chúng ta gặp nhau?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "可以刷卡嗎"
+      ]
+    }
+  }
+]

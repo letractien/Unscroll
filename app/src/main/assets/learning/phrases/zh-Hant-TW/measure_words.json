@@ -4,47 +4,47 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "這位先生是醫生。",
-      "vi": "Người đàn ông này là bác sĩ."
+      "zh-Hant-TW": "那位先生是王老師。",
+      "vi": "Người đàn ông kia là thầy Vương."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè wèi xiān shēng shì yī shēng."
+      "zh-Hant-TW": "Nà wèi xiān shēng shì Wáng lǎo shī."
     },
     "note": {
-      "vi": "Hãy thay bác sĩ bằng một nghề khác."
+      "vi": "Hãy dùng 那位 để chỉ một người lớn ở xa."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "那位 + N + 是 + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "這位先生做什麼工作？",
-      "vi": "Vị tiên sinh này làm nghề gì?"
+      "zh-Hant-TW": "那位先生是誰？",
+      "vi": "Người đàn ông kia là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè wèi xiān shēng zuò shén me gōng zuò?"
+      "zh-Hant-TW": "Nà wèi xiān shēng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這個學生是小安。",
-        "那位太太是老師。",
-        "這把刀是媽媽的。"
+        "那位是王小姐。",
+        "這件衣服是哥哥的。",
+        "王老師有四張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè gè xué shēng shì Xiǎo ān.",
-        "Nà wèi tài tai shì lǎo shī.",
-        "Zhè bǎ dāo shì mā ma de."
+        "Nà wèi shì Wáng xiǎo jiě.",
+        "Zhè jiàn yī fú shì gē ge de.",
+        "Wáng lǎo shī yǒu sì zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
-      "Học sinh này là Tiểu An.",
-      "Người phụ nữ kia là giáo viên.",
-      "Con dao này là của mẹ."
+      "Người kia là cô Vương.",
+      "Món quần áo này là của anh trai.",
+      "Thầy/cô Vương có bốn tờ giấy."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "這位先生"
+        "那位先生"
       ]
     }
   },
@@ -75,21 +75,21 @@
     "distractors": {
       "zh-Hant-TW": [
         "那張紙是老師的。",
-        "這位先生是醫生。",
-        "這個學生是小安。"
+        "那位先生是王老師。",
+        "他們都是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà zhāng zhǐ shì lǎo shī de.",
-        "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè gè xué shēng shì Xiǎo ān."
+        "Nà wèi xiān shēng shì Wáng lǎo shī.",
+        "Tā men dōu shì yī shēng."
       ]
     },
     "meaningDistractors": [
       "Tờ giấy kia là của giáo viên.",
-      "Người đàn ông này là bác sĩ.",
-      "Học sinh này là Tiểu An."
+      "Người đàn ông kia là thầy Vương.",
+      "Họ đều là bác sĩ."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -102,52 +102,47 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "這個學生是小安。",
-      "vi": "Học sinh này là Tiểu An."
+      "zh-Hant-TW": "他們都是醫生。",
+      "vi": "Họ đều là bác sĩ."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè gè xué shēng shì Xiǎo ān."
-    },
-    "readingAlternatives": {
-      "zh-Hant-TW": [
-        "Zhè ge xué shēng shì Xiǎo ān."
-      ]
+      "zh-Hant-TW": "Tā men dōu shì yī shēng."
     },
     "note": {
-      "vi": "Hãy dùng tên một người thật thay cho Tiểu An."
+      "vi": "Hãy chỉ ba người rồi nói một nghề chung của họ."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "S + 都是 + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "這個學生是誰？",
-      "vi": "Học sinh này là ai?"
+      "zh-Hant-TW": "這三位先生是誰？",
+      "vi": "Ba ông này là ai?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè gè xué shēng shì shéi?"
+      "zh-Hant-TW": "Zhè sān wèi xiān shēng shì shéi?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這位先生是醫生。",
-        "這把刀是媽媽的。",
-        "那位太太是老師。"
+        "那位先生是王老師。",
+        "那位太太是老師。",
+        "那位是王小姐。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè bǎ dāo shì mā ma de.",
-        "Nà wèi tài tai shì lǎo shī."
+        "Nà wèi xiān shēng shì Wáng lǎo shī.",
+        "Nà wèi tài tai shì lǎo shī.",
+        "Nà wèi shì Wáng xiǎo jiě."
       ]
     },
     "meaningDistractors": [
-      "Người đàn ông này là bác sĩ.",
-      "Con dao này là của mẹ.",
-      "Người phụ nữ kia là giáo viên."
+      "Người đàn ông kia là thầy Vương.",
+      "Người phụ nữ kia là giáo viên.",
+      "Người kia là cô Vương."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "這個學生"
+        "都是醫生"
       ]
     }
   },
@@ -166,7 +161,7 @@
       "vi": "Hãy chỉ vào một đồ vật của bạn và nói câu tương ứng."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這本 + N + 是 + S + 的。"
     },
     "leadIn": {
       "zh-Hant-TW": "這本書是誰的？",
@@ -178,21 +173,21 @@
     "distractors": {
       "zh-Hant-TW": [
         "這把刀是媽媽的。",
-        "這位先生是醫生。",
-        "這個學生是小安。"
+        "那位先生是王老師。",
+        "他們都是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè bǎ dāo shì mā ma de.",
-        "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè gè xué shēng shì Xiǎo ān."
+        "Nà wèi xiān shēng shì Wáng lǎo shī.",
+        "Tā men dōu shì yī shēng."
       ]
     },
     "meaningDistractors": [
       "Con dao này là của mẹ.",
-      "Người đàn ông này là bác sĩ.",
-      "Học sinh này là Tiểu An."
+      "Người đàn ông kia là thầy Vương.",
+      "Họ đều là bác sĩ."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -215,7 +210,7 @@
       "vi": "Hãy đổi giấy thành một đồ vật phẳng khác trong bài."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "那張 + N + 是 + S + 的。"
     },
     "leadIn": {
       "zh-Hant-TW": "那張紙是誰的？",
@@ -227,20 +222,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "那位太太是老師。",
-        "那張桌子是小明的。",
+        "這是一張桌子，那是一把椅子。",
         "這把刀是媽媽的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà wèi tài tai shì lǎo shī.",
-        "Nà zhāng zhuō zi shì Xiǎo míng de.",
+        "Zhè shì yì zhāng zhuō zi, nà shì yì bǎ yǐ zi.",
         "Zhè bǎ dāo shì mā ma de."
       ]
     },
     "meaningDistractors": [
       "Người phụ nữ kia là giáo viên.",
-      "Cái bàn kia là của Tiểu Minh.",
+      "Đây là một cái bàn, kia là một cái ghế.",
       "Con dao này là của mẹ."
     ],
     "cloze": {
@@ -264,7 +259,7 @@
       "vi": "Hãy thay chủ sở hữu và giữ đúng lượng từ."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這把 + N + 是 + S + 的。"
     },
     "leadIn": {
       "zh-Hant-TW": "這把刀是誰的？",
@@ -276,21 +271,21 @@
     "distractors": {
       "zh-Hant-TW": [
         "這把椅子是妹妹的。",
-        "這位先生是醫生。",
-        "這個學生是小安。"
+        "那位先生是王老師。",
+        "他們都是醫生。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè bǎ yǐ zi shì mèi mei de.",
-        "Zhè wèi xiān shēng shì yī shēng.",
-        "Zhè gè xué shēng shì Xiǎo ān."
+        "Nà wèi xiān shēng shì Wáng lǎo shī.",
+        "Tā men dōu shì yī shēng."
       ]
     },
     "meaningDistractors": [
       "Cái ghế này là của em gái.",
-      "Người đàn ông này là bác sĩ.",
-      "Học sinh này là Tiểu An."
+      "Người đàn ông kia là thầy Vương.",
+      "Họ đều là bác sĩ."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -303,47 +298,52 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "那張桌子是小明的。",
-      "vi": "Cái bàn kia là của Tiểu Minh."
+      "zh-Hant-TW": "這是一張桌子，那是一把椅子。",
+      "vi": "Đây là một cái bàn, kia là một cái ghế."
     },
     "reading": {
-      "zh-Hant-TW": "Nà zhāng zhuō zi shì Xiǎo míng de."
+      "zh-Hant-TW": "Zhè shì yì zhāng zhuō zi, nà shì yì bǎ yǐ zi."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè shì yī zhāng zhuō zi, nà shì yī bǎ yǐ zi."
+      ]
     },
     "note": {
-      "vi": "Hãy đổi bàn thành giấy và nói lại với 張."
+      "vi": "Hãy chỉ bàn và ghế rồi nói đúng lượng từ."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這 + 是 + Num+M + N + 那 + 是 + Num+M + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "那張床是我的，桌子呢？",
-      "vi": "Chiếc giường kia là của tôi, còn cái bàn thì sao?"
+      "zh-Hant-TW": "這是床嗎？那個呢？",
+      "vi": "Đây là giường phải không? Còn cái kia?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà zhāng chuáng shì wǒ de, zhuō zi ne?"
+      "zh-Hant-TW": "Zhè shì chuáng ma? Nà gè ne?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那張紙是老師的。",
-        "這把椅子是妹妹的。",
-        "這件衣服是哥哥的。"
+        "這是第二課。",
+        "我家前面有一條河。",
+        "一千萬不是一億。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà zhāng zhǐ shì lǎo shī de.",
-        "Zhè bǎ yǐ zi shì mèi mei de.",
-        "Zhè jiàn yī fú shì gē ge de."
+        "Zhè shì dì èr kè.",
+        "Wǒ jiā qián miàn yǒu yì tiáo hé.",
+        "Yì qiān wàn bú shì yí yì."
       ]
     },
     "meaningDistractors": [
-      "Tờ giấy kia là của giáo viên.",
-      "Cái ghế này là của em gái.",
-      "Món quần áo này là của anh trai."
+      "Đây là bài thứ hai.",
+      "Phía trước nhà tôi có một con sông.",
+      "Mười triệu không phải một trăm triệu."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "那張桌子"
+        "一張桌子"
       ]
     }
   },
@@ -362,7 +362,7 @@
       "vi": "Hãy đổi em gái thành một người thân khác."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這把 + N + 是 + S + 的。"
     },
     "leadIn": {
       "zh-Hant-TW": "這把椅子是誰的？",
@@ -374,20 +374,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "這把刀是媽媽的。",
-        "那張桌子是小明的。",
+        "這是一張桌子，那是一把椅子。",
         "這件衣服是哥哥的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè bǎ dāo shì mā ma de.",
-        "Nà zhāng zhuō zi shì Xiǎo míng de.",
+        "Zhè shì yì zhāng zhuō zi, nà shì yì bǎ yǐ zi.",
         "Zhè jiàn yī fú shì gē ge de."
       ]
     },
     "meaningDistractors": [
       "Con dao này là của mẹ.",
-      "Cái bàn kia là của Tiểu Minh.",
+      "Đây là một cái bàn, kia là một cái ghế.",
       "Món quần áo này là của anh trai."
     ],
     "cloze": {
@@ -411,7 +411,7 @@
       "vi": "Hãy nói về một chiếc áo thật của bạn."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這件 + N + 是 + S + 的。"
     },
     "leadIn": {
       "zh-Hant-TW": "這件衣服是誰的？",
@@ -424,20 +424,20 @@
       "zh-Hant-TW": [
         "這把椅子是妹妹的。",
         "這把刀是媽媽的。",
-        "那張桌子是小明的。"
+        "這是一張桌子，那是一把椅子。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhè bǎ yǐ zi shì mèi mei de.",
         "Zhè bǎ dāo shì mā ma de.",
-        "Nà zhāng zhuō zi shì Xiǎo míng de."
+        "Zhè shì yì zhāng zhuō zi, nà shì yì bǎ yǐ zi."
       ]
     },
     "meaningDistractors": [
       "Cái ghế này là của em gái.",
       "Con dao này là của mẹ.",
-      "Cái bàn kia là của Tiểu Minh."
+      "Đây là một cái bàn, kia là một cái ghế."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -471,20 +471,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "那張桌子是小明的。",
+        "這是一張桌子，那是一把椅子。",
         "這把椅子是妹妹的。",
         "這件衣服是哥哥的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nà zhāng zhuō zi shì Xiǎo míng de.",
+        "Zhè shì yì zhāng zhuō zi, nà shì yì bǎ yǐ zi.",
         "Zhè bǎ yǐ zi shì mèi mei de.",
         "Zhè jiàn yī fú shì gē ge de."
       ]
     },
     "meaningDistractors": [
-      "Cái bàn kia là của Tiểu Minh.",
+      "Đây là một cái bàn, kia là một cái ghế.",
       "Cái ghế này là của em gái.",
       "Món quần áo này là của anh trai."
     ],

@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Míng tiān zhōng wǔ nǐ yào bú yào gēn wǒ men yì qǐ chī fàn?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Míng tiān zhōng wǔ nǐ yào bù yào gēn wǒ men yī qǐ chī fàn?"
+      ]
+    },
     "note": {
       "vi": "Hãy mời một người cùng ăn bằng 一起."
     },
@@ -61,7 +66,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Wǒ hé mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè."
+        "Wǒ hé mèi mei měi tiān zǎo shàng dōu yì qǐ qù shàng kè.",
+        "Wǒ hàn mèi mei měi tiān zǎo shàng dōu yī qǐ qù shàng kè.",
+        "Wǒ hé mèi mei měi tiān zǎo shàng dōu yī qǐ qù shàng kè."
       ]
     },
     "note": {
@@ -360,7 +367,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Hé nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn."
+        "Hé nǐ zài yì qǐ, měi fēn měi miǎo dōu hěn kāi xīn.",
+        "Hàn nǐ zài yī qǐ, měi fēn měi miǎo dōu hěn kāi xīn.",
+        "Hé nǐ zài yī qǐ, měi fēn měi miǎo dōu hěn kāi xīn."
       ]
     },
     "note": {
@@ -398,6 +407,109 @@
     "cloze": {
       "zh-Hant-TW": [
         "每分每秒都很開心"
+      ]
+    }
+  },
+  {
+    "id": "sched_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我們七點見，好嗎？",
+      "vi": "Mình gặp nhau lúc bảy giờ nhé?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ men qī diǎn jiàn, hǎo ma?"
+    },
+    "note": {
+      "vi": "Hãy đề xuất một giờ khác để gặp bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + Num + 點 + 見 + 好嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天我沒事，你想幾點見？",
+      "vi": "Ngày mai tôi rảnh. Bạn muốn gặp lúc mấy giờ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān wǒ méi shì, nǐ xiǎng jǐ diǎn jiàn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，你家是幾號？",
+        "下禮拜一是幾月幾號？",
+        "你什麼時候去中國？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, nǐ jiā shì jǐ hào?",
+        "Xià lǐ bài yī shì jǐ yuè jǐ hào?",
+        "Nǐ shén me shí hòu qù Zhōng guó?"
+      ]
+    },
+    "meaningDistractors": [
+      "Cho hỏi, nhà bạn số mấy?",
+      "Thứ Hai tuần sau là ngày mấy tháng mấy?",
+      "Khi nào bạn đi Trung Quốc?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "七點見"
+      ]
+    }
+  },
+  {
+    "id": "sched_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我想請老師吃飯，送他一點小禮物。",
+      "vi": "Tôi muốn mời thầy ăn cơm và tặng thầy một món quà nhỏ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ xiǎng qǐng lǎo shī chī fàn, sòng tā yì diǎn xiǎo lǐ wù."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ xiǎng qǐng lǎo shī chī fàn, sòng tā yī diǎn xiǎo lǐ wù."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nói bạn muốn làm gì khi tới thăm thầy cô."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 想 + 請 + N + 吃飯 + 送 + O + Num+M + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "教師節下禮拜就到了，你想怎麼謝謝王老師？",
+      "vi": "Tuần sau đến ngày Nhà giáo rồi. Bạn muốn cảm ơn thầy Vương thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jiào shī jié xià lǐ bài jiù dào le, nǐ xiǎng zěn me xiè xie Wáng lǎo shī?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我這個星期日回越南。",
+        "明天晚上八點見！",
+        "綠茶一杯十元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zhè gè xīng qí rì huí Yuè nán.",
+        "Míng tiān wǎn shàng bā diǎn jiàn!",
+        "Lǜ chá yì bēi shí yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Chủ nhật này tôi về Việt Nam.",
+      "Hẹn tám giờ tối mai gặp!",
+      "Trà xanh mười đô la Đài Loan một ly."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "送他一點小禮物"
       ]
     }
   }

@@ -270,5 +270,43 @@
         "this are your book"
       ]
     }
+  },
+  {
+    "id": "title_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "No, he's my younger brother, Wang Xiaoming.",
+      "vi": "Không, đây là em trai tôi, Vương Tiểu Minh."
+    },
+    "note": {
+      "vi": "Hãy đổi tên người em và giới thiệu lại."
+    },
+    "grammar": {
+      "en-US": "No + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Is this your older brother?",
+      "vi": "Đây là anh trai bạn phải không?"
+    }
+  },
+  {
+    "id": "title_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Yes, we're both doctors.",
+      "vi": "Vâng, chúng tôi đều là bác sĩ."
+    },
+    "note": {
+      "vi": "Hãy đổi nghề rồi nói về hai người bằng 都."
+    },
+    "grammar": {
+      "en-US": "Yes + S + be + both + N"
+    },
+    "leadIn": {
+      "en-US": "Are you a doctor too?",
+      "vi": "Anh cũng là bác sĩ phải không?"
+    }
   }
 ]

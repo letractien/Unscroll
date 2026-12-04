@@ -184,8 +184,8 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "You are late today.",
-      "vi": "Hôm nay em đến muộn."
+      "en-US": "Why are you so late today?",
+      "vi": "Sao hôm nay em đến muộn vậy?"
     },
     "distractors": {
       "en-US": [
@@ -218,8 +218,8 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Sorry, I am late.",
-      "vi": "Xin lỗi, mình đến muộn."
+      "en-US": "Sorry for being late today.",
+      "vi": "Xin lỗi vì hôm nay mình đến muộn."
     },
     "distractors": {
       "en-US": [
@@ -252,8 +252,8 @@
       "en-US": "N + V + O."
     },
     "leadIn": {
-      "en-US": "Class is over for today.",
-      "vi": "Bài học hôm nay xong rồi."
+      "en-US": "All right, class dismissed!",
+      "vi": "Được rồi, cả lớp nghỉ nhé!"
     },
     "distractors": {
       "en-US": [
@@ -269,6 +269,44 @@
         "Goodbye to your",
         "Goodbye at you"
       ]
+    }
+  },
+  {
+    "id": "react_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Hello to you both, Mr and Mrs Ruan!",
+      "vi": "Chào ông Nguyễn và bà Nguyễn!"
+    },
+    "note": {
+      "vi": "Hãy chào hai người bằng họ và cách xưng hô phù hợp."
+    },
+    "grammar": {
+      "en-US": "Hello + to + O"
+    },
+    "leadIn": {
+      "en-US": "Hello, Ms. Wang!",
+      "vi": "Chào cô Vương!"
+    }
+  },
+  {
+    "id": "react_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Hello to you, sir!",
+      "vi": "Thưa ông, xin chào!"
+    },
+    "note": {
+      "vi": "Hãy chào một người lớn tuổi bằng 您."
+    },
+    "grammar": {
+      "en-US": "Hello + to + O"
+    },
+    "leadIn": {
+      "en-US": "Hello, Xiaoming!",
+      "vi": "Chào Tiểu Minh!"
     }
   }
 ]

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "a05_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'd like to move it to Friday at three thirty. Does that work?",
+      "vi": "Tôi muốn đổi sang ba giờ rưỡi chiều thứ Sáu, bạn có tiện không?"
+    },
+    "note": {
+      "vi": "Hãy đề xuất một lịch mới và hỏi người kia có tiện không."
+    },
+    "grammar": {
+      "en-US": "S + like + to + move + it + to + Time + does + that + work"
+    },
+    "leadIn": {
+      "en-US": "We planned on Thursday. What new day and time work for you?",
+      "vi": "Ban đầu hẹn thứ Năm. Bạn muốn đổi sang ngày nào, mấy giờ?"
+    }
+  },
+  {
+    "id": "a05_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I don't get off until six. Can we meet at seven?",
+      "vi": "Tôi đến sáu giờ mới tan làm, hẹn bảy giờ được không?"
+    },
+    "note": {
+      "vi": "Hãy giải thích lúc nào mới rảnh rồi đề xuất một giờ gặp."
+    },
+    "grammar": {
+      "en-US": "S + don't + get + off + until + Time + can + S + meet + at + Time"
+    },
+    "leadIn": {
+      "en-US": "When do you get off work? Can we meet at six thirty?",
+      "vi": "Hôm nay bạn mấy giờ tan làm? Gặp lúc sáu giờ rưỡi được không?"
+    }
+  },
+  {
+    "id": "a05_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "There are three of us, and we'd like to eat in.",
+      "vi": "Chúng tôi có ba người, muốn dùng tại chỗ."
+    },
+    "note": {
+      "vi": "Hãy nói số người và chọn dùng tại chỗ hoặc mang đi."
+    },
+    "grammar": {
+      "en-US": "There + be + Num + of + us + and + S + like + to + eat + in"
+    },
+    "leadIn": {
+      "en-US": "How many people? For here or to go?",
+      "vi": "Xin hỏi mấy vị? Dùng tại chỗ hay mang đi ạ?"
+    }
+  },
+  {
+    "id": "a05_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'd like a green tea without ice, please. Thank you.",
+      "vi": "Cho tôi một ly trà xanh không đá, cảm ơn."
+    },
+    "note": {
+      "vi": "Hãy đổi loại đồ uống và thêm yêu cầu về đá khi gọi món."
+    },
+    "grammar": {
+      "en-US": "S + like + N + without + ice + please + Thank + you"
+    },
+    "leadIn": {
+      "en-US": "What would you like to drink? Regular ice or no ice?",
+      "vi": "Quý khách muốn uống gì? Đá bình thường hay bỏ đá ạ?"
+    }
+  },
+  {
+    "id": "a05_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How much are two catties of apples and one watermelon altogether?",
+      "vi": "Xin hỏi, hai cân Đài táo và một quả dưa hấu hết bao nhiêu tiền?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tổng tiền của hai món dùng hai loại lượng từ khác nhau."
+    },
+    "grammar": {
+      "en-US": "How + much + be + Num + N + of + N + and + one + N + altogether"
+    },
+    "leadIn": {
+      "en-US": "Apples are sold by weight, and you can buy whole watermelons. What would you like?",
+      "vi": "Táo bán theo cân, dưa hấu mua nguyên quả được. Quý khách cần gì ạ?"
+    }
+  },
+  {
+    "id": "a05_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This outfit is a bit expensive. Is there a cheaper one?",
+      "vi": "Bộ đồ này hơi đắt, có bộ nào rẻ hơn một chút không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi một lựa chọn rẻ hơn bằng cách nói lịch sự."
+    },
+    "grammar": {
+      "en-US": "This + N + be + a + bit + Adj + be + there + N"
+    },
+    "leadIn": {
+      "en-US": "What do you think of the price of this outfit?",
+      "vi": "Quý khách thấy giá bộ đồ này thế nào ạ?"
+    }
+  },
+  {
+    "id": "a05_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'd like two catties of bananas. Can I pay by card?",
+      "vi": "Tôi muốn mua hai cân Đài chuối. Tôi trả bằng thẻ được không?"
+    },
+    "note": {
+      "vi": "Hãy nói món muốn mua rồi hỏi cách thanh toán."
+    },
+    "grammar": {
+      "en-US": "S + like + Num + N + of + N + can + S + pay + by + card"
+    },
+    "leadIn": {
+      "en-US": "Bananas are five Taiwan dollars a catty. How many catties would you like?",
+      "vi": "Chuối giá năm đô la Đài Loan một cân Đài, quý khách mua mấy cân ạ?"
+    }
+  }
+]

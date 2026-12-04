@@ -255,6 +255,11 @@
     "reading": {
       "zh-Hant-TW": "Nǐ qù bú qù Zhōng guó?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ qù bù qù Zhōng guó?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi một người có đi một nơi nào đó không."
     },
@@ -437,6 +442,60 @@
     "cloze": {
       "zh-Hant-TW": [
         "這部電影"
+      ]
+    }
+  },
+  {
+    "id": "verbq_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你去中國不去？",
+      "vi": "Bạn đi Trung Quốc hay không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ qù Zhōng guó bú qù?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ qù Zhōng guó bù qù?"
+      ]
+    },
+    "note": {
+      "vi": "Bài có mẫu đặt tân ngữ trước 不去. Trong hội thoại Đài Loan, cách hỏi 你去不去中國？ phổ biến hơn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 去 + Place + 不去"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我也想去中國，可是明天有課。",
+      "vi": "Tôi cũng muốn đi Trung Quốc, nhưng ngày mai có lớp."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yě xiǎng qù Zhōng guó, kě shì míng tiān yǒu kè."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你明天去北京嗎？",
+        "你們都去日本，是嗎？",
+        "他是不是在睡覺？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ míng tiān qù Běi jīng ma?",
+        "Nǐ men dōu qù Rì běn, shì ma?",
+        "Tā shì bú shì zài shuì jiào?"
+      ]
+    },
+    "meaningDistractors": [
+      "Ngày mai bạn đi Bắc Kinh à?",
+      "Các bạn đều đi Nhật Bản, phải không?",
+      "Anh ấy có phải đang ngủ không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "中國不去"
       ]
     }
   }

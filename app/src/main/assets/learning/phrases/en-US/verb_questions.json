@@ -304,5 +304,24 @@
         "these movie"
       ]
     }
+  },
+  {
+    "id": "verbq_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Are you going to China or not?",
+      "vi": "Bạn đi Trung Quốc hay không?"
+    },
+    "note": {
+      "vi": "Bài có mẫu đặt tân ngữ trước 不去. Trong hội thoại Đài Loan, cách hỏi 你去不去中國？ phổ biến hơn."
+    },
+    "grammar": {
+      "en-US": "be + S + going + to + Place + or + not"
+    },
+    "leadIn": {
+      "en-US": "I want to go to China too, but I have class tomorrow.",
+      "vi": "Tôi cũng muốn đi Trung Quốc, nhưng ngày mai có lớp."
+    }
   }
 ]

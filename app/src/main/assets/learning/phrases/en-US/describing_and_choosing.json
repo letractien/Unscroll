@@ -1,0 +1,135 @@
+[
+  {
+    "id": "a03_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "These shoes look great, but they're a little tight.",
+      "vi": "Đôi giày này đẹp, nhưng hơi chật."
+    },
+    "note": {
+      "vi": "Hãy nhận xét một món đồ rồi nói điểm khiến bạn còn phân vân."
+    },
+    "grammar": {
+      "en-US": "These + N + look + Adj + but + S + be + a + little + Adj"
+    },
+    "leadIn": {
+      "en-US": "How do these shoes feel when you try them on?",
+      "vi": "Đôi giày này bạn mang thấy thế nào?"
+    }
+  },
+  {
+    "id": "a03_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'm not unhappy. I'm just really busy today.",
+      "vi": "Tôi không buồn, chỉ là hôm nay rất bận."
+    },
+    "note": {
+      "vi": "Hãy nói rõ cảm xúc của bạn và nguyên nhân người kia có thể hiểu nhầm."
+    },
+    "grammar": {
+      "en-US": "S + be + not + Adj + S + be + just + really + Adj + Time"
+    },
+    "leadIn": {
+      "en-US": "You aren't saying much today. Are you unhappy?",
+      "vi": "Hôm nay bạn ít nói, có phải bạn không vui không?"
+    }
+  },
+  {
+    "id": "a03_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That bed isn't very new, but it's really comfortable.",
+      "vi": "Cái giường kia không mới lắm, nhưng rất thoải mái."
+    },
+    "note": {
+      "vi": "Hãy mô tả một món đồ bằng hai tính chất khác nhau."
+    },
+    "grammar": {
+      "en-US": "That + N + be + very + Adj + but + S + be + really + Adj"
+    },
+    "leadIn": {
+      "en-US": "What do you think of that bed?",
+      "vi": "Bạn thấy cái giường kia thế nào?"
+    }
+  },
+  {
+    "id": "a03_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This one is too long. Do you have a shorter one?",
+      "vi": "Cái này dài quá, có cái nào ngắn hơn chút không?"
+    },
+    "note": {
+      "vi": "Hãy nhờ người bán đưa một món đồ có kích cỡ phù hợp hơn."
+    },
+    "grammar": {
+      "en-US": "This + one + be + too + Adj + do + S + have + N"
+    },
+    "leadIn": {
+      "en-US": "Does this outfit fit you?",
+      "vi": "Bạn mặc bộ đồ này có vừa không?"
+    }
+  },
+  {
+    "id": "a03_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I don't find Chinese hard, but English is a little difficult.",
+      "vi": "Tôi thấy tiếng Trung không khó, tiếng Anh hơi khó."
+    },
+    "note": {
+      "vi": "Hãy nói ngôn ngữ nào dễ và ngôn ngữ nào hơi khó với bạn."
+    },
+    "grammar": {
+      "en-US": "S + don't + find + N + Adj + but + N + be + a + little + Adj"
+    },
+    "leadIn": {
+      "en-US": "Which do you find harder, Chinese or English?",
+      "vi": "Bạn thấy tiếng Trung và tiếng Anh, tiếng nào khó hơn?"
+    }
+  },
+  {
+    "id": "a03_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Her hair is very long, and her eyes are big too.",
+      "vi": "Tóc bé rất dài, mắt bé cũng rất to."
+    },
+    "note": {
+      "vi": "Hãy miêu tả hai đặc điểm để người nghe nhận ra một người."
+    },
+    "grammar": {
+      "en-US": "Her + N + be + very + Adj + and + her + N + be + Adj + too"
+    },
+    "leadIn": {
+      "en-US": "What do your daughter's hair and eyes look like?",
+      "vi": "Tóc và mắt con gái anh trông như thế nào?"
+    }
+  },
+  {
+    "id": "a03_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This room isn't very big, but it's really bright.",
+      "vi": "Phòng này không rộng lắm, nhưng rất sáng."
+    },
+    "note": {
+      "vi": "Hãy nhận xét cả kích thước và ánh sáng của một căn phòng."
+    },
+    "grammar": {
+      "en-US": "This + N + be + very + Adj + but + S + be + really + Adj"
+    },
+    "leadIn": {
+      "en-US": "What do you think of this room's size and lighting?",
+      "vi": "Bạn thấy kích thước và ánh sáng của phòng này thế nào?"
+    }
+  }
+]

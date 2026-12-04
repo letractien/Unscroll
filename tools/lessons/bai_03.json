@@ -4,12 +4,15 @@
   "teaches": [
     "le_completed"
   ],
+  "advancedCategory": "describing_and_choosing",
   "categories": [
     "adjective_degree",
     "adjective_questions",
     "room_and_things",
     "meeting_people",
-    "clothes_and_preferences"
+    "clothes_and_preferences",
+    "everyday_descriptions",
+    "health_and_safety"
   ],
   "wordPriority": {
     "core": ["很", "有點", "太", "了", "大", "小", "新", "舊", "難", "容易", "覺得", "喜歡", "怎麼樣"],
@@ -79,7 +82,7 @@
     [
       "了",
       "le",
-      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán"
+      "trợ từ đánh dấu việc đã xảy ra, tình trạng thay đổi hoặc cảm thán"
     ],
     [
       "開心",
@@ -364,7 +367,7 @@
     [
       "叔叔",
       "shúshu",
-      "chú (em trai của bố)"
+      "chú (em trai của bố hoặc cách gọi người đàn ông cùng thế hệ với bố và nhỏ tuổi hơn)"
     ],
     [
       "樣子",
@@ -583,13 +586,62 @@
         "b03e_008",
         "b03e_009"
       ]
-    }
+    },
+    {"id": "intensity", "name": "Tả mức độ, phủ định và nói về từng người", "source": "tr. 5–9, 15–19, ngữ pháp và bài tập", "items": ["adj_010", "adjq_010", "b03f_001", "b03f_002", "b03f_003", "b03f_004", "b03f_006", "b03f_007", "b03f_008"]},
+    {"id": "furnishing_and_fit", "name": "Nhận xét phòng, tivi và thử đồ", "source": "tr. 11–12, 20, hội thoại 1–3 và bài đọc", "items": ["room_002", "room_005", "room_006", "room_010", "b03f_005", "b03e_001", "b03e_002", "b03e_010"]},
+    {"id": "police", "name": "Báo con bị lạc và mô tả nhận dạng", "source": "tr. 13–14, hội thoại 7", "items": ["b03g_001", "b03g_002", "b03g_003", "b03g_004", "b03g_005", "b03g_006", "meet_007"]},
+    {"id": "clinic", "name": "Hỏi thăm người bệnh và hỏi tình hình bác sĩ", "source": "tr. 11, hội thoại 4", "items": ["b03g_007", "b03g_008", "room_008"]},
+    {"id": "introductions", "name": "Chào mẹ bạn và làm quen với bạn mới", "source": "tr. 10, 12–14, hội thoại 5–6", "items": ["meet_010", "meet_001", "meet_002", "meet_004", "meet_005", "adj_006"]},
+    {"id": "advanced_03", "name": "Nhận xét, chọn đồ vừa và mô tả người", "source": "Thực hành giao tiếp mở rộng từ tr. 5–20", "items": ["a03_001", "a03_002", "a03_003", "a03_004", "a03_005", "a03_006", "a03_007"]}
   ],
   "cardOnlyReason": "Học bằng thẻ từ: câu luyện chỉ phủ ngữ pháp và tình huống của bài, không đủ chỗ cho mọi từ trong bảng 生詞.",
   "supportVocabulary": [
     "其實",
     "好睡",
     "一雙鞋",
-    "好看"
-  ]
+    "好看",
+    "一點也不",
+    "一樣",
+    "合適",
+    "小花",
+    "需要幫忙",
+    "不見",
+    "王小美",
+    "舒服",
+    "輛",
+    "車",
+    "只是",
+    "光線",
+    "短一點"
+  ],
+  "pdfExamples": {
+    "adj_010": "8–9, 20",
+    "adjq_010": "17",
+    "room_010": "11–12",
+    "meet_010": "10, 12",
+    "b03e_010": "11, 20",
+    "b03f_001": "7, 9, 18",
+    "b03f_002": "15",
+    "b03f_003": "5",
+    "b03f_004": "16",
+    "b03f_005": "12",
+    "b03f_006": "19",
+    "b03f_007": "19",
+    "b03f_008": "8, 20",
+    "b03g_001": "13",
+    "b03g_002": "13",
+    "b03g_003": "13",
+    "b03g_004": "13",
+    "b03g_005": "13",
+    "b03g_006": "14",
+    "b03g_007": "11",
+    "b03g_008": "11",
+    "a03_001": "5–9, 11, 20",
+    "a03_002": "5, 9, 16",
+    "a03_003": "5, 11–12, 16",
+    "a03_004": "6, 11, 17–20",
+    "a03_005": "5–6, 9, 12, 20",
+    "a03_006": "13–14",
+    "a03_007": "5, 11–12"
+  }
 }

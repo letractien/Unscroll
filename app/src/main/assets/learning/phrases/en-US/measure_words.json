@@ -4,33 +4,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "This gentleman is a doctor.",
-      "vi": "Người đàn ông này là bác sĩ."
+      "en-US": "That gentleman is Teacher Wang.",
+      "vi": "Người đàn ông kia là thầy Vương."
     },
     "note": {
-      "vi": "Hãy thay bác sĩ bằng một nghề khác."
+      "vi": "Hãy dùng 那位 để chỉ một người lớn ở xa."
     },
     "grammar": {
-      "en-US": "S + be + N."
+      "en-US": "That + N + be + N"
     },
     "leadIn": {
-      "en-US": "What does this gentleman do?",
-      "vi": "Vị tiên sinh này làm nghề gì?"
-    },
-    "distractors": {
-      "en-US": [
-        "This gentleman has a doctor.",
-        "These gentleman is a doctor.",
-        "This gentleman are a doctor."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "This gentleman",
-        "These gentleman",
-        "This gentlemen",
-        "Gentleman this"
-      ]
+      "en-US": "Who is that gentleman?",
+      "vi": "Người đàn ông kia là ai?"
     }
   },
   {
@@ -72,33 +57,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "This student is Xiao An.",
-      "vi": "Học sinh này là Tiểu An."
+      "en-US": "They are all doctors.",
+      "vi": "Họ đều là bác sĩ."
     },
     "note": {
-      "vi": "Hãy dùng tên một người thật thay cho Tiểu An."
+      "vi": "Hãy chỉ ba người rồi nói một nghề chung của họ."
     },
     "grammar": {
-      "en-US": "S + be + N."
+      "en-US": "S + be + all + N"
     },
     "leadIn": {
-      "en-US": "Who is this student?",
-      "vi": "Học sinh này là ai?"
-    },
-    "distractors": {
-      "en-US": [
-        "This student has Xiao An.",
-        "These student is Xiao An.",
-        "This student are Xiao An."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "This student",
-        "These student",
-        "This students",
-        "Student this"
-      ]
+      "en-US": "Who are these three gentlemen?",
+      "vi": "Ba ông này là ai?"
     }
   },
   {
@@ -208,33 +178,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "That table belongs to Xiaoming.",
-      "vi": "Cái bàn kia là của Tiểu Minh."
+      "en-US": "This is a table, and that is a chair.",
+      "vi": "Đây là một cái bàn, kia là một cái ghế."
     },
     "note": {
-      "vi": "Hãy đổi bàn thành giấy và nói lại với 張."
+      "vi": "Hãy chỉ bàn và ghế rồi nói đúng lượng từ."
     },
     "grammar": {
-      "en-US": "S + be + N."
+      "en-US": "This + be + N + and + that + be + N"
     },
     "leadIn": {
-      "en-US": "That bed is mine. What about the table?",
-      "vi": "Chiếc giường kia là của tôi, còn cái bàn thì sao?"
-    },
-    "distractors": {
-      "en-US": [
-        "That table belong to Xiaoming.",
-        "That table belongs of Xiaoming.",
-        "That table is belongs to Xiaoming."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "belongs to Xiaoming",
-        "belong to Xiaoming",
-        "belongs of Xiaoming",
-        "is belongs to Xiaoming"
-      ]
+      "en-US": "Is this a bed? What about that one?",
+      "vi": "Đây là giường phải không? Còn cái kia?"
     }
   },
   {

@@ -319,6 +319,11 @@
     "reading": {
       "zh-Hant-TW": "Píng guǒ yì jīn bā shí kuài."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Píng guǒ yī jīn bā shí kuài."
+      ]
+    },
     "note": {
       "vi": "Hãy đổi giá một cân táo rồi đọc lại."
     },

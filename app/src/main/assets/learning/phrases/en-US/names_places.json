@@ -72,33 +72,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "No, Xiao An is from America.",
-      "vi": "Không phải, Tiểu An là người Mỹ."
+      "en-US": "No, Xiao An is Taiwanese.",
+      "vi": "Không, Tiểu An là người Đài Loan."
     },
     "note": {
-      "vi": "Hãy đính chính quốc tịch của một người bạn."
+      "vi": "Hãy đính chính một quốc tịch theo thông tin đã biết."
     },
     "grammar": {
-      "en-US": "No, + N + be + from + Place."
+      "en-US": "No + S + be + N"
     },
     "leadIn": {
-      "en-US": "Is Xiao An from Britain?",
-      "vi": "Tiểu An là người Anh à?"
-    },
-    "distractors": {
-      "en-US": [
-        "No, Xiao An is America.",
-        "No, Xiao An has from America.",
-        "No, Xiao An is from American."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "is from America",
-        "is America",
-        "is from American",
-        "are from America"
-      ]
+      "en-US": "Is Xiao An American?",
+      "vi": "Tiểu An là người Mỹ phải không?"
     }
   },
   {
@@ -269,6 +254,44 @@
         "we are all classmate",
         "are we all classmates"
       ]
+    }
+  },
+  {
+    "id": "name_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Neither of you is Xiaoming, so who is Xiaoming?",
+      "vi": "Cả hai bạn đều không phải Tiểu Minh, vậy ai là Tiểu Minh?"
+    },
+    "note": {
+      "vi": "Hãy đổi tên người mà bạn đang tìm."
+    },
+    "grammar": {
+      "en-US": "Neither + of + S + be + N + so + who + be + N"
+    },
+    "leadIn": {
+      "en-US": "I'm not either. I'm Anan.",
+      "vi": "Tôi cũng không phải, tôi là A Nam."
+    }
+  },
+  {
+    "id": "name_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Doctor Wang is Chinese, and he's my classmate.",
+      "vi": "Bác sĩ Vương là người Trung Quốc, anh ấy là bạn học của tôi."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu quốc tịch và mối quan hệ với một người."
+    },
+    "grammar": {
+      "en-US": "S + be + N + and + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Where is Doctor Wang from? Is he your classmate?",
+      "vi": "Bác sĩ Vương là người nước nào? Anh ấy là bạn học của bạn phải không?"
     }
   }
 ]

@@ -4,33 +4,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "I have one cat.",
-      "vi": "Tôi có một con mèo."
+      "en-US": "Yes, I have two cats.",
+      "vi": "Có, tôi có hai con mèo."
     },
     "note": {
-      "vi": "Hãy trả lời bằng con vật bạn có hoặc muốn có."
+      "vi": "Hãy đếm vật nuôi của bạn và trả lời bằng 有."
     },
     "grammar": {
-      "en-US": "S + have + O."
+      "en-US": "Yes + S + have + Num + N"
     },
     "leadIn": {
-      "en-US": "What animal do you have at home?",
-      "vi": "Nhà bạn có con vật gì?"
-    },
-    "distractors": {
-      "en-US": [
-        "I has one cat.",
-        "I have one cats.",
-        "I am one cat."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "have one cat",
-        "has one cat",
-        "have one cats",
-        "am one cat"
-      ]
+      "en-US": "Xiaoming, do you have any cats?",
+      "vi": "Tiểu Minh, bạn có mèo không?"
     }
   },
   {
@@ -310,33 +295,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Xiao An does not have a cat.",
-      "vi": "Tiểu An không có mèo."
+      "en-US": "I don't have a Chinese dictionary.",
+      "vi": "Tôi không có từ điển tiếng Trung."
     },
     "note": {
-      "vi": "Hãy nói tiếp một câu cho biết Tiểu An có con gì."
+      "vi": "Hãy đổi món đồ rồi trả lời bằng 沒有."
     },
     "grammar": {
-      "en-US": "S + have + O."
+      "en-US": "S + don't + have + N"
     },
     "leadIn": {
-      "en-US": "Does Xiao An have a cat?",
-      "vi": "Tiểu An có mèo không?"
-    },
-    "distractors": {
-      "en-US": [
-        "Xiao An do not have a cat.",
-        "Xiao An does not has a cat.",
-        "Xiao An not have a cat."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "does not have a cat",
-        "do not have a cat",
-        "does not has a cat",
-        "not does have a cat"
-      ]
+      "en-US": "Do you have a Chinese dictionary, then?",
+      "vi": "Vậy bạn có từ điển tiếng Trung không?"
     }
   }
 ]

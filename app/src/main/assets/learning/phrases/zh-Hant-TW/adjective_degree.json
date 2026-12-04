@@ -206,6 +206,11 @@
     "reading": {
       "zh-Hant-TW": "Nà zhāng zhuō zi bú dà, qí shí hěn xiǎo."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà zhāng zhuō zi bù dà, qí shí hěn xiǎo."
+      ]
+    },
     "note": {
       "vi": "Hãy đính chính một nhận xét về kích thước bằng 其實."
     },
@@ -306,7 +311,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè ge rén bú tài hǎo."
+        "Zhè ge rén bú tài hǎo.",
+        "Zhè gè rén bù tài hǎo.",
+        "Zhè ge rén bù tài hǎo."
       ]
     },
     "note": {
@@ -442,6 +449,60 @@
     "cloze": {
       "zh-Hant-TW": [
         "也很認真"
+      ]
+    }
+  },
+  {
+    "id": "adj_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "中文一點也不難。",
+      "vi": "Tiếng Trung không khó chút nào."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhōng wén yì diǎn yě bù nán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhōng wén yī diǎn yě bù nán."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 一點也不 để nói một việc dễ với bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 一點也不 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "中文難不難？",
+      "vi": "Tiếng Trung có khó không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhōng wén nán bù nán?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我覺得這張床太舊了。",
+        "有，衣櫃非常大。",
+        "我家有四口人和一隻狗。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Yǒu, yī guì fēi cháng dà.",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi thấy cái giường này cũ quá.",
+      "Có, tủ quần áo vô cùng to.",
+      "Nhà tôi có bốn người và một con chó."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一點也不難"
       ]
     }
   }

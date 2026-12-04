@@ -1,0 +1,154 @@
+[
+  {
+    "id": "b05f_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "What would you like to order?",
+      "vi": "Xin hỏi, quý khách muốn gọi món gì?"
+    },
+    "note": {
+      "vi": "Hãy đóng vai nhân viên và mời khách gọi món."
+    },
+    "grammar": {
+      "en-US": "What + would + S + like + to + order"
+    },
+    "leadIn": {
+      "en-US": "Hello, I'd like to order a drink.",
+      "vi": "Xin chào, tôi muốn gọi một ly nước uống."
+    }
+  },
+  {
+    "id": "b05f_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Green tea is ten dollars a cup.",
+      "vi": "Trà xanh mười đô la Đài Loan một ly."
+    },
+    "note": {
+      "vi": "Hãy đọc giá một ly khác trên thực đơn."
+    },
+    "grammar": {
+      "en-US": "N + be + Num + dollars + a + cup"
+    },
+    "leadIn": {
+      "en-US": "How much is a cup of green tea?",
+      "vi": "Xin hỏi, trà xanh một ly bao nhiêu tiền?"
+    }
+  },
+  {
+    "id": "b05f_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'd like a green tea and a bubble milk tea.",
+      "vi": "Tôi muốn một ly trà xanh và một ly trà sữa trân châu."
+    },
+    "note": {
+      "vi": "Hãy gọi hai loại đồ uống bằng lượng từ 杯."
+    },
+    "grammar": {
+      "en-US": "S + like + N + and + N"
+    },
+    "leadIn": {
+      "en-US": "What would you both like to drink?",
+      "vi": "Xin hỏi, hai vị muốn uống gì?"
+    }
+  },
+  {
+    "id": "b05f_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "How much are a green tea and a cola altogether?",
+      "vi": "Một ly trà xanh và một ly cola tổng cộng bao nhiêu tiền?"
+    },
+    "note": {
+      "vi": "Hãy hỏi tổng giá của hai thức uống bạn chọn."
+    },
+    "grammar": {
+      "en-US": "How + much + be + N + and + N + altogether"
+    },
+    "leadIn": {
+      "en-US": "Here's your green tea and cola.",
+      "vi": "Đây là trà xanh và cola của quý khách."
+    }
+  },
+  {
+    "id": "b05f_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Bananas are five dollars per catty.",
+      "vi": "Chuối năm đô la Đài Loan một cân Đài."
+    },
+    "note": {
+      "vi": "Hãy thay chuối bằng trái cây khác và đọc giá một cân."
+    },
+    "grammar": {
+      "en-US": "N + be + Num + dollars + per + N"
+    },
+    "leadIn": {
+      "en-US": "How much are the bananas?",
+      "vi": "Xin hỏi, chuối bán giá thế nào?"
+    }
+  },
+  {
+    "id": "b05f_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How much are the watermelons?",
+      "vi": "Cho tôi hỏi, dưa hấu bán thế nào?"
+    },
+    "note": {
+      "vi": "Hãy hỏi giá một loại quả bằng 怎麼賣."
+    },
+    "grammar": {
+      "en-US": "How + much + be + N"
+    },
+    "leadIn": {
+      "en-US": "The shopkeeper says fruit is cheap today.",
+      "vi": "Chủ cửa hàng nói hôm nay trái cây rất rẻ."
+    }
+  },
+  {
+    "id": "b05f_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Today, buy three catties and get one free.",
+      "vi": "Hôm nay mua ba cân Đài, tặng một cân Đài."
+    },
+    "note": {
+      "vi": "Hãy tập đọc một ưu đãi mua hàng theo cân."
+    },
+    "grammar": {
+      "en-US": "Time + buy + Num + N + and + get + one + free"
+    },
+    "leadIn": {
+      "en-US": "Is there a deal on bananas today?",
+      "vi": "Ông chủ ơi, hôm nay mua chuối có ưu đãi không?"
+    }
+  },
+  {
+    "id": "b05f_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Apples are twelve dollars per catty.",
+      "vi": "Táo mười hai đô la Đài Loan một cân Đài."
+    },
+    "note": {
+      "vi": "Hãy đọc giá theo cân rồi đổi sang một loại quả khác."
+    },
+    "grammar": {
+      "en-US": "N + be + Num + dollars + per + N"
+    },
+    "leadIn": {
+      "en-US": "How much are apples today?",
+      "vi": "Ông chủ ơi, hôm nay táo bán thế nào?"
+    }
+  }
+]

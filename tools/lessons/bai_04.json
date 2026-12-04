@@ -4,12 +4,15 @@
   "teaches": [
     "because_so"
   ],
+  "advancedCategory": "making_arrangements",
   "categories": [
     "verb_sentences",
     "verb_questions",
     "verb_phrases",
     "daily_life",
-    "gifts_and_calls"
+    "gifts_and_calls",
+    "calls_and_plans",
+    "actions_and_reasons"
   ],
   "wordPriority": {
     "core": ["在", "去", "來", "做", "吃", "買", "看", "聽", "說", "想", "可以", "哪裡", "怎麼", "還是"],
@@ -817,13 +820,64 @@
         "b04e_009",
         "b04e_010"
       ]
-    }
+    },
+    {"id": "verb_forms", "name": "Hỏi, phủ định, đặt tân ngữ và diễn đạt đang làm", "source": "tr. 7–13, ngữ pháp và luyện tập", "items": ["verb_010", "verbq_010", "b04g_002", "b04g_003", "b04g_004", "b04g_005", "b04g_006", "b04g_007"]},
+    {"id": "travel", "name": "Hỏi kế hoạch đi Bắc Kinh hoặc đi Nhật", "source": "tr. 14, 16, hội thoại 1, 5", "items": ["verbq_001", "b04f_008", "verbq_008", "verbp_009"]},
+    {"id": "work_trip", "name": "Nghề nghiệp và cách đi làm", "source": "tr. 14–15, bài đọc và hội thoại 3–4", "items": ["b04g_001", "verbp_006", "verbp_007", "life_003", "life_004", "life_010"]},
+    {"id": "gifts_movies", "name": "Xem phim, chọn quà và nói người nhận", "source": "tr. 14, 16, 21–26, hội thoại 2, 6 và bài tập", "items": ["verbp_003", "verbp_008", "b04e_001", "b04e_003", "b04e_004", "b04g_008"]},
+    {"id": "call", "name": "Gọi tìm người rồi mời đi ăn", "source": "tr. 17, hội thoại 7", "items": ["life_007", "b04f_001", "b04f_002", "life_006"]},
+    {"id": "teacher_books", "name": "Hỏi cách xưng hô và nhờ giới thiệu giáo viên, sách", "source": "tr. 13, 17, 26, hội thoại 8 và bài tập", "items": ["life_009", "b04f_003", "b04f_004", "verbp_010"]},
+    {"id": "restaurant", "name": "Hẹn đi ăn, tìm quán và đón bạn", "source": "tr. 18, hội thoại 9", "items": ["life_008", "b04f_005", "b04f_006", "b04f_007"]},
+    {"id": "advanced_04", "name": "Gọi điện, đề nghị lịch khác và hẹn đón", "source": "Thực hành giao tiếp mở rộng từ tr. 7–28", "items": ["a04_001", "a04_002", "a04_003", "a04_004", "a04_005", "a04_006"]}
   ],
   "supportVocabulary": [
     "拍照片",
     "好啊",
     "時候",
     "想法",
-    "書店"
-  ]
+    "書店",
+    "陳老師",
+    "同事",
+    "介紹",
+    "和平路",
+    "借給",
+    "開餐廳",
+    "本子",
+    "接人",
+    "已經",
+    "等我",
+    "另外",
+    "先去",
+    "再去",
+    "以後"
+  ],
+  "pdfExamples": {
+    "verb_010": "11, 23",
+    "verbq_010": "8",
+    "verbp_010": "9, 17, 26",
+    "life_009": "13",
+    "life_010": "14, 28",
+    "b04f_001": "17",
+    "b04f_002": "17",
+    "b04f_003": "17",
+    "b04f_004": "17",
+    "b04f_005": "18",
+    "b04f_006": "18",
+    "b04f_007": "18",
+    "b04f_008": "14",
+    "b04g_001": "15",
+    "b04g_002": "9–10, 26",
+    "b04g_003": "10, 13",
+    "b04g_004": "13",
+    "b04g_005": "10, 24",
+    "b04g_006": "11, 19, 23",
+    "b04g_007": "12",
+    "b04g_008": "21, 22, 26",
+    "a04_001": "7–10, 15, 17",
+    "a04_002": "14, 17–18, 27",
+    "a04_003": "9, 17–18",
+    "a04_004": "9–10, 16, 27–28",
+    "a04_005": "9, 14, 21–26",
+    "a04_006": "9, 15, 18"
+  }
 }

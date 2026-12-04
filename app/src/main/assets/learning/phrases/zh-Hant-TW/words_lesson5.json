@@ -554,7 +554,7 @@
       ]
     },
     "meaningDistractors": [
-      "hạt, viên (lượng từ cho vật nhỏ, tròn)",
+      "hạt, viên, quả (lượng từ cho vật dạng hạt hoặc hình tròn)",
       "tính",
       "cân, đơn vị khối lượng (ở Đài Loan bằng 600 gam)"
     ]
@@ -3133,7 +3133,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "顆",
-      "vi": "hạt, viên (lượng từ cho vật nhỏ, tròn)"
+      "vi": "hạt, viên, quả (lượng từ cho vật dạng hạt hoặc hình tròn)"
     },
     "reading": {
       "zh-Hant-TW": "kē"
@@ -3234,7 +3234,7 @@
     },
     "meaningDistractors": [
       "đắt",
-      "hạt, viên (lượng từ cho vật nhỏ, tròn)",
+      "hạt, viên, quả (lượng từ cho vật dạng hạt hoặc hình tròn)",
       "nhé (trợ từ)"
     ]
   },

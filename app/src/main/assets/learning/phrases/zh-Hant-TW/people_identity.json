@@ -63,7 +63,7 @@
       "vi": "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "S + 是 + N + 嗎？"
     },
     "leadIn": {
       "zh-Hant-TW": "我在學校教中文。",
@@ -107,6 +107,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Tā bú shì yī shēng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā bù shì yī shēng."
+      ]
     },
     "note": {
       "vi": "Hãy đổi anh ấy thành cô ấy và nói lại câu phủ định."
@@ -200,24 +205,24 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "小安是工程師。",
-      "vi": "Tiểu An là kỹ sư."
+      "zh-Hant-TW": "阿南是工程師。",
+      "vi": "A Nam là kỹ sư."
     },
     "reading": {
-      "zh-Hant-TW": "Xiǎo ān shì gōng chéng shī."
+      "zh-Hant-TW": "Ā nán shì gōng chéng shī."
     },
     "note": {
       "vi": "Hãy đổi tên người và giữ nguyên nghề nghiệp."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "S + 是 + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "小安做什麼工作？",
-      "vi": "Tiểu An làm công việc gì?"
+      "zh-Hant-TW": "阿南做什麼工作？",
+      "vi": "A Nam làm công việc gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo ān zuò shén me gōng zuò?"
+      "zh-Hant-TW": "Ā nán zuò shén me gōng zuò?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -270,20 +275,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小安是工程師。",
+        "阿南是工程師。",
         "我是學生。",
         "王小明有一支筆。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo ān shì gōng chéng shī.",
+        "Ā nán shì gōng chéng shī.",
         "Wǒ shì xué shēng.",
         "Wáng Xiǎo míng yǒu yì zhī bǐ."
       ]
     },
     "meaningDistractors": [
-      "Tiểu An là kỹ sư.",
+      "A Nam là kỹ sư.",
       "Tôi là học sinh.",
       "Vương Tiểu Minh có một cây bút."
     ],
@@ -388,6 +393,104 @@
     "cloze": {
       "zh-Hant-TW": [
         "是我妹妹"
+      ]
+    }
+  },
+  {
+    "id": "person_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "大衛是美國人，也是工程師。",
+      "vi": "David là người Mỹ và cũng là kỹ sư."
+    },
+    "reading": {
+      "zh-Hant-TW": "Dà wèi shì Měi guó rén, yě shì gōng chéng shī."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu quốc tịch và nghề của một người bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N + 也是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "大衛是哪國人？他做什麼工作？",
+      "vi": "David là người nước nào? Anh ấy làm nghề gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Dà wèi shì nǎ guó rén? Tā zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "瑪麗是英國人。",
+        "王小明是中國人，也是醫生。",
+        "她是護士，也是我妹妹。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mǎ lì shì Yīng guó rén.",
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng.",
+        "Tā shì hù shì, yě shì wǒ mèi mei."
+      ]
+    },
+    "meaningDistractors": [
+      "Mary là người Anh.",
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ.",
+      "Cô ấy là y tá, cũng là em gái tôi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是工程師"
+      ]
+    }
+  },
+  {
+    "id": "person_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王小明是中國人，也是醫生。",
+      "vi": "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người khác bằng cùng mẫu câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N + 也是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王小明是哪國人？他是醫生嗎？",
+      "vi": "Vương Tiểu Minh là người nước nào? Anh ấy là bác sĩ phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng Xiǎo míng shì nǎ guó rén? Tā shì yī shēng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "大衛是美國人，也是工程師。",
+        "小安是臺灣人，也是學生。",
+        "王先生是我的老師。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Dà wèi shì Měi guó rén, yě shì gōng chéng shī.",
+        "Xiǎo ān shì Tái wān rén, yě shì xué shēng.",
+        "Wáng xiān shēng shì wǒ de lǎo shī."
+      ]
+    },
+    "meaningDistractors": [
+      "David là người Mỹ và cũng là kỹ sư.",
+      "Tiểu An là người Đài Loan và cũng là học sinh.",
+      "Ông Vương là thầy giáo của tôi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是醫生"
       ]
     }
   }

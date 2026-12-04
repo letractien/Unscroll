@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Wáng tài tai bú shì lǎo shī, shì yī shēng."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wáng tài tai bù shì lǎo shī, shì yī shēng."
+      ]
+    },
     "note": {
       "vi": "Hãy đổi họ và hai nghề rồi nói lại."
     },
@@ -393,6 +398,109 @@
     "cloze": {
       "zh-Hant-TW": [
         "這是您的書"
+      ]
+    }
+  },
+  {
+    "id": "title_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "不是，他是我弟弟，王小明。",
+      "vi": "Không, đây là em trai tôi, Vương Tiểu Minh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bú shì, tā shì wǒ dì di, Wáng Xiǎo míng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Bù shì, tā shì wǒ dì di, Wáng Xiǎo míng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đổi tên người em và giới thiệu lại."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不是 + S + 是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是你哥哥嗎？",
+      "vi": "Đây là anh trai bạn phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì nǐ gē ge ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "是，我們都是醫生。",
+        "王小明是中國人，也是醫生。",
+        "她是我妹妹。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Shì, wǒ men dōu shì yī shēng.",
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng.",
+        "Tā shì wǒ mèi mei."
+      ]
+    },
+    "meaningDistractors": [
+      "Vâng, chúng tôi đều là bác sĩ.",
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ.",
+      "Cô ấy là em gái tôi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我弟弟"
+      ]
+    }
+  },
+  {
+    "id": "title_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "是，我們都是醫生。",
+      "vi": "Vâng, chúng tôi đều là bác sĩ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Shì, wǒ men dōu shì yī shēng."
+    },
+    "note": {
+      "vi": "Hãy đổi nghề rồi nói về hai người bằng 都."
+    },
+    "grammar": {
+      "zh-Hant-TW": "是 + S + 都是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你也是醫生嗎？",
+      "vi": "Anh cũng là bác sĩ phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yě shì yī shēng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "不是，他是我弟弟，王小明。",
+        "她是護士。",
+        "瑪麗是英國人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Bú shì, tā shì wǒ dì di, Wáng Xiǎo míng.",
+        "Tā shì hù shì.",
+        "Mǎ lì shì Yīng guó rén."
+      ]
+    },
+    "meaningDistractors": [
+      "Không, đây là em trai tôi, Vương Tiểu Minh.",
+      "Cô ấy là y tá.",
+      "Mary là người Anh."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "都是醫生"
       ]
     }
   }

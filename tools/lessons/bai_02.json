@@ -1,6 +1,7 @@
 {
   "pdf": "[PT] 1.1 Số từ lượng từ BT.pdf",
   "title": "Số từ và lượng từ",
+  "advancedCategory": "counting_and_confirming",
   "categories": [
     "counting_objects",
     "dates_phones",
@@ -516,7 +517,12 @@
         "object_009",
         "object_010"
       ]
-    }
+    },
+    {"id": "identify_people", "name": "Dùng 位 và 個 khi giới thiệu nhóm người", "source": "tr. 7–9, ví dụ và hội thoại 1, 4", "items": ["measure_001", "measure_002", "measure_003", "word_001"]},
+    {"id": "pets", "name": "Hỏi có nuôi mèo, chó và đếm con vật", "source": "tr. 8, 11, hội thoại 2 và hoạt động 3", "items": ["count_006", "have_001", "have_002", "have_003", "have_004", "count_008"]},
+    {"id": "books_furniture", "name": "Hỏi về sách, từ điển và đồ trong phòng", "source": "tr. 9, 13–14, hội thoại 3, 5 và xếp câu", "items": ["have_010", "object_004", "word_004", "measure_007", "count_002", "measure_004"]},
+    {"id": "birthday_numbers", "name": "Đọc năm sinh, ngày sinh và số điện thoại", "source": "tr. 5–6, 10, 13–16, quy tắc và hoạt động 1–2", "items": ["date_002", "date_003", "date_004", "date_007", "date_009", "date_010", "word_008"]},
+    {"id": "advanced_02", "name": "Xác nhận số lượng, ngày sinh và các chữ số", "source": "Thực hành giao tiếp mở rộng từ tr. 5–16", "items": ["a02_001", "a02_002", "a02_003", "a02_004", "a02_005", "a02_006", "a02_007"]}
   ],
   "supportVocabulary": [
     "平年",
@@ -537,6 +543,31 @@
     "要",
     "找",
     "第幾課",
-    "這些"
-  ]
+    "這些",
+    "阮小明",
+    "末三碼",
+    "只有",
+    "家裡"
+  ],
+  "pdfExamples": {
+    "count_002": "7",
+    "count_006": "7",
+    "date_002": "6, 10",
+    "date_009": "5, 13",
+    "date_010": "6, 10",
+    "measure_001": "7",
+    "measure_003": "7–8",
+    "measure_007": "7, 9, 13–14",
+    "have_001": "8, 11",
+    "have_010": "9",
+    "word_004": "9",
+    "object_004": "9, 14",
+    "a02_001": "7, 9",
+    "a02_002": "7, 9, 14",
+    "a02_003": "8, 11",
+    "a02_004": "7–9",
+    "a02_005": "9, 13–16",
+    "a02_006": "5–6, 10, 13",
+    "a02_007": "5–6, 10"
+  }
 }

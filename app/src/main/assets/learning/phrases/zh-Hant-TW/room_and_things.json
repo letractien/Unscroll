@@ -444,5 +444,54 @@
         "它們都很可愛"
       ]
     }
+  },
+  {
+    "id": "room_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我的衣服很多。",
+      "vi": "Tôi có rất nhiều quần áo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ de yī fú hěn duō."
+    },
+    "note": {
+      "vi": "Hãy dùng 很多 để nói về đồ đạc trong phòng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 的 + N + 很多"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你的衣服多不多？",
+      "vi": "Bạn có nhiều quần áo không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ de yī fú duō bù duō?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我覺得這張床太舊了。",
+        "有，衣櫃非常大。",
+        "這雙鞋有點舊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Yǒu, yī guì fēi cháng dà.",
+        "Zhè shuāng xié yǒu diǎn jiù."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi thấy cái giường này cũ quá.",
+      "Có, tủ quần áo vô cùng to.",
+      "Đôi giày này hơi cũ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "衣服很多"
+      ]
+    }
   }
 ]

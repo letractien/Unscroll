@@ -304,5 +304,24 @@
         "goes at school"
       ]
     }
+  },
+  {
+    "id": "verb_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiaoli sings, and Xiaolan dances.",
+      "vi": "Tiểu Lệ hát, Tiểu Lan nhảy múa."
+    },
+    "note": {
+      "vi": "Hãy kể hai người đang làm hai việc khác nhau."
+    },
+    "grammar": {
+      "en-US": "S + V + and + S + V"
+    },
+    "leadIn": {
+      "en-US": "What are Xiaoli and Xiaolan doing?",
+      "vi": "Tiểu Lệ và Tiểu Lan đang làm gì?"
+    }
   }
 ]

@@ -274,5 +274,24 @@
         "Taiwan dollars fifteen in total"
       ]
     }
+  },
+  {
+    "id": "cost_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This pen costs two dollars.",
+      "vi": "Cây bút này giá hai đô la Đài Loan."
+    },
+    "note": {
+      "vi": "Hãy nói giá một món đồ nhỏ bằng 塊錢."
+    },
+    "grammar": {
+      "en-US": "This + N + costs + Num + N"
+    },
+    "leadIn": {
+      "en-US": "How much is this pen?",
+      "vi": "Cây bút này giá mấy đồng?"
+    }
   }
 ]

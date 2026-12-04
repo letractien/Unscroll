@@ -14,10 +14,12 @@ Thứ tự ưu tiên khi các yêu cầu đá nhau: **1. ngữ pháp → 2. từ
 Trong `bai_NN.json`:
 
 * `categories`: mỗi nhóm câu thuộc đúng một bài.
+* `advancedCategory`: nhóm hội thoại nâng cao của bài. App giới thiệu các câu trong nhóm này sau phần câu nền tảng.
 * `vocabulary`: mọi từ trong bảng 生詞, viết theo Đài Loan, kèm pinyin và nghĩa.
 * `excludedVocabulary` (`word`, `reason`) và `excludedGrammar` (`id`, `reason`): phần cố ý không luyện.
 * `grammar`: mỗi điểm ngữ pháp của PDF, kèm `pattern` (biểu thức nhận ra câu dùng điểm đó).
 * `situations`: mỗi hội thoại hoặc hoạt động của PDF, kèm id các câu luyện nó.
+* `pdfExamples`: id của các câu được bổ sung hoặc điều chỉnh trong lượt đối chiếu, kèm số trang của ví dụ, hình minh họa hoặc bài tập nguồn. Câu dẫn có thể được biên soạn để ví dụ dùng được dưới dạng hỏi đáp.
 * `teaches`: id trong `laterStructures` mà từ bài này được phép dùng.
 * `supportVocabulary`: cụm bổ trợ ngoài bảng 生詞, dùng trong câu và câu dẫn.
 * `cardOnlyVocabulary` và `cardOnlyReason`: từ chỉ học bằng thẻ từ (xem mục 3b), không đòi câu.
@@ -27,6 +29,7 @@ Trong `bai_NN.json`:
 ### Cỡ bài
 * 35–70 câu mỗi bài: mặc định 5 câu mới mỗi ngày, học trong 7–14 ngày.
 * Chia thành 4–7 nhóm, mỗi nhóm 8–10 câu. Mỗi nhóm bám một tình huống hoặc một điểm ngữ pháp.
+* Tính riêng nhóm hội thoại nâng cao có 6–7 câu mỗi bài. Tổng số câu nâng cao bằng 10% số câu nền tảng của cả khóa, làm tròn đến câu gần nhất.
 
 ### 1. Ngữ pháp
 * Mỗi điểm ngữ pháp của PDF có ít nhất **3 câu để học**: nên có khẳng định, phủ định và câu hỏi khi cấu trúc cho phép.
@@ -47,7 +50,7 @@ Trong `bai_NN.json`:
 ### Ngôn ngữ Đài Loan
 * Phồn thể theo cách dùng Đài Loan, kể cả khi PDF viết khác: `辭典` (không `詞典`), `沒關係`, `號`, `豬`, `河內`.
 * Ưu tiên nghĩa và cách đọc của từ hiện đại theo [國語辭典簡編本](https://dict.concised.moe.edu.tw/). Dùng [重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) để kiểm tra nghĩa hoặc âm đọc bổ sung. Với tên riêng và cụm không có mục tra riêng, đối chiếu từng thành phần và nghĩa của cả cụm. Bản dữ liệu đối chiếu của cả hai từ điển là 2026-09-29.
-* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu, tên riêng và phần tên đứng sau họ. Thẻ từ và phần tra cứu hiện thanh gốc của 一 và 不, còn câu luyện hiện biến điệu theo ngữ cảnh. Thẻ gõ pinyin chấp nhận cả cách đọc biến điệu, chẳng hạn `yí gòng` cho 一共. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`.
+* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu, tên riêng và phần tên đứng sau họ. Thẻ từ và phần tra cứu hiện thanh gốc của 一 và 不, còn câu luyện và âm thanh dùng biến điệu theo ngữ cảnh. Khi gõ pinyin, cả thẻ từ lẫn câu chấp nhận thanh gốc ghi trong từ điển và biến điệu đúng của 一 và 不. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`. [Quy ước biến điệu của Bộ Giáo dục Đài Loan](https://dict.concised.moe.edu.tw/page.jsp?ID=55&la=1&powerMode=0)
 * Tra bộ thủ theo [CNS11643](https://data.gov.tw/dataset/5961). Tra âm Hán Việt theo [Hán Việt tự điển của Thiều Chửu](https://github.com/catusf/tudien) và [Từ điển Hán Nôm](https://hvdic.thivien.net/), chọn âm phù hợp với nghĩa đang dạy. Ví dụ, 好 trong 好喝 đọc Hán Việt là *hảo* và trong 愛好 là *hiếu*.
 * Đã chọn giữ theo PDF: `姐姐`, `護士`.
 
@@ -62,6 +65,10 @@ Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối
 * 十萬、什麼樣、午安、好久不見、打遊戲、小聲、好喝、洗漱、沒問題、多少錢、什麼時候、多大年紀 dùng nghĩa ghép hoặc nghĩa của cả lời chào, câu hỏi. [Cách dùng 午安, 好久不見 và 沒問題](https://sparc.nfu.edu.tw/~pljuan/life/jp2.htm), [cách dùng 打遊戲](https://enews.ccu.edu.tw/p/406-1089-58919%2Cr586.php?Lang=zh-tw), [cách dùng 洗漱](https://www.rocma.edu.tw/life-educate/rocmalife-f), [câu hỏi 多大年紀 của NAER](https://coct.naer.edu.tw/corevoc.jsp?page=56).
 
 不客氣 trên thẻ là lời đáp cảm ơn theo kho ngữ liệu của Viện Nghiên cứu Giáo dục Quốc gia Đài Loan (NAER). Thẻ hiện thanh gốc `bù kè qì` và chấp nhận cách nói `bú kè qì`. Nghĩa hỏi tuổi của 多大 được đối chiếu với mẫu hỏi tuổi hiện đại. [Không có gì trong kho ngữ liệu NAER](https://coct.naer.edu.tw/corevoc.jsp?page=39), [cách dùng 多大 của NAER](https://coct.naer.edu.tw/corevoc.jsp?page=2).
+
+Ở lượt kiểm tra toàn bộ 374 câu, công thức của thẻ được sửa để thể hiện chính xác câu hỏi với 嗎, 哪, 誰的, cách dùng 都 và cách nói sở hữu, số lượng, ngày giờ. Câu dẫn ở mọi nhóm được kiểm tra theo thứ tự dạy cấu trúc của năm PDF. Bài 4 giữ câu 你去中國不去？ theo tài liệu và ghi cách thường dùng trong hội thoại Đài Loan là 你去不去中國？. [Bảng ngữ pháp TBCL](https://coct.naer.edu.tw/MTSS/grammar.jsp), [phân tích mẫu câu hỏi chính phản trong tiếng Hoa Đài Loan](https://tdr.lib.ntu.edu.tw/retrieve/9b5cec8b-f4fa-40a7-9552-b1a66d28442a/ntu-113-2.pdf#page=34).
+
+Nghĩa trong thẻ của 叔叔 bao gồm cách xưng hô với nam giới cùng thế hệ và nhỏ tuổi hơn bố. 顆 dùng cho vật dạng hạt hoặc tròn, gồm cả quả như trong 一顆西瓜. 了 trong khóa đọc nhẹ `le` và được giải thích theo sự việc đã xảy ra, tình trạng thay đổi hoặc sắc thái cảm thán. [叔叔](https://dict.concised.moe.edu.tw/dictView.jsp?ID=35367), [顆](https://dict.concised.moe.edu.tw/dictView.jsp?ID=17960), [了 trong tài liệu NAER](https://coct.naer.edu.tw/grammar.jsp?page=3).
 
 ### Câu hỏi trên màn hình khóa
 * Mỗi câu có một câu dẫn riêng, và câu đó **đáp lại** câu dẫn. Câu dẫn là lời người đối diện, không phải mệnh lệnh làm bài.

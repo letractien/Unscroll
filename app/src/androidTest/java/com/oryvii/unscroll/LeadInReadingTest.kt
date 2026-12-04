@@ -5,19 +5,25 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.learning.ExerciseEngine
+import com.oryvii.unscroll.data.learning.ExerciseHintPhase
 import com.oryvii.unscroll.data.learning.ExerciseMode
+import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.ui.block.ExerciseCard
 import com.oryvii.unscroll.ui.block.ExerciseStep
 import com.oryvii.unscroll.ui.block.ExerciseUi
+import com.oryvii.unscroll.ui.block.withSavedHints
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +31,77 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class LeadInReadingTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test
+    fun eachPhaseRemembersItsOwnHintsForTheNextQuestion() {
+        val settings = LearningSettingsStore(compose.activity)
+        val tag = "zh-Hant-TW-x-hinttest"
+        for (phase in ExerciseHintPhase.entries) {
+            settings.setExerciseMeaning(tag, phase, true)
+            settings.setExerciseReading(tag, phase, true)
+        }
+        val question = question().copy(studyLanguageTag = tag)
+        val next = question("react_001").copy(studyLanguageTag = tag)
+        val options = (question.step as ExerciseStep.Choosing).options
+        val exercise = mutableStateOf(question.afterAnswer().withSavedHints(settings))
+        val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
+        val mean = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_meaning))
+        showExercise(exercise, settings)
+
+        mean.assertIsSelected().performClick()
+        pin.assertIsSelected().performClick()
+        compose.onNodeWithText(question.cue).assertDoesNotExist()
+        compose.onNodeWithText(checkNotNull(question.previousTurnReading)).assertDoesNotExist()
+
+        compose.runOnIdle { exercise.value = question.copy(step = ExerciseStep.Recall(options)).withSavedHints(settings) }
+        mean.assertIsSelected().performClick()
+        pin.assertIsSelected()
+
+        compose.runOnIdle { exercise.value = question.withSavedHints(settings) }
+        mean.assertIsSelected()
+        pin.assertIsSelected().performClick()
+
+        val reopened = LearningSettingsStore(compose.activity)
+        compose.runOnIdle { exercise.value = next.afterAnswer().withSavedHints(reopened) }
+        mean.assertIsNotSelected()
+        pin.assertIsNotSelected()
+        compose.onNodeWithText(next.cue).assertDoesNotExist()
+        compose.onNodeWithText(checkNotNull(next.previousTurnReading)).assertDoesNotExist()
+        compose.runOnIdle { exercise.value = next.withSavedHints(reopened) }
+        mean.assertIsSelected()
+        pin.assertIsNotSelected()
+        compose.runOnIdle { exercise.value = next.copy(step = ExerciseStep.Recall(options)).withSavedHints(reopened) }
+        mean.assertIsNotSelected()
+        pin.assertIsSelected()
+    }
+
+    @Test
+    fun savedReadingInListeningRecallCanBeVisibleBeforeChoices() {
+        val settings = LearningSettingsStore(compose.activity)
+        val tag = "zh-Hant-TW-x-listenhints"
+        settings.setExerciseReading(tag, ExerciseHintPhase.RECALL, true)
+        settings.setExerciseReading(tag, ExerciseHintPhase.CHOOSING, false)
+        val question = question()
+        val options = (question.step as ExerciseStep.Choosing).options
+        val recall = question.copy(
+            studyLanguageTag = tag,
+            mode = ExerciseMode.LISTEN,
+            step = ExerciseStep.Recall(options),
+            reviewing = true,
+            previousTurnText = null,
+            optionReadings = emptyMap()
+        ).withSavedHints(settings)
+        val exercise = mutableStateOf(recall)
+        val reading = compose.onNodeWithText(checkNotNull(recall.fullSentenceReading))
+        showExercise(exercise)
+
+        reading.assertExists()
+        assertTrue(recall.showsReadingBeforeAnswer)
+        val choosing = recall.copy(step = ExerciseStep.Choosing(options, selected = null)).withSavedHints(settings)
+        compose.runOnIdle { exercise.value = choosing }
+        reading.assertDoesNotExist()
+        assertFalse(choosing.showsReadingBeforeAnswer)
+    }
 
     @Test
     fun hidingMeaningKeepsTheTeacherContextAndTheSameReviewedChoices() {
@@ -149,7 +226,7 @@ class LeadInReadingTest {
         meaning.assertDoesNotExist()
     }
 
-    private fun showExercise(exercise: MutableState<ExerciseUi>) {
+    private fun showExercise(exercise: MutableState<ExerciseUi>, settings: LearningSettingsStore? = null) {
         compose.setContent {
             UnscrollTheme {
                 ExerciseCard(
@@ -157,8 +234,16 @@ class LeadInReadingTest {
                     onSelect = {},
                     onCheck = {},
                     onGiveUp = {},
-                    onReadingToggle = { exercise.value = exercise.value.copy(readingShown = it) },
-                    onMeaningToggle = { exercise.value = exercise.value.copy(meaningShown = it) }
+                    onReadingToggle = { shown ->
+                        val current = exercise.value
+                        settings?.setExerciseReading(current.studyLanguageTag, current.hintPhase, shown)
+                        exercise.value = current.copy(readingShown = shown)
+                    },
+                    onMeaningToggle = { shown ->
+                        val current = exercise.value
+                        settings?.setExerciseMeaning(current.studyLanguageTag, current.hintPhase, shown)
+                        exercise.value = current.copy(meaningShown = shown)
+                    }
                 )
             }
         }
@@ -193,6 +278,10 @@ class LeadInReadingTest {
 
     private fun ExerciseUi.afterAnswer(correct: Boolean = false, selected: Int? = null): ExerciseUi {
         val choice = step as ExerciseStep.Choosing
-        return withResult(ExerciseStep.Result(correct = correct, options = choice.options, selected = selected))
+        return copy(
+            meaningShown = true,
+            readingShown = readingName != null,
+            step = ExerciseStep.Result(correct = correct, options = choice.options, selected = selected)
+        )
     }
 }

@@ -123,6 +123,10 @@
           "type": "integer",
           "minimum": 1
         },
+        "advanced": {
+          "description": "Optional flag for a numbered lesson's sentence category whose new cards follow the foundation sentences.",
+          "type": "boolean"
+        },
         "kind": {
           "description": "What the category holds; omitted = sentences. A learner studies the words of the language first, then types their readings, and only then the sentences.",
           "enum": ["sentence", "word", "typing"]

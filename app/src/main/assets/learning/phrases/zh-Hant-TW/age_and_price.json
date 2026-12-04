@@ -137,7 +137,7 @@
     },
     "meaningDistractors": [
       "Cái tivi này giá bao nhiêu?",
-      "Bạn đến Bắc Kinh bao nhiêu năm rồi?",
+      "Bạn đến Bắc Kinh được bao nhiêu năm rồi?",
       "Xin hỏi, cái này bao nhiêu?"
     ],
     "cloze": {
@@ -186,7 +186,7 @@
     },
     "meaningDistractors": [
       "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
-      "Bạn đến Bắc Kinh bao nhiêu năm rồi?",
+      "Bạn đến Bắc Kinh được bao nhiêu năm rồi?",
       "Một ngày bạn uống mấy ly nước?"
     ],
     "cloze": {
@@ -255,6 +255,11 @@
     "reading": {
       "zh-Hant-TW": "Píng guǒ yì jīn wǔ shí kuài."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Píng guǒ yī jīn wǔ shí kuài."
+      ]
+    },
     "note": {
       "vi": "Hãy nói giá một cân Đài, tương đương 600 g."
     },
@@ -304,6 +309,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè liǎng běn cí diǎn yí gòng yì qiān liǎng bǎi kuài."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè liǎng běn cí diǎn yī gòng yī qiān liǎng bǎi kuài."
+      ]
+    },
     "note": {
       "vi": "Hãy nói tổng giá của hai món bằng 一共."
     },
@@ -352,6 +362,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà bǎ yǐ zi bù guì, sān shí jiǔ yuán."
+      ]
     },
     "note": {
       "vi": "Hãy nói một món đồ không đắt và giá của nó."
@@ -442,6 +457,55 @@
     "cloze": {
       "zh-Hant-TW": [
         "總共十五元"
+      ]
+    }
+  },
+  {
+    "id": "cost_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這支筆兩塊錢。",
+      "vi": "Cây bút này giá hai đô la Đài Loan."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè zhī bǐ liǎng kuài qián."
+    },
+    "note": {
+      "vi": "Hãy nói giá một món đồ nhỏ bằng 塊錢."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這支 + N + Num + 塊錢"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這支筆幾塊錢？",
+      "vi": "Cây bút này giá mấy đồng?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè zhī bǐ jǐ kuài qián?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這臺電視八百九十九元。",
+        "那把椅子不貴，三十九元。",
+        "蘋果一斤十二元。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè tái diàn shì bā bǎi jiǔ shí jiǔ yuán.",
+        "Nà bǎ yǐ zi bú guì, sān shí jiǔ yuán.",
+        "Píng guǒ yì jīn shí èr yuán."
+      ]
+    },
+    "meaningDistractors": [
+      "Cái tivi này giá 899 đô la Đài Loan.",
+      "Cái ghế kia không đắt, 39 đô la Đài Loan.",
+      "Táo mười hai đô la Đài Loan một cân Đài."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩塊錢"
       ]
     }
   }

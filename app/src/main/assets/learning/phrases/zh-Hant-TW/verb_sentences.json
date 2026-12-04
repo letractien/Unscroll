@@ -206,6 +206,11 @@
     "reading": {
       "zh-Hant-TW": "Xiǎo lán jīn tiān bú shàng kè."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Xiǎo lán jīn tiān bù shàng kè."
+      ]
+    },
     "note": {
       "vi": "Hãy nói hôm nay ai không đi học."
     },
@@ -437,6 +442,55 @@
     "cloze": {
       "zh-Hant-TW": [
         "妹妹去學校"
+      ]
+    }
+  },
+  {
+    "id": "verb_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小麗唱歌，小蘭跳舞。",
+      "vi": "Tiểu Lệ hát, Tiểu Lan nhảy múa."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo lì chàng gē, Xiǎo lán tiào wǔ."
+    },
+    "note": {
+      "vi": "Hãy kể hai người đang làm hai việc khác nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 唱歌 + S + 跳舞"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小麗和小蘭在做什麼？",
+      "vi": "Tiểu Lệ và Tiểu Lan đang làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo lì hàn Xiǎo lán zài zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小明看電視，小王讀書。",
+        "我在看電影。",
+        "他沒有在吃飯。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo míng kàn diàn shì, Xiǎo wáng dú shū.",
+        "Wǒ zài kàn diàn yǐng.",
+        "Tā méi yǒu zài chī fàn."
+      ]
+    },
+    "meaningDistractors": [
+      "Tiểu Minh xem tivi, Tiểu Vương học bài.",
+      "Tôi đang xem phim.",
+      "Bây giờ anh ấy không ăn cơm."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "小蘭跳舞"
       ]
     }
   }

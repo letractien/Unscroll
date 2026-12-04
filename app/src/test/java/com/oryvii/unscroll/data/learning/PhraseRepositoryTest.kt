@@ -129,14 +129,14 @@ class PhraseRepositoryTest {
         val lastReading = firstLesson.last { it.category.kind == CategoryKind.TYPING }
         val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
         val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
-        // Existing progress can contain due vocabulary and sentences from lessons that opened too early.
+        // Saved progress from later lessons does not skip missing cards in the current lesson.
         val futureCards = course.filter { it.category.lesson == 3 }.groupBy { it.category.kind }.values.flatMap { it.take(3) }
         (firstLesson.filter { it != lastReading } + futureCards).forEach {
             val progress = ReviewSchedule.firstSeen(it.id, chinese.tag, now - ReviewSchedule.intervalMs(1))
             dao.upsert(progress.copy(
                 lastSeenAt = if (it.isSentence) now - 3 * 60 * 60 * 1000L else progress.lastSeenAt,
                 reviewStage = 1,
-                nextReviewAt = if (it.category.lesson == 1) Long.MAX_VALUE else now
+                nextReviewAt = Long.MAX_VALUE
             ))
         }
 
@@ -148,6 +148,55 @@ class PhraseRepositoryTest {
         repo.rate(shown.id, chinese.tag, true)
         assertEquals(2, checkNotNull(repo.next()).phrase.category.lesson)
         assertTrue(futureCards.all { dao.rows.getValue(it.id to chinese.tag).seenCount == 1 })
+    }
+
+    @Test
+    fun laterLessonsSupplyOnlyDueReviewsWhileTheFirstLessonIsOpen() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val course = full.studyTrack(chinese, LearningSource.SAMPLES)
+        val laterSentences = course.filter { it.category.lesson == 3 && it.isSentence }.take(2)
+        val yesterday = startOfStudyDay(now) - 60_000L
+        val due = ReviewSchedule.firstSeen(laterSentences[0].id, chinese.tag, yesterday).copy(nextReviewAt = now)
+        val notDue = ReviewSchedule.firstSeen(laterSentences[1].id, chinese.tag, yesterday).copy(nextReviewAt = Long.MAX_VALUE)
+        dao.upsert(due)
+        dao.upsert(notDue)
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+
+        val laterReviews = mutableListOf<String>()
+        repeat(18) {
+            val shown = checkNotNull(repo.next())
+            if (shown.progress.seenCount == 1) {
+                assertEquals(1, shown.phrase.category.lesson)
+            } else if (shown.phrase.category.lesson != 1) {
+                laterReviews += shown.phrase.id
+            }
+            repo.rate(shown.phrase.id, chinese.tag, true)
+            now += 1_000L
+        }
+        assertEquals(listOf(due.phraseId), laterReviews)
+        assertEquals(notDue, dao.get(notDue.phraseId, chinese.tag))
+    }
+
+    @Test
+    fun completingALessonAtTheDailyLimitKeepsEarlierPracticeAvailable() = runBlocking {
+        val full = TestCatalog.full
+        val chinese = full.languages.first { it.readingSystem == "pinyin" }
+        val firstLesson = full.studyTrack(chinese, LearningSource.SAMPLES).filter { it.category.lesson == 1 }
+        val dayStart = startOfStudyDay(now)
+        val newToday = firstLesson.filter { it.introducesStudyItem }.take(30).mapTo(HashSet()) { it.id }
+        for (phrase in firstLesson) {
+            val firstSeen = if (phrase.id in newToday) dayStart else dayStart - 1
+            dao.upsert(ReviewSchedule.firstSeen(phrase.id, chinese.tag, firstSeen).copy(nextReviewAt = Long.MAX_VALUE))
+        }
+        val config = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+        val repo = PhraseRepository(dao, { full }, { config }, Random(7), { now })
+
+        val practice = checkNotNull(repo.next())
+        assertEquals(1, practice.phrase.category.lesson)
+        assertEquals(2, practice.progress.seenCount)
+        assertEquals(firstLesson.size, dao.rows.size)
     }
 
     @Test
@@ -287,6 +336,22 @@ class PhraseRepositoryTest {
         val shown = repo.next()!!
         assertEquals(second, shown.language)
         assertNotNull(dao.rows[shown.phrase.id to second.tag])
+    }
+
+    @Test
+    fun changingTheSourceInvalidatesTheKeptPhrase() = runBlocking {
+        settings = LearningSettings(true, setOf(first.tag))
+        val own = CustomPhrase("mine-1", first.tag, "My own sentence.", "Câu của tôi.")
+        val merged = CustomPhrases.merge(catalog, listOf(own), "My sentences")
+        val repo = PhraseRepository(dao, { merged }, { settings }, Random(7), { now })
+        val sample = checkNotNull(repo.next())
+        assertTrue(!sample.phrase.isCustom)
+
+        settings = settings.withSettings(first.tag) { it.copy(source = LearningSource.MINE) }
+        now += 5_000
+
+        assertTrue(checkNotNull(repo.next()).phrase.isCustom)
+        assertEquals(1, dao.get(sample.phrase.id, first.tag)?.seenCount)
     }
 
     @Test

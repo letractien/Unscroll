@@ -1,0 +1,409 @@
+[
+  {
+    "id": "b03g_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "警察先生，我女兒不見了。",
+      "vi": "Thưa anh cảnh sát, con gái tôi bị lạc rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jǐng chá xiān shēng, wǒ nǚ ér bú jiàn le."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Jǐng chá xiān shēng, wǒ nǚ ér bù jiàn le."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nói bạn cần tìm ai khi nhờ cảnh sát giúp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 我女兒 + 不見了"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "先生，需要幫忙嗎？",
+      "vi": "Thưa ông, ông cần giúp đỡ không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiān shēng, xū yào bāng máng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這本書很新。",
+        "她今年五歲了。",
+        "有，衣櫃非常大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè běn shū hěn xīn.",
+        "Tā jīn nián wǔ suì le.",
+        "Yǒu, yī guì fēi cháng dà."
+      ]
+    },
+    "meaningDistractors": [
+      "Quyển sách này rất mới.",
+      "Năm nay bé năm tuổi rồi.",
+      "Có, tủ quần áo vô cùng to."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我女兒不見了"
+      ]
+    }
+  },
+  {
+    "id": "b03g_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "請問，你女兒幾歲了？",
+      "vi": "Xin hỏi, con gái anh mấy tuổi rồi?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, nǐ nǚ ér jǐ suì le?"
+    },
+    "note": {
+      "vi": "Hãy thay con gái bằng một người khác rồi hỏi tuổi."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問 + N + 幾歲 + 了"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我女兒不見了。",
+      "vi": "Con gái tôi bị lạc rồi."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ nǚ ér bú jiàn le."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服怎麼樣？",
+        "這條路長不長？",
+        "你今天忙不忙？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú zěn me yàng?",
+        "Zhè tiáo lù cháng bù cháng?",
+        "Nǐ jīn tiān máng bù máng?"
+      ]
+    },
+    "meaningDistractors": [
+      "Chiếc áo này thế nào?",
+      "Con đường này có dài không?",
+      "Hôm nay bạn có bận không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "你女兒幾歲"
+      ]
+    }
+  },
+  {
+    "id": "b03g_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "她今年五歲了。",
+      "vi": "Năm nay bé năm tuổi rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā jīn nián wǔ suì le."
+    },
+    "note": {
+      "vi": "Hãy thay năm tuổi bằng số tuổi khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今年 + Num + 歲 + 了"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你女兒幾歲了？",
+      "vi": "Con gái anh mấy tuổi rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ nǚ ér jǐ suì le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她叫王小美。",
+        "她眼睛不太大，鼻子很高。",
+        "我今年十歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā jiào Wáng Xiǎo měi.",
+        "Tā yǎn jīng bú tài dà, bí zi hěn gāo.",
+        "Wǒ jīn nián shí suì le."
+      ]
+    },
+    "meaningDistractors": [
+      "Bé tên là Vương Tiểu Mỹ.",
+      "Bé có mắt không to lắm và sống mũi cao.",
+      "Năm nay tôi mười tuổi rồi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "今年五歲"
+      ]
+    }
+  },
+  {
+    "id": "b03g_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你女兒長什麼樣子？",
+      "vi": "Con gái anh trông như thế nào?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ nǚ ér zhǎng shén me yàng zi?"
+    },
+    "note": {
+      "vi": "Hãy tập hỏi đặc điểm nhận dạng của một người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 長 + 什麼樣子"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我女兒五歲，她不見了。",
+      "vi": "Con gái tôi năm tuổi, bé bị lạc rồi."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ nǚ ér wǔ suì, tā bú jiàn le."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服漂亮嗎？",
+        "這條路長不長？",
+        "這是什麼樣的書？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè tiáo lù cháng bù cháng?",
+        "Zhè shì shén me yàng de shū?"
+      ]
+    },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Con đường này có dài không?",
+      "Đây là loại sách thế nào?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "長什麼樣子"
+      ]
+    }
+  },
+  {
+    "id": "b03g_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她眼睛不太大，鼻子很高。",
+      "vi": "Bé có mắt không to lắm và sống mũi cao."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā yǎn jīng bú tài dà, bí zi hěn gāo."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā yǎn jīng bù tài dà, bí zi hěn gāo."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 不太 để tả một đặc điểm nhận dạng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + N + 不太 + Adj + N + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她的眼睛和鼻子是什麼樣子？",
+      "vi": "Mắt và mũi bé trông thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā de yǎn jīng hàn bí zi shì shén me yàng zi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她不是很高，頭髮很長。",
+        "她穿紅色的衣服。",
+        "她叫王小美。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā bú shì hěn gāo, tóu fǎ hěn cháng.",
+        "Tā chuān hóng sè de yī fú.",
+        "Tā jiào Wáng Xiǎo měi."
+      ]
+    },
+    "meaningDistractors": [
+      "Cô ấy không cao lắm, tóc rất dài.",
+      "Cô bé mặc trang phục màu đỏ.",
+      "Bé tên là Vương Tiểu Mỹ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "眼睛不太大"
+      ]
+    }
+  },
+  {
+    "id": "b03g_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她叫王小美。",
+      "vi": "Bé tên là Vương Tiểu Mỹ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā jiào Wáng Xiǎo měi."
+    },
+    "note": {
+      "vi": "Hãy nói họ tên đầy đủ khi được hỏi tên của bé."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 叫 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，你女兒叫什麼名字？",
+      "vi": "Xin hỏi, con gái anh tên gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, nǐ nǚ ér jiào shén me míng zi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她今年五歲了。",
+        "她眼睛不太大，鼻子很高。",
+        "有，衣櫃非常大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā jīn nián wǔ suì le.",
+        "Tā yǎn jīng bú tài dà, bí zi hěn gāo.",
+        "Yǒu, yī guì fēi cháng dà."
+      ]
+    },
+    "meaningDistractors": [
+      "Năm nay bé năm tuổi rồi.",
+      "Bé có mắt không to lắm và sống mũi cao.",
+      "Có, tủ quần áo vô cùng to."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "王小美"
+      ]
+    }
+  },
+  {
+    "id": "b03g_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她今天不太舒服。",
+      "vi": "Hôm nay cô ấy thấy không khỏe lắm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā jīn tiān bú tài shū fú."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā jīn tiān bù tài shū fú."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đổi 她 thành người bạn muốn hỏi thăm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今天 + 不太 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿姨，她怎麼樣了？",
+      "vi": "Cô ơi, cô ấy sao rồi ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā yí, tā zěn me yàng le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她叫王小美。",
+        "她穿紅色的衣服。",
+        "人太多，醫生都太忙了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā jiào Wáng Xiǎo měi.",
+        "Tā chuān hóng sè de yī fú.",
+        "Rén tài duō, yī shēng dōu tài máng le."
+      ]
+    },
+    "meaningDistractors": [
+      "Bé tên là Vương Tiểu Mỹ.",
+      "Cô bé mặc trang phục màu đỏ.",
+      "Đông người quá, các bác sĩ đều bận quá."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "不太舒服"
+      ]
+    }
+  },
+  {
+    "id": "b03g_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那醫生呢？他們忙不忙？",
+      "vi": "Còn các bác sĩ thì sao? Họ có bận không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà yī shēng ne? Tā men máng bù máng?"
+    },
+    "note": {
+      "vi": "Hãy dùng 呢 để hỏi thêm về một người khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + N + 呢 + S + 忙不忙"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她不太舒服，可是人太多了。",
+      "vi": "Cô ấy không khỏe lắm, nhưng đông người quá."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā bú tài shū fú, kě shì rén tài duō le."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服漂亮嗎？",
+        "這條路長不長？",
+        "這是什麼樣的書？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú piào liàng ma?",
+        "Zhè tiáo lù cháng bù cháng?",
+        "Zhè shì shén me yàng de shū?"
+      ]
+    },
+    "meaningDistractors": [
+      "Chiếc áo này có đẹp không?",
+      "Con đường này có dài không?",
+      "Đây là loại sách thế nào?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "醫生呢"
+      ]
+    }
+  }
+]

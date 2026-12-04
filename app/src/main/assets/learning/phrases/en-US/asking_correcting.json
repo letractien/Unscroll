@@ -82,8 +82,8 @@
       "en-US": "Be + S + N?"
     },
     "leadIn": {
-      "en-US": "That man also teaches Chinese at the school.",
-      "vi": "Vị kia cũng dạy tiếng Trung ở trường."
+      "en-US": "That's Wenri over there.",
+      "vi": "Kia là Văn Nhật."
     },
     "distractors": {
       "en-US": [
@@ -288,6 +288,25 @@
     "leadIn": {
       "en-US": "Is this a newspaper?",
       "vi": "Đây có phải là báo không?"
+    }
+  },
+  {
+    "id": "ask_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "No, teacher, I'm Mary.",
+      "vi": "Thưa thầy cô, không ạ, em là Mary."
+    },
+    "note": {
+      "vi": "Hãy dùng tên mình để đính chính khi bị gọi nhầm."
+    },
+    "grammar": {
+      "en-US": "No + teacher + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Are you Xiaomei?",
+      "vi": "Em có phải Tiểu Mỹ không?"
     }
   }
 ]

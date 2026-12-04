@@ -106,33 +106,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "This book has one hundred sheets of paper.",
-      "vi": "Quyển sách này có một trăm tờ giấy."
+      "en-US": "Those three are all Chinese books.",
+      "vi": "Ba quyển kia đều là sách tiếng Trung."
     },
     "note": {
-      "vi": "Hãy đổi số tờ giấy rồi nói lại, nhớ dùng 張."
+      "vi": "Hãy chỉ mấy quyển sách ở xa rồi dùng 本 và 都."
     },
     "grammar": {
-      "en-US": "This + N + have + Num + N."
+      "en-US": "Those + Num + be + all + N"
     },
     "leadIn": {
-      "en-US": "How many sheets of paper does this book have?",
-      "vi": "Quyển sách này có bao nhiêu tờ giấy?"
-    },
-    "distractors": {
-      "en-US": [
-        "This book have one hundred sheets of paper.",
-        "This book has one hundred sheet of paper.",
-        "This book is one hundred sheets of paper."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "one hundred sheets of paper",
-        "one hundred sheet of paper",
-        "one hundred sheets paper of",
-        "one hundred papers of sheet"
-      ]
+      "en-US": "What are those three books?",
+      "vi": "Ba quyển kia là sách gì?"
     }
   },
   {

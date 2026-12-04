@@ -45,7 +45,7 @@
       "vi": "Hãy thay giáo viên bằng bác sĩ rồi hỏi lại."
     },
     "grammar": {
-      "en-US": "S + be + N."
+      "en-US": "Be + S + N?"
     },
     "leadIn": {
       "en-US": "I teach Chinese at a school.",
@@ -140,33 +140,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Xiao An is an engineer.",
-      "vi": "Tiểu An là kỹ sư."
+      "en-US": "Anan is an engineer.",
+      "vi": "A Nam là kỹ sư."
     },
     "note": {
       "vi": "Hãy đổi tên người và giữ nguyên nghề nghiệp."
     },
     "grammar": {
-      "en-US": "S + be + N."
+      "en-US": "S + be + N"
     },
     "leadIn": {
-      "en-US": "What is Xiao An's job?",
-      "vi": "Tiểu An làm công việc gì?"
-    },
-    "distractors": {
-      "en-US": [
-        "Xiao An has an engineer.",
-        "Xiao An is a engineer.",
-        "Xiao An are an engineer."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "is an engineer",
-        "has an engineer",
-        "is a engineer",
-        "are an engineer"
-      ]
+      "en-US": "What is Anan's job?",
+      "vi": "A Nam làm công việc gì?"
     }
   },
   {
@@ -269,6 +254,44 @@
         "is me younger sister",
         "are my younger sister"
       ]
+    }
+  },
+  {
+    "id": "person_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "David is American and is also an engineer.",
+      "vi": "David là người Mỹ và cũng là kỹ sư."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu quốc tịch và nghề của một người bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N + and + be + also + N"
+    },
+    "leadIn": {
+      "en-US": "Where is David from, and what does he do?",
+      "vi": "David là người nước nào? Anh ấy làm nghề gì?"
+    }
+  },
+  {
+    "id": "person_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Wang Xiaoming is Chinese and is also a doctor.",
+      "vi": "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người khác bằng cùng mẫu câu."
+    },
+    "grammar": {
+      "en-US": "S + be + N + and + be + also + N"
+    },
+    "leadIn": {
+      "en-US": "Where is Wang Xiaoming from? Is he a doctor?",
+      "vi": "Vương Tiểu Minh là người nước nào? Anh ấy là bác sĩ phải không?"
     }
   }
 ]

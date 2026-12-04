@@ -1,0 +1,135 @@
+[
+  {
+    "id": "a02_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I only have two pens. I don't have a dictionary.",
+      "vi": "Tôi chỉ có hai cây bút, không có từ điển."
+    },
+    "note": {
+      "vi": "Hãy nói số bút mình có rồi xác nhận có từ điển hay không."
+    },
+    "grammar": {
+      "en-US": "S + only + have + Num + N + S + don't + have + N"
+    },
+    "leadIn": {
+      "en-US": "How many pens do you have? Do you have a dictionary too?",
+      "vi": "Bạn có mấy cây bút? Bạn cũng có từ điển không?"
+    }
+  },
+  {
+    "id": "a02_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "These two Chinese books are mine. That one's the teacher's.",
+      "vi": "Hai quyển sách tiếng Trung này là của tôi, quyển kia là của giáo viên."
+    },
+    "note": {
+      "vi": "Hãy chia sách của hai người rồi dùng 本 để chỉ từng nhóm."
+    },
+    "grammar": {
+      "en-US": "These + Num + N + be + mine + That + one + be + N"
+    },
+    "leadIn": {
+      "en-US": "Are all three of these Chinese books yours?",
+      "vi": "Cả ba quyển sách tiếng Trung này đều là của bạn phải không?"
+    }
+  },
+  {
+    "id": "a02_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "We have a dog at home, but we don't have a cat.",
+      "vi": "Nhà tôi có một con chó, không có mèo."
+    },
+    "note": {
+      "vi": "Hãy kể về hai vật nuôi bằng 有 và 沒有."
+    },
+    "grammar": {
+      "en-US": "S + have + N + at + home + but + S + don't + have + N"
+    },
+    "leadIn": {
+      "en-US": "Do you have a cat at home? Do you have a dog too?",
+      "vi": "Nhà bạn có mèo không? Có chó nữa không?"
+    }
+  },
+  {
+    "id": "a02_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "These two are both Teacher Wang's students.",
+      "vi": "Hai vị này đều là học sinh của thầy Vương."
+    },
+    "note": {
+      "vi": "Hãy dùng 位 khi giới thiệu lịch sự hai người."
+    },
+    "grammar": {
+      "en-US": "These + Num + be + both + N"
+    },
+    "leadIn": {
+      "en-US": "Who are these two gentlemen?",
+      "vi": "Hai ông này là ai?"
+    }
+  },
+  {
+    "id": "a02_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "At home there's a bed and two chairs, but no table.",
+      "vi": "Trong nhà có một cái giường và hai cái ghế, không có bàn."
+    },
+    "note": {
+      "vi": "Hãy mô tả đồ đạc có và thiếu bằng đúng lượng từ."
+    },
+    "grammar": {
+      "en-US": "At + home + there + be + N + and + Num + N + but + no + N"
+    },
+    "leadIn": {
+      "en-US": "Is there a bed at home? How many chairs are there? Is there a table?",
+      "vi": "Trong nhà có giường không? Có mấy cái ghế? Có bàn không?"
+    }
+  },
+  {
+    "id": "a02_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My birthday is February second. My younger sister's is February twelfth.",
+      "vi": "Sinh nhật tôi là ngày 2 tháng 2, của em gái tôi là ngày 12 tháng 2."
+    },
+    "note": {
+      "vi": "Hãy phân biệt 二 và 兩 khi nói hai ngày sinh gần nhau."
+    },
+    "grammar": {
+      "en-US": "My + birthday + be + Time + My + N + be + Time"
+    },
+    "leadIn": {
+      "en-US": "Are both your birthdays on February second?",
+      "vi": "Sinh nhật bạn và em gái đều là ngày 2 tháng 2 phải không?"
+    }
+  },
+  {
+    "id": "a02_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This number is two zero three, not two three zero.",
+      "vi": "Số này là hai, không, ba, không phải hai, ba, không."
+    },
+    "note": {
+      "vi": "Hãy đọc chậm từng chữ số để sửa thứ tự của một mã."
+    },
+    "grammar": {
+      "en-US": "This + N + be + Num + not + Num"
+    },
+    "leadIn": {
+      "en-US": "Is this number two three zero?",
+      "vi": "Số này là hai, ba, không phải không?"
+    }
+  }
+]

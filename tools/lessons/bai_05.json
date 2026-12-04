@@ -4,12 +4,15 @@
   "teaches": [
     "le_completed"
   ],
+  "advancedCategory": "appointments_and_orders",
   "categories": [
     "ask_quantity",
     "time_and_dates",
     "age_and_price",
     "daily_schedule",
-    "appointments_and_market"
+    "appointments_and_market",
+    "ordering_and_prices",
+    "times_and_routines"
   ],
   "wordPriority": {
     "core": ["什麼時候", "點", "分", "半", "星期", "號", "要", "等", "先", "再", "已經", "多少錢", "塊", "一共", "貴", "便宜"],
@@ -474,7 +477,7 @@
     [
       "顆",
       "kē",
-      "hạt, viên (lượng từ cho vật nhỏ, tròn)"
+      "hạt, viên, quả (lượng từ cho vật dạng hạt hoặc hình tròn)"
     ],
     [
       "花生",
@@ -935,6 +938,48 @@
         "b05e_009",
         "b05e_010"
       ]
-    }
-  ]
+    },
+    {"id": "how_many_examples", "name": "Hỏi số lượng, số lần và số nhà", "source": "tr. 7–8, 21, 26, ngữ pháp và bài tập", "items": ["qty_001", "qty_010", "b05g_005", "b05g_006"]},
+    {"id": "calendar_duration", "name": "Ngày lễ, số giờ, phút và giây", "source": "tr. 8–9, 12, 22–24, ngữ pháp và bài tập", "items": ["time_010", "time_007", "b05g_007", "b05g_008"]},
+    {"id": "visit_teacher", "name": "Hẹn ăn tối và hẹn thăm giáo viên", "source": "tr. 15–16, hội thoại 1, 5", "items": ["sched_009", "sched_010", "b05e_003", "b05e_009", "b05e_010"]},
+    {"id": "return_home", "name": "Hỏi thời gian sống xa nhà, về quê và số khách", "source": "tr. 15–16, hội thoại 3–4, 6", "items": ["qty_004", "b05e_001", "b05e_002", "b05e_004", "b05e_005", "b05e_006"]},
+    {"id": "learning_languages", "name": "Kể việc học ngoại ngữ trong mấy tháng và lý do đi Nhật", "source": "tr. 15, hội thoại 2", "items": ["b05g_009", "b05g_010", "b05e_004"]},
+    {"id": "aming_day", "name": "Kể một ngày của A Minh theo hình", "source": "tr. 18, hoạt động 1", "items": ["b05g_001", "b05g_002", "b05g_003", "b05g_004"]},
+    {"id": "cafe", "name": "Gọi món và hỏi tổng tiền theo thực đơn", "source": "tr. 19, 24, hoạt động 2 và nghe giá", "items": ["b05f_001", "b05f_002", "b05f_003", "b05f_004"]},
+    {"id": "fruit_stall", "name": "Hỏi giá theo cân và hiểu ưu đãi", "source": "tr. 17, 20, 27, hội thoại 7–8, hoạt động 3 và bài nghe", "items": ["b05f_005", "b05f_006", "b05f_007", "b05f_008", "b05e_007", "b05e_008", "cost_010"]},
+    {"id": "advanced_05", "name": "Đổi lịch hẹn, gọi món, hỏi giá và trả tiền", "source": "Thực hành giao tiếp mở rộng từ tr. 8–27", "items": ["a05_001", "a05_002", "a05_003", "a05_004", "a05_005", "a05_006", "a05_007"]}
+  ],
+  "supportVocabulary": ["這所學校", "教師節", "點飲料", "綠茶", "珍珠奶茶", "可樂", "優惠", "阿明", "孩子", "跑步", "原本", "改到", "方便", "約", "才", "內用", "外帶", "冰塊", "正常", "去冰", "秤重", "價錢", "刷卡", "加"],
+  "pdfExamples": {
+    "qty_010": "7, 26",
+    "time_010": "12, 23",
+    "cost_010": "10, 14",
+    "sched_009": "15",
+    "sched_010": "16",
+    "b05f_001": "19",
+    "b05f_002": "19",
+    "b05f_003": "19, 27",
+    "b05f_004": "19, 24",
+    "b05f_005": "20",
+    "b05f_006": "14, 20, 26",
+    "b05f_007": "20",
+    "b05f_008": "14, 20",
+    "b05g_001": "18",
+    "b05g_002": "18",
+    "b05g_003": "18, 22",
+    "b05g_004": "18, 23",
+    "b05g_005": "7–8, 26",
+    "b05g_006": "21",
+    "b05g_007": "8, 24",
+    "b05g_008": "24",
+    "b05g_009": "15",
+    "b05g_010": "15",
+    "a05_001": "8–9, 15–16",
+    "a05_002": "9, 13, 15–16",
+    "a05_003": "11, 19",
+    "a05_004": "19, 24",
+    "a05_005": "14, 17, 20, 27",
+    "a05_006": "10, 14, 17, 19–20",
+    "a05_007": "10, 17, 20, 27"
+  }
 }

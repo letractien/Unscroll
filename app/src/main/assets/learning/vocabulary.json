@@ -792,7 +792,7 @@
         {
           "text": "了",
           "pinyin": "le",
-          "meaning": "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+          "meaning": "trợ từ đánh dấu việc đã xảy ra, tình trạng thay đổi hoặc cảm thán",
           "hanViet": "liễu"
         },
         {
@@ -1134,7 +1134,7 @@
         {
           "text": "叔叔",
           "pinyin": "shú shu",
-          "meaning": "chú (em trai của bố)",
+          "meaning": "chú (em trai của bố hoặc cách gọi người đàn ông cùng thế hệ với bố và nhỏ tuổi hơn)",
           "hanViet": "thúc thúc"
         },
         {
@@ -2464,7 +2464,7 @@
         {
           "text": "顆",
           "pinyin": "kē",
-          "meaning": "hạt, viên (lượng từ cho vật nhỏ, tròn)",
+          "meaning": "hạt, viên, quả (lượng từ cho vật dạng hạt hoặc hình tròn)",
           "hanViet": "khỏa"
         },
         {

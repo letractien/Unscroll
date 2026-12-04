@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Yǒu, wǒ jiā yǒu yì bǎ dāo."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yǒu, wǒ jiā yǒu yī bǎ dāo."
+      ]
+    },
     "note": {
       "vi": "Hãy kể một vật có tay cầm trong nhà, dùng 把."
     },
@@ -26,20 +31,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我家前面有一條河。",
-        "這本書有一百張紙。",
+        "那三本都是中文書。",
         "我有一百一十二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ jiā qián miàn yǒu yì tiáo hé.",
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
+        "Nà sān běn dōu shì zhōng wén shū.",
         "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Phía trước nhà tôi có một con sông.",
-      "Quyển sách này có một trăm tờ giấy.",
+      "Ba quyển kia đều là sách tiếng Trung.",
       "Tôi có một trăm mười hai tờ giấy."
     ],
     "cloze": {
@@ -76,20 +81,20 @@
       "zh-Hant-TW": [
         "有，我家有一把刀。",
         "我家前面有一條河。",
-        "這本書有一百張紙。"
+        "那三本都是中文書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Yǒu, wǒ jiā yǒu yì bǎ dāo.",
         "Wǒ jiā qián miàn yǒu yì tiáo hé.",
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ."
+        "Nà sān běn dōu shì zhōng wén shū."
       ]
     },
     "meaningDistractors": [
       "Có, nhà tôi có một con dao.",
       "Phía trước nhà tôi có một con sông.",
-      "Quyển sách này có một trăm tờ giấy."
+      "Ba quyển kia đều là sách tiếng Trung."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -108,6 +113,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ jiā qián miàn yǒu yì tiáo hé."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ jiā qián miàn yǒu yī tiáo hé."
+      ]
+    },
     "note": {
       "vi": "Hãy tả phía trước nhà bạn có gì, nhớ lượng từ."
     },
@@ -124,20 +134,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "有，我家有一把刀。",
-        "這本書有一百張紙。",
+        "那三本都是中文書。",
         "我有一百一十二張紙。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Yǒu, wǒ jiā yǒu yì bǎ dāo.",
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
+        "Nà sān běn dōu shì zhōng wén shū.",
         "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ."
       ]
     },
     "meaningDistractors": [
       "Có, nhà tôi có một con dao.",
-      "Quyển sách này có một trăm tờ giấy.",
+      "Ba quyển kia đều là sách tiếng Trung.",
       "Tôi có một trăm mười hai tờ giấy."
     ],
     "cloze": {
@@ -151,47 +161,47 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "這本書有一百張紙。",
-      "vi": "Quyển sách này có một trăm tờ giấy."
+      "zh-Hant-TW": "那三本都是中文書。",
+      "vi": "Ba quyển kia đều là sách tiếng Trung."
     },
     "reading": {
-      "zh-Hant-TW": "Zhè běn shū yǒu yì bǎi zhāng zhǐ."
+      "zh-Hant-TW": "Nà sān běn dōu shì zhōng wén shū."
     },
     "note": {
-      "vi": "Hãy đổi số tờ giấy rồi nói lại, nhớ dùng 張."
+      "vi": "Hãy chỉ mấy quyển sách ở xa rồi dùng 本 và 都."
     },
     "grammar": {
-      "zh-Hant-TW": "這 + 本 + N + 有 + Num+M + N。"
+      "zh-Hant-TW": "那 + Num+M + 都是 + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "這本書有多少張紙？",
-      "vi": "Quyển sách này có bao nhiêu tờ giấy?"
+      "zh-Hant-TW": "那三本是什麼書？",
+      "vi": "Ba quyển kia là sách gì?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Zhè běn shū yǒu duō shǎo zhāng zhǐ?"
+      "zh-Hant-TW": "Nà sān běn shì shén me shū?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一百一十二張紙。",
-        "我家有兩百一十五本書。",
-        "我有三百五張紙。"
+        "這本書是我的。",
+        "王太太有三本中文辭典。",
+        "我的生日是一九九五年十二月八日。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ.",
-        "Wǒ jiā yǒu liǎng bǎi yī shí wǔ běn shū.",
-        "Wǒ yǒu sān bǎi wǔ zhāng zhǐ."
+        "Zhè běn shū shì wǒ de.",
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn.",
+        "Wǒ de shēng rì shì yī jiǔ jiǔ wǔ nián shí èr yuè bā rì."
       ]
     },
     "meaningDistractors": [
-      "Tôi có một trăm mười hai tờ giấy.",
-      "Nhà tôi có hai trăm mười lăm quyển sách.",
-      "Tôi có ba trăm năm mươi tờ giấy."
+      "Quyển sách này là của tôi.",
+      "Bà Vương có ba quyển từ điển tiếng Trung.",
+      "Tôi sinh ngày 8 tháng 12 năm 1995."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "一百張紙"
+        "都是中文書"
       ]
     }
   },
@@ -311,6 +321,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yī bǎi yī shí èr zhāng zhǐ."
+      ]
+    },
     "note": {
       "vi": "Hãy đọc 112, giữ cả chữ 一 trước 十."
     },
@@ -326,20 +341,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這本書有一百張紙。",
+        "那三本都是中文書。",
         "我們學校有三百位老師。",
         "我家有兩百一十五本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
+        "Nà sān běn dōu shì zhōng wén shū.",
         "Wǒ men xué xiào yǒu sān bǎi wèi lǎo shī.",
         "Wǒ jiā yǒu liǎng bǎi yī shí wǔ běn shū."
       ]
     },
     "meaningDistractors": [
-      "Quyển sách này có một trăm tờ giấy.",
+      "Ba quyển kia đều là sách tiếng Trung.",
       "Trường chúng tôi có ba trăm giáo viên.",
       "Nhà tôi có hai trăm mười lăm quyển sách."
     ],
@@ -376,20 +391,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我有一百一十二張紙。",
-        "這本書有一百張紙。",
+        "那三本都是中文書。",
         "我們學校有三百位老師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ yǒu yì bǎi yī shí èr zhāng zhǐ.",
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
+        "Nà sān běn dōu shì zhōng wén shū.",
         "Wǒ men xué xiào yǒu sān bǎi wèi lǎo shī."
       ]
     },
     "meaningDistractors": [
       "Tôi có một trăm mười hai tờ giấy.",
-      "Quyển sách này có một trăm tờ giấy.",
+      "Ba quyển kia đều là sách tiếng Trung.",
       "Trường chúng tôi có ba trăm giáo viên."
     ],
     "cloze": {
@@ -424,20 +439,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這本書有一百張紙。",
+        "那三本都是中文書。",
         "我們學校有三百位老師。",
         "我家有兩百一十五本書。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè běn shū yǒu yì bǎi zhāng zhǐ.",
+        "Nà sān běn dōu shì zhōng wén shū.",
         "Wǒ men xué xiào yǒu sān bǎi wèi lǎo shī.",
         "Wǒ jiā yǒu liǎng bǎi yī shí wǔ běn shū."
       ]
     },
     "meaningDistractors": [
-      "Quyển sách này có một trăm tờ giấy.",
+      "Ba quyển kia đều là sách tiếng Trung.",
       "Trường chúng tôi có ba trăm giáo viên.",
       "Nhà tôi có hai trăm mười lăm quyển sách."
     ],

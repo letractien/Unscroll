@@ -304,5 +304,24 @@
         "learning Chinese difficulty"
       ]
     }
+  },
+  {
+    "id": "adjq_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Is this road very long?",
+      "vi": "Con đường này có dài không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi bằng mẫu tính từ lặp lại, rồi tự trả lời."
+    },
+    "grammar": {
+      "en-US": "be + this + N + Adj"
+    },
+    "leadIn": {
+      "en-US": "This is the road in front of the school.",
+      "vi": "Đây là con đường trước trường."
+    }
   }
 ]

@@ -240,5 +240,43 @@
       "en-US": "Do you like being with me?",
       "vi": "Bạn có thích ở bên tôi không?"
     }
+  },
+  {
+    "id": "sched_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Shall we meet at seven?",
+      "vi": "Mình gặp nhau lúc bảy giờ nhé?"
+    },
+    "note": {
+      "vi": "Hãy đề xuất một giờ khác để gặp bạn."
+    },
+    "grammar": {
+      "en-US": "Shall + S + meet + at + Num"
+    },
+    "leadIn": {
+      "en-US": "I'm free tomorrow. When do you want to meet?",
+      "vi": "Ngày mai tôi rảnh. Bạn muốn gặp lúc mấy giờ?"
+    }
+  },
+  {
+    "id": "sched_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'd like to take our teacher out to eat and give him a gift.",
+      "vi": "Tôi muốn mời thầy ăn cơm và tặng thầy một món quà nhỏ."
+    },
+    "note": {
+      "vi": "Hãy nói bạn muốn làm gì khi tới thăm thầy cô."
+    },
+    "grammar": {
+      "en-US": "S + like + to + take + O + out + to + eat + and + give + O + N"
+    },
+    "leadIn": {
+      "en-US": "Teachers' Day is next week. How would you like to thank Teacher Wang?",
+      "vi": "Tuần sau đến ngày Nhà giáo rồi. Bạn muốn cảm ơn thầy Vương thế nào?"
+    }
   }
 ]

@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Nǐ shì bú shì xué shēng?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ shì bù shì xué shēng?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi lại câu này với một nghề nghiệp khác."
     },
@@ -108,6 +113,11 @@
     "reading": {
       "zh-Hant-TW": "Tā shì bú shì Ruǎn lǎo shī?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā shì bù shì Ruǎn lǎo shī?"
+      ]
+    },
     "note": {
       "vi": "Hãy đổi thầy Nguyễn thành một người khác rồi hỏi lại."
     },
@@ -115,11 +125,11 @@
       "zh-Hant-TW": "S + 是不是 + N？"
     },
     "leadIn": {
-      "zh-Hant-TW": "那位先生也在學校教中文。",
-      "vi": "Vị kia cũng dạy tiếng Trung ở trường."
+      "zh-Hant-TW": "那是文日。",
+      "vi": "Kia là Văn Nhật."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nà wèi xiān shēng yě zài xué xiào jiāo zhōng wén."
+      "zh-Hant-TW": "Nà shì Wén rì."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -156,6 +166,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Bú shì, wǒ shì Yuè nán rén."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Bù shì, wǒ shì Yuè nán rén."
+      ]
     },
     "note": {
       "vi": "Hãy trả lời câu hỏi này bằng quốc tịch thật của bạn."
@@ -206,6 +221,11 @@
     "reading": {
       "zh-Hant-TW": "Nà bú shì cí diǎn, ér shì zhōng wén shū."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà bù shì cí diǎn, ér shì zhōng wén shū."
+      ]
+    },
     "note": {
       "vi": "Hãy chỉ một đồ vật và sửa lại một tên gọi sai về nó."
     },
@@ -254,6 +274,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Tā bú shì yī shēng, ér shì gōng chéng shī."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā bù shì yī shēng, ér shì gōng chéng shī."
+      ]
     },
     "note": {
       "vi": "Hãy đổi cả hai nghề trong câu rồi nói lại."
@@ -358,6 +383,11 @@
     "reading": {
       "zh-Hant-TW": "Nǐ men shì bú shì tóng xué?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ men shì bù shì tóng xué?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi về hai người khác bằng cùng cách hỏi này."
     },
@@ -407,6 +437,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè bú shì bào zhǐ, ér shì zhōng wén shū."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè bù shì bào zhǐ, ér shì zhōng wén shū."
+      ]
+    },
     "note": {
       "vi": "Hãy đính chính tên một đồ vật với 不是 và 而是."
     },
@@ -442,6 +477,60 @@
     "cloze": {
       "zh-Hant-TW": [
         "而是中文書"
+      ]
+    }
+  },
+  {
+    "id": "ask_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "老師，不是，我是瑪麗。",
+      "vi": "Thưa thầy cô, không ạ, em là Mary."
+    },
+    "reading": {
+      "zh-Hant-TW": "Lǎo shī, bú shì, wǒ shì Mǎ lì."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Lǎo shī, bù shì, wǒ shì Mǎ lì."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng tên mình để đính chính khi bị gọi nhầm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 不是 + 我是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "同學，你是不是小美？",
+      "vi": "Em có phải Tiểu Mỹ không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tóng xué, nǐ shì bú shì Xiǎo měi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿南是工程師。",
+        "那是書，不是報紙。",
+        "阿南是我弟弟。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā nán shì gōng chéng shī.",
+        "Nà shì shū, bú shì bào zhǐ.",
+        "Ā nán shì wǒ dì di."
+      ]
+    },
+    "meaningDistractors": [
+      "A Nam là kỹ sư.",
+      "Kia là sách, không phải là báo.",
+      "A Nam là em trai tôi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我是瑪麗"
       ]
     }
   }

@@ -320,6 +320,7 @@ object PhraseCatalog {
         var kind = CategoryKind.SENTENCE
         var languages: Set<String>? = null
         var lesson: Int? = null
+        var advanced = false
         reader.beginObject()
         val seen = HashSet<String>()
         while (reader.hasNext()) {
@@ -336,6 +337,10 @@ object PhraseCatalog {
                 }
                 "languages" -> languages = readArray(reader) { reader.strictString() }.toSet()
                 "lesson" -> lesson = reader.strictInt()
+                "advanced" -> {
+                    require(reader.peek() == JsonToken.BOOLEAN) { "$MANIFEST: advanced must be a boolean" }
+                    advanced = reader.nextBoolean()
+                }
                 else -> throw IllegalArgumentException("$MANIFEST: unknown category field '$field'")
             }
         }
@@ -352,7 +357,10 @@ object PhraseCatalog {
         }
         require(languages == null || languages.isNotEmpty()) { "$MANIFEST: category '$id' has an empty 'languages'" }
         require(lesson == null || lesson >= 1) { "$MANIFEST: category '$id' needs a lesson of 1 or more" }
-        return Category(id, prefix, pool, titles, kind, languages, lesson, shortTitles)
+        require(!advanced || kind == CategoryKind.SENTENCE && lesson != null) {
+            "$MANIFEST: advanced category '$id' must be a lesson's sentence category"
+        }
+        return Category(id, prefix, pool, titles, kind, languages, lesson, shortTitles, advanced)
     }
 
     // --- phrases ----------------------------------------------------------------------------

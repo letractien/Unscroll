@@ -1,0 +1,365 @@
+[
+  {
+    "id": "a03_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這雙鞋很好看，可是有點小。",
+      "vi": "Đôi giày này đẹp, nhưng hơi chật."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shuāng xié hěn hǎo kàn, kě shì yǒu diǎn xiǎo."
+    },
+    "note": {
+      "vi": "Hãy nhận xét một món đồ rồi nói điểm khiến bạn còn phân vân."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這雙 + N + 很 + Adj + 可是 + 有點 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這雙鞋你穿起來怎麼樣？",
+      "vi": "Đôi giày này bạn mang thấy thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shuāng xié nǐ chuān qǐ lái zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這個房間很亮，有一個大窗戶。",
+        "有，衣櫃非常大。",
+        "她今年五歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè gè fáng jiān hěn liàng, yǒu yí gè dà chuāng hù.",
+        "Yǒu, yī guì fēi cháng dà.",
+        "Tā jīn nián wǔ suì le."
+      ]
+    },
+    "meaningDistractors": [
+      "Phòng này rất sáng, có một cửa sổ lớn.",
+      "Có, tủ quần áo vô cùng to.",
+      "Năm nay bé năm tuổi rồi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "有點小"
+      ]
+    }
+  },
+  {
+    "id": "a03_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我不是不開心，只是今天很忙。",
+      "vi": "Tôi không buồn, chỉ là hôm nay rất bận."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ bú shì bù kāi xīn, zhǐ shì jīn tiān hěn máng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ bù shì bù kāi xīn, zhǐ shì jīn tiān hěn máng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nói rõ cảm xúc của bạn và nguyên nhân người kia có thể hiểu nhầm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + 不 + Adj + 只是 + Time + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你今天不太說話，是不是不開心？",
+      "vi": "Hôm nay bạn ít nói, có phải bạn không vui không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jīn tiān bú tài shuō huà, shì bú shì bù kāi xīn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "有，衣櫃非常大。",
+        "我覺得這輛車非常新。",
+        "她叫王小美。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yǒu, yī guì fēi cháng dà.",
+        "Wǒ jué de zhè liàng chē fēi cháng xīn.",
+        "Tā jiào Wáng Xiǎo měi."
+      ]
+    },
+    "meaningDistractors": [
+      "Có, tủ quần áo vô cùng to.",
+      "Tôi thấy chiếc xe này rất mới.",
+      "Bé tên là Vương Tiểu Mỹ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "今天很忙"
+      ]
+    }
+  },
+  {
+    "id": "a03_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那張床不太新，但很舒服。",
+      "vi": "Cái giường kia không mới lắm, nhưng rất thoải mái."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà zhāng chuáng bú tài xīn, dàn hěn shū fú."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà zhāng chuáng bù tài xīn, dàn hěn shū fú."
+      ]
+    },
+    "note": {
+      "vi": "Hãy mô tả một món đồ bằng hai tính chất khác nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那張 + N + 不太 + Adj + 但 + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得那張床怎麼樣？",
+      "vi": "Bạn thấy cái giường kia thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de nà zhāng chuáng zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "每個學生都很認真。",
+        "這雙鞋有點舊。",
+        "她今年五歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Měi gè xué shēng dōu hěn rèn zhēn.",
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Tā jīn nián wǔ suì le."
+      ]
+    },
+    "meaningDistractors": [
+      "Học sinh nào cũng rất chăm chỉ.",
+      "Đôi giày này hơi cũ.",
+      "Năm nay bé năm tuổi rồi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "不太新"
+      ]
+    }
+  },
+  {
+    "id": "a03_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這件太長了，有沒有短一點的？",
+      "vi": "Cái này dài quá, có cái nào ngắn hơn chút không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiàn tài cháng le, yǒu méi yǒu duǎn yì diǎn de?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn tài cháng le, yǒu méi yǒu duǎn yī diǎn de?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy nhờ người bán đưa một món đồ có kích cỡ phù hợp hơn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這件 + 太 + Adj + 了 + 有沒有 + Adj + 一點 + 的"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這件衣服你穿起來合適嗎？",
+      "vi": "Bạn mặc bộ đồ này có vừa không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè jiàn yī fú nǐ chuān qǐ lái hé shì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "請問，你女兒幾歲了？",
+        "這條路長不長？",
+        "你女兒的頭髮和眼睛是什麼樣子？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Qǐng wèn, nǐ nǚ ér jǐ suì le?",
+        "Zhè tiáo lù cháng bù cháng?",
+        "Nǐ nǚ ér de tóu fǎ hàn yǎn jīng shì shén me yàng zi?"
+      ]
+    },
+    "meaningDistractors": [
+      "Xin hỏi, con gái anh mấy tuổi rồi?",
+      "Con đường này có dài không?",
+      "Tóc và mắt con gái anh trông như thế nào?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "短一點的"
+      ]
+    }
+  },
+  {
+    "id": "a03_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我覺得中文不難，英文有點難。",
+      "vi": "Tôi thấy tiếng Trung không khó, tiếng Anh hơi khó."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jué de zhōng wén bù nán, yīng wén yǒu diǎn nán."
+    },
+    "note": {
+      "vi": "Hãy nói ngôn ngữ nào dễ và ngôn ngữ nào hơi khó với bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 覺得 + N + 不難 + N + 有點 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得中文和英文哪個難？",
+      "vi": "Bạn thấy tiếng Trung và tiếng Anh, tiếng nào khó hơn?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhōng wén hàn yīng wén nǎ gè nán?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我覺得這張床太舊了。",
+        "我覺得這輛車非常新。",
+        "她眼睛不太大，鼻子很高。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jué de zhè zhāng chuáng tài jiù le.",
+        "Wǒ jué de zhè liàng chē fēi cháng xīn.",
+        "Tā yǎn jīng bú tài dà, bí zi hěn gāo."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi thấy cái giường này cũ quá.",
+      "Tôi thấy chiếc xe này rất mới.",
+      "Bé có mắt không to lắm và sống mũi cao."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "英文有點難"
+      ]
+    }
+  },
+  {
+    "id": "a03_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她的頭髮很長，眼睛也很大。",
+      "vi": "Tóc bé rất dài, mắt bé cũng rất to."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā de tóu fǎ hěn cháng, yǎn jīng yě hěn dà."
+    },
+    "note": {
+      "vi": "Hãy miêu tả hai đặc điểm để người nghe nhận ra một người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 的 + N + 很 + Adj + N + 也 + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你女兒的頭髮和眼睛是什麼樣子？",
+      "vi": "Tóc và mắt con gái anh trông như thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ nǚ ér de tóu fǎ hàn yǎn jīng shì shén me yàng zi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她叫王小美。",
+        "她穿紅色的衣服。",
+        "媽媽不是很開心。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā jiào Wáng Xiǎo měi.",
+        "Tā chuān hóng sè de yī fú.",
+        "Mā ma bú shì hěn kāi xīn."
+      ]
+    },
+    "meaningDistractors": [
+      "Bé tên là Vương Tiểu Mỹ.",
+      "Cô bé mặc trang phục màu đỏ.",
+      "Mẹ không vui lắm."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "眼睛也很大"
+      ]
+    }
+  },
+  {
+    "id": "a03_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這間房間不太大，可是很亮。",
+      "vi": "Phòng này không rộng lắm, nhưng rất sáng."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè jiān fáng jiān bú tài dà, kě shì hěn liàng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiān fáng jiān bù tài dà, kě shì hěn liàng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nhận xét cả kích thước và ánh sáng của một căn phòng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這間 + N + 不太 + Adj + 可是 + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得這間房間的大小和光線怎麼樣？",
+      "vi": "Bạn thấy kích thước và ánh sáng của phòng này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhè jiān fáng jiān de dà xiǎo hàn guāng xiàn zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那隻貓很大。",
+        "這雙鞋有點舊。",
+        "她今年五歲了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhī māo hěn dà.",
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Tā jīn nián wǔ suì le."
+      ]
+    },
+    "meaningDistractors": [
+      "Con mèo kia rất to.",
+      "Đôi giày này hơi cũ.",
+      "Năm nay bé năm tuổi rồi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "可是很亮"
+      ]
+    }
+  }
+]

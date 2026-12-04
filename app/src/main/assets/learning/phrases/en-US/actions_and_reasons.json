@@ -1,0 +1,154 @@
+[
+  {
+    "id": "b04g_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "My mom runs a restaurant. She's the owner.",
+      "vi": "Mẹ tôi mở nhà hàng, bà là chủ quán."
+    },
+    "note": {
+      "vi": "Hãy nói người nhà làm công việc gì và ở đâu."
+    },
+    "grammar": {
+      "en-US": "S + runs + N + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "What does your mother do?",
+      "vi": "Mẹ bạn làm nghề gì?"
+    }
+  },
+  {
+    "id": "b04g_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He isn't eating right now.",
+      "vi": "Bây giờ anh ấy không ăn cơm."
+    },
+    "note": {
+      "vi": "Hãy phủ định một hành động đang diễn ra bằng 沒有在."
+    },
+    "grammar": {
+      "en-US": "S + be + V-ing + right + now"
+    },
+    "leadIn": {
+      "en-US": "Is he eating right now?",
+      "vi": "Bây giờ anh ấy có đang ăn cơm không?"
+    }
+  },
+  {
+    "id": "b04g_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "It's that I'm busy, not that I don't want to eat.",
+      "vi": "Tôi bận chứ không phải không muốn ăn."
+    },
+    "note": {
+      "vi": "Hãy giải thích lý do thật khi từ chối một lời mời."
+    },
+    "grammar": {
+      "en-US": "S + be + busy + not + that + S + don't + want + to + eat"
+    },
+    "leadIn": {
+      "en-US": "Don't you want to eat with us?",
+      "vi": "Bạn không muốn ăn cùng chúng tôi à?"
+    }
+  },
+  {
+    "id": "b04g_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Is he sleeping right now?",
+      "vi": "Anh ấy có phải đang ngủ không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi xem ai đó có đang làm một việc không."
+    },
+    "grammar": {
+      "en-US": "be + S + V-ing + right + now"
+    },
+    "leadIn": {
+      "en-US": "Keep your voice down. My dad is in the room.",
+      "vi": "Nói nhỏ thôi, bố tôi đang ở trong phòng."
+    }
+  },
+  {
+    "id": "b04g_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She goes to class every day.",
+      "vi": "Ngày nào cô ấy cũng lên lớp."
+    },
+    "note": {
+      "vi": "Hãy đổi hoạt động để nói việc bạn làm hằng ngày."
+    },
+    "grammar": {
+      "en-US": "S + goes + to + N + every + day"
+    },
+    "leadIn": {
+      "en-US": "Does she go to class every day?",
+      "vi": "Có phải ngày nào cô ấy cũng lên lớp không?"
+    }
+  },
+  {
+    "id": "b04g_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "The students are writing Chinese characters.",
+      "vi": "Các học sinh đang viết chữ Hán."
+    },
+    "note": {
+      "vi": "Hãy đổi chủ ngữ và nói ai đang viết chữ Hán."
+    },
+    "grammar": {
+      "en-US": "S + be + V-ing + N"
+    },
+    "leadIn": {
+      "en-US": "What are the students doing?",
+      "vi": "Các học sinh đang làm gì?"
+    }
+  },
+  {
+    "id": "b04g_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Each classmate has two notebooks and a pen.",
+      "vi": "Mỗi bạn học đều có hai quyển vở và một cây bút."
+    },
+    "note": {
+      "vi": "Hãy đếm hai loại đồ dùng rồi nói mỗi bạn có bao nhiêu."
+    },
+    "grammar": {
+      "en-US": "Each + N + has + Num + N + and + N"
+    },
+    "leadIn": {
+      "en-US": "How many notebooks and pens does each classmate have?",
+      "vi": "Mỗi bạn học có mấy quyển vở và mấy cây bút?"
+    }
+  },
+  {
+    "id": "b04g_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Dad bought flowers for Mom.",
+      "vi": "Bố mua hoa tặng mẹ."
+    },
+    "note": {
+      "vi": "Hãy đổi người nhận và đồ vật được tặng."
+    },
+    "grammar": {
+      "en-US": "S + bought + N + for + O"
+    },
+    "leadIn": {
+      "en-US": "Who did Dad buy flowers for?",
+      "vi": "Bố mua hoa tặng ai?"
+    }
+  }
+]

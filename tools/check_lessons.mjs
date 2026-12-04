@@ -12,7 +12,6 @@ const learning = join(root, "app", "src", "main", "assets", "learning");
 const specs = join(root, "tools", "lessons");
 const ZH = "zh-Hant-TW";
 const HAN = /\p{Script=Han}/u;
-const MEASURES = "本張支枝隻把件條頭位個份";
 const NUMERALS = "一二三四五六七八九十兩幾這那哪";
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -25,7 +24,9 @@ export function load() {
     .filter((name) => /^bai_\d+\.json$/.test(name))
     .sort()
     .map((name) => ({ name: name.replace(".json", ""), ...readJson(join(specs, name)) }));
-  const categories = readJson(join(learning, "manifest.json")).categories.filter((c) => !c.kind).map((c) => c.id);
+  const sentenceGroups = readJson(join(learning, "manifest.json")).categories.filter((c) => !c.kind);
+  const categories = sentenceGroups.map((c) => c.id);
+  const advancedGroups = new Set(sentenceGroups.filter((c) => c.advanced).map((c) => c.id));
   const content = Object.fromEntries(
     categories.map((id) => [
       id,
@@ -38,41 +39,66 @@ export function load() {
       })),
     ]),
   );
-  return { shared, lessons, categories, content };
+  return { shared, lessons, categories, advancedGroups, content };
 }
 
 /** The measure word standing before each known noun of [text], as [measure, noun] pairs. */
 function measurePairs(text, table) {
   const nouns = Object.keys(table).sort((a, b) => b.length - a.length).join("|");
-  const pattern = new RegExp(`[${NUMERALS}]([${MEASURES}])(?:中文|新|高的)?(${nouns})`, "gu");
+  const measures = new Set(Object.values(table).flat());
+  const pattern = new RegExp(`[${NUMERALS}]([${[...measures].join("")}])(?:中文|新|高的)?(${nouns})`, "gu");
   return [...text.matchAll(pattern)].map((m) => [m[1], m[2]]);
 }
 
-export function check({ shared, lessons, categories, content }) {
+export function check({ shared, lessons, categories, advancedGroups = new Set(), content }) {
   const problems = [];
   const report = (lesson, rule, message) => problems.push({ lesson: lesson?.name ?? "-", rule, message });
 
   for (const id of categories) {
-    const owners = lessons.filter((l) => l.categories.includes(id));
+    const owners = lessons.filter((l) => l.categories.includes(id) || l.advancedCategory === id);
     if (owners.length !== 1) report(owners[0], "mapping", `category ${id} belongs to ${owners.length} lessons, wanted 1`);
   }
 
   const known = new Set(Object.keys(shared.functionWords).flatMap((words) => hanOf(words)));
+  let foundationCount = 0;
+  let advancedCount = 0;
   for (const lesson of lessons) {
     lesson.vocabulary.forEach(([word]) => hanOf(word).forEach((ch) => known.add(ch)));
     (lesson.supportVocabulary ?? []).forEach((word) => hanOf(word).forEach((ch) => known.add(ch)));
-    const items = lesson.categories.flatMap((id) => content[id] ?? []);
+    const foundation = lesson.categories.flatMap((id) => content[id] ?? []);
+    const advanced = content[lesson.advancedCategory] ?? [];
+    foundationCount += foundation.length;
+    advancedCount += advanced.length;
+    const items = [...foundation, ...advanced];
+    const byId = new Map(items.map((p) => [p.id, p]));
+    for (const p of items) {
+      if (!p.lead.trim()) report(lesson, "context", `${p.id} has no partner turn`);
+    }
+    for (const [id, pages] of Object.entries(lesson.pdfExamples ?? {})) {
+      const citesPages = typeof pages === "string" && /^[1-9]\d*(?:–[1-9]\d*)?(?:, [1-9]\d*(?:–[1-9]\d*)?)*$/u.test(pages);
+      if (!byId.has(id) || !citesPages) report(lesson, "source", `${id} has an invalid PDF reference (${pages})`);
+    }
 
     // Size: one to two weeks of study.
     const { min, max } = shared.lessonSize;
-    if (items.length < min || items.length > max) report(lesson, "size", `${items.length} sentences, wanted ${min}-${max}`);
+    if (foundation.length < min || foundation.length > max) report(lesson, "size", `${foundation.length} foundation sentences, wanted ${min}-${max}`);
     const groups = lesson.categories.length;
     const { min: minGroups, max: maxGroups } = shared.lessonGroups;
     if (groups < minGroups || groups > maxGroups) report(lesson, "size", `${groups} groups, wanted ${minGroups}-${maxGroups}`);
     for (const id of lesson.categories) {
+      if (advancedGroups.has(id)) report(lesson, "mapping", `foundation group ${id} marked advanced`);
       const count = content[id]?.length ?? 0;
       if (count < shared.categorySize.min || count > shared.categorySize.max) {
         report(lesson, "size", `category ${id} has ${count} sentences, wanted ${shared.categorySize.min}-${shared.categorySize.max}`);
+      }
+    }
+    if (shared.advancedGroupSize) {
+      const { min, max } = shared.advancedGroupSize;
+      if (!advancedGroups.has(lesson.advancedCategory) || advanced.length < min || advanced.length > max) {
+        report(lesson, "advanced", `expected an advanced conversation group with ${min}-${max} sentences`);
+      }
+      for (const { id } of advanced) {
+        if (!(id in (lesson.pdfExamples ?? {}))) report(lesson, "source", `${id} has no PDF reference`);
       }
     }
 
@@ -109,6 +135,8 @@ export function check({ shared, lessons, categories, content }) {
       const pattern = new RegExp(later.pattern, "u");
       const hits = items.filter((p) => pattern.test(p.text)).map((p) => p.id);
       if (hits.length) report(lesson, "later-structure", `${later.id} is not taught yet: ${hits.join(" ")}`);
+      const leads = items.filter((p) => pattern.test(p.lead)).map((p) => p.id);
+      if (leads.length) report(lesson, "later-structure", `${later.id} is not taught yet in the cues: ${leads.join(" ")}`);
     }
     for (const p of items) {
       const own = measurePairs(p.text, shared.measureWords);
@@ -127,17 +155,19 @@ export function check({ shared, lessons, categories, content }) {
     }
 
     // Situations: every situation of the PDF is practised and every sentence belongs to one.
-    const ids = new Set(items.map((p) => p.id));
     const placed = new Set();
     for (const situation of lesson.situations) {
-      const here = situation.items.filter((id) => ids.has(id));
+      const here = situation.items.filter((id) => byId.has(id));
       here.forEach((id) => placed.add(id));
-      const gone = situation.items.filter((id) => !ids.has(id));
+      const gone = situation.items.filter((id) => !byId.has(id));
       if (gone.length) report(lesson, "situation", `${situation.id} names sentences that are not in this lesson: ${gone.join(" ")}`);
       if (here.length < shared.situationMinItems) report(lesson, "situation", `${situation.name}: ${here.length} sentences, wanted ${shared.situationMinItems}`);
     }
-    const loose = [...ids].filter((id) => !placed.has(id));
+    const loose = [...byId.keys()].filter((id) => !placed.has(id));
     if (loose.length) report(lesson, "situation", `sentences without a situation: ${loose.join(" ")}`);
+  }
+  if (shared.advancedRatio !== undefined && advancedCount !== Math.round(foundationCount * shared.advancedRatio)) {
+    report(null, "advanced", `${advancedCount} advanced sentences for ${foundationCount} foundation sentences, wanted ${shared.advancedRatio * 100}%`);
   }
   return problems;
 }
@@ -149,7 +179,8 @@ export function run() {
   for (const lesson of data.lessons) {
     const own = problems.filter((p) => p.lesson === lesson.name);
     const count = lesson.categories.reduce((sum, id) => sum + (data.content[id]?.length ?? 0), 0);
-    console.log(`${lesson.name}: ${count} sentences in ${lesson.categories.length} groups, ${own.length} problems`);
+    const advancedCount = data.content[lesson.advancedCategory]?.length ?? 0;
+    console.log(`${lesson.name}: ${count} foundation + ${advancedCount} advanced sentences, ${own.length} problems`);
     own.forEach((p) => console.log(`  [${p.rule}] ${p.message}`));
   }
   problems.filter((p) => p.lesson === "-").forEach((p) => console.log(`[${p.rule}] ${p.message}`));
@@ -175,7 +206,7 @@ function selftest() {
     grammar: [{ name: "have", pattern: "有" }],
     situations: [{ id: "s", name: "s", items: ["x_1"] }],
   };
-  const item = (id, text, distractors = []) => ({ id, text, lead: "", distractors, blanks: [] });
+  const item = (id, text, distractors = []) => ({ id, text, lead: "我有書。", distractors, blanks: [] });
   const good = [item("x_1", "我有一本書。")];
   const rules = (items, change = {}) =>
     new Set(check({ shared, lessons: [{ ...lesson, ...change }], categories: ["a"], content: { a: items } }).map((p) => p.rule));
@@ -183,6 +214,7 @@ function selftest() {
   const cases = [
     ["unknown-word", rules([item("x_1", "我有一本詞。")])],
     ["later-structure", rules([item("x_1", "我有一本書了。")])],
+    ["later-structure", rules([{ ...good[0], lead: "我有書了。" }])],
     ["word-missing", rules(good, { vocabulary: [...lesson.vocabulary, ["貓"]] })],
     ["size", rules([...good, item("x_2", "我有書。"), item("x_3", "我有本書。")])],
     ["grammar", rules(good, { grammar: [{ name: "no", pattern: "沒" }] })],
@@ -190,6 +222,9 @@ function selftest() {
     ["measure-word", rules([item("x_1", "我有一頭書。")])],
     ["measure-word", rules([item("x_1", "我有一頭羊。", ["我有一隻羊。"])], { vocabulary: lesson.vocabulary })],
     ["mapping", rules(good, { categories: [] })],
+    ["context", rules([{ ...good[0], lead: " " }])],
+    ["source", rules(good, { pdfExamples: { x_2: "4–5" } })],
+    ["source", rules(good, { pdfExamples: { x_1: "0" } })],
   ];
   const quiet = [...rules(good)].filter((rule) => rule !== "word-missing");
   const failed = cases.filter(([rule, found]) => !found.has(rule)).map(([rule]) => rule);

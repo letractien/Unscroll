@@ -38,33 +38,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "He has two dictionaries.",
-      "vi": "Anh ấy có hai quyển từ điển."
+      "en-US": "Mrs. Wang has three Chinese dictionaries.",
+      "vi": "Bà Vương có ba quyển từ điển tiếng Trung."
     },
     "note": {
-      "vi": "Hãy đổi 兩 thành một số khác và nói lại."
+      "vi": "Hãy đổi số lượng từ điển rồi nói lại."
     },
     "grammar": {
-      "en-US": "S + have + Num + N."
+      "en-US": "S + have + Num + N"
     },
     "leadIn": {
-      "en-US": "How many dictionaries does he have?",
-      "vi": "Anh ấy có mấy quyển từ điển?"
-    },
-    "distractors": {
-      "en-US": [
-        "He have two dictionaries.",
-        "He has two dictionary.",
-        "He is two dictionaries."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "has two dictionaries",
-        "have two dictionaries",
-        "has two dictionary",
-        "is two dictionaries"
-      ]
+      "en-US": "How many Chinese dictionaries does Mrs. Wang have?",
+      "vi": "Bà Vương có mấy quyển từ điển tiếng Trung?"
     }
   },
   {
@@ -174,33 +159,18 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Xiao An has six cats.",
-      "vi": "Tiểu An có sáu con mèo."
+      "en-US": "Ruan Xiaoming has six cats.",
+      "vi": "Nguyễn Tiểu Minh có sáu con mèo."
     },
     "note": {
-      "vi": "Hãy đổi mèo thành chó và tự chọn số lượng."
+      "vi": "Hãy đếm số mèo rồi đổi số trong câu."
     },
     "grammar": {
-      "en-US": "S + have + Num + N."
+      "en-US": "S + have + Num + N"
     },
     "leadIn": {
-      "en-US": "How many cats does Xiao An have?",
-      "vi": "Tiểu An có mấy con mèo?"
-    },
-    "distractors": {
-      "en-US": [
-        "Xiao An have six cats.",
-        "Xiao An has six cat.",
-        "Xiao An is six cats."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "has six cats",
-        "have six cats",
-        "has six cat",
-        "is six cats"
-      ]
+      "en-US": "How many cats does Ruan Xiaoming have?",
+      "vi": "Nguyễn Tiểu Minh có mấy con mèo?"
     }
   },
   {

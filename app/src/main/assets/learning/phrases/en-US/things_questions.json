@@ -113,7 +113,7 @@
       "vi": "Hãy thay chủ sở hữu bằng một người khác."
     },
     "grammar": {
-      "en-US": "S + be + O."
+      "en-US": "That + N + belongs + to + S."
     },
     "leadIn": {
       "en-US": "Whose pen is that?",
@@ -147,7 +147,7 @@
       "vi": "Hãy nhìn một đồ vật gần bạn và hỏi nó của ai."
     },
     "grammar": {
-      "en-US": "S + be + O."
+      "en-US": "Whose + N + be + this?"
     },
     "leadIn": {
       "en-US": "I see a book. This book is not mine.",
@@ -181,7 +181,7 @@
       "vi": "Hãy tự trả lời bằng một đồ vật trong bài."
     },
     "grammar": {
-      "en-US": "S + be + O."
+      "en-US": "What + be + that + N?"
     },
     "leadIn": {
       "en-US": "Look over there!",
@@ -215,7 +215,7 @@
       "vi": "Hãy đổi sách thành từ điển rồi hỏi lại."
     },
     "grammar": {
-      "en-US": "S + be + O."
+      "en-US": "Which + N + be + this?"
     },
     "leadIn": {
       "en-US": "The teacher asked you to get a book. There are two on the table.",
@@ -249,7 +249,7 @@
       "vi": "Hãy trả lời một lần bằng 是 và một lần bằng 不是."
     },
     "grammar": {
-      "en-US": "S + be + O."
+      "en-US": "Be + this + N?"
     },
     "leadIn": {
       "en-US": "Take a look at this thing.",
@@ -269,6 +269,44 @@
         "these a book",
         "this book a"
       ]
+    }
+  },
+  {
+    "id": "thing_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "That is a book, not a newspaper.",
+      "vi": "Kia là sách, không phải là báo."
+    },
+    "note": {
+      "vi": "Hãy chỉ một vật ở xa rồi nói đúng tên của nó."
+    },
+    "grammar": {
+      "en-US": "That + be + N + not + N"
+    },
+    "leadIn": {
+      "en-US": "Is that a newspaper?",
+      "vi": "Kia là báo phải không?"
+    }
+  },
+  {
+    "id": "thing_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This is a newspaper, not a pen.",
+      "vi": "Đây là báo chứ không phải bút."
+    },
+    "note": {
+      "vi": "Hãy đính chính tên một đồ vật bằng 而不是."
+    },
+    "grammar": {
+      "en-US": "This + be + N + not + N"
+    },
+    "leadIn": {
+      "en-US": "Is this a pen?",
+      "vi": "Đây là bút phải không?"
     }
   }
 ]

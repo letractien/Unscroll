@@ -274,5 +274,24 @@
         "they are all cute very"
       ]
     }
+  },
+  {
+    "id": "room_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have lots of clothes.",
+      "vi": "Tôi có rất nhiều quần áo."
+    },
+    "note": {
+      "vi": "Hãy dùng 很多 để nói về đồ đạc trong phòng."
+    },
+    "grammar": {
+      "en-US": "S + have + lots + of + N"
+    },
+    "leadIn": {
+      "en-US": "Do you have a lot of clothes?",
+      "vi": "Bạn có nhiều quần áo không?"
+    }
   }
 ]

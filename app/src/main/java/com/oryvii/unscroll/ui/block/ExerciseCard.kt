@@ -74,7 +74,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.oryvii.unscroll.R
 import com.oryvii.unscroll.data.learning.ExerciseEngine
+import com.oryvii.unscroll.data.learning.ExerciseHintPhase
 import com.oryvii.unscroll.data.learning.ExerciseMode
+import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.VocabularyWord
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
@@ -211,10 +213,31 @@ data class ExerciseUi(
     val translationVisible: Boolean
         get() = meaningShown || needsMeaningPrompt
 
-    fun withResult(result: ExerciseStep.Result): ExerciseUi = copy(
-        meaningShown = true,
-        readingShown = readingName != null,
-        step = result
+    internal val showsFullReadingHint: Boolean
+        get() = readingShown && reviewing && !hintsLocked && step !is ExerciseStep.Result &&
+            mode != ExerciseMode.CHOOSE && !hasPreviousTurnReading && !fullSentenceReading.isNullOrBlank()
+
+    internal val showsReadingBeforeAnswer: Boolean
+        get() = step !is ExerciseStep.Result && readingShown &&
+            (hasPreviousTurnReading || showsFullReadingHint ||
+                step is ExerciseStep.Choosing && mode == ExerciseMode.CHOOSE && optionReadings.isNotEmpty())
+
+    internal val hintPhase: ExerciseHintPhase
+        get() = when (step) {
+            is ExerciseStep.Recall -> ExerciseHintPhase.RECALL
+            is ExerciseStep.Choosing -> ExerciseHintPhase.CHOOSING
+            is ExerciseStep.Result -> ExerciseHintPhase.RESULT
+        }
+}
+
+internal fun ExerciseUi.withSavedHints(settings: LearningSettingsStore): ExerciseUi {
+    val phase = hintPhase
+    val reviewingAnswer = phase == ExerciseHintPhase.RESULT
+    val defaultMeaning = reviewingAnswer || meaningSwitchable && settings.questionMeaningDefault(studyLanguageTag)
+    val defaultReading = reviewingAnswer || settings.showReading() && (mode == ExerciseMode.CHOOSE || hasPreviousTurnReading)
+    return copy(
+        meaningShown = canToggleMeaning && settings.showExerciseMeaning(studyLanguageTag, phase, defaultMeaning),
+        readingShown = canToggleReading && settings.showExerciseReading(studyLanguageTag, phase, defaultReading)
     )
 }
 
@@ -529,7 +552,7 @@ fun ExerciseCard(
                 }
                 if (exercise.reviewing && !exercise.hintsLocked && step !is ExerciseStep.Result) {
                     val mode = exercise.mode
-                    if (exercise.readingShown && mode != ExerciseMode.CHOOSE && !exercise.hasPreviousTurnReading) {
+                    if (exercise.showsFullReadingHint) {
                         exercise.fullSentenceReading?.let { reading ->
                             Text(reading, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
                         }

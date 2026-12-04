@@ -274,5 +274,24 @@
       "en-US": "Do you have any photos you took in Japan?",
       "vi": "Bạn có ảnh chụp ở Nhật không?"
     }
+  },
+  {
+    "id": "verbp_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Teacher Chen teaches David Mandarin.",
+      "vi": "Cô Trần dạy David tiếng Trung."
+    },
+    "note": {
+      "vi": "Hãy đổi người học và ngôn ngữ mà giáo viên dạy."
+    },
+    "grammar": {
+      "en-US": "S + teaches + O + N"
+    },
+    "leadIn": {
+      "en-US": "Who teaches David Mandarin?",
+      "vi": "Ai dạy David tiếng Trung?"
+    }
   }
 ]

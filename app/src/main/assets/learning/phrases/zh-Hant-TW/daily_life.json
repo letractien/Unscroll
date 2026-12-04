@@ -74,20 +74,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他每天走路去上班。",
+        "平常他走路去上班。",
         "好啊，我今天晚上有空。",
         "喂，我找瑪麗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Píng cháng tā zǒu lù qù shàng bān.",
         "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng.",
         "Wèi, wǒ zhǎo Mǎ lì."
       ]
     },
     "meaningDistractors": [
-      "Mỗi ngày ông ấy đi bộ đi làm.",
+      "Bình thường ông ấy đi bộ đi làm.",
       "Được đấy, tối nay tôi rảnh.",
       "Alô, tôi tìm Mary."
     ],
@@ -102,17 +102,17 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "他每天走路去上班。",
-      "vi": "Mỗi ngày ông ấy đi bộ đi làm."
+      "zh-Hant-TW": "平常他走路去上班。",
+      "vi": "Bình thường ông ấy đi bộ đi làm."
     },
     "reading": {
-      "zh-Hant-TW": "Tā měi tiān zǒu lù qù shàng bān."
+      "zh-Hant-TW": "Píng cháng tā zǒu lù qù shàng bān."
     },
     "note": {
       "vi": "Hãy kể bố hoặc mẹ bạn đi làm bằng cách nào."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 每天 + 走路去上班。"
+      "zh-Hant-TW": "平常 + S + 走路 + 去 + 上班。"
     },
     "leadIn": {
       "zh-Hant-TW": "不下雨的時候，你爸爸怎麼去上班？",
@@ -271,20 +271,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "週末，我喜歡跟朋友聊天。",
-        "他每天走路去上班。",
+        "平常他走路去上班。",
         "下雨的時候，他搭公車。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān.",
-        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Píng cháng tā zǒu lù qù shàng bān.",
         "Xià yǔ de shí hòu, tā dā gōng chē."
       ]
     },
     "meaningDistractors": [
       "Cuối tuần tôi thích trò chuyện với bạn bè.",
-      "Mỗi ngày ông ấy đi bộ đi làm.",
+      "Bình thường ông ấy đi bộ đi làm.",
       "Khi trời mưa, anh ấy đi xe buýt."
     ],
     "cloze": {
@@ -320,20 +320,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "我姓阮，叫阮明越。",
-        "他每天走路去上班。",
+        "平常他走路去上班。",
         "好啊，我今天晚上有空。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ xìng ruǎn, jiào Ruǎn Míng yuè.",
-        "Tā měi tiān zǒu lù qù shàng bān.",
+        "Píng cháng tā zǒu lù qù shàng bān.",
         "Hǎo a, wǒ jīn tiān wǎn shàng yǒu kòng."
       ]
     },
     "meaningDistractors": [
       "Tôi họ Nguyễn, tên là Nguyễn Minh Việt.",
-      "Mỗi ngày ông ấy đi bộ đi làm.",
+      "Bình thường ông ấy đi bộ đi làm.",
       "Được đấy, tối nay tôi rảnh."
     ],
     "cloze": {
@@ -352,6 +352,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Míng tiān wǒ men yì qǐ qù chī fàn, hǎo ma?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Míng tiān wǒ men yī qǐ qù chī fàn, hǎo ma?"
+      ]
     },
     "note": {
       "vi": "Hãy rủ một người bạn đi ăn bằng 好嗎."
@@ -388,6 +393,104 @@
     "cloze": {
       "zh-Hant-TW": [
         "一起去吃飯"
+      ]
+    }
+  },
+  {
+    "id": "life_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請問，您怎麼稱呼？",
+      "vi": "Xin hỏi, tôi nên xưng hô với anh thế nào ạ?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, nín zěn me chēng hū?"
+    },
+    "note": {
+      "vi": "Hãy dùng 您 khi hỏi cách xưng hô trong lần đầu gặp mặt."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問 + S + 怎麼 + 稱呼"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "您好，我是這裡的新同事。",
+      "vi": "Chào anh, tôi là đồng nghiệp mới ở đây."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nín hǎo, wǒ shì zhè lǐ de xīn tóng shì."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你喝茶還是咖啡？",
+        "你今天晚上有空嗎？",
+        "你去不去中國？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ hē chá hái shì kā fēi?",
+        "Nǐ jīn tiān wǎn shàng yǒu kòng ma?",
+        "Nǐ qù bú qù Zhōng guó?"
+      ]
+    },
+    "meaningDistractors": [
+      "Bạn uống trà hay cà phê?",
+      "Tối nay bạn có rảnh không?",
+      "Bạn có đi Trung Quốc không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "怎麼稱呼"
+      ]
+    }
+  },
+  {
+    "id": "life_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "王太太週末喜歡在家做飯。",
+      "vi": "Cuối tuần bà Vương thích nấu ăn ở nhà."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wáng tài tai zhōu mò xǐ huān zài jiā zuò fàn."
+    },
+    "note": {
+      "vi": "Hãy kể một việc bạn thích làm ở nhà cuối tuần."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 週末 + 喜歡 + 在 + Place + 做飯"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王太太週末在家喜歡做什麼？",
+      "vi": "Cuối tuần bà Vương thích làm gì ở nhà?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng tài tai zhōu mò zài jiā xǐ huān zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "週末，我喜歡跟朋友聊天。",
+        "我爸爸在醫院工作。",
+        "她現在在學校上課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhōu mò, wǒ xǐ huān gēn péng yǒu liáo tiān.",
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Tā xiàn zài zài xué xiào shàng kè."
+      ]
+    },
+    "meaningDistractors": [
+      "Cuối tuần tôi thích trò chuyện với bạn bè.",
+      "Bố tôi làm việc ở bệnh viện.",
+      "Bây giờ cô ấy đang học ở trường."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "在家做飯"
       ]
     }
   }

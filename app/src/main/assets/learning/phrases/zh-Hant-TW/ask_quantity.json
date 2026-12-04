@@ -43,7 +43,7 @@
       ]
     },
     "meaningDistractors": [
-      "Bạn đến Bắc Kinh bao nhiêu năm rồi?",
+      "Bạn đến Bắc Kinh được bao nhiêu năm rồi?",
       "Một ngày bạn uống mấy ly nước?",
       "Bạn muốn mấy ly cà phê?"
     ],
@@ -66,7 +66,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Wǒ zhǐ rèn shì yí ge."
+        "Wǒ zhǐ rèn shì yí ge.",
+        "Wǒ zhǐ rèn shì yī gè.",
+        "Wǒ zhǐ rèn shì yī ge."
       ]
     },
     "note": {
@@ -98,7 +100,7 @@
     },
     "meaningDistractors": [
       "Mấy ngày nay tôi rất mệt.",
-      "Không có bao nhiêu người biết anh ấy.",
+      "Ít người biết anh ấy.",
       "Anh ấy quen mười mấy người bạn Trung Quốc."
     ],
     "cloze": {
@@ -148,7 +150,7 @@
     "meaningDistractors": [
       "Một ngày bạn uống mấy ly nước?",
       "Bạn có mấy người bạn Trung Quốc?",
-      "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+      "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -162,7 +164,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "你來北京多少年了？",
-      "vi": "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+      "vi": "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
     },
     "reading": {
       "zh-Hant-TW": "Nǐ lái Běi jīng duō shǎo nián le?"
@@ -245,7 +247,7 @@
     },
     "meaningDistractors": [
       "Tôi chỉ quen một người.",
-      "Không có bao nhiêu người biết anh ấy.",
+      "Ít người biết anh ấy.",
       "Anh ấy quen mười mấy người bạn Trung Quốc."
     ],
     "cloze": {
@@ -298,7 +300,7 @@
       ]
     },
     "meaningDistractors": [
-      "Không có bao nhiêu người biết anh ấy.",
+      "Ít người biết anh ấy.",
       "Tôi chỉ quen một người.",
       "Mấy ngày nay tôi rất mệt."
     ],
@@ -352,7 +354,7 @@
       ]
     },
     "meaningDistractors": [
-      "Bạn đến Bắc Kinh bao nhiêu năm rồi?",
+      "Bạn đến Bắc Kinh được bao nhiêu năm rồi?",
       "Bạn có mấy người bạn Trung Quốc?",
       "Một ngày bạn uống mấy ly nước?"
     ],
@@ -368,7 +370,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "沒有多少人認識他。",
-      "vi": "Không có bao nhiêu người biết anh ấy."
+      "vi": "Ít người biết anh ấy."
     },
     "reading": {
       "zh-Hant-TW": "Méi yǒu duō shǎo rén rèn shì tā."
@@ -422,6 +424,11 @@
     "reading": {
       "zh-Hant-TW": "Nǐ yì tiān hē jǐ bēi shuǐ?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ yī tiān hē jǐ bēi shuǐ?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi một người uống bao nhiêu ly nước mỗi ngày."
     },
@@ -452,11 +459,65 @@
     "meaningDistractors": [
       "Bạn muốn mấy ly cà phê?",
       "Bạn có mấy người bạn Trung Quốc?",
-      "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+      "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
     ],
     "cloze": {
       "zh-Hant-TW": [
         "喝幾杯水"
+      ]
+    }
+  },
+  {
+    "id": "qty_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這所學校有多少個學生？",
+      "vi": "Trường này có bao nhiêu học sinh?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè suǒ xué xiào yǒu duō shǎo gè xué shēng?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè suǒ xué xiào yǒu duō shǎo ge xué shēng?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy đổi ngành học hoặc lớp để hỏi về một nhóm đông."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這所 + N + 有 + 多少 + M + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我是這所學校的老師。",
+      "vi": "Tôi là giáo viên của trường này."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ shì zhè suǒ xué xiào de lǎo shī."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你要幾杯咖啡？",
+        "你什麼時候去中國？",
+        "請問，林先生多大年紀了？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ yào jǐ bēi kā fēi?",
+        "Nǐ shén me shí hòu qù Zhōng guó?",
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?"
+      ]
+    },
+    "meaningDistractors": [
+      "Bạn muốn mấy ly cà phê?",
+      "Khi nào bạn đi Trung Quốc?",
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "多少個學生"
       ]
     }
   }

@@ -4,47 +4,47 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "我有一隻貓。",
-      "vi": "Tôi có một con mèo."
+      "zh-Hant-TW": "有，我有兩隻貓。",
+      "vi": "Có, tôi có hai con mèo."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ yǒu yì zhī māo."
+      "zh-Hant-TW": "Yǒu, wǒ yǒu liǎng zhī māo."
     },
     "note": {
-      "vi": "Hãy trả lời bằng con vật bạn có hoặc muốn có."
+      "vi": "Hãy đếm vật nuôi của bạn và trả lời bằng 有."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + N。"
+      "zh-Hant-TW": "有 + S + 有 + Num+M + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "你家有什麼動物？",
-      "vi": "Nhà bạn có con vật gì?"
+      "zh-Hant-TW": "小明，你有貓嗎？",
+      "vi": "Tiểu Minh, bạn có mèo không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jiā yǒu shén me dòng wù?"
+      "zh-Hant-TW": "Xiǎo míng, nǐ yǒu māo ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "小安沒有貓。",
         "我沒有狗。",
-        "小明有兩隻雞。"
+        "小明有兩隻雞。",
+        "小麗有三隻鴨。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Xiǎo ān méi yǒu māo.",
         "Wǒ méi yǒu gǒu.",
-        "Xiǎo míng yǒu liǎng zhī jī."
+        "Xiǎo míng yǒu liǎng zhī jī.",
+        "Xiǎo lì yǒu sān zhī yā."
       ]
     },
     "meaningDistractors": [
-      "Tiểu An không có mèo.",
       "Tôi không có chó.",
-      "Tiểu Minh có hai con gà."
+      "Tiểu Minh có hai con gà.",
+      "Tiểu Lệ có ba con vịt."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "一隻貓"
+        "兩隻貓"
       ]
     }
   },
@@ -124,20 +124,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "小麗有三隻鴨。",
-        "我有一隻貓。",
+        "有，我有兩隻貓。",
         "妹妹有四條魚。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiǎo lì yǒu sān zhī yā.",
-        "Wǒ yǒu yì zhī māo.",
+        "Yǒu, wǒ yǒu liǎng zhī māo.",
         "Mèi mei yǒu sì tiáo yú."
       ]
     },
     "meaningDistractors": [
       "Tiểu Lệ có ba con vịt.",
-      "Tôi có một con mèo.",
+      "Có, tôi có hai con mèo.",
       "Em gái có bốn con cá."
     ],
     "cloze": {
@@ -173,20 +173,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "小明有兩隻雞。",
-        "我有一隻貓。",
+        "有，我有兩隻貓。",
         "妹妹有四條魚。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Xiǎo míng yǒu liǎng zhī jī.",
-        "Wǒ yǒu yì zhī māo.",
+        "Yǒu, wǒ yǒu liǎng zhī māo.",
         "Mèi mei yǒu sì tiáo yú."
       ]
     },
     "meaningDistractors": [
       "Tiểu Minh có hai con gà.",
-      "Tôi có một con mèo.",
+      "Có, tôi có hai con mèo.",
       "Em gái có bốn con cá."
     ],
     "cloze": {
@@ -402,6 +402,11 @@
     "reading": {
       "zh-Hant-TW": "Dì di yǒu yì tiáo shé."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Dì di yǒu yī tiáo shé."
+      ]
+    },
     "note": {
       "vi": "Hãy đổi câu này sang phủ định bằng 沒有."
     },
@@ -418,20 +423,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "妹妹有四條魚。",
-        "我有一隻貓。",
+        "有，我有兩隻貓。",
         "小明有兩隻雞。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Mèi mei yǒu sì tiáo yú.",
-        "Wǒ yǒu yì zhī māo.",
+        "Yǒu, wǒ yǒu liǎng zhī māo.",
         "Xiǎo míng yǒu liǎng zhī jī."
       ]
     },
     "meaningDistractors": [
       "Em gái có bốn con cá.",
-      "Tôi có một con mèo.",
+      "Có, tôi có hai con mèo.",
       "Tiểu Minh có hai con gà."
     ],
     "cloze": {
@@ -445,47 +450,47 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "zh-Hant-TW": "小安沒有貓。",
-      "vi": "Tiểu An không có mèo."
+      "zh-Hant-TW": "我沒有中文辭典。",
+      "vi": "Tôi không có từ điển tiếng Trung."
     },
     "reading": {
-      "zh-Hant-TW": "Xiǎo ān méi yǒu māo."
+      "zh-Hant-TW": "Wǒ méi yǒu zhōng wén cí diǎn."
     },
     "note": {
-      "vi": "Hãy nói tiếp một câu cho biết Tiểu An có con gì."
+      "vi": "Hãy đổi món đồ rồi trả lời bằng 沒有."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 沒有 + N。"
+      "zh-Hant-TW": "S + 沒有 + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "小安有貓嗎？",
-      "vi": "Tiểu An có mèo không?"
+      "zh-Hant-TW": "那你有中文辭典嗎？",
+      "vi": "Vậy bạn có từ điển tiếng Trung không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Xiǎo ān yǒu māo ma?"
+      "zh-Hant-TW": "Nà nǐ yǒu zhōng wén cí diǎn ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我有一隻貓。",
         "我沒有狗。",
-        "小明有兩隻雞。"
+        "王太太有三本中文辭典。",
+        "我家沒有魚。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ yǒu yì zhī māo.",
         "Wǒ méi yǒu gǒu.",
-        "Xiǎo míng yǒu liǎng zhī jī."
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn.",
+        "Wǒ jiā méi yǒu yú."
       ]
     },
     "meaningDistractors": [
-      "Tôi có một con mèo.",
       "Tôi không có chó.",
-      "Tiểu Minh có hai con gà."
+      "Bà Vương có ba quyển từ điển tiếng Trung.",
+      "Nhà tôi không nuôi cá."
     ],
     "cloze": {
       "zh-Hant-TW": [
-        "沒有貓"
+        "沒有中文辭典"
       ]
     }
   }

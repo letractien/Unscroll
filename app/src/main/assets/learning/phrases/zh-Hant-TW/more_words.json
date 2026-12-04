@@ -151,43 +151,48 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "zh-Hant-TW": "我家有一張床。",
-      "vi": "Nhà tôi có một cái giường."
+      "zh-Hant-TW": "有，這裡有一張床。",
+      "vi": "Có, ở đây có một cái giường."
     },
     "reading": {
-      "zh-Hant-TW": "Wǒ jiā yǒu yì zhāng chuáng."
+      "zh-Hant-TW": "Yǒu, zhè lǐ yǒu yì zhāng chuáng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yǒu, zhè lǐ yǒu yī zhāng chuáng."
+      ]
     },
     "note": {
-      "vi": "Hãy kể một đồ đạc khác trong nhà cùng lượng từ của nó."
+      "vi": "Hãy dùng 張 để nói có một cái giường ở đây."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + Num+M + N。"
+      "zh-Hant-TW": "有 + 這裡 + 有 + Num+M + N"
     },
     "leadIn": {
-      "zh-Hant-TW": "你家有床嗎？",
-      "vi": "Nhà bạn có giường không?"
+      "zh-Hant-TW": "這裡有床嗎？",
+      "vi": "Ở đây có giường không?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jiā yǒu chuáng ma?"
+      "zh-Hant-TW": "Zhè lǐ yǒu chuáng ma?"
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家沒有魚。",
-        "前面是一條路。",
-        "那位是王小姐。"
+        "這是一張桌子，那是一把椅子。",
+        "老師有九把椅子。",
+        "我沒有狗。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā méi yǒu yú.",
-        "Qián miàn shì yì tiáo lù.",
-        "Nà wèi shì Wáng xiǎo jiě."
+        "Zhè shì yì zhāng zhuō zi, nà shì yì bǎ yǐ zi.",
+        "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
+        "Wǒ méi yǒu gǒu."
       ]
     },
     "meaningDistractors": [
-      "Nhà tôi không nuôi cá.",
-      "Phía trước là một con đường.",
-      "Người kia là cô Vương."
+      "Đây là một cái bàn, kia là một cái ghế.",
+      "Giáo viên có chín cái ghế.",
+      "Tôi không có chó."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -206,6 +211,11 @@
     "reading": {
       "zh-Hant-TW": "Qián miàn shì yì tiáo lù."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Qián miàn shì yī tiáo lù."
+      ]
+    },
     "note": {
       "vi": "Hãy nói phía trước bạn đang có gì."
     },
@@ -222,20 +232,20 @@
     "distractors": {
       "zh-Hant-TW": [
         "那位是王小姐。",
-        "我家有一張床。",
+        "有，這裡有一張床。",
         "今天是星期二。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Nà wèi shì Wáng xiǎo jiě.",
-        "Wǒ jiā yǒu yì zhāng chuáng.",
+        "Yǒu, zhè lǐ yǒu yì zhāng chuáng.",
         "Jīn tiān shì xīng qí èr."
       ]
     },
     "meaningDistractors": [
       "Người kia là cô Vương.",
-      "Nhà tôi có một cái giường.",
+      "Có, ở đây có một cái giường.",
       "Hôm nay là thứ Ba."
     ],
     "cloze": {
@@ -255,6 +265,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ yǒu yí jiàn shì qíng yào wèn nǐ."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yī jiàn shì qíng yào wèn nǐ."
+      ]
+    },
     "note": {
       "vi": "Hãy mở lời hỏi một người bạn bằng câu này."
     },
@@ -270,20 +285,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有一張床。",
+        "有，這裡有一張床。",
         "前面是一條路。",
         "那頭羊不是我的。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu yì zhāng chuáng.",
+        "Yǒu, zhè lǐ yǒu yì zhāng chuáng.",
         "Qián miàn shì yì tiáo lù.",
         "Nà tóu yáng bú shì wǒ de."
       ]
     },
     "meaningDistractors": [
-      "Nhà tôi có một cái giường.",
+      "Có, ở đây có một cái giường.",
       "Phía trước là một con đường.",
       "Con dê kia không phải của tôi."
     ],
@@ -402,6 +417,11 @@
     "reading": {
       "zh-Hant-TW": "Nà tóu yáng bú shì wǒ de."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà tóu yáng bù shì wǒ de."
+      ]
+    },
     "note": {
       "vi": "Hãy nói một con vật không phải của bạn."
     },
@@ -466,20 +486,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "我家有一張床。",
+        "有，這裡有一張床。",
         "這是第二課。",
         "那位是王小姐。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu yì zhāng chuáng.",
+        "Yǒu, zhè lǐ yǒu yì zhāng chuáng.",
         "Zhè shì dì èr kè.",
         "Nà wèi shì Wáng xiǎo jiě."
       ]
     },
     "meaningDistractors": [
-      "Nhà tôi có một cái giường.",
+      "Có, ở đây có một cái giường.",
       "Đây là bài thứ hai.",
       "Người kia là cô Vương."
     ],

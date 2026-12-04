@@ -255,6 +255,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè jiàn bú tài hǎo kàn."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn bù tài hǎo kàn."
+      ]
+    },
     "note": {
       "vi": "Hãy nêu một nhận xét nhẹ nhàng với 不太."
     },
@@ -437,6 +442,60 @@
     "cloze": {
       "zh-Hant-TW": [
         "非常好看"
+      ]
+    }
+  },
+  {
+    "id": "b03e_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我不是很高，這件衣服太長了。",
+      "vi": "Tôi không cao lắm, bộ đồ này dài quá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ bú shì hěn gāo, zhè jiàn yī fú tài cháng le."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ bù shì hěn gāo, zhè jiàn yī fú tài cháng le."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 不是很 để giải thích vì sao đồ không vừa."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是很 + Adj + 這件 + N + 太 + Adj + 了"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你穿這件衣服合適嗎？",
+      "vi": "Bạn mặc bộ đồ này có vừa không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ chuān zhè jiàn yī fú hé shì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我的電腦很新，但冷氣有點舊。",
+        "我家有四口人和一隻狗。",
+        "我一點也不忙。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
+        "Wǒ jiā yǒu sì kǒu rén hàn yì zhī gǒu.",
+        "Wǒ yì diǎn yě bù máng."
+      ]
+    },
+    "meaningDistractors": [
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ.",
+      "Nhà tôi có bốn người và một con chó.",
+      "Tôi không bận chút nào."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "衣服太長了"
       ]
     }
   }

@@ -106,33 +106,18 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "My home has one bed.",
-      "vi": "Nhà tôi có một cái giường."
+      "en-US": "Yes, there is a bed here.",
+      "vi": "Có, ở đây có một cái giường."
     },
     "note": {
-      "vi": "Hãy kể một đồ đạc khác trong nhà cùng lượng từ của nó."
+      "vi": "Hãy dùng 張 để nói có một cái giường ở đây."
     },
     "grammar": {
-      "en-US": "S + have + Num + N."
+      "en-US": "Yes + there + be + N + here"
     },
     "leadIn": {
-      "en-US": "Is there a bed in your home?",
-      "vi": "Nhà bạn có giường không?"
-    },
-    "distractors": {
-      "en-US": [
-        "My home have one bed.",
-        "My home has one beds.",
-        "My home is one bed."
-      ]
-    },
-    "cloze": {
-      "en-US": [
-        "has one bed",
-        "have one bed",
-        "has one beds",
-        "is one bed"
-      ]
+      "en-US": "Is there a bed here?",
+      "vi": "Ở đây có giường không?"
     }
   },
   {

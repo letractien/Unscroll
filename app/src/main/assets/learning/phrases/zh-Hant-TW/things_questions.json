@@ -108,6 +108,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè bú shì bào zhǐ."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè bù shì bào zhǐ."
+      ]
+    },
     "note": {
       "vi": "Hãy nói tiếp một câu khẳng định cho biết đây là gì."
     },
@@ -161,7 +166,7 @@
       "vi": "Hãy thay chủ sở hữu bằng một người khác."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "那 + 是 + S + 的 + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "那是誰的筆？",
@@ -210,7 +215,7 @@
       "vi": "Hãy nhìn một đồ vật gần bạn và hỏi nó của ai."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這 + 是 + 誰的 + N？"
     },
     "leadIn": {
       "zh-Hant-TW": "我看到一本書。這本書不是我的。",
@@ -259,7 +264,7 @@
       "vi": "Hãy tự trả lời bằng một đồ vật trong bài."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "那 + 是 + 什麼？"
     },
     "leadIn": {
       "zh-Hant-TW": "你看那邊！",
@@ -308,7 +313,7 @@
       "vi": "Hãy đổi sách thành từ điển rồi hỏi lại."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這 + 是 + 哪 + 本 + N？"
     },
     "leadIn": {
       "zh-Hant-TW": "老師要你拿一本書。桌子上有兩本。",
@@ -357,7 +362,7 @@
       "vi": "Hãy trả lời một lần bằng 是 và một lần bằng 不是."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "這 + 是 + N + 嗎？"
     },
     "leadIn": {
       "zh-Hant-TW": "你看這個東西。",
@@ -388,6 +393,114 @@
     "cloze": {
       "zh-Hant-TW": [
         "是書嗎"
+      ]
+    }
+  },
+  {
+    "id": "thing_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "那是書，不是報紙。",
+      "vi": "Kia là sách, không phải là báo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà shì shū, bú shì bào zhǐ."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà shì shū, bù shì bào zhǐ."
+      ]
+    },
+    "note": {
+      "vi": "Hãy chỉ một vật ở xa rồi nói đúng tên của nó."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那 + 是 + N + 不是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "那是報紙嗎？",
+      "vi": "Kia là báo phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nà shì bào zhǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是王老師的筆。",
+        "她是護士。",
+        "她是臺灣人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì Wáng lǎo shī de bǐ.",
+        "Tā shì hù shì.",
+        "Tā shì Tái wān rén."
+      ]
+    },
+    "meaningDistractors": [
+      "Kia là bút của thầy/cô Vương.",
+      "Cô ấy là y tá.",
+      "Cô ấy là người Đài Loan."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "不是報紙"
+      ]
+    }
+  },
+  {
+    "id": "thing_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是報紙，而不是筆。",
+      "vi": "Đây là báo chứ không phải bút."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì bào zhǐ, ér bú shì bǐ."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè shì bào zhǐ, ér bù shì bǐ."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đính chính tên một đồ vật bằng 而不是."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 是 + N + 而不是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是筆嗎？",
+      "vi": "Đây là bút phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì bǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是書，不是報紙。",
+        "那是王老師的筆。",
+        "我是越南人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì shū, bú shì bào zhǐ.",
+        "Nà shì Wáng lǎo shī de bǐ.",
+        "Wǒ shì Yuè nán rén."
+      ]
+    },
+    "meaningDistractors": [
+      "Kia là sách, không phải là báo.",
+      "Kia là bút của thầy/cô Vương.",
+      "Tôi là người Việt Nam."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "而不是筆"
       ]
     }
   }

@@ -40,7 +40,7 @@
     "meaningDistractors": [
       "Cô ấy không cao lắm, tóc rất dài.",
       "Nhà tôi có bốn người và một con chó.",
-      "Cô bé mặc áo màu đỏ."
+      "Cô bé mặc trang phục màu đỏ."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -185,7 +185,7 @@
       ]
     },
     "meaningDistractors": [
-      "Cô bé mặc áo màu đỏ.",
+      "Cô bé mặc trang phục màu đỏ.",
       "Chào bạn, rất vui được làm quen!",
       "Nhà tôi có bốn người và một con chó."
     ],
@@ -208,7 +208,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Wǒ jiā yǒu sì kǒu rén hé yì zhī gǒu."
+        "Wǒ jiā yǒu sì kǒu rén hé yì zhī gǒu.",
+        "Wǒ jiā yǒu sì kǒu rén hàn yī zhī gǒu.",
+        "Wǒ jiā yǒu sì kǒu rén hé yī zhī gǒu."
       ]
     },
     "note": {
@@ -260,6 +262,11 @@
     "reading": {
       "zh-Hant-TW": "Tā bú shì hěn gāo, tóu fǎ hěn cháng."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā bù shì hěn gāo, tóu fǎ hěn cháng."
+      ]
+    },
     "note": {
       "vi": "Hãy tả một người bằng 不是很 và 很."
     },
@@ -290,7 +297,7 @@
     "meaningDistractors": [
       "Chào bạn, rất vui được làm quen!",
       "Nhà tôi có bốn người và một con chó.",
-      "Cô bé mặc áo màu đỏ."
+      "Cô bé mặc trang phục màu đỏ."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -304,7 +311,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "她穿紅色的衣服。",
-      "vi": "Cô bé mặc áo màu đỏ."
+      "vi": "Cô bé mặc trang phục màu đỏ."
     },
     "reading": {
       "zh-Hant-TW": "Tā chuān hóng sè de yī fú."
@@ -442,6 +449,55 @@
     "cloze": {
       "zh-Hant-TW": [
         "多大了"
+      ]
+    }
+  },
+  {
+    "id": "meet_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阿姨，早安！很高興認識您。",
+      "vi": "Cháu chào cô buổi sáng! Rất vui được gặp cô."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ā yí, zǎo ān! Hěn gāo xìng rèn shì nín."
+    },
+    "note": {
+      "vi": "Hãy chào mẹ của một người bạn lần đầu gặp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 早安 + 很高興 + 認識 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你們好！我是小花的媽媽。",
+      "vi": "Chào các cháu! Cô là mẹ của Tiểu Hoa."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ men hǎo! Wǒ shì Xiǎo huā de mā ma."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "中文一點也不難。",
+        "我的電腦很新，但冷氣有點舊。",
+        "這雙鞋有點舊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhōng wén yì diǎn yě bù nán.",
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
+        "Zhè shuāng xié yǒu diǎn jiù."
+      ]
+    },
+    "meaningDistractors": [
+      "Tiếng Trung không khó chút nào.",
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ.",
+      "Đôi giày này hơi cũ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "認識您"
       ]
     }
   }

@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Hǎo jiǔ bú jiàn, nǐ hǎo ma?"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Hǎo jiǔ bù jiàn, nǐ hǎo ma?"
+      ]
+    },
     "note": {
       "vi": "Hãy hỏi thăm một người bạn lâu ngày mới gặp."
     },
@@ -107,6 +112,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Zhè jiàn yī fú piào liàng bú piào liàng?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú piào liàng bù piào liàng?"
+      ]
     },
     "note": {
       "vi": "Hãy hỏi lại bằng cách lặp tính từ có 不 ở giữa."
@@ -437,6 +447,55 @@
     "cloze": {
       "zh-Hant-TW": [
         "難不難"
+      ]
+    }
+  },
+  {
+    "id": "adjq_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這條路長不長？",
+      "vi": "Con đường này có dài không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè tiáo lù cháng bù cháng?"
+    },
+    "note": {
+      "vi": "Hãy hỏi bằng mẫu tính từ lặp lại, rồi tự trả lời."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 條 + N + 長不長？"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是學校前面那條路。",
+      "vi": "Đây là con đường trước trường."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì xué xiào qián miàn nà tiáo lù."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是什麼樣的書？",
+        "阮同學怎麼樣？",
+        "這件衣服漂亮不漂亮？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì shén me yàng de shū?",
+        "Ruǎn tóng xué zěn me yàng?",
+        "Zhè jiàn yī fú piào liàng bú piào liàng?"
+      ]
+    },
+    "meaningDistractors": [
+      "Đây là loại sách thế nào?",
+      "Bạn Nguyễn thế nào?",
+      "Cái áo này đẹp hay không đẹp?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "長不長"
       ]
     }
   }

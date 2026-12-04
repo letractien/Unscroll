@@ -45,7 +45,7 @@ All files are UTF-8, Unicode NFC, LF line endings. `.vscode/settings.json` maps 
 | `languages[].readingSystem` | Optional transcription shown under the sentence. When present, every phrase must carry a reading for the language. |
 | `pools[].weight` | Desired percentage of *new* sentences drawn from the pool (a selection weight, not a share of study time). |
 | `levelPools` | Phrases of a CEFR level are drawn from the given pool whatever their category says. May be empty (it is, in the current content: every category's own pool applies). |
-| `categories[]` | `id` is also the file name; `idPrefix` starts every phrase id; `title` is keyed by UI language code and must have `en` (the fallback). |
+| `categories[]` | `id` is also the file name; `idPrefix` starts every phrase id; `title` is keyed by UI language code and must have `en` (the fallback). For a numbered lesson, `advanced: true` introduces the category's sentences after the foundation sentences. |
 
 ### phrases/\<category id\>.json
 
@@ -206,8 +206,8 @@ The sentences are kept by `CustomPhraseStore` in the app's private file `learnin
 
 ## 13. Compact track and generated practice
 
-The built-in track contains 262 A1 items in 29 sentence categories. The lesson checker enforces 35–70 sentences and 4–7 groups per lesson, with 8–10 sentences per group. Each Chinese item has a typed blank and a transfer prompt.
+The built-in track contains 340 foundation sentences and 34 advanced conversation turns in 40 groups. Each lesson's conversation group follows its foundation sentences. The checker verifies the size of both parts and the 10% ratio across the course. Each Chinese item has a partner turn, a typed blank and a transfer prompt. [Curriculum and PDF coverage](TRADITIONAL_CHINESE_CURRICULUM.md)
 
 ## Word cards
 
-The generator creates two cards per distinct vocabulary entry, 784 cards for 392 words. Recognition introduces a word through its meaning and uses one place in the daily allowance. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. New vocabulary and new sentences share the same daily allowance.
+The generator creates two cards per distinct vocabulary entry, 794 cards for 397 words. Recognition introduces a word through its meaning and uses one place in the daily allowance. Its pinyin card becomes available after the recognition card is answered correctly. Confirmed recognition cards can also ask for the traditional spelling. New vocabulary and new sentences share the same daily allowance.

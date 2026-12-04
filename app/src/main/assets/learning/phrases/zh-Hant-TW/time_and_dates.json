@@ -439,5 +439,54 @@
         "星期六"
       ]
     }
+  },
+  {
+    "id": "time_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "越南教師節是十一月二十日。",
+      "vi": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yuè nán jiào shī jié shì shí yī yuè èr shí rì."
+    },
+    "note": {
+      "vi": "Hãy đọc ngày lễ theo thứ tự tháng rồi đến ngày."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 是 + Time"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "越南教師節是什麼時候？",
+      "vi": "Ngày Nhà giáo Việt Nam là khi nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Yuè nán jiào shī jié shì shén me shí hòu?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "今天是五月二十號。",
+        "我昨天晚上九點睡覺。",
+        "我十月二十一號生日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Jīn tiān shì wǔ yuè èr shí hào.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
+        "Wǒ shí yuè èr shí yī hào shēng rì."
+      ]
+    },
+    "meaningDistractors": [
+      "Hôm nay là ngày hai mươi tháng năm.",
+      "Tối qua chín giờ tôi đi ngủ.",
+      "Sinh nhật tôi là ngày hai mươi mốt tháng mười."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "十一月二十日"
+      ]
+    }
   }
 ]

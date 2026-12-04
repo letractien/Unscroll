@@ -1,0 +1,370 @@
+[
+  {
+    "id": "a01_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "您好，請問您是王老師嗎？",
+      "vi": "Xin chào, cho hỏi thầy có phải là thầy Vương không ạ?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nín hǎo, qǐng wèn nín shì Wáng lǎo shī ma?"
+    },
+    "note": {
+      "vi": "Hãy dùng 您 và 請問 khi xác nhận tên của một giáo viên."
+    },
+    "grammar": {
+      "zh-Hant-TW": "您好 + 請問 + S + 是 + N + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "您好，我是你們的老師。",
+      "vi": "Chào các em, tôi là giáo viên của các em."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nín hǎo, wǒ shì nǐ men de lǎo shī."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阮文日是哪國人？",
+        "這是誰的書？",
+        "你和王先生都是醫生嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ruǎn Wén rì shì nǎ guó rén?",
+        "Zhè shì shéi de shū?",
+        "Nǐ hàn Wáng xiān shēng dōu shì yī shēng ma?"
+      ]
+    },
+    "meaningDistractors": [
+      "Nguyễn Văn Nhật là người nước nào?",
+      "Đây là sách của ai?",
+      "Bạn và ông Vương đều là bác sĩ phải không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "您是王老師嗎"
+      ]
+    }
+  },
+  {
+    "id": "a01_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我不是老師，我是王老師的同學。",
+      "vi": "Tôi không phải giáo viên, tôi là bạn học của thầy Vương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ bú shì lǎo shī, wǒ shì Wáng lǎo shī de tóng xué."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ bù shì lǎo shī, wǒ shì Wáng lǎo shī de tóng xué."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đính chính nghề nghiệp rồi cho biết mối quan hệ của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是 + N + S + 是 + N + 的 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "請問，您是老師嗎？",
+      "vi": "Cho hỏi thầy có phải là giáo viên không ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Qǐng wèn, nín shì lǎo shī ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王先生是我的老師。",
+        "瑪麗是英國人，也是護士。",
+        "大衛是美國人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiān shēng shì wǒ de lǎo shī.",
+        "Mǎ lì shì Yīng guó rén, yě shì hù shì.",
+        "Dà wèi shì Měi guó rén."
+      ]
+    },
+    "meaningDistractors": [
+      "Ông Vương là thầy giáo của tôi.",
+      "Mary là người Anh và cũng là y tá.",
+      "David là người Mỹ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "王老師的同學"
+      ]
+    }
+  },
+  {
+    "id": "a01_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "不是，她不是英國人，她是臺灣人。",
+      "vi": "Không, cô ấy không phải người Anh, cô ấy là người Đài Loan."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bú shì, tā bú shì Yīng guó rén, tā shì Tái wān rén."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Bù shì, tā bù shì Yīng guó rén, tā shì Tái wān rén."
+      ]
+    },
+    "note": {
+      "vi": "Hãy phủ định một quốc tịch rồi nói quốc tịch đúng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "不是 + S + 不是 + N + S + 是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你妹妹是英國人嗎？",
+      "vi": "Em gái bạn là người Anh phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ mèi mei shì Yīng guó rén ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王小明是中國人，也是醫生。",
+        "是，我們都是醫生。",
+        "他是我哥哥。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng.",
+        "Shì, wǒ men dōu shì yī shēng.",
+        "Tā shì wǒ gē ge."
+      ]
+    },
+    "meaningDistractors": [
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ.",
+      "Vâng, chúng tôi đều là bác sĩ.",
+      "Anh ấy là anh trai tôi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "她是臺灣人"
+      ]
+    }
+  },
+  {
+    "id": "a01_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你和王先生都是醫生嗎？",
+      "vi": "Bạn và ông Vương đều là bác sĩ phải không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ hàn Wáng xiān shēng dōu shì yī shēng ma?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ hé Wáng xiān shēng dōu shì yī shēng ma?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 都 khi hỏi về nghề của hai người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 和 + N + 都是 + N + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我是醫生，王先生是我哥哥。",
+      "vi": "Tôi là bác sĩ, ông Vương là anh trai tôi."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ shì yī shēng, Wáng xiān shēng shì wǒ gē ge."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是誰的書？",
+        "阮文日是哪國人？",
+        "我也是越南人，你也是學生嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì shéi de shū?",
+        "Ruǎn Wén rì shì nǎ guó rén?",
+        "Wǒ yě shì Yuè nán rén, nǐ yě shì xué shēng ma?"
+      ]
+    },
+    "meaningDistractors": [
+      "Đây là sách của ai?",
+      "Nguyễn Văn Nhật là người nước nào?",
+      "Tôi cũng là người Việt Nam, bạn cũng là học sinh phải không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "都是醫生嗎"
+      ]
+    }
+  },
+  {
+    "id": "a01_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這是王小姐的筆，不是我的。",
+      "vi": "Đây là bút của cô Vương, không phải của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè shì Wáng xiǎo jiě de bǐ, bú shì wǒ de."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè shì Wáng xiǎo jiě de bǐ, bù shì wǒ de."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 的 để nói đồ vật thuộc về ai rồi phủ định sở hữu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + 是 + N + 的 + N + 不是 + S + 的"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這是你的筆嗎？",
+      "vi": "Đây là bút của bạn phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè shì nǐ de bǐ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是書，不是報紙。",
+        "王太太不是老師，是醫生。",
+        "不是，她不是英國人，她是臺灣人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì shū, bú shì bào zhǐ.",
+        "Wáng tài tai bú shì lǎo shī, shì yī shēng.",
+        "Bú shì, tā bú shì Yīng guó rén, tā shì Tái wān rén."
+      ]
+    },
+    "meaningDistractors": [
+      "Kia là sách, không phải là báo.",
+      "Bà Vương không phải giáo viên mà là bác sĩ.",
+      "Không, cô ấy không phải người Anh, cô ấy là người Đài Loan."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "王小姐的筆"
+      ]
+    }
+  },
+  {
+    "id": "a01_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我也是越南人，你也是學生嗎？",
+      "vi": "Tôi cũng là người Việt Nam, bạn cũng là học sinh phải không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yě shì Yuè nán rén, nǐ yě shì xué shēng ma?"
+    },
+    "note": {
+      "vi": "Hãy xác nhận điểm chung rồi hỏi thêm về vai trò của người kia."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 也是 + N + S + 也是 + N + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好，我是越南人，你呢？",
+      "vi": "Chào bạn, tôi là người Việt Nam, còn bạn?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo, wǒ shì Yuè nán rén, nǐ ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這是誰的書？",
+        "這是書嗎？",
+        "你和王先生都是醫生嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè shì shéi de shū?",
+        "Zhè shì shū ma?",
+        "Nǐ hàn Wáng xiān shēng dōu shì yī shēng ma?"
+      ]
+    },
+    "meaningDistractors": [
+      "Đây là sách của ai?",
+      "Đây có phải là sách không?",
+      "Bạn và ông Vương đều là bác sĩ phải không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是學生嗎"
+      ]
+    }
+  },
+  {
+    "id": "a01_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "對不起，我不是小明，我是他弟弟。",
+      "vi": "Xin lỗi, tôi không phải Tiểu Minh, tôi là em trai anh ấy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Duì bù qǐ, wǒ bú shì Xiǎo míng, wǒ shì tā dì di."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Duì bù qǐ, wǒ bù shì Xiǎo míng, wǒ shì tā dì di."
+      ]
+    },
+    "note": {
+      "vi": "Hãy xin lỗi rồi sửa tên và quan hệ khi bị nhận nhầm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "對不起 + S + 不是 + N + S + 是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你好，請問你是王小明嗎？",
+      "vi": "Chào bạn, cho hỏi bạn là Vương Tiểu Minh phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hǎo, qǐng wèn nǐ shì Wáng Xiǎo míng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那是書，不是報紙。",
+        "不是，她不是英國人，她是臺灣人。",
+        "是，我們都是醫生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà shì shū, bú shì bào zhǐ.",
+        "Bú shì, tā bú shì Yīng guó rén, tā shì Tái wān rén.",
+        "Shì, wǒ men dōu shì yī shēng."
+      ]
+    },
+    "meaningDistractors": [
+      "Kia là sách, không phải là báo.",
+      "Không, cô ấy không phải người Anh, cô ấy là người Đài Loan.",
+      "Vâng, chúng tôi đều là bác sĩ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我是他弟弟"
+      ]
+    }
+  }
+]

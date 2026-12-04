@@ -1,0 +1,364 @@
+[
+  {
+    "id": "a02_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我只有兩支筆，沒有辭典。",
+      "vi": "Tôi chỉ có hai cây bút, không có từ điển."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ zhǐ yǒu liǎng zhī bǐ, méi yǒu cí diǎn."
+    },
+    "note": {
+      "vi": "Hãy nói số bút mình có rồi xác nhận có từ điển hay không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 只有 + Num+M + N + 沒有 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你有幾支筆？你也有辭典嗎？",
+      "vi": "Bạn có mấy cây bút? Bạn cũng có từ điển không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǒu jǐ zhī bǐ? Nǐ yě yǒu cí diǎn ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那張紙是老師的。",
+        "小明有兩隻雞。",
+        "有，這裡有一張床。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhāng zhǐ shì lǎo shī de.",
+        "Xiǎo míng yǒu liǎng zhī jī.",
+        "Yǒu, zhè lǐ yǒu yì zhāng chuáng."
+      ]
+    },
+    "meaningDistractors": [
+      "Tờ giấy kia là của giáo viên.",
+      "Tiểu Minh có hai con gà.",
+      "Có, ở đây có một cái giường."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩支筆"
+      ]
+    }
+  },
+  {
+    "id": "a02_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這兩本中文書是我的，那本是老師的。",
+      "vi": "Hai quyển sách tiếng Trung này là của tôi, quyển kia là của giáo viên."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè liǎng běn zhōng wén shū shì wǒ de, nà běn shì lǎo shī de."
+    },
+    "note": {
+      "vi": "Hãy chia sách của hai người rồi dùng 本 để chỉ từng nhóm."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + Num+M + N + 是 + S + 的 + 那本 + 是 + N + 的"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這三本中文書都是你的嗎？",
+      "vi": "Cả ba quyển sách tiếng Trung này đều là của bạn phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè sān běn zhōng wén shū dōu shì nǐ de ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這件衣服是哥哥的。",
+        "小麗有三隻鴨。",
+        "這個號碼是二零三，不是二三零。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè jiàn yī fú shì gē ge de.",
+        "Xiǎo lì yǒu sān zhī yā.",
+        "Zhè gè hào mǎ shì èr líng sān, bú shì èr sān líng."
+      ]
+    },
+    "meaningDistractors": [
+      "Món quần áo này là của anh trai.",
+      "Tiểu Lệ có ba con vịt.",
+      "Số này là hai, không, ba, không phải hai, ba, không."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "那本是老師的"
+      ]
+    }
+  },
+  {
+    "id": "a02_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我家有一隻狗，沒有貓。",
+      "vi": "Nhà tôi có một con chó, không có mèo."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jiā yǒu yì zhī gǒu, méi yǒu māo."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu yī zhī gǒu, méi yǒu māo."
+      ]
+    },
+    "note": {
+      "vi": "Hãy kể về hai vật nuôi bằng 有 và 沒有."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 有 + Num+M + N + 沒有 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你家有貓嗎？也有狗嗎？",
+      "vi": "Nhà bạn có mèo không? Có chó nữa không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jiā yǒu māo ma? Yě yǒu gǒu ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "妹妹有四條魚。",
+        "老師有九把椅子。",
+        "這把椅子是妹妹的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mèi mei yǒu sì tiáo yú.",
+        "Lǎo shī yǒu jiǔ bǎ yǐ zi.",
+        "Zhè bǎ yǐ zi shì mèi mei de."
+      ]
+    },
+    "meaningDistractors": [
+      "Em gái có bốn con cá.",
+      "Giáo viên có chín cái ghế.",
+      "Cái ghế này là của em gái."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒有貓"
+      ]
+    }
+  },
+  {
+    "id": "a02_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這兩位都是王老師的學生。",
+      "vi": "Hai vị này đều là học sinh của thầy Vương."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè liǎng wèi dōu shì Wáng lǎo shī de xué shēng."
+    },
+    "note": {
+      "vi": "Hãy dùng 位 khi giới thiệu lịch sự hai người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這 + Num+M + 都是 + N + 的 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這兩位先生是誰？",
+      "vi": "Hai ông này là ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè liǎng wèi xiān shēng shì shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那位是王小姐。",
+        "阮太太有六頭豬。",
+        "王太太有三本中文辭典。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà wèi shì Wáng xiǎo jiě.",
+        "Ruǎn tài tai yǒu liù tóu zhū.",
+        "Wáng tài tai yǒu sān běn zhōng wén cí diǎn."
+      ]
+    },
+    "meaningDistractors": [
+      "Người kia là cô Vương.",
+      "Bà Nguyễn có sáu con heo.",
+      "Bà Vương có ba quyển từ điển tiếng Trung."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "王老師的學生"
+      ]
+    }
+  },
+  {
+    "id": "a02_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "家裡有一張床和兩把椅子，沒有桌子。",
+      "vi": "Trong nhà có một cái giường và hai cái ghế, không có bàn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Jiā li yǒu yì zhāng chuáng hàn liǎng bǎ yǐ zi, méi yǒu zhuō zi."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Jiā li yǒu yì zhāng chuáng hé liǎng bǎ yǐ zi, méi yǒu zhuō zi.",
+        "Jiā li yǒu yī zhāng chuáng hàn liǎng bǎ yǐ zi, méi yǒu zhuō zi.",
+        "Jiā li yǒu yī zhāng chuáng hé liǎng bǎ yǐ zi, méi yǒu zhuō zi."
+      ]
+    },
+    "note": {
+      "vi": "Hãy mô tả đồ đạc có và thiếu bằng đúng lượng từ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 有 + Num+M + N + 和 + Num+M + N + 沒有 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "家裡有床嗎？有幾把椅子？有桌子嗎？",
+      "vi": "Trong nhà có giường không? Có mấy cái ghế? Có bàn không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Jiā li yǒu chuáng ma? Yǒu jǐ bǎ yǐ zi? Yǒu zhuō zi ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "王先生有五頭牛。",
+        "我家有一百一十本書。",
+        "我只有兩支筆，沒有辭典。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wáng xiān shēng yǒu wǔ tóu niú.",
+        "Wǒ jiā yǒu yì bǎi yī shí běn shū.",
+        "Wǒ zhǐ yǒu liǎng zhī bǐ, méi yǒu cí diǎn."
+      ]
+    },
+    "meaningDistractors": [
+      "Ông Vương có năm con bò.",
+      "Nhà tôi có một trăm mười quyển sách.",
+      "Tôi chỉ có hai cây bút, không có từ điển."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩把椅子"
+      ]
+    }
+  },
+  {
+    "id": "a02_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我生日是二月二日，妹妹的是二月十二日。",
+      "vi": "Sinh nhật tôi là ngày 2 tháng 2, của em gái tôi là ngày 12 tháng 2."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ shēng rì shì èr yuè èr rì, mèi mei de shì èr yuè shí èr rì."
+    },
+    "note": {
+      "vi": "Hãy phân biệt 二 và 兩 khi nói hai ngày sinh gần nhau."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 生日 + 是 + Time + N + 的 + 是 + Time"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你和你妹妹的生日都是二月二日嗎？",
+      "vi": "Sinh nhật bạn và em gái đều là ngày 2 tháng 2 phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ hàn nǐ mèi mei de shēng rì dōu shì èr yuè èr rì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "平年有三百六十五天。",
+        "我家有一隻狗，沒有貓。",
+        "這個號碼是二零三，不是二三零。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Píng nián yǒu sān bǎi liù shí wǔ tiān.",
+        "Wǒ jiā yǒu yì zhī gǒu, méi yǒu māo.",
+        "Zhè gè hào mǎ shì èr líng sān, bú shì èr sān líng."
+      ]
+    },
+    "meaningDistractors": [
+      "Một năm không nhuận có 365 ngày.",
+      "Nhà tôi có một con chó, không có mèo.",
+      "Số này là hai, không, ba, không phải hai, ba, không."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "二月十二日"
+      ]
+    }
+  },
+  {
+    "id": "a02_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這個號碼是二零三，不是二三零。",
+      "vi": "Số này là hai, không, ba, không phải hai, ba, không."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè gè hào mǎ shì èr líng sān, bú shì èr sān líng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè ge hào mǎ shì èr líng sān, bú shì èr sān líng.",
+        "Zhè gè hào mǎ shì èr líng sān, bù shì èr sān líng.",
+        "Zhè ge hào mǎ shì èr líng sān, bù shì èr sān líng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đọc chậm từng chữ số để sửa thứ tự của một mã."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這個 + N + 是 + Num + 不是 + Num"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這個號碼是二三零嗎？",
+      "vi": "Số này là hai, ba, không phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè gè hào mǎ shì èr sān líng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "媽媽的生日是七月九日。",
+        "那張紙是老師的。",
+        "這兩位都是王老師的學生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mā ma de shēng rì shì qī yuè jiǔ rì.",
+        "Nà zhāng zhǐ shì lǎo shī de.",
+        "Zhè liǎng wèi dōu shì Wáng lǎo shī de xué shēng."
+      ]
+    },
+    "meaningDistractors": [
+      "Sinh nhật mẹ là ngày 9 tháng 7.",
+      "Tờ giấy kia là của giáo viên.",
+      "Hai vị này đều là học sinh của thầy Vương."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "二零三"
+      ]
+    }
+  }
+]

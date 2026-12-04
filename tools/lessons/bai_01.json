@@ -1,6 +1,7 @@
 {
   "pdf": "[PT] 1 Mở đầu.pdf",
   "title": "Câu thể từ vị ngữ",
+  "advancedCategory": "meeting_and_clarifying",
   "categories": [
     "rapid_responses",
     "people_identity",
@@ -411,7 +412,13 @@
         "name_007",
         "name_008"
       ]
-    }
+    },
+    {"id": "profiles", "name": "Giới thiệu bốn nhân vật theo hình", "source": "tr. 7, hoạt động 我是越南人", "items": ["person_009", "person_010", "country_009", "country_010"]},
+    {"id": "class_profiles", "name": "Nhận ra bạn học và xác nhận quốc tịch", "source": "tr. 4–5, ngữ pháp và hội thoại 1–2", "items": ["ask_003", "ask_010", "country_006", "country_008"]},
+    {"id": "meeting_family", "name": "Chào ông bà Nguyễn và giới thiệu em trai", "source": "tr. 6, hội thoại 3", "items": ["react_009", "react_010", "title_009", "title_010"]},
+    {"id": "find_classmate", "name": "Tìm Tiểu Minh và giới thiệu bác sĩ Vương", "source": "tr. 6, hội thoại 4 và bài đọc", "items": ["name_009", "name_010", "title_006"]},
+    {"id": "picture_identity", "name": "Phân biệt sách, báo và bút", "source": "tr. 8–12, bài tập hình và chọn từ", "items": ["thing_003", "thing_008", "thing_009", "thing_010", "ask_009"]},
+    {"id": "advanced_01", "name": "Xưng hô, xác nhận danh tính và sở hữu", "source": "Thực hành giao tiếp mở rộng từ tr. 4–12", "items": ["a01_001", "a01_002", "a01_003", "a01_004", "a01_005", "a01_006", "a01_007"]}
   ],
   "supportVocabulary": [
     "新同學",
@@ -444,6 +451,37 @@
     "一位",
     "在哪裡",
     "有",
-    "一支筆"
-  ]
+    "一支筆",
+    "小美",
+    "阮小明",
+    "王醫生",
+    "請問",
+    "怎麼這麼晚",
+    "下課"
+  ],
+  "pdfExamples": {
+    "react_009": "5–6",
+    "react_010": "6",
+    "person_009": "7",
+    "person_010": "7",
+    "country_009": "7",
+    "country_010": "7",
+    "thing_009": "4, 8–10",
+    "thing_010": "8–9, 12",
+    "ask_003": "5",
+    "ask_010": "4",
+    "title_009": "6",
+    "title_010": "6",
+    "name_009": "6",
+    "name_010": "6",
+    "person_005": "5, 7",
+    "name_003": "7",
+    "a01_001": "4–6",
+    "a01_002": "4–6",
+    "a01_003": "4–7",
+    "a01_004": "5–6",
+    "a01_005": "4, 8–12",
+    "a01_006": "5–7",
+    "a01_007": "6"
+  }
 }

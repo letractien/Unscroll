@@ -181,7 +181,7 @@
       "vi": "Hãy thay tên bằng một người bạn và hỏi lại."
     },
     "grammar": {
-      "en-US": "S + be + Place."
+      "en-US": "Which + country + be + S + from?"
     },
     "leadIn": {
       "en-US": "Ruan Wenri is not from China.",
@@ -215,7 +215,7 @@
       "vi": "Hãy dùng 也 để thêm một người cùng quốc tịch."
     },
     "grammar": {
-      "en-US": "S + be + Place."
+      "en-US": "S + be + also + N."
     },
     "leadIn": {
       "en-US": "I am Vietnamese. What about Teacher Wang?",
@@ -249,7 +249,7 @@
       "vi": "Hãy dùng 都 để nói về một nhóm khác."
     },
     "grammar": {
-      "en-US": "S + be + Place."
+      "en-US": "S + be + all + from + Place."
     },
     "leadIn": {
       "en-US": "Which country are they from?",
@@ -269,6 +269,44 @@
         "all from are China",
         "are all from Chinese"
       ]
+    }
+  },
+  {
+    "id": "country_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Xiao An is Taiwanese and is also a student.",
+      "vi": "Tiểu An là người Đài Loan và cũng là học sinh."
+    },
+    "note": {
+      "vi": "Hãy thay Tiểu An bằng tên và quốc tịch của bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + N + and + be + also + N"
+    },
+    "leadIn": {
+      "en-US": "Where is Xiao An from? Is he a student?",
+      "vi": "Tiểu An là người nước nào? Bạn ấy là học sinh phải không?"
+    }
+  },
+  {
+    "id": "country_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Mary is British and is also a nurse.",
+      "vi": "Mary là người Anh và cũng là y tá."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người có nghề và quốc tịch khác."
+    },
+    "grammar": {
+      "en-US": "S + be + N + and + be + also + N"
+    },
+    "leadIn": {
+      "en-US": "Where is Mary from? Is she a nurse?",
+      "vi": "Mary là người nước nào? Cô ấy là y tá phải không?"
     }
   }
 ]

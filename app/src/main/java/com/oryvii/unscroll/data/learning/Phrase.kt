@@ -30,7 +30,9 @@ data class Category(
     val languages: Set<String>? = null,
     /** The lesson (course file) of the category, 1 first; new sentences are studied lesson by lesson. Null = after all lessons. */
     val lesson: Int? = null,
-    private val shortTitles: Map<String, String> = emptyMap()
+    private val shortTitles: Map<String, String> = emptyMap(),
+    /** Conversation practice introduced after the lesson's foundation sentences. */
+    val advanced: Boolean = false
 ) {
     /** Whether the category has phrases in the study language [tag]. */
     fun covers(tag: String): Boolean = languages?.contains(tag) ?: true

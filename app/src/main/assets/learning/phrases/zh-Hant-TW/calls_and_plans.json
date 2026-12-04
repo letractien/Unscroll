@@ -1,0 +1,409 @@
+[
+  {
+    "id": "b04f_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "她在，我去叫她。",
+      "vi": "Bạn ấy ở nhà, để cô gọi bạn ấy."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā zài, wǒ qù jiào tā."
+    },
+    "note": {
+      "vi": "Hãy đáp lại khi có người gọi điện tìm người nhà."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 在 + S + 去 + 叫 + O"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "喂，我找瑪麗，請問她在家嗎？",
+      "vi": "Alô, cháu tìm Mary, bạn ấy có ở nhà không ạ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wèi, wǒ zhǎo Mǎ lì, qǐng wèn tā zài jiā ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我爸爸在醫院工作。",
+        "和平路有一家很好吃的中國餐廳。",
+        "她現在在學校上課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Hé píng lù yǒu yì jiā hěn hǎo chī de Zhōng guó cān tīng.",
+        "Tā xiàn zài zài xué xiào shàng kè."
+      ]
+    },
+    "meaningDistractors": [
+      "Bố tôi làm việc ở bệnh viện.",
+      "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon.",
+      "Bây giờ cô ấy đang học ở trường."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我去叫她"
+      ]
+    }
+  },
+  {
+    "id": "b04f_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你今天晚上有空嗎？",
+      "vi": "Tối nay bạn có rảnh không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ jīn tiān wǎn shàng yǒu kòng ma?"
+    },
+    "note": {
+      "vi": "Hãy hỏi người khác có rảnh vào một buổi khác không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 今天晚上 + 有空 + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "喂，大衛。你找我有什麼事嗎？",
+      "vi": "Alô David, bạn tìm mình có việc gì không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wèi, Dà wèi. Nǐ zhǎo wǒ yǒu shén me shì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你去不去中國？",
+        "他是不是在睡覺？",
+        "你們都去日本，是嗎？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ qù bú qù Zhōng guó?",
+        "Tā shì bú shì zài shuì jiào?",
+        "Nǐ men dōu qù Rì běn, shì ma?"
+      ]
+    },
+    "meaningDistractors": [
+      "Bạn có đi Trung Quốc không?",
+      "Anh ấy có phải đang ngủ không?",
+      "Các bạn đều đi Nhật Bản, phải không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "晚上有空"
+      ]
+    }
+  },
+  {
+    "id": "b04f_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我給你介紹我的老師。",
+      "vi": "Tôi sẽ giới thiệu bạn với giáo viên của tôi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ gěi nǐ jiè shào wǒ de lǎo shī."
+    },
+    "note": {
+      "vi": "Hãy thay giáo viên bằng người bạn muốn giới thiệu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 給 + O + 介紹 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我也在學越文，你可以介紹你的老師給我嗎？",
+      "vi": "Tôi cũng đang học tiếng Việt, bạn giới thiệu giáo viên của bạn cho tôi được không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ yě zài xué yuè wén, nǐ kě yǐ jiè shào nǐ de lǎo shī gěi wǒ ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "他沒去學校。",
+        "她在，我去叫她。",
+        "她不喝奶茶。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā méi qù xué xiào.",
+        "Tā zài, wǒ qù jiào tā.",
+        "Tā bù hē nǎi chá."
+      ]
+    },
+    "meaningDistractors": [
+      "Anh ấy đã không đến trường.",
+      "Bạn ấy ở nhà, để cô gọi bạn ấy.",
+      "Cô ấy không uống trà sữa."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "介紹我的老師"
+      ]
+    }
+  },
+  {
+    "id": "b04f_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "你可以給我介紹一兩本越文書嗎？",
+      "vi": "Bạn có thể giới thiệu cho tôi một hai quyển sách tiếng Việt không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ kě yǐ gěi wǒ jiè shào yì liǎng běn yuè wén shū ma?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ kě yǐ gěi wǒ jiè shào yī liǎng běn yuè wén shū ma?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 一兩本 khi nhờ giới thiệu một hai quyển sách."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 可以 + 給 + O + 介紹 + Num+M + N + 嗎"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我的老師也知道很多好看的越文書。",
+      "vi": "Giáo viên của tôi cũng biết nhiều sách tiếng Việt hay."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ de lǎo shī yě zhī dào hěn duō hǎo kàn de yuè wén shū."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今天晚上有空嗎？",
+        "你們都去日本，是嗎？",
+        "你喝茶還是咖啡？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn tiān wǎn shàng yǒu kòng ma?",
+        "Nǐ men dōu qù Rì běn, shì ma?",
+        "Nǐ hē chá hái shì kā fēi?"
+      ]
+    },
+    "meaningDistractors": [
+      "Tối nay bạn có rảnh không?",
+      "Các bạn đều đi Nhật Bản, phải không?",
+      "Bạn uống trà hay cà phê?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一兩本越文書"
+      ]
+    }
+  },
+  {
+    "id": "b04f_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "和平路有一家很好吃的中國餐廳。",
+      "vi": "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon."
+    },
+    "reading": {
+      "zh-Hant-TW": "Hé píng lù yǒu yì jiā hěn hǎo chī de Zhōng guó cān tīng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Hé píng lù yǒu yī jiā hěn hǎo chī de Zhōng guó cān tīng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy giới thiệu chỗ ăn ngon gần nhà cho bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Place + 有 + Num+M + 很好吃 + 的 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你知道哪裡有好吃的中國餐廳嗎？",
+      "vi": "Bạn có biết ở đâu có nhà hàng Trung Hoa ngon không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ zhī dào nǎ lǐ yǒu hǎo chī de Zhōng guó cān tīng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我爸爸在醫院工作。",
+        "平常他走路去上班。",
+        "她在，我去叫她。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Píng cháng tā zǒu lù qù shàng bān.",
+        "Tā zài, wǒ qù jiào tā."
+      ]
+    },
+    "meaningDistractors": [
+      "Bố tôi làm việc ở bệnh viện.",
+      "Bình thường ông ấy đi bộ đi làm.",
+      "Bạn ấy ở nhà, để cô gọi bạn ấy."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "中國餐廳"
+      ]
+    }
+  },
+  {
+    "id": "b04f_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我開車來接你，好不好？",
+      "vi": "Tôi lái xe đến đón bạn nhé?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ kāi chē lái jiē nǐ, hǎo bù hǎo?"
+    },
+    "note": {
+      "vi": "Hãy đề nghị đón một người bạn đi ăn cùng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 開車 + 來 + 接 + O + 好不好"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "我們明天怎麼去餐廳？",
+      "vi": "Ngày mai mình đi đến nhà hàng bằng cách nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wǒ men míng tiān zěn me qù cān tīng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你今天晚上有空嗎？",
+        "你認識她嗎？",
+        "你喜歡不喜歡這部電影？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ jīn tiān wǎn shàng yǒu kòng ma?",
+        "Nǐ rèn shì tā ma?",
+        "Nǐ xǐ huān bù xǐ huān zhè bù diàn yǐng?"
+      ]
+    },
+    "meaningDistractors": [
+      "Tối nay bạn có rảnh không?",
+      "Bạn có quen cô ấy không?",
+      "Bạn có thích bộ phim này không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "開車來接你"
+      ]
+    }
+  },
+  {
+    "id": "b04f_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這輛車是我爸借給我的。",
+      "vi": "Chiếc xe này là bố tôi cho mượn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè liàng chē shì wǒ bà jiè gěi wǒ de."
+    },
+    "note": {
+      "vi": "Hãy nói người nào đã cho bạn mượn một món đồ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這輛 + N + 是 + S + 借給 + O + 的"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你已經買車了嗎？",
+      "vi": "Bạn đã mua xe rồi à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ yǐ jīng mǎi chē le ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我借給他一本書。",
+        "爸爸買花送給媽媽。",
+        "和平路有一家很好吃的中國餐廳。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ jiè gěi tā yì běn shū.",
+        "Bà ba mǎi huā sòng gěi mā ma.",
+        "Hé píng lù yǒu yì jiā hěn hǎo chī de Zhōng guó cān tīng."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi cho anh ấy mượn một quyển sách.",
+      "Bố mua hoa tặng mẹ.",
+      "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我爸借給我的"
+      ]
+    }
+  },
+  {
+    "id": "b04f_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "明天我上課，所以不去北京。",
+      "vi": "Ngày mai tôi có lớp nên không đi Bắc Kinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Míng tiān wǒ shàng kè, suǒ yǐ bú qù Běi jīng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Míng tiān wǒ shàng kè, suǒ yǐ bù qù Běi jīng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy nêu một lý do khiến bạn không thể đi cùng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Time + S + 上課 + 所以 + 不去 + Place"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "明天你去北京嗎？",
+      "vi": "Ngày mai bạn có đi Bắc Kinh không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Míng tiān nǐ qù Běi jīng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我爸爸在醫院工作。",
+        "這輛車是我爸借給我的。",
+        "昨天我沒睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Zhè liàng chē shì wǒ bà jiè gěi wǒ de.",
+        "Zuó tiān wǒ méi shuì jiào."
+      ]
+    },
+    "meaningDistractors": [
+      "Bố tôi làm việc ở bệnh viện.",
+      "Chiếc xe này là bố tôi cho mượn.",
+      "Hôm qua tôi đã không ngủ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "不去北京"
+      ]
+    }
+  }
+]

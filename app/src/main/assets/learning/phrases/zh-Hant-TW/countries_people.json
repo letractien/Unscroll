@@ -259,7 +259,7 @@
       "vi": "Hãy thay tên bằng một người bạn và hỏi lại."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "S + 是 + 哪國人？"
     },
     "leadIn": {
       "zh-Hant-TW": "阮文日不是中國人。",
@@ -308,7 +308,7 @@
       "vi": "Hãy dùng 也 để thêm một người cùng quốc tịch."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "S + 也是 + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "我是越南人，王老師呢？",
@@ -357,7 +357,7 @@
       "vi": "Hãy dùng 都 để nói về một nhóm khác."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 是 + N。"
+      "zh-Hant-TW": "S + 都是 + N。"
     },
     "leadIn": {
       "zh-Hant-TW": "他們是哪國人？",
@@ -388,6 +388,104 @@
     "cloze": {
       "zh-Hant-TW": [
         "都是中國人"
+      ]
+    }
+  },
+  {
+    "id": "country_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "小安是臺灣人，也是學生。",
+      "vi": "Tiểu An là người Đài Loan và cũng là học sinh."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiǎo ān shì Tái wān rén, yě shì xué shēng."
+    },
+    "note": {
+      "vi": "Hãy thay Tiểu An bằng tên và quốc tịch của bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N + 也是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小安是哪國人？他是學生嗎？",
+      "vi": "Tiểu An là người nước nào? Bạn ấy là học sinh phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo ān shì nǎ guó rén? Tā shì xué shēng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "瑪麗是英國人，也是護士。",
+        "大衛是美國人，也是工程師。",
+        "王小明是中國人，也是醫生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Mǎ lì shì Yīng guó rén, yě shì hù shì.",
+        "Dà wèi shì Měi guó rén, yě shì gōng chéng shī.",
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng."
+      ]
+    },
+    "meaningDistractors": [
+      "Mary là người Anh và cũng là y tá.",
+      "David là người Mỹ và cũng là kỹ sư.",
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是學生"
+      ]
+    }
+  },
+  {
+    "id": "country_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "瑪麗是英國人，也是護士。",
+      "vi": "Mary là người Anh và cũng là y tá."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mǎ lì shì Yīng guó rén, yě shì hù shì."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu một người có nghề và quốc tịch khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + N + 也是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "瑪麗是哪國人？她是護士嗎？",
+      "vi": "Mary là người nước nào? Cô ấy là y tá phải không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Mǎ lì shì nǎ guó rén? Tā shì hù shì ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小安是臺灣人，也是學生。",
+        "大衛是美國人，也是工程師。",
+        "王小明是中國人，也是醫生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo ān shì Tái wān rén, yě shì xué shēng.",
+        "Dà wèi shì Měi guó rén, yě shì gōng chéng shī.",
+        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng."
+      ]
+    },
+    "meaningDistractors": [
+      "Tiểu An là người Đài Loan và cũng là học sinh.",
+      "David là người Mỹ và cũng là kỹ sư.",
+      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "也是護士"
       ]
     }
   }

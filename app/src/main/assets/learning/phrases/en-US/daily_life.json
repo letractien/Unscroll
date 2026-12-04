@@ -72,14 +72,14 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "He walks to work every day.",
-      "vi": "Mỗi ngày ông ấy đi bộ đi làm."
+      "en-US": "He usually walks to work.",
+      "vi": "Bình thường ông ấy đi bộ đi làm."
     },
     "note": {
       "vi": "Hãy kể bố hoặc mẹ bạn đi làm bằng cách nào."
     },
     "grammar": {
-      "en-US": "S + walk + to + work + every + day."
+      "en-US": "S + usually + walks + to + work."
     },
     "leadIn": {
       "en-US": "How does your dad get to work when it is not raining?",
@@ -87,9 +87,9 @@
     },
     "distractors": {
       "en-US": [
-        "He walk to work every day.",
-        "He walks work to every day.",
-        "He walks to works every day."
+        "He usually walk to work.",
+        "He usually walks work to.",
+        "He usually walks to works."
       ]
     },
     "cloze": {
@@ -239,6 +239,44 @@
         "eat go together",
         "go together eat"
       ]
+    }
+  },
+  {
+    "id": "life_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "May I ask how to address you?",
+      "vi": "Xin hỏi, tôi nên xưng hô với anh thế nào ạ?"
+    },
+    "note": {
+      "vi": "Hãy dùng 您 khi hỏi cách xưng hô trong lần đầu gặp mặt."
+    },
+    "grammar": {
+      "en-US": "May + S + ask + how + to + V + O"
+    },
+    "leadIn": {
+      "en-US": "Hello, I'm a new colleague here.",
+      "vi": "Chào anh, tôi là đồng nghiệp mới ở đây."
+    }
+  },
+  {
+    "id": "life_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Mrs. Wang likes to cook at home on weekends.",
+      "vi": "Cuối tuần bà Vương thích nấu ăn ở nhà."
+    },
+    "note": {
+      "vi": "Hãy kể một việc bạn thích làm ở nhà cuối tuần."
+    },
+    "grammar": {
+      "en-US": "S + likes + to + V + at + Place + on + Time"
+    },
+    "leadIn": {
+      "en-US": "What does Mrs. Wang enjoy doing at home on weekends?",
+      "vi": "Cuối tuần bà Vương thích làm gì ở nhà?"
     }
   }
 ]

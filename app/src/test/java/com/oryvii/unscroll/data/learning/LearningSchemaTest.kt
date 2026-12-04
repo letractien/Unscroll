@@ -125,6 +125,7 @@ class LearningSchemaTest {
         assertTrue(problems { it.getAsJsonArray("pools")[0].asJsonObject.addProperty("weight", 0) }.isNotEmpty())
         assertTrue(problems { it.getAsJsonArray("categories")[0].asJsonObject.getAsJsonObject("title").remove("en") }.isNotEmpty())
         assertTrue(problems { it.getAsJsonArray("categories")[0].asJsonObject.getAsJsonObject("title").addProperty("English", "x") }.isNotEmpty())
+        assertTrue(problems { it.getAsJsonArray("categories")[0].asJsonObject.addProperty("advanced", "true") }.isNotEmpty())
         assertTrue(problems { it.getAsJsonObject("levelPools").addProperty("D1", "common") }.isNotEmpty())
     }
 }

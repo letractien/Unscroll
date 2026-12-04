@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ jiè gěi tā yì běn shū."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ jiè gěi tā yī běn shū."
+      ]
+    },
     "note": {
       "vi": "Hãy cho một người bạn mượn thứ bạn có."
     },
@@ -108,6 +113,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ sòng tā yì běn zhōng wén shū."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ sòng tā yī běn zhōng wén shū."
+      ]
+    },
     "note": {
       "vi": "Hãy tặng một người bạn một món quà bằng 送."
     },
@@ -156,6 +166,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Mā ma gěi wǒ mǎi le yí jiàn yī fú."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Mā ma gěi wǒ mǎi le yī jiàn yī fú."
+      ]
     },
     "note": {
       "vi": "Hãy nói ai đã mua món gì cho bạn bằng 給."
@@ -437,6 +452,55 @@
     "cloze": {
       "zh-Hant-TW": [
         "給你看照片"
+      ]
+    }
+  },
+  {
+    "id": "verbp_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "陳老師教大衛漢語。",
+      "vi": "Cô Trần dạy David tiếng Trung."
+    },
+    "reading": {
+      "zh-Hant-TW": "Chén lǎo shī jiāo Dà wèi hàn yǔ."
+    },
+    "note": {
+      "vi": "Hãy đổi người học và ngôn ngữ mà giáo viên dạy."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 教 + N + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "誰教大衛漢語？",
+      "vi": "Ai dạy David tiếng Trung?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Shéi jiāo Dà wèi hàn yǔ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我爸爸在醫院工作。",
+        "明天我上課，所以不去北京。",
+        "我送她一本中文書。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Míng tiān wǒ shàng kè, suǒ yǐ bú qù Běi jīng.",
+        "Wǒ sòng tā yì běn zhōng wén shū."
+      ]
+    },
+    "meaningDistractors": [
+      "Bố tôi làm việc ở bệnh viện.",
+      "Ngày mai tôi có lớp nên không đi Bắc Kinh.",
+      "Tôi tặng cô ấy một quyển sách tiếng Trung."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "教大衛漢語"
       ]
     }
   }

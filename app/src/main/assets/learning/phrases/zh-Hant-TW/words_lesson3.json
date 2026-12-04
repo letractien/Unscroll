@@ -32,7 +32,7 @@
     },
     "meaningDistractors": [
       "quá",
-      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+      "trợ từ đánh dấu việc đã xảy ra, tình trạng thay đổi hoặc cảm thán",
       "cũ"
     ]
   },
@@ -105,7 +105,7 @@
       ]
     },
     "meaningDistractors": [
-      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+      "trợ từ đánh dấu việc đã xảy ra, tình trạng thay đổi hoặc cảm thán",
       "rất",
       "khó"
     ]
@@ -116,7 +116,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "了",
-      "vi": "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán"
+      "vi": "trợ từ đánh dấu việc đã xảy ra, tình trạng thay đổi hoặc cảm thán"
     },
     "reading": {
       "zh-Hant-TW": "le"
@@ -328,7 +328,7 @@
     },
     "meaningDistractors": [
       "cao",
-      "trợ từ chỉ hoàn tất, thay đổi hoặc cảm thán",
+      "trợ từ đánh dấu việc đã xảy ra, tình trạng thay đổi hoặc cảm thán",
       "cái (lượng từ máy móc)"
     ]
   },
@@ -2515,7 +2515,7 @@
       ]
     },
     "meaningDistractors": [
-      "chú (em trai của bố)",
+      "chú (em trai của bố hoặc cách gọi người đàn ông cùng thế hệ với bố và nhỏ tuổi hơn)",
       "dáng vẻ",
       "sữa bò"
     ]
@@ -2526,7 +2526,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "叔叔",
-      "vi": "chú (em trai của bố)"
+      "vi": "chú (em trai của bố hoặc cách gọi người đàn ông cùng thế hệ với bố và nhỏ tuổi hơn)"
     },
     "reading": {
       "zh-Hant-TW": "shú shu"
@@ -2589,7 +2589,7 @@
       ]
     },
     "meaningDistractors": [
-      "chú (em trai của bố)",
+      "chú (em trai của bố hoặc cách gọi người đàn ông cùng thế hệ với bố và nhỏ tuổi hơn)",
       "tóc",
       "cảnh sát"
     ]
@@ -2628,7 +2628,7 @@
     "meaningDistractors": [
       "dáng vẻ",
       "mắt",
-      "chú (em trai của bố)"
+      "chú (em trai của bố hoặc cách gọi người đàn ông cùng thế hệ với bố và nhỏ tuổi hơn)"
     ]
   },
   {

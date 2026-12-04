@@ -5,6 +5,26 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PinyinAnswerTest {
+    @Test
+    fun sentencePracticeAcceptsDictionaryTonesAndSpokenToneChanges() {
+        val catalog = TestCatalog.full
+        val chinese = catalog.languages.single { it.readingSystem == "pinyin" }
+        fun readings(id: String): List<String> {
+            val card = catalog.phrases.single { it.id == id }
+            return listOf(checkNotNull(card.reading(chinese))) + card.alternativeReadings(chinese)
+        }
+
+        val negation = readings("person_003")
+        assertTrue(PinyinAnswer.matches("ta1 bu2 shi4 yi1 sheng1", negation))
+        assertTrue(PinyinAnswer.matches("ta1 bu4 shi4 yi1 sheng1", negation))
+        assertFalse(PinyinAnswer.matches("ta1 bu1 shi4 yi1 sheng1", negation))
+
+        val numeral = readings("count_001")
+        assertTrue(PinyinAnswer.matches("wo3 you3 yi4 ben3 shu1", numeral))
+        assertTrue(PinyinAnswer.matches("wo3 you3 yi1 ben3 shu1", numeral))
+        assertFalse(PinyinAnswer.matches("wo3 you3 yi2 ben3 shu1", numeral))
+    }
+
     private val reading = listOf("lǎo shī")
 
     @Test

@@ -187,11 +187,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         val vocabulary = if (card.phrase.isSentence) null else {
             VocabularyReference.load(getApplication())?.takeIf { it.language == card.language.tag }?.word(sentenceText)
         }
-        val showReadingPref = settingsStore.showReading()
-        val meaningPreference = settingsStore.showMeaning(card.language.tag)
         val deviceLanguage = Locale.getDefault().language
 
-        val (builtExercise, initialUsedReading) = withContext(Dispatchers.Default) {
+        val builtExercise = withContext(Dispatchers.Default) {
             // The distractors come from the same track, so an English question has English-track sentences only.
             // Built-in and custom sentences of the language alike, so even a few custom sentences get four options.
             val track = catalog.phrases.filter { it.inTrackOf(card.language) }
@@ -259,10 +257,6 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val leadInText = card.phrase.leadIn(card.language).takeIf { showsLeadIn }
             val leadInReading = card.phrase.leadInReading(card.language)
             val leadInMeaning = card.phrase.leadInMeaning
-            // Leave hints that reveal the full answer off until the learner asks for them.
-            val showReading = hasReading && showReadingPref && !lockHintsUntilAnswered &&
-                (mode == ExerciseMode.CHOOSE || leadInText != null && !leadInReading.isNullOrBlank())
-            val initialReadingUsed = showReading && leadInText != null && !leadInReading.isNullOrBlank()
             val optionReadings = if (hasReading && mode == ExerciseMode.CHOOSE) {
                 // Only resolve readings for the 4 shown options instead of hashing the entire catalog.
                 val known = HashMap<String, String>(options.size)
@@ -303,8 +297,6 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 arrangeAnswer = arrange?.answer.orEmpty(),
                 step = ExerciseStep.Recall(options),
                 optionReadings = optionReadings,
-                readingShown = showReading,
-                readingUsedForQuestion = initialReadingUsed,
                 readingName = card.language.readingSystem,
                 choicesShownAtMs = 0L,
                 bonusMaxSeconds = null,
@@ -313,21 +305,21 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 previousTurnText = leadInText,
                 previousTurnReading = leadInReading,
                 previousTurnMeaning = leadInMeaning,
-                meaningShown = meaningSwitchable && meaningPreference && !lockHintsUntilAnswered,
                 meaningSwitchable = meaningSwitchable,
                 reviewing = reviewing,
                 lockHintsUntilAnswered = lockHintsUntilAnswered,
                 wordCard = !card.phrase.isSentence
-            ) to initialReadingUsed
-        }
+            )
+        }.withSavedHints(settingsStore)
 
         choicesShownAtMs = 0L
         answered = false
-        usedReading = initialUsedReading
-        _exercise.value = builtExercise
         val mode = builtExercise.mode
         // Reading, tiles and typing start at once; the others first ask to say the sentence unaided.
-        if (mode == ExerciseMode.MEANING || mode == ExerciseMode.ARRANGE || mode.usesTextInput) revealChoices()
+        val revealImmediately = mode == ExerciseMode.MEANING || mode == ExerciseMode.ARRANGE || mode.usesTextInput
+        usedReading = !revealImmediately && builtExercise.showsReadingBeforeAnswer
+        _exercise.value = builtExercise.copy(readingUsedForQuestion = usedReading)
+        if (revealImmediately) revealChoices()
     }
 
     /** Ends the production-first phase and only now exposes recognition choices and starts bonus timing. */
@@ -336,10 +328,11 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         if (current.mode == ExerciseMode.LISTEN && !current.audioPlayed) return
         val recall = current.step as? ExerciseStep.Recall ?: return
         choicesShownAtMs = SystemClock.elapsedRealtime()
-        usedReading = usedReading || (current.readingShown && current.canToggleReading)
+        val choosing = current.copy(step = ExerciseStep.Choosing(recall.options, selected = null))
+            .withSavedHints(settingsStore)
+        usedReading = usedReading || choosing.showsReadingBeforeAnswer
         val (bonusMaxSeconds, bonusCapLeftMs) = currentBonusPreviewConfig()
-        _exercise.value = current.copy(
-            step = ExerciseStep.Choosing(recall.options, selected = null),
+        _exercise.value = choosing.copy(
             readingUsedForQuestion = usedReading,
             choicesShownAtMs = choicesShownAtMs,
             bonusMaxSeconds = bonusMaxSeconds,
@@ -362,30 +355,26 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         }
     }
 
-    /**
-     * Remembers the learner's pinyin/reading toggle across cards. Having reading enabled at any point during
-     * a question forfeits bonus time for that question (even if turned off again before checking).
-     */
+    /** Remembers pinyin for the current phase. Reading used before checking affects the bonus. */
     fun setReadingShown(shown: Boolean) {
         val current = _exercise.value ?: return
         if (!current.canToggleReading || current.readingShown == shown) return
+        settingsStore.setExerciseReading(current.studyLanguageTag, current.hintPhase, shown)
+        val updated = current.copy(readingShown = shown)
         if (current.step is ExerciseStep.Result) {
-            _exercise.value = current.copy(readingShown = shown)
+            _exercise.value = updated
             return
         }
-        settingsStore.setShowReading(shown)
-        if (shown && (current.step is ExerciseStep.Choosing || current.hasPreviousTurnReading ||
-                current.reviewing && current.mode != ExerciseMode.CHOOSE)) usedReading = true
-        _exercise.value = current.copy(readingShown = shown, readingUsedForQuestion = usedReading)
+        usedReading = usedReading || updated.showsReadingBeforeAnswer
+        _exercise.value = updated.copy(readingUsedForQuestion = usedReading)
         _card.value = _card.value?.copy(showReading = shown)
     }
 
     /** Remembers whether to show the translation when the question allows it to be hidden. */
     fun setMeaningShown(shown: Boolean) {
         val current = _exercise.value ?: return
-        val tag = _card.value?.language?.tag ?: return
         if (!current.canToggleMeaning || current.meaningShown == shown) return
-        if (current.step !is ExerciseStep.Result) settingsStore.setShowMeaning(tag, shown)
+        settingsStore.setExerciseMeaning(current.studyLanguageTag, current.hintPhase, shown)
         _exercise.value = current.copy(meaningShown = shown)
     }
 
@@ -448,9 +437,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                     applyRating(remembered = correct)
                 }
             }
-            _exercise.value = current.withResult(
-                result.copy(options = step.options, selected = selected, picked = step.picked, typed = step.typed)
-            )
+            _exercise.value = current.copy(
+                step = result.copy(options = step.options, selected = selected, picked = step.picked, typed = step.typed)
+            ).withSavedHints(settingsStore)
         }
     }
 

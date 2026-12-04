@@ -1,0 +1,154 @@
+[
+  {
+    "id": "b04f_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "She's home. I'll go get her.",
+      "vi": "Bạn ấy ở nhà, để cô gọi bạn ấy."
+    },
+    "note": {
+      "vi": "Hãy đáp lại khi có người gọi điện tìm người nhà."
+    },
+    "grammar": {
+      "en-US": "S + be + home + S + go + get + O"
+    },
+    "leadIn": {
+      "en-US": "Hello, I'm calling for Mary. Is she home?",
+      "vi": "Alô, cháu tìm Mary, bạn ấy có ở nhà không ạ?"
+    }
+  },
+  {
+    "id": "b04f_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Are you free this evening?",
+      "vi": "Tối nay bạn có rảnh không?"
+    },
+    "note": {
+      "vi": "Hãy hỏi người khác có rảnh vào một buổi khác không."
+    },
+    "grammar": {
+      "en-US": "be + S + free + Time"
+    },
+    "leadIn": {
+      "en-US": "Hi, David. What did you call me about?",
+      "vi": "Alô David, bạn tìm mình có việc gì không?"
+    }
+  },
+  {
+    "id": "b04f_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'll introduce you to my teacher.",
+      "vi": "Tôi sẽ giới thiệu bạn với giáo viên của tôi."
+    },
+    "note": {
+      "vi": "Hãy thay giáo viên bằng người bạn muốn giới thiệu."
+    },
+    "grammar": {
+      "en-US": "S + introduce + O + to + N"
+    },
+    "leadIn": {
+      "en-US": "I'm learning Vietnamese too. Could you introduce me to your teacher?",
+      "vi": "Tôi cũng đang học tiếng Việt, bạn giới thiệu giáo viên của bạn cho tôi được không?"
+    }
+  },
+  {
+    "id": "b04f_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Could you recommend a Vietnamese book or two?",
+      "vi": "Bạn có thể giới thiệu cho tôi một hai quyển sách tiếng Việt không?"
+    },
+    "note": {
+      "vi": "Hãy dùng 一兩本 khi nhờ giới thiệu một hai quyển sách."
+    },
+    "grammar": {
+      "en-US": "could + S + recommend + N + or + two"
+    },
+    "leadIn": {
+      "en-US": "My teacher also knows a lot of good Vietnamese books.",
+      "vi": "Giáo viên của tôi cũng biết nhiều sách tiếng Việt hay."
+    }
+  },
+  {
+    "id": "b04f_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There's a great Chinese restaurant on Heping Road.",
+      "vi": "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon."
+    },
+    "note": {
+      "vi": "Hãy giới thiệu chỗ ăn ngon gần nhà cho bạn."
+    },
+    "grammar": {
+      "en-US": "There + be + N + on + Place"
+    },
+    "leadIn": {
+      "en-US": "Do you know where there's a good Chinese restaurant?",
+      "vi": "Bạn có biết ở đâu có nhà hàng Trung Hoa ngon không?"
+    }
+  },
+  {
+    "id": "b04f_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How about I come pick you up by car?",
+      "vi": "Tôi lái xe đến đón bạn nhé?"
+    },
+    "note": {
+      "vi": "Hãy đề nghị đón một người bạn đi ăn cùng."
+    },
+    "grammar": {
+      "en-US": "How + about + S + come + pick + O + up + by + N"
+    },
+    "leadIn": {
+      "en-US": "How should we get to the restaurant tomorrow?",
+      "vi": "Ngày mai mình đi đến nhà hàng bằng cách nào?"
+    }
+  },
+  {
+    "id": "b04f_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "My dad lent me this car.",
+      "vi": "Chiếc xe này là bố tôi cho mượn."
+    },
+    "note": {
+      "vi": "Hãy nói người nào đã cho bạn mượn một món đồ."
+    },
+    "grammar": {
+      "en-US": "S + lent + O + this + N"
+    },
+    "leadIn": {
+      "en-US": "Have you bought a car already?",
+      "vi": "Bạn đã mua xe rồi à?"
+    }
+  },
+  {
+    "id": "b04f_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I have class tomorrow, so I'm not going to Beijing.",
+      "vi": "Ngày mai tôi có lớp nên không đi Bắc Kinh."
+    },
+    "note": {
+      "vi": "Hãy nêu một lý do khiến bạn không thể đi cùng."
+    },
+    "grammar": {
+      "en-US": "S + have + N + Time + so + S + be + going + to + Place"
+    },
+    "leadIn": {
+      "en-US": "Are you going to Beijing tomorrow?",
+      "vi": "Ngày mai bạn có đi Bắc Kinh không?"
+    }
+  }
+]

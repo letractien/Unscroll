@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ xiǎng sòng tā yí jiàn lǐ wù."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ xiǎng sòng tā yī jiàn lǐ wù."
+      ]
+    },
     "note": {
       "vi": "Hãy nói bạn muốn tặng quà cho ai, dùng 送."
     },
@@ -59,6 +64,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ sòng tā yí jiàn xīn yī fú."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ sòng tā yī jiàn xīn yī fú."
+      ]
+    },
     "note": {
       "vi": "Hãy đổi món quà trong câu có hai tân ngữ."
     },
@@ -107,6 +117,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Wǒ gěi tā mǎi yì bēi nǎi chá."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ gěi tā mǎi yī bēi nǎi chá."
+      ]
     },
     "note": {
       "vi": "Hãy nói bạn mua gì cho một người khác."

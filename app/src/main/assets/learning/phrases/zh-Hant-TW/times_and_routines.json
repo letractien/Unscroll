@@ -1,0 +1,504 @@
+[
+  {
+    "id": "b05g_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "阿明早上六點起床。",
+      "vi": "A Minh thức dậy lúc sáu giờ sáng."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ā míng zǎo shàng liù diǎn qǐ chuáng."
+    },
+    "note": {
+      "vi": "Hãy nói giờ thức dậy của bạn bằng cấu trúc này."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 早上 + Num + 點 + 起床"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿明每天早上幾點起床？",
+      "vi": "Mỗi sáng A Minh thức dậy lúc mấy giờ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā míng měi tiān zǎo shàng jǐ diǎn qǐ chuáng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她每天早上八點半上班。",
+        "他早上六點半吃早餐。",
+        "阿明晚上十點睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān.",
+        "Tā zǎo shàng liù diǎn bàn chī zǎo cān.",
+        "Ā míng wǎn shàng shí diǎn shuì jiào."
+      ]
+    },
+    "meaningDistractors": [
+      "Mỗi sáng tám giờ rưỡi cô ấy đi làm.",
+      "Anh ấy ăn sáng lúc sáu giờ rưỡi.",
+      "A Minh đi ngủ lúc mười giờ tối."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "六點起床"
+      ]
+    }
+  },
+  {
+    "id": "b05g_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他早上六點半吃早餐。",
+      "vi": "Anh ấy ăn sáng lúc sáu giờ rưỡi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā zǎo shàng liù diǎn bàn chī zǎo cān."
+    },
+    "note": {
+      "vi": "Hãy nói giờ ăn sáng của bạn bằng 點半 nếu phù hợp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 早上 + Num + 點半 + 吃早餐"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿明幾點吃早餐？",
+      "vi": "A Minh ăn sáng lúc mấy giờ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā míng jǐ diǎn chī zǎo cān?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿明早上六點起床。",
+        "我昨天晚上九點睡覺。",
+        "她每天早上八點半上班。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā míng zǎo shàng liù diǎn qǐ chuáng.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
+        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+      ]
+    },
+    "meaningDistractors": [
+      "A Minh thức dậy lúc sáu giờ sáng.",
+      "Tối qua chín giờ tôi đi ngủ.",
+      "Mỗi sáng tám giờ rưỡi cô ấy đi làm."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "六點半吃早餐"
+      ]
+    }
+  },
+  {
+    "id": "b05g_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "阿明下午四點四十五分接孩子。",
+      "vi": "A Minh đón con lúc bốn giờ bốn mươi lăm chiều."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ā míng xià wǔ sì diǎn sì shí wǔ fēn jiē hái zi."
+    },
+    "note": {
+      "vi": "Hãy nói giờ đón con hoặc một giờ hẹn khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 下午 + Num + 點 + Num + 分 + 接 + O"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿明下午幾點接孩子？",
+      "vi": "A Minh đón con lúc mấy giờ chiều?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā míng xià wǔ jǐ diǎn jiē hái zi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿明晚上十點睡覺。",
+        "他早上六點半吃早餐。",
+        "她每天早上八點半上班。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā míng wǎn shàng shí diǎn shuì jiào.",
+        "Tā zǎo shàng liù diǎn bàn chī zǎo cān.",
+        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+      ]
+    },
+    "meaningDistractors": [
+      "A Minh đi ngủ lúc mười giờ tối.",
+      "Anh ấy ăn sáng lúc sáu giờ rưỡi.",
+      "Mỗi sáng tám giờ rưỡi cô ấy đi làm."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "接孩子"
+      ]
+    }
+  },
+  {
+    "id": "b05g_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "阿明晚上十點睡覺。",
+      "vi": "A Minh đi ngủ lúc mười giờ tối."
+    },
+    "reading": {
+      "zh-Hant-TW": "Ā míng wǎn shàng shí diǎn shuì jiào."
+    },
+    "note": {
+      "vi": "Hãy nói giờ đi ngủ của mình theo cùng mẫu câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 晚上 + Num + 點 + 睡覺"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "阿明晚上幾點睡覺？",
+      "vi": "A Minh đi ngủ lúc mấy giờ tối?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Ā míng wǎn shàng jǐ diǎn shuì jiào?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿明早上六點起床。",
+        "阿明下午四點四十五分接孩子。",
+        "她每天早上八點半上班。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā míng zǎo shàng liù diǎn qǐ chuáng.",
+        "Ā míng xià wǔ sì diǎn sì shí wǔ fēn jiē hái zi.",
+        "Tā měi tiān zǎo shàng bā diǎn bàn shàng bān."
+      ]
+    },
+    "meaningDistractors": [
+      "A Minh thức dậy lúc sáu giờ sáng.",
+      "A Minh đón con lúc bốn giờ bốn mươi lăm chiều.",
+      "Mỗi sáng tám giờ rưỡi cô ấy đi làm."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "十點睡覺"
+      ]
+    }
+  },
+  {
+    "id": "b05g_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "請問，你家是幾號？",
+      "vi": "Cho hỏi, nhà bạn số mấy?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Qǐng wèn, nǐ jiā shì jǐ hào?"
+    },
+    "note": {
+      "vi": "Hãy dùng 幾號 để hỏi số nhà khi tới thăm bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "請問 + N + 是 + 幾號"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "星期六你來我家吃飯吧。",
+      "vi": "Thứ Bảy bạn đến nhà tôi ăn cơm nhé."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xīng qí liù nǐ lái wǒ jiā chī fàn ba."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這所學校有多少個學生？",
+        "請問，林先生多大年紀了？",
+        "這臺電視多少錢？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè suǒ xué xiào yǒu duō shǎo gè xué shēng?",
+        "Qǐng wèn, Lín xiān shēng duō dà nián jì le?",
+        "Zhè tái diàn shì duō shǎo qián?"
+      ]
+    },
+    "meaningDistractors": [
+      "Trường này có bao nhiêu học sinh?",
+      "Xin hỏi, ông Lâm bao nhiêu tuổi rồi ạ?",
+      "Cái tivi này giá bao nhiêu?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "是幾號"
+      ]
+    }
+  },
+  {
+    "id": "b05g_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我去中國三次了。",
+      "vi": "Tôi đã đi Trung Quốc ba lần rồi."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ qù Zhōng guó sān cì le."
+    },
+    "note": {
+      "vi": "Hãy thay số lần và địa điểm trong câu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 去 + Place + Num + 次 + 了"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你去中國幾次了？",
+      "vi": "Bạn đã đi Trung Quốc mấy lần rồi?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ qù Zhōng guó jǐ cì le?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我在這裡工作十三年了。",
+        "我這個星期日回越南。",
+        "我昨天晚上九點睡覺。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zài zhè lǐ gōng zuò shí sān nián le.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi làm việc ở đây được mười ba năm rồi.",
+      "Chủ nhật này tôi về Việt Nam.",
+      "Tối qua chín giờ tôi đi ngủ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "去中國三次"
+      ]
+    }
+  },
+  {
+    "id": "b05g_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "六分零三秒。",
+      "vi": "Sáu phút lẻ ba giây."
+    },
+    "reading": {
+      "zh-Hant-TW": "Liù fēn líng sān miǎo."
+    },
+    "note": {
+      "vi": "Hãy đọc số phút và giây của một lần bấm giờ."
+    },
+    "grammar": {
+      "zh-Hant-TW": "Num + 分 + 零 + Num + 秒"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "跑步用了幾分幾秒？",
+      "vi": "Chạy hết mấy phút mấy giây?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Pǎo bù yòng le jǐ fēn jǐ miǎo?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "現在是十點二十五分。",
+        "我昨天晚上九點睡覺。",
+        "現在差十分就九點了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
+        "Wǒ zuó tiān wǎn shàng jiǔ diǎn shuì jiào.",
+        "Xiàn zài chā shí fēn jiù jiǔ diǎn le."
+      ]
+    },
+    "meaningDistractors": [
+      "Bây giờ là mười giờ hai mươi lăm phút.",
+      "Tối qua chín giờ tôi đi ngủ.",
+      "Bây giờ còn mười phút nữa là chín giờ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "零三秒"
+      ]
+    }
+  },
+  {
+    "id": "b05g_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "一天有二十四個小時。",
+      "vi": "Một ngày có hai mươi bốn giờ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Yì tiān yǒu èr shí sì gè xiǎo shí."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yì tiān yǒu èr shí sì ge xiǎo shí.",
+        "Yī tiān yǒu èr shí sì gè xiǎo shí.",
+        "Yī tiān yǒu èr shí sì ge xiǎo shí."
+      ]
+    },
+    "note": {
+      "vi": "Hãy phân biệt giờ trên đồng hồ với số giờ kéo dài."
+    },
+    "grammar": {
+      "zh-Hant-TW": "一天 + 有 + Num+M + 小時"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "一天有多少個小時？",
+      "vi": "Một ngày có bao nhiêu giờ?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Yì tiān yǒu duō shǎo gè xiǎo shí?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "現在是十點二十五分。",
+        "六分零三秒。",
+        "我去中國三次了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiàn zài shì shí diǎn èr shí wǔ fēn.",
+        "Liù fēn líng sān miǎo.",
+        "Wǒ qù Zhōng guó sān cì le."
+      ]
+    },
+    "meaningDistractors": [
+      "Bây giờ là mười giờ hai mươi lăm phút.",
+      "Sáu phút lẻ ba giây.",
+      "Tôi đã đi Trung Quốc ba lần rồi."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "二十四個小時"
+      ]
+    }
+  },
+  {
+    "id": "b05g_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她這幾個月在學日文。",
+      "vi": "Mấy tháng nay cô ấy đang học tiếng Nhật."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā zhè jǐ gè yuè zài xué rì wén."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā zhè jǐ ge yuè zài xué rì wén."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 這幾個月 để kể một việc bạn đang học."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 這 + 幾個月 + 在 + 學 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小蘭最近在學什麼？",
+      "vi": "Gần đây Tiểu Lan đang học gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo lán zuì jìn zài xué shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她去年去日本看朋友。",
+        "我這個星期日回越南。",
+        "越南教師節是十一月二十日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā qù nián qù Rì běn kàn péng yǒu.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán.",
+        "Yuè nán jiào shī jié shì shí yī yuè èr shí rì."
+      ]
+    },
+    "meaningDistractors": [
+      "Năm ngoái cô ấy đến Nhật thăm bạn.",
+      "Chủ nhật này tôi về Việt Nam.",
+      "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "在學日文"
+      ]
+    }
+  },
+  {
+    "id": "b05g_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她去年去日本看朋友。",
+      "vi": "Năm ngoái cô ấy đến Nhật thăm bạn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā qù nián qù Rì běn kàn péng yǒu."
+    },
+    "note": {
+      "vi": "Hãy đổi địa điểm và nói mục đích một chuyến đi."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 去年 + 去 + Place + 看 + O"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小蘭去年去日本做什麼？",
+      "vi": "Năm ngoái Tiểu Lan đến Nhật làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo lán qù nián qù Rì běn zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她這幾個月在學日文。",
+        "我這個星期日回越南。",
+        "越南教師節是十一月二十日。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā zhè jǐ gè yuè zài xué rì wén.",
+        "Wǒ zhè gè xīng qí rì huí Yuè nán.",
+        "Yuè nán jiào shī jié shì shí yī yuè èr shí rì."
+      ]
+    },
+    "meaningDistractors": [
+      "Mấy tháng nay cô ấy đang học tiếng Nhật.",
+      "Chủ nhật này tôi về Việt Nam.",
+      "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "看朋友"
+      ]
+    }
+  }
+]

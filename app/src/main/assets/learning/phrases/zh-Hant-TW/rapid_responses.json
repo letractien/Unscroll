@@ -206,6 +206,11 @@
     "reading": {
       "zh-Hant-TW": "Tóng xué, bú kè qì!"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tóng xué, bù kè qì!"
+      ]
+    },
     "note": {
       "vi": "Hãy đáp ngay sau khi tưởng tượng có người vừa cảm ơn mình."
     },
@@ -262,11 +267,11 @@
       "zh-Hant-TW": "N + 對不起！"
     },
     "leadIn": {
-      "zh-Hant-TW": "你今天遲到了。",
-      "vi": "Hôm nay em đến muộn."
+      "zh-Hant-TW": "你今天怎麼這麼晚？",
+      "vi": "Sao hôm nay em đến muộn vậy?"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Nǐ jīn tiān chí dào le."
+      "zh-Hant-TW": "Nǐ jīn tiān zěn me zhè me wǎn?"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -311,11 +316,11 @@
       "zh-Hant-TW": "N + 沒關係！"
     },
     "leadIn": {
-      "zh-Hant-TW": "對不起，我來晚了。",
-      "vi": "Xin lỗi, mình đến muộn."
+      "zh-Hant-TW": "對不起，我今天遲到。",
+      "vi": "Xin lỗi vì hôm nay mình đến muộn."
     },
     "leadInReading": {
-      "zh-Hant-TW": "Duì bù qǐ, wǒ lái wǎn le."
+      "zh-Hant-TW": "Duì bù qǐ, wǒ jīn tiān chí dào."
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -360,11 +365,11 @@
       "zh-Hant-TW": "N + 再見！"
     },
     "leadIn": {
-      "zh-Hant-TW": "今天的課上完了。",
-      "vi": "Bài học hôm nay xong rồi."
+      "zh-Hant-TW": "好，同學們，下課！",
+      "vi": "Được rồi, cả lớp nghỉ nhé!"
     },
     "leadInReading": {
-      "zh-Hant-TW": "Jīn tiān de kè shàng wán le."
+      "zh-Hant-TW": "Hǎo, tóng xué men, xià kè!"
     },
     "distractors": {
       "zh-Hant-TW": [
@@ -388,6 +393,104 @@
     "cloze": {
       "zh-Hant-TW": [
         "再見"
+      ]
+    }
+  },
+  {
+    "id": "react_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "阮先生、阮太太，你們好！",
+      "vi": "Chào ông Nguyễn và bà Nguyễn!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Ruǎn xiān shēng, Ruǎn tài tai, nǐ men hǎo!"
+    },
+    "note": {
+      "vi": "Hãy chào hai người bằng họ và cách xưng hô phù hợp."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 你們 + 好"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "王小姐，你好！",
+      "vi": "Chào cô Vương!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Wáng xiǎo jiě, nǐ hǎo!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿南是我弟弟。",
+        "這不是報紙。",
+        "瑪麗是英國人。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā nán shì wǒ dì di.",
+        "Zhè bú shì bào zhǐ.",
+        "Mǎ lì shì Yīng guó rén."
+      ]
+    },
+    "meaningDistractors": [
+      "A Nam là em trai tôi.",
+      "Đây không phải là báo.",
+      "Mary là người Anh."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "阮太太"
+      ]
+    }
+  },
+  {
+    "id": "react_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "先生，您好！",
+      "vi": "Thưa ông, xin chào!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Xiān shēng, nín hǎo!"
+    },
+    "note": {
+      "vi": "Hãy chào một người lớn tuổi bằng 您."
+    },
+    "grammar": {
+      "zh-Hant-TW": "N + 您好"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小明好！",
+      "vi": "Chào Tiểu Minh!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo míng hǎo!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "阿南是工程師。",
+        "那是中文辭典。",
+        "我和弟弟都是學生。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Ā nán shì gōng chéng shī.",
+        "Nà shì zhōng wén cí diǎn.",
+        "Wǒ hàn dì di dōu shì xué shēng."
+      ]
+    },
+    "meaningDistractors": [
+      "A Nam là kỹ sư.",
+      "Kia là từ điển tiếng Trung.",
+      "Tôi và em trai đều là học sinh."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "先生"
       ]
     }
   }

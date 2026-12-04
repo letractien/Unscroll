@@ -107,7 +107,7 @@
     "frequency": 5,
     "text": {
       "en-US": "How many years have you been in Beijing?",
-      "vi": "Bạn đến Bắc Kinh bao nhiêu năm rồi?"
+      "vi": "Bạn đến Bắc Kinh được bao nhiêu năm rồi?"
     },
     "note": {
       "vi": "Hãy hỏi một người ở một nơi đã bao lâu."
@@ -243,7 +243,7 @@
     "frequency": 4,
     "text": {
       "en-US": "Not many people know him.",
-      "vi": "Không có bao nhiêu người biết anh ấy."
+      "vi": "Ít người biết anh ấy."
     },
     "note": {
       "vi": "Hãy dùng 沒有多少 để nói là có rất ít."
@@ -303,6 +303,25 @@
         "How much glasses of water",
         "How many water of glasses"
       ]
+    }
+  },
+  {
+    "id": "qty_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "How many students attend this school?",
+      "vi": "Trường này có bao nhiêu học sinh?"
+    },
+    "note": {
+      "vi": "Hãy đổi ngành học hoặc lớp để hỏi về một nhóm đông."
+    },
+    "grammar": {
+      "en-US": "How + many + N + attend + this + N"
+    },
+    "leadIn": {
+      "en-US": "I teach at this school.",
+      "vi": "Tôi là giáo viên của trường này."
     }
   }
 ]

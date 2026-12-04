@@ -39,75 +39,73 @@ class PhraseSelector(
         grammarOf: ((Phrase) -> String)? = null,
         /** New phrases come in the order they are written (a word list), not by the weighted draw. */
         inOrder: Boolean = false,
-        /** Earlier lessons can supply reviews. New cards come from this lesson. */
-        activeLesson: Int? = null
+        /** Any lesson can supply reviews. First views come from this lesson. */
+        activeLesson: Int? = null,
+        /** Includes cards whose turn today has already moved them out of the eligible set. */
+        trackHistory: List<Phrase> = phrases
     ): Phrase {
         require(phrases.isNotEmpty())
-        val ids = phrases.mapTo(HashSet()) { it.id }
-        val rows = progress.filterKeys { it in ids }
 
         val rested = phrases.filter { phrase ->
-            rows[phrase.id]?.let { now - it.lastSeenAt >= REPEAT_COOLDOWN_MS } ?: true
+            progress[phrase.id]?.let { now - it.lastSeenAt >= REPEAT_COOLDOWN_MS } ?: true
         }
         val candidates = rested.ifEmpty { phrases }
         fun inActiveLesson(phrase: Phrase) = activeLesson == null || phrase.category.lesson == activeLesson
 
         // These counts balance new cards and reviews within the selected track.
-        val quotaIds = phrases.filter { it.introducesStudyItem }.mapTo(HashSet()) { it.id }
-        val newToday = rows.entries.count { (id, row) -> id in quotaIds && row.firstSeenAt >= dayStart }
-        // Only count a review toward today's quota once the learner actually answered it (which moves nextReviewAt into the future).
-        val reviewsToday = rows.values.count { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart && it.nextReviewAt > now }
-
-        val due = candidates.filter { phrase -> rows[phrase.id]?.let { it.nextReviewAt <= now } == true }
-        val unseen = candidates.filter {
-            inActiveLesson(it) && it.id !in rows && (newToday < dailyNew || !it.introducesStudyItem)
+        val newToday = trackHistory.count { phrase ->
+            phrase.introducesStudyItem && progress[phrase.id]?.let { it.firstSeenAt >= dayStart } == true
         }
+        // Only count a review toward today's quota once the learner actually answered it (which moves nextReviewAt into the future).
+        val reviewsToday = trackHistory.count { phrase ->
+            progress[phrase.id]?.let { it.firstSeenAt < dayStart && it.lastSeenAt >= dayStart && it.nextReviewAt > now } == true
+        }
+
+        val due = candidates.filter { phrase -> progress[phrase.id]?.let { it.nextReviewAt <= now } == true }
+        val eligibleNew = candidates.filter {
+            inActiveLesson(it) && it.id !in progress && (newToday < dailyNew || !it.introducesStudyItem)
+        }
+        val unseen = eligibleNew.filterNot { it.category.advanced }.ifEmpty { eligibleNew }
         val newQuotaLeft = unseen.isNotEmpty()
 
         val reviewTurn = due.isNotEmpty() &&
             (!newQuotaLeft || (reviewsToday < dailyNew && reviewsToday <= newToday))
 
-        val seenByLesson = if (lessonOrder.isEmpty()) {
-            emptyMap()
-        } else {
-            val lessonSet = lessonOrder.toSet()
-            phrases.filter { it.id in rows && it.category.id in lessonSet }
-                .groupingBy { it.category.id }
-                .eachCount()
-        }
-        val seenTodayGrammars = if (grammarOf == null) {
-            emptySet()
-        } else {
-            phrases.filter { p -> rows[p.id]?.let { it.lastSeenAt >= dayStart } == true }
-                .mapTo(HashSet(), grammarOf)
-        }
-
         return when {
             // Sentences that are shown but never rated stay due, so the due set only grows: draw among the ones
             // that have waited longest, or a sentence could wait for months behind a random draw.
-            reviewTurn -> weighted(due.sortedBy { rows.getValue(it.id).lastSeenAt }.take(REVIEW_WINDOW)) {
-                reviewWeight(it, rows.getValue(it.id))
+            reviewTurn -> weighted(due.sortedBy { progress.getValue(it.id).lastSeenAt }.take(REVIEW_WINDOW)) {
+                reviewWeight(it, progress.getValue(it.id))
             }
             newQuotaLeft && inOrder -> unseen.first()
-            newQuotaLeft -> nextLessonSentence(unseen, lessonOrder, seenByLesson)
-                ?: nextDialogueSentence(unseen, focusCategoryId)
-                ?: pickNew(
-                    diverseGrammar(
-                        easiest(focused(simplestFirst(unseen, levelOrder, levelOf), focusCategoryId), complexityOf),
-                        seenTodayGrammars,
-                        grammarOf
+            newQuotaLeft -> {
+                val lesson = if (lessonOrder.isEmpty()) null else {
+                    val seenByLesson = phrases.asSequence().filter { it.id in progress }
+                        .groupingBy { it.category.id }.eachCount()
+                    nextLessonSentence(unseen, lessonOrder, seenByLesson)
+                }
+                lesson ?: nextDialogueSentence(unseen, focusCategoryId) ?: run {
+                    val seenTodayGrammars = if (grammarOf == null) emptySet() else {
+                        phrases.asSequence().filter { progress[it.id]?.let { row -> row.lastSeenAt >= dayStart } == true }
+                            .mapTo(HashSet(), grammarOf)
+                    }
+                    pickNew(
+                        diverseGrammar(
+                            easiest(focused(simplestFirst(unseen, levelOrder, levelOf), focusCategoryId), complexityOf),
+                            seenTodayGrammars,
+                            grammarOf
+                        )
                     )
-                )
-            // Hết chỉ tiêu câu mới: ôn thêm câu đã gặp. Câu còn trong thời gian chờ vẫn được lặp lại trước
-            // khi thêm câu mới; chỉ dùng câu mới khi chưa gặp câu nào.
+                }
+            }
+            // Extra practice uses already-seen cards, even while they are cooling down.
             else -> weighted(
-                candidates.filter { inActiveLesson(it) && it.id in rows }
-                    .ifEmpty { coolingDown(phrases.filter(::inActiveLesson), rows) }
-                    .ifEmpty { candidates.filter { it.id in rows } }
-                    .ifEmpty { coolingDown(phrases, rows) }
-                    .ifEmpty { candidates.filter(::inActiveLesson).ifEmpty { candidates } }
+                candidates.filter { inActiveLesson(it) && it.id in progress }
+                    .ifEmpty { coolingDown(phrases.filter(::inActiveLesson), progress) }
+                    .ifEmpty { candidates.filter { it.id in progress } }
+                    .ifEmpty { coolingDown(phrases, progress) }
             ) { phrase ->
-                val stage = rows[phrase.id]?.reviewStage ?: 0
+                val stage = progress[phrase.id]?.reviewStage ?: 0
                 // Câu đã thuộc giảm dần tần suất
                 phrase.frequency.toDouble() / (1 + stage)
             }

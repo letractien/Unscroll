@@ -1,0 +1,154 @@
+[
+  {
+    "id": "b03f_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Every student is very diligent.",
+      "vi": "Học sinh nào cũng rất chăm chỉ."
+    },
+    "note": {
+      "vi": "Hãy đổi nhóm người rồi dùng 每個 và 都."
+    },
+    "grammar": {
+      "en-US": "Every + N + be + very + Adj"
+    },
+    "leadIn": {
+      "en-US": "What are your students like?",
+      "vi": "Học sinh của bạn thế nào?"
+    }
+  },
+  {
+    "id": "b03f_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "That cat is very big.",
+      "vi": "Con mèo kia rất to."
+    },
+    "note": {
+      "vi": "Hãy dùng 大 hoặc 小 để tả một con vật."
+    },
+    "grammar": {
+      "en-US": "That + N + be + very + Adj"
+    },
+    "leadIn": {
+      "en-US": "This dog is a little small. What about that cat?",
+      "vi": "Con chó này hơi nhỏ. Còn con mèo kia thì sao?"
+    }
+  },
+  {
+    "id": "b03f_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "This dog is big, and that one is small.",
+      "vi": "Con chó này to, con kia nhỏ."
+    },
+    "note": {
+      "vi": "Hãy so sánh hai con vật bằng 大 và 小."
+    },
+    "grammar": {
+      "en-US": "This + N + be + Adj + and + that + one + be + Adj"
+    },
+    "leadIn": {
+      "en-US": "Are these two dogs the same size?",
+      "vi": "Hai con chó này có to bằng nhau không?"
+    }
+  },
+  {
+    "id": "b03f_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Mom isn't very happy.",
+      "vi": "Mẹ không vui lắm."
+    },
+    "note": {
+      "vi": "Hãy dùng 不是很 để nói về tâm trạng của một người."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj"
+    },
+    "leadIn": {
+      "en-US": "Is Mom happy today?",
+      "vi": "Hôm nay mẹ có vui không?"
+    }
+  },
+  {
+    "id": "b03f_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This room is very bright and has a big window.",
+      "vi": "Phòng này rất sáng, có một cửa sổ lớn."
+    },
+    "note": {
+      "vi": "Hãy miêu tả căn phòng của bạn bằng 亮 và 大."
+    },
+    "grammar": {
+      "en-US": "This + N + be + very + Adj + and + has + N"
+    },
+    "leadIn": {
+      "en-US": "Is this room bright?",
+      "vi": "Căn phòng này có sáng không?"
+    }
+  },
+  {
+    "id": "b03f_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'm not busy at all.",
+      "vi": "Tôi không bận chút nào."
+    },
+    "note": {
+      "vi": "Hãy dùng 一點也不 để nói mình rảnh."
+    },
+    "grammar": {
+      "en-US": "S + be + Adj + at + all"
+    },
+    "leadIn": {
+      "en-US": "Excuse me, are you very busy?",
+      "vi": "Xin lỗi, bạn có bận lắm không?"
+    }
+  },
+  {
+    "id": "b03f_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I think this car is very new.",
+      "vi": "Tôi thấy chiếc xe này rất mới."
+    },
+    "note": {
+      "vi": "Hãy đổi 非常新 thành một lời nhận xét khác."
+    },
+    "grammar": {
+      "en-US": "S + think + this + N + be + very + Adj"
+    },
+    "leadIn": {
+      "en-US": "What do you think of this car?",
+      "vi": "Bạn thấy chiếc xe này thế nào?"
+    }
+  },
+  {
+    "id": "b03f_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "You are too kind!",
+      "vi": "Bạn khách sáo quá!"
+    },
+    "note": {
+      "vi": "Hãy đáp lại khi một người bạn cảm ơn bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + too + Adj"
+    },
+    "leadIn": {
+      "en-US": "Thanks for your help!",
+      "vi": "Cảm ơn bạn đã giúp!"
+    }
+  }
+]

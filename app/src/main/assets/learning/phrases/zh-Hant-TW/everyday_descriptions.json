@@ -1,0 +1,420 @@
+[
+  {
+    "id": "b03f_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "每個學生都很認真。",
+      "vi": "Học sinh nào cũng rất chăm chỉ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Měi gè xué shēng dōu hěn rèn zhēn."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Měi ge xué shēng dōu hěn rèn zhēn."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đổi nhóm người rồi dùng 每個 và 都."
+    },
+    "grammar": {
+      "zh-Hant-TW": "每個 + N + 都 + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你的學生怎麼樣？",
+      "vi": "Học sinh của bạn thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ de xué shēng zěn me yàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "有，衣櫃非常大。",
+        "中文一點也不難。",
+        "那隻貓很大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Yǒu, yī guì fēi cháng dà.",
+        "Zhōng wén yì diǎn yě bù nán.",
+        "Nà zhī māo hěn dà."
+      ]
+    },
+    "meaningDistractors": [
+      "Có, tủ quần áo vô cùng to.",
+      "Tiếng Trung không khó chút nào.",
+      "Con mèo kia rất to."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "都很認真"
+      ]
+    }
+  },
+  {
+    "id": "b03f_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "那隻貓很大。",
+      "vi": "Con mèo kia rất to."
+    },
+    "reading": {
+      "zh-Hant-TW": "Nà zhī māo hěn dà."
+    },
+    "note": {
+      "vi": "Hãy dùng 大 hoặc 小 để tả một con vật."
+    },
+    "grammar": {
+      "zh-Hant-TW": "那隻 + N + 很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這隻狗有點小。那隻貓呢？",
+      "vi": "Con chó này hơi nhỏ. Còn con mèo kia thì sao?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè zhī gǒu yǒu diǎn xiǎo. Nà zhī māo ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "每個學生都很認真。",
+        "我覺得這輛車非常新。",
+        "這臺電視好大，可是太舊了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Měi gè xué shēng dōu hěn rèn zhēn.",
+        "Wǒ jué de zhè liàng chē fēi cháng xīn.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
+      ]
+    },
+    "meaningDistractors": [
+      "Học sinh nào cũng rất chăm chỉ.",
+      "Tôi thấy chiếc xe này rất mới.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "貓很大"
+      ]
+    }
+  },
+  {
+    "id": "b03f_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "這隻狗大，那隻小。",
+      "vi": "Con chó này to, con kia nhỏ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè zhī gǒu dà, nà zhī xiǎo."
+    },
+    "note": {
+      "vi": "Hãy so sánh hai con vật bằng 大 và 小."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這隻 + N + 大 + 那隻 + 小"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這兩隻狗一樣大嗎？",
+      "vi": "Hai con chó này có to bằng nhau không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè liǎng zhī gǒu yí yàng dà ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那隻貓很大。",
+        "我有兩隻貓，它們都很可愛。",
+        "中文一點也不難。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhī māo hěn dà.",
+        "Wǒ yǒu liǎng zhī māo, tā men dōu hěn kě ài.",
+        "Zhōng wén yì diǎn yě bù nán."
+      ]
+    },
+    "meaningDistractors": [
+      "Con mèo kia rất to.",
+      "Tôi có hai con mèo, chúng đều rất dễ thương.",
+      "Tiếng Trung không khó chút nào."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "那隻小"
+      ]
+    }
+  },
+  {
+    "id": "b03f_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "媽媽不是很開心。",
+      "vi": "Mẹ không vui lắm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Mā ma bú shì hěn kāi xīn."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Mā ma bù shì hěn kāi xīn."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 不是很 để nói về tâm trạng của một người."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 不是很 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "媽媽今天開不開心？",
+      "vi": "Hôm nay mẹ có vui không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Mā ma jīn tiān kāi bù kāi xīn?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那隻貓很大。",
+        "有，衣櫃非常大。",
+        "這本書很新。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhī māo hěn dà.",
+        "Yǒu, yī guì fēi cháng dà.",
+        "Zhè běn shū hěn xīn."
+      ]
+    },
+    "meaningDistractors": [
+      "Con mèo kia rất to.",
+      "Có, tủ quần áo vô cùng to.",
+      "Quyển sách này rất mới."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "不是很開心"
+      ]
+    }
+  },
+  {
+    "id": "b03f_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "這個房間很亮，有一個大窗戶。",
+      "vi": "Phòng này rất sáng, có một cửa sổ lớn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Zhè gè fáng jiān hěn liàng, yǒu yí gè dà chuāng hù."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè gè fáng jiān hěn liàng, yǒu yí ge dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yí gè dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yí ge dà chuāng hù.",
+        "Zhè gè fáng jiān hěn liàng, yǒu yī gè dà chuāng hù.",
+        "Zhè gè fáng jiān hěn liàng, yǒu yī ge dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yī gè dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yī ge dà chuāng hù."
+      ]
+    },
+    "note": {
+      "vi": "Hãy miêu tả căn phòng của bạn bằng 亮 và 大."
+    },
+    "grammar": {
+      "zh-Hant-TW": "這個 + N + 很 + Adj + 有 + Num+M + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "這個房間亮不亮？",
+      "vi": "Căn phòng này có sáng không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Zhè gè fáng jiān liàng bú liàng?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "那隻貓很大。",
+        "媽媽不是很開心。",
+        "這雙鞋有點舊。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nà zhī māo hěn dà.",
+        "Mā ma bú shì hěn kāi xīn.",
+        "Zhè shuāng xié yǒu diǎn jiù."
+      ]
+    },
+    "meaningDistractors": [
+      "Con mèo kia rất to.",
+      "Mẹ không vui lắm.",
+      "Đôi giày này hơi cũ."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "有一個大窗戶"
+      ]
+    }
+  },
+  {
+    "id": "b03f_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我一點也不忙。",
+      "vi": "Tôi không bận chút nào."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ yì diǎn yě bù máng."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yī diǎn yě bù máng."
+      ]
+    },
+    "note": {
+      "vi": "Hãy dùng 一點也不 để nói mình rảnh."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 一點也不 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "不好意思，你很忙嗎？",
+      "vi": "Xin lỗi, bạn có bận lắm không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Bù hǎo yì si, nǐ hěn máng ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "中文一點也不難。",
+        "媽媽不是很開心。",
+        "有，衣櫃非常大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhōng wén yì diǎn yě bù nán.",
+        "Mā ma bú shì hěn kāi xīn.",
+        "Yǒu, yī guì fēi cháng dà."
+      ]
+    },
+    "meaningDistractors": [
+      "Tiếng Trung không khó chút nào.",
+      "Mẹ không vui lắm.",
+      "Có, tủ quần áo vô cùng to."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "一點也不忙"
+      ]
+    }
+  },
+  {
+    "id": "b03f_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "我覺得這輛車非常新。",
+      "vi": "Tôi thấy chiếc xe này rất mới."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ jué de zhè liàng chē fēi cháng xīn."
+    },
+    "note": {
+      "vi": "Hãy đổi 非常新 thành một lời nhận xét khác."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 覺得 + 這輛 + N + 非常 + Adj"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你覺得這輛車怎麼樣呢？",
+      "vi": "Bạn thấy chiếc xe này thế nào?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ jué de zhè liàng chē zěn me yàng ne?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我的電腦很新，但冷氣有點舊。",
+        "這雙鞋有點舊。",
+        "那隻貓很大。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ de diàn nǎo hěn xīn, dàn lěng qì yǒu diǎn jiù.",
+        "Zhè shuāng xié yǒu diǎn jiù.",
+        "Nà zhī māo hěn dà."
+      ]
+    },
+    "meaningDistractors": [
+      "Máy tính của tôi rất mới nhưng máy lạnh hơi cũ.",
+      "Đôi giày này hơi cũ.",
+      "Con mèo kia rất to."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "這輛車非常新"
+      ]
+    }
+  },
+  {
+    "id": "b03f_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "你太客氣了！",
+      "vi": "Bạn khách sáo quá!"
+    },
+    "reading": {
+      "zh-Hant-TW": "Nǐ tài kè qì le!"
+    },
+    "note": {
+      "vi": "Hãy đáp lại khi một người bạn cảm ơn bạn."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 太 + Adj + 了"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "謝謝你幫忙！",
+      "vi": "Cảm ơn bạn đã giúp!"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiè xie nǐ bāng máng!"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "這隻狗大，那隻小。",
+        "我覺得這輛車非常新。",
+        "這臺電視好大，可是太舊了。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Zhè zhī gǒu dà, nà zhī xiǎo.",
+        "Wǒ jué de zhè liàng chē fēi cháng xīn.",
+        "Zhè tái diàn shì hǎo dà, kě shì tài jiù le."
+      ]
+    },
+    "meaningDistractors": [
+      "Con chó này to, con kia nhỏ.",
+      "Tôi thấy chiếc xe này rất mới.",
+      "Cái tivi này to quá, nhưng cũ quá."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "太客氣了"
+      ]
+    }
+  }
+]

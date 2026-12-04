@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Yě kě yǐ shuō yì bǎi èr."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yě kě yǐ shuō yī bǎi èr."
+      ]
+    },
     "note": {
       "vi": "Hãy nói gọn số ba nghìn năm trăm theo cách tương tự."
     },
@@ -164,7 +169,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng."
+        "Wǒ men xué xiào yǒu yì qiān liǎng bǎi ge xué shēng.",
+        "Wǒ men xué xiào yǒu yī qiān liǎng bǎi gè xué shēng.",
+        "Wǒ men xué xiào yǒu yī qiān liǎng bǎi ge xué shēng."
       ]
     },
     "note": {
@@ -216,6 +223,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ jiā yǒu yì bǎi yī shí běn shū."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ jiā yǒu yī bǎi yī shí běn shū."
+      ]
+    },
     "note": {
       "vi": "Hãy đọc 210 và 310, nhớ đọc đủ chữ 一 trước 十."
     },
@@ -265,11 +277,16 @@
     "reading": {
       "zh-Hant-TW": "Yuè nán yǒu yí yì rén."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yuè nán yǒu yī yì rén."
+      ]
+    },
     "note": {
       "vi": "Hãy đọc số dân của một nước bằng đơn vị 億."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + Num+M + N。"
+      "zh-Hant-TW": "S + 有 + Num + 人。"
     },
     "leadIn": {
       "zh-Hant-TW": "臺灣有兩千三百萬人，越南呢？",
@@ -318,7 +335,7 @@
       "vi": "Hãy đọc 兩千三百萬 theo từng đơn vị: nghìn, trăm, vạn."
     },
     "grammar": {
-      "zh-Hant-TW": "S + 有 + Num+M + N。"
+      "zh-Hant-TW": "S + 有 + Num + 人。"
     },
     "leadIn": {
       "zh-Hant-TW": "臺灣有多少人？",
@@ -362,6 +379,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Wǒ yǒu yì bǎi líng èr zhāng zhǐ."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ yǒu yī bǎi líng èr zhāng zhǐ."
+      ]
     },
     "note": {
       "vi": "Hãy đọc 102, sau đó đổi số tờ giấy."
@@ -460,6 +482,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Yì qiān wàn bú shì yí yì."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Yī qiān wàn bù shì yī yì."
+      ]
     },
     "note": {
       "vi": "Hãy đọc 10.000.000 và 100.000.000 thành hai số riêng."

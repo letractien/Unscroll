@@ -1,0 +1,135 @@
+[
+  {
+    "id": "a01_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Hello, may I ask if you're Teacher Wang?",
+      "vi": "Xin chào, cho hỏi thầy có phải là thầy Vương không ạ?"
+    },
+    "note": {
+      "vi": "Hãy dùng 您 và 請問 khi xác nhận tên của một giáo viên."
+    },
+    "grammar": {
+      "en-US": "Hello + may + S + ask + if + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Hello, I'm your teacher.",
+      "vi": "Chào các em, tôi là giáo viên của các em."
+    }
+  },
+  {
+    "id": "a01_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "I'm not a teacher. I'm Teacher Wang's classmate.",
+      "vi": "Tôi không phải giáo viên, tôi là bạn học của thầy Vương."
+    },
+    "note": {
+      "vi": "Hãy đính chính nghề nghiệp rồi cho biết mối quan hệ của bạn."
+    },
+    "grammar": {
+      "en-US": "S + be + not + N + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Excuse me, are you a teacher?",
+      "vi": "Cho hỏi thầy có phải là giáo viên không ạ?"
+    }
+  },
+  {
+    "id": "a01_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "No, she's not British. She's Taiwanese.",
+      "vi": "Không, cô ấy không phải người Anh, cô ấy là người Đài Loan."
+    },
+    "note": {
+      "vi": "Hãy phủ định một quốc tịch rồi nói quốc tịch đúng."
+    },
+    "grammar": {
+      "en-US": "No + S + be + not + N + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Is your younger sister British?",
+      "vi": "Em gái bạn là người Anh phải không?"
+    }
+  },
+  {
+    "id": "a01_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Are you and Mr Wang both doctors?",
+      "vi": "Bạn và ông Vương đều là bác sĩ phải không?"
+    },
+    "note": {
+      "vi": "Hãy dùng 都 khi hỏi về nghề của hai người."
+    },
+    "grammar": {
+      "en-US": "be + S + and + N + both + N"
+    },
+    "leadIn": {
+      "en-US": "I'm a doctor, and Mr Wang is my older brother.",
+      "vi": "Tôi là bác sĩ, ông Vương là anh trai tôi."
+    }
+  },
+  {
+    "id": "a01_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "This is Ms Wang's pen, not mine.",
+      "vi": "Đây là bút của cô Vương, không phải của tôi."
+    },
+    "note": {
+      "vi": "Hãy dùng 的 để nói đồ vật thuộc về ai rồi phủ định sở hữu."
+    },
+    "grammar": {
+      "en-US": "This + be + N + not + mine"
+    },
+    "leadIn": {
+      "en-US": "Is this your pen?",
+      "vi": "Đây là bút của bạn phải không?"
+    }
+  },
+  {
+    "id": "a01_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I'm Vietnamese too. Are you also a student?",
+      "vi": "Tôi cũng là người Việt Nam, bạn cũng là học sinh phải không?"
+    },
+    "note": {
+      "vi": "Hãy xác nhận điểm chung rồi hỏi thêm về vai trò của người kia."
+    },
+    "grammar": {
+      "en-US": "S + be + N + too + be + S + also + N"
+    },
+    "leadIn": {
+      "en-US": "Hello, I'm Vietnamese. What about you?",
+      "vi": "Chào bạn, tôi là người Việt Nam, còn bạn?"
+    }
+  },
+  {
+    "id": "a01_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Sorry, I'm not Xiaoming. I'm his younger brother.",
+      "vi": "Xin lỗi, tôi không phải Tiểu Minh, tôi là em trai anh ấy."
+    },
+    "note": {
+      "vi": "Hãy xin lỗi rồi sửa tên và quan hệ khi bị nhận nhầm."
+    },
+    "grammar": {
+      "en-US": "Sorry + S + be + not + N + S + be + N"
+    },
+    "leadIn": {
+      "en-US": "Hello, are you Wang Xiaoming?",
+      "vi": "Chào bạn, cho hỏi bạn là Vương Tiểu Minh phải không?"
+    }
+  }
+]

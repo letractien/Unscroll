@@ -33,7 +33,9 @@
         "more_words",
         "titles_family",
         "names_places",
+        "meeting_and_clarifying",
         "things_numbers",
+        "counting_and_confirming",
         "adjective_degree",
         "adjective_questions",
         "room_and_things",
@@ -47,8 +49,17 @@
         "age_and_price",
         "daily_schedule",
         "clothes_and_preferences",
+        "everyday_descriptions",
+        "health_and_safety",
+        "describing_and_choosing",
         "gifts_and_calls",
-        "appointments_and_market"
+        "calls_and_plans",
+        "actions_and_reasons",
+        "making_arrangements",
+        "appointments_and_market",
+        "ordering_and_prices",
+        "times_and_routines",
+        "appointments_and_orders"
       ]
     }
   ],
@@ -189,6 +200,19 @@
       "lesson": 1
     },
     {
+      "id": "meeting_and_clarifying",
+      "idPrefix": "a01",
+      "pool": "application",
+      "title": {
+        "en": "Meeting and clarifying"
+      },
+      "shortTitle": {
+        "en": "Introductions"
+      },
+      "lesson": 1,
+      "advanced": true
+    },
+    {
       "id": "things_numbers",
       "idPrefix": "object",
       "pool": "thinking",
@@ -196,6 +220,19 @@
         "en": "Things, places and big numbers"
       },
       "lesson": 2
+    },
+    {
+      "id": "counting_and_confirming",
+      "idPrefix": "a02",
+      "pool": "application",
+      "title": {
+        "en": "Counting and confirming"
+      },
+      "shortTitle": {
+        "en": "Quantities"
+      },
+      "lesson": 2,
+      "advanced": true
     },
     {
       "id": "adjective_degree",
@@ -315,6 +352,37 @@
       "lesson": 3
     },
     {
+      "id": "everyday_descriptions",
+      "idPrefix": "b03f",
+      "pool": "application",
+      "title": {
+        "en": "Everyday descriptions"
+      },
+      "lesson": 3
+    },
+    {
+      "id": "health_and_safety",
+      "idPrefix": "b03g",
+      "pool": "application",
+      "title": {
+        "en": "Health and safety"
+      },
+      "lesson": 3
+    },
+    {
+      "id": "describing_and_choosing",
+      "idPrefix": "a03",
+      "pool": "application",
+      "title": {
+        "en": "Describing and choosing"
+      },
+      "shortTitle": {
+        "en": "Descriptions"
+      },
+      "lesson": 3,
+      "advanced": true
+    },
+    {
       "id": "gifts_and_calls",
       "idPrefix": "b04e",
       "pool": "application",
@@ -324,6 +392,37 @@
       "lesson": 4
     },
     {
+      "id": "calls_and_plans",
+      "idPrefix": "b04f",
+      "pool": "application",
+      "title": {
+        "en": "Calls and plans"
+      },
+      "lesson": 4
+    },
+    {
+      "id": "actions_and_reasons",
+      "idPrefix": "b04g",
+      "pool": "application",
+      "title": {
+        "en": "Actions and reasons"
+      },
+      "lesson": 4
+    },
+    {
+      "id": "making_arrangements",
+      "idPrefix": "a04",
+      "pool": "application",
+      "title": {
+        "en": "Making arrangements"
+      },
+      "shortTitle": {
+        "en": "Arrangements"
+      },
+      "lesson": 4,
+      "advanced": true
+    },
+    {
       "id": "appointments_and_market",
       "idPrefix": "b05e",
       "pool": "application",
@@ -331,6 +430,37 @@
         "en": "Making plans and shopping"
       },
       "lesson": 5
+    },
+    {
+      "id": "ordering_and_prices",
+      "idPrefix": "b05f",
+      "pool": "application",
+      "title": {
+        "en": "Ordering and prices"
+      },
+      "lesson": 5
+    },
+    {
+      "id": "times_and_routines",
+      "idPrefix": "b05g",
+      "pool": "application",
+      "title": {
+        "en": "Times and routines"
+      },
+      "lesson": 5
+    },
+    {
+      "id": "appointments_and_orders",
+      "idPrefix": "a05",
+      "pool": "application",
+      "title": {
+        "en": "Appointments and orders"
+      },
+      "shortTitle": {
+        "en": "Orders"
+      },
+      "lesson": 5,
+      "advanced": true
     },
     {
       "id": "words_lesson1",

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "b05g_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Aming gets up at six in the morning.",
+      "vi": "A Minh thức dậy lúc sáu giờ sáng."
+    },
+    "note": {
+      "vi": "Hãy nói giờ thức dậy của bạn bằng cấu trúc này."
+    },
+    "grammar": {
+      "en-US": "S + gets + up + at + Time"
+    },
+    "leadIn": {
+      "en-US": "When does Aming get up each morning?",
+      "vi": "Mỗi sáng A Minh thức dậy lúc mấy giờ?"
+    }
+  },
+  {
+    "id": "b05g_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "He has breakfast at six thirty in the morning.",
+      "vi": "Anh ấy ăn sáng lúc sáu giờ rưỡi."
+    },
+    "note": {
+      "vi": "Hãy nói giờ ăn sáng của bạn bằng 點半 nếu phù hợp."
+    },
+    "grammar": {
+      "en-US": "S + has + breakfast + at + Time"
+    },
+    "leadIn": {
+      "en-US": "When does Aming eat breakfast?",
+      "vi": "A Minh ăn sáng lúc mấy giờ?"
+    }
+  },
+  {
+    "id": "b05g_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Aming picks up his child at four forty-five in the afternoon.",
+      "vi": "A Minh đón con lúc bốn giờ bốn mươi lăm chiều."
+    },
+    "note": {
+      "vi": "Hãy nói giờ đón con hoặc một giờ hẹn khác."
+    },
+    "grammar": {
+      "en-US": "S + picks + up + O + at + Time"
+    },
+    "leadIn": {
+      "en-US": "What time does Aming pick up his child in the afternoon?",
+      "vi": "A Minh đón con lúc mấy giờ chiều?"
+    }
+  },
+  {
+    "id": "b05g_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Aming goes to bed at ten at night.",
+      "vi": "A Minh đi ngủ lúc mười giờ tối."
+    },
+    "note": {
+      "vi": "Hãy nói giờ đi ngủ của mình theo cùng mẫu câu."
+    },
+    "grammar": {
+      "en-US": "S + goes + to + bed + at + Time"
+    },
+    "leadIn": {
+      "en-US": "What time does Aming go to bed at night?",
+      "vi": "A Minh đi ngủ lúc mấy giờ tối?"
+    }
+  },
+  {
+    "id": "b05g_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "What's your house number, please?",
+      "vi": "Cho hỏi, nhà bạn số mấy?"
+    },
+    "note": {
+      "vi": "Hãy dùng 幾號 để hỏi số nhà khi tới thăm bạn."
+    },
+    "grammar": {
+      "en-US": "What + be + N + please"
+    },
+    "leadIn": {
+      "en-US": "Come to my place for dinner on Saturday.",
+      "vi": "Thứ Bảy bạn đến nhà tôi ăn cơm nhé."
+    }
+  },
+  {
+    "id": "b05g_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I've been to China three times.",
+      "vi": "Tôi đã đi Trung Quốc ba lần rồi."
+    },
+    "note": {
+      "vi": "Hãy thay số lần và địa điểm trong câu."
+    },
+    "grammar": {
+      "en-US": "S + have + been + to + Place + Num + times"
+    },
+    "leadIn": {
+      "en-US": "How many times have you been to China?",
+      "vi": "Bạn đã đi Trung Quốc mấy lần rồi?"
+    }
+  },
+  {
+    "id": "b05g_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Six minutes and three seconds.",
+      "vi": "Sáu phút lẻ ba giây."
+    },
+    "note": {
+      "vi": "Hãy đọc số phút và giây của một lần bấm giờ."
+    },
+    "grammar": {
+      "en-US": "Num + minutes + and + Num + seconds"
+    },
+    "leadIn": {
+      "en-US": "How many minutes and seconds did the run take?",
+      "vi": "Chạy hết mấy phút mấy giây?"
+    }
+  },
+  {
+    "id": "b05g_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "There are twenty-four hours in a day.",
+      "vi": "Một ngày có hai mươi bốn giờ."
+    },
+    "note": {
+      "vi": "Hãy phân biệt giờ trên đồng hồ với số giờ kéo dài."
+    },
+    "grammar": {
+      "en-US": "There + be + Num + hours + in + N"
+    },
+    "leadIn": {
+      "en-US": "How many hours are there in a day?",
+      "vi": "Một ngày có bao nhiêu giờ?"
+    }
+  },
+  {
+    "id": "b05g_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She's been studying Japanese these past few months.",
+      "vi": "Mấy tháng nay cô ấy đang học tiếng Nhật."
+    },
+    "note": {
+      "vi": "Hãy dùng 這幾個月 để kể một việc bạn đang học."
+    },
+    "grammar": {
+      "en-US": "S + have + been + V-ing + N + these + past + few + months"
+    },
+    "leadIn": {
+      "en-US": "What has Xiaolan been studying lately?",
+      "vi": "Gần đây Tiểu Lan đang học gì?"
+    }
+  },
+  {
+    "id": "b05g_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She went to Japan last year to visit a friend.",
+      "vi": "Năm ngoái cô ấy đến Nhật thăm bạn."
+    },
+    "note": {
+      "vi": "Hãy đổi địa điểm và nói mục đích một chuyến đi."
+    },
+    "grammar": {
+      "en-US": "S + went + to + Place + Time + to + visit + O"
+    },
+    "leadIn": {
+      "en-US": "Why did Xiaolan go to Japan last year?",
+      "vi": "Năm ngoái Tiểu Lan đến Nhật làm gì?"
+    }
+  }
+]

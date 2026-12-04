@@ -209,7 +209,7 @@
     "frequency": 4,
     "text": {
       "en-US": "She is wearing red clothes.",
-      "vi": "Cô bé mặc áo màu đỏ."
+      "vi": "Cô bé mặc trang phục màu đỏ."
     },
     "note": {
       "vi": "Hãy nói một người bạn thường mặc màu gì."
@@ -303,6 +303,25 @@
         "how old you",
         "how older are you"
       ]
+    }
+  },
+  {
+    "id": "meet_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Good morning, ma'am! Nice to meet you.",
+      "vi": "Cháu chào cô buổi sáng! Rất vui được gặp cô."
+    },
+    "note": {
+      "vi": "Hãy chào mẹ của một người bạn lần đầu gặp."
+    },
+    "grammar": {
+      "en-US": "Good + morning + N + Nice + to + meet + O"
+    },
+    "leadIn": {
+      "en-US": "Hello! I'm Xiaohua's mother.",
+      "vi": "Chào các cháu! Cô là mẹ của Tiểu Hoa."
     }
   }
 ]

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "b03g_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "Officer, my daughter is missing.",
+      "vi": "Thưa anh cảnh sát, con gái tôi bị lạc rồi."
+    },
+    "note": {
+      "vi": "Hãy nói bạn cần tìm ai khi nhờ cảnh sát giúp."
+    },
+    "grammar": {
+      "en-US": "N + S + be + missing"
+    },
+    "leadIn": {
+      "en-US": "Sir, do you need help?",
+      "vi": "Thưa ông, ông cần giúp đỡ không?"
+    }
+  },
+  {
+    "id": "b03g_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "May I ask how old your daughter is?",
+      "vi": "Xin hỏi, con gái anh mấy tuổi rồi?"
+    },
+    "note": {
+      "vi": "Hãy thay con gái bằng một người khác rồi hỏi tuổi."
+    },
+    "grammar": {
+      "en-US": "May + S + ask + how + old + N + be"
+    },
+    "leadIn": {
+      "en-US": "My daughter is missing.",
+      "vi": "Con gái tôi bị lạc rồi."
+    }
+  },
+  {
+    "id": "b03g_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "She's five years old this year.",
+      "vi": "Năm nay bé năm tuổi rồi."
+    },
+    "note": {
+      "vi": "Hãy thay năm tuổi bằng số tuổi khác."
+    },
+    "grammar": {
+      "en-US": "S + be + Num + years + old + this + year"
+    },
+    "leadIn": {
+      "en-US": "How old is your daughter?",
+      "vi": "Con gái anh mấy tuổi rồi?"
+    }
+  },
+  {
+    "id": "b03g_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "en-US": "What does your daughter look like?",
+      "vi": "Con gái anh trông như thế nào?"
+    },
+    "note": {
+      "vi": "Hãy tập hỏi đặc điểm nhận dạng của một người."
+    },
+    "grammar": {
+      "en-US": "What + does + N + look + like"
+    },
+    "leadIn": {
+      "en-US": "My daughter is five, and she's missing.",
+      "vi": "Con gái tôi năm tuổi, bé bị lạc rồi."
+    }
+  },
+  {
+    "id": "b03g_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Her eyes aren't very big, and her nose has a high bridge.",
+      "vi": "Bé có mắt không to lắm và sống mũi cao."
+    },
+    "note": {
+      "vi": "Hãy dùng 不太 để tả một đặc điểm nhận dạng."
+    },
+    "grammar": {
+      "en-US": "S + be + very + Adj + and + S + has + N"
+    },
+    "leadIn": {
+      "en-US": "What do her eyes and nose look like?",
+      "vi": "Mắt và mũi bé trông thế nào?"
+    }
+  },
+  {
+    "id": "b03g_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "Her name is Wang Xiaomei.",
+      "vi": "Bé tên là Vương Tiểu Mỹ."
+    },
+    "note": {
+      "vi": "Hãy nói họ tên đầy đủ khi được hỏi tên của bé."
+    },
+    "grammar": {
+      "en-US": "Her + name + be + N"
+    },
+    "leadIn": {
+      "en-US": "May I ask your daughter's name?",
+      "vi": "Xin hỏi, con gái anh tên gì?"
+    }
+  },
+  {
+    "id": "b03g_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "She's not feeling very well today.",
+      "vi": "Hôm nay cô ấy thấy không khỏe lắm."
+    },
+    "note": {
+      "vi": "Hãy đổi 她 thành người bạn muốn hỏi thăm."
+    },
+    "grammar": {
+      "en-US": "S + be + feeling + very + well + Time"
+    },
+    "leadIn": {
+      "en-US": "How is she doing now, ma'am?",
+      "vi": "Cô ơi, cô ấy sao rồi ạ?"
+    }
+  },
+  {
+    "id": "b03g_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "What about the doctors? Are they busy?",
+      "vi": "Còn các bác sĩ thì sao? Họ có bận không?"
+    },
+    "note": {
+      "vi": "Hãy dùng 呢 để hỏi thêm về một người khác."
+    },
+    "grammar": {
+      "en-US": "What + about + N + be + S + busy"
+    },
+    "leadIn": {
+      "en-US": "She's not feeling well, but there are too many people.",
+      "vi": "Cô ấy không khỏe lắm, nhưng đông người quá."
+    }
+  }
+]

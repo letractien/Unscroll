@@ -1,0 +1,415 @@
+[
+  {
+    "id": "b04g_001",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我媽開餐廳，她是老闆。",
+      "vi": "Mẹ tôi mở nhà hàng, bà là chủ quán."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ mā kāi cān tīng, tā shì lǎo bǎn."
+    },
+    "note": {
+      "vi": "Hãy nói người nhà làm công việc gì và ở đâu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 開 + N + S + 是 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你媽媽做什麼工作？",
+      "vi": "Mẹ bạn làm nghề gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ mā ma zuò shén me gōng zuò?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我爸爸在醫院工作。",
+        "平常他走路去上班。",
+        "她現在在學校上課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ bà ba zài yī yuàn gōng zuò.",
+        "Píng cháng tā zǒu lù qù shàng bān.",
+        "Tā xiàn zài zài xué xiào shàng kè."
+      ]
+    },
+    "meaningDistractors": [
+      "Bố tôi làm việc ở bệnh viện.",
+      "Bình thường ông ấy đi bộ đi làm.",
+      "Bây giờ cô ấy đang học ở trường."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "我媽開餐廳"
+      ]
+    }
+  },
+  {
+    "id": "b04g_002",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他沒有在吃飯。",
+      "vi": "Bây giờ anh ấy không ăn cơm."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā méi yǒu zài chī fàn."
+    },
+    "note": {
+      "vi": "Hãy phủ định một hành động đang diễn ra bằng 沒有在."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 沒有在 + 吃飯"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "他現在在吃飯嗎？",
+      "vi": "Bây giờ anh ấy có đang ăn cơm không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā xiàn zài zài chī fàn ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我在看電影。",
+        "我媽開餐廳，她是老闆。",
+        "小蘭今天不上課。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ zài kàn diàn yǐng.",
+        "Wǒ mā kāi cān tīng, tā shì lǎo bǎn.",
+        "Xiǎo lán jīn tiān bú shàng kè."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi đang xem phim.",
+      "Mẹ tôi mở nhà hàng, bà là chủ quán.",
+      "Hôm nay Tiểu Lan không đi học."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "沒有在吃飯"
+      ]
+    }
+  },
+  {
+    "id": "b04g_003",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "我是沒有空，不是不想吃。",
+      "vi": "Tôi bận chứ không phải không muốn ăn."
+    },
+    "reading": {
+      "zh-Hant-TW": "Wǒ shì méi yǒu kòng, bú shì bù xiǎng chī."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ shì méi yǒu kòng, bù shì bù xiǎng chī."
+      ]
+    },
+    "note": {
+      "vi": "Hãy giải thích lý do thật khi từ chối một lời mời."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是 + 沒有空 + 不是 + 不想吃"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "你不想跟我們一起吃飯嗎？",
+      "vi": "Bạn không muốn ăn cùng chúng tôi à?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Nǐ bù xiǎng gēn wǒ men yì qǐ chī fàn ma?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "她在，我去叫她。",
+        "平常他走路去上班。",
+        "我爸爸在醫院工作。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Tā zài, wǒ qù jiào tā.",
+        "Píng cháng tā zǒu lù qù shàng bān.",
+        "Wǒ bà ba zài yī yuàn gōng zuò."
+      ]
+    },
+    "meaningDistractors": [
+      "Bạn ấy ở nhà, để cô gọi bạn ấy.",
+      "Bình thường ông ấy đi bộ đi làm.",
+      "Bố tôi làm việc ở bệnh viện."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "不是不想吃"
+      ]
+    }
+  },
+  {
+    "id": "b04g_004",
+    "level": "A1",
+    "frequency": 5,
+    "text": {
+      "zh-Hant-TW": "他是不是在睡覺？",
+      "vi": "Anh ấy có phải đang ngủ không?"
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā shì bú shì zài shuì jiào?"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tā shì bù shì zài shuì jiào?"
+      ]
+    },
+    "note": {
+      "vi": "Hãy hỏi xem ai đó có đang làm một việc không."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 是不是 + 在 + 睡覺"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "小聲一點，我爸在房間裡。",
+      "vi": "Nói nhỏ thôi, bố tôi đang ở trong phòng."
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xiǎo shēng yì diǎn, wǒ bà zài fáng jiān lǐ."
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "你喝茶還是咖啡？",
+        "你可以給我介紹一兩本越文書嗎？",
+        "你喝不喝茶？"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Nǐ hē chá hái shì kā fēi?",
+        "Nǐ kě yǐ gěi wǒ jiè shào yì liǎng běn yuè wén shū ma?",
+        "Nǐ hē bù hē chá?"
+      ]
+    },
+    "meaningDistractors": [
+      "Bạn uống trà hay cà phê?",
+      "Bạn có thể giới thiệu cho tôi một hai quyển sách tiếng Việt không?",
+      "Bạn có uống trà không?"
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "是不是在睡覺"
+      ]
+    }
+  },
+  {
+    "id": "b04g_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "她每天都上課。",
+      "vi": "Ngày nào cô ấy cũng lên lớp."
+    },
+    "reading": {
+      "zh-Hant-TW": "Tā měi tiān dōu shàng kè."
+    },
+    "note": {
+      "vi": "Hãy đổi hoạt động để nói việc bạn làm hằng ngày."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 每天 + 都 + 上課"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "她是不是每天都上課？",
+      "vi": "Có phải ngày nào cô ấy cũng lên lớp không?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Tā shì bú shì měi tiān dōu shàng kè?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小蘭今天不上課。",
+        "我媽開餐廳，她是老闆。",
+        "他每天很晚回家。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo lán jīn tiān bú shàng kè.",
+        "Wǒ mā kāi cān tīng, tā shì lǎo bǎn.",
+        "Tā měi tiān hěn wǎn huí jiā."
+      ]
+    },
+    "meaningDistractors": [
+      "Hôm nay Tiểu Lan không đi học.",
+      "Mẹ tôi mở nhà hàng, bà là chủ quán.",
+      "Ngày nào anh ấy cũng về nhà rất muộn."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "每天都上課"
+      ]
+    }
+  },
+  {
+    "id": "b04g_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "學生們在寫漢字。",
+      "vi": "Các học sinh đang viết chữ Hán."
+    },
+    "reading": {
+      "zh-Hant-TW": "Xué shēng men zài xiě hàn zì."
+    },
+    "note": {
+      "vi": "Hãy đổi chủ ngữ và nói ai đang viết chữ Hán."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 在 + 寫 + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "學生們在做什麼？",
+      "vi": "Các học sinh đang làm gì?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Xué shēng men zài zuò shén me?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "小明看電視，小王讀書。",
+        "他沒有在吃飯。",
+        "我媽開餐廳，她是老闆。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Xiǎo míng kàn diàn shì, Xiǎo wáng dú shū.",
+        "Tā méi yǒu zài chī fàn.",
+        "Wǒ mā kāi cān tīng, tā shì lǎo bǎn."
+      ]
+    },
+    "meaningDistractors": [
+      "Tiểu Minh xem tivi, Tiểu Vương học bài.",
+      "Bây giờ anh ấy không ăn cơm.",
+      "Mẹ tôi mở nhà hàng, bà là chủ quán."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "在寫漢字"
+      ]
+    }
+  },
+  {
+    "id": "b04g_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "每位同學都有兩個本子和一支筆。",
+      "vi": "Mỗi bạn học đều có hai quyển vở và một cây bút."
+    },
+    "reading": {
+      "zh-Hant-TW": "Měi wèi tóng xué dōu yǒu liǎng gè běn zi hàn yì zhī bǐ."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Měi wèi tóng xué dōu yǒu liǎng gè běn zi hé yì zhī bǐ.",
+        "Měi wèi tóng xué dōu yǒu liǎng ge běn zi hàn yì zhī bǐ.",
+        "Měi wèi tóng xué dōu yǒu liǎng ge běn zi hé yì zhī bǐ.",
+        "Měi wèi tóng xué dōu yǒu liǎng gè běn zi hàn yī zhī bǐ.",
+        "Měi wèi tóng xué dōu yǒu liǎng gè běn zi hé yī zhī bǐ.",
+        "Měi wèi tóng xué dōu yǒu liǎng ge běn zi hàn yī zhī bǐ.",
+        "Měi wèi tóng xué dōu yǒu liǎng ge běn zi hé yī zhī bǐ."
+      ]
+    },
+    "note": {
+      "vi": "Hãy đếm hai loại đồ dùng rồi nói mỗi bạn có bao nhiêu."
+    },
+    "grammar": {
+      "zh-Hant-TW": "每位 + N + 都有 + Num+M + N + 和 + Num+M + N"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "每位同學有幾個本子、幾支筆？",
+      "vi": "Mỗi bạn học có mấy quyển vở và mấy cây bút?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Měi wèi tóng xué yǒu jǐ gè běn zi, jǐ zhī bǐ?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我媽開餐廳，她是老闆。",
+        "我送她一本中文書。",
+        "和平路有一家很好吃的中國餐廳。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ mā kāi cān tīng, tā shì lǎo bǎn.",
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Hé píng lù yǒu yì jiā hěn hǎo chī de Zhōng guó cān tīng."
+      ]
+    },
+    "meaningDistractors": [
+      "Mẹ tôi mở nhà hàng, bà là chủ quán.",
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "兩個本子和一支筆"
+      ]
+    }
+  },
+  {
+    "id": "b04g_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "zh-Hant-TW": "爸爸買花送給媽媽。",
+      "vi": "Bố mua hoa tặng mẹ."
+    },
+    "reading": {
+      "zh-Hant-TW": "Bà ba mǎi huā sòng gěi mā ma."
+    },
+    "note": {
+      "vi": "Hãy đổi người nhận và đồ vật được tặng."
+    },
+    "grammar": {
+      "zh-Hant-TW": "S + 買 + N + 送給 + O"
+    },
+    "leadIn": {
+      "zh-Hant-TW": "爸爸買花送給誰？",
+      "vi": "Bố mua hoa tặng ai?"
+    },
+    "leadInReading": {
+      "zh-Hant-TW": "Bà ba mǎi huā sòng gěi shéi?"
+    },
+    "distractors": {
+      "zh-Hant-TW": [
+        "我送她一本中文書。",
+        "我送她一件新衣服。",
+        "這輛車是我爸借給我的。"
+      ]
+    },
+    "distractorReadings": {
+      "zh-Hant-TW": [
+        "Wǒ sòng tā yì běn zhōng wén shū.",
+        "Wǒ sòng tā yí jiàn xīn yī fú.",
+        "Zhè liàng chē shì wǒ bà jiè gěi wǒ de."
+      ]
+    },
+    "meaningDistractors": [
+      "Tôi tặng cô ấy một quyển sách tiếng Trung.",
+      "Tôi tặng cô ấy một chiếc áo mới.",
+      "Chiếc xe này là bố tôi cho mượn."
+    ],
+    "cloze": {
+      "zh-Hant-TW": [
+        "送給媽媽"
+      ]
+    }
+  }
+]
