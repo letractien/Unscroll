@@ -284,6 +284,19 @@ class ExerciseEngineTest {
     }
 
     @Test
+    fun meaningsRequireFourDistinctChoicesEvenWhenSeveralPhrasesShareATranslation() {
+        val catalog = TestCatalog.full
+        val target = catalog.phrases.first { it.isSentence }.copy(meaningDistractors = emptyList())
+        val repeatedMeanings = (1..4).map { target.copy(id = "same-meaning-$it") }
+        assertTrue(ExerciseEngine.meaningOptions(target, repeatedMeanings, Random(7)).isEmpty())
+
+        val repeatedAuthoring = target.copy(meaningDistractors = listOf(target.meaning, target.meaning))
+        val choices = ExerciseEngine.meaningOptions(repeatedAuthoring, catalog.phrases, Random(7))
+        assertEquals(ExerciseEngine.OPTION_COUNT, choices.toSet().size)
+        assertEquals(1, choices.count { it == target.meaning })
+    }
+
+    @Test
     fun noVocabularyBlankOffersTwoWordsThatFillTheSameSlot() {
         val full = TestCatalog.full
         val language = checkNotNull(full.language("zh-Hant-TW"))

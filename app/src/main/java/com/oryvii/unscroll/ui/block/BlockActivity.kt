@@ -126,7 +126,10 @@ class BlockActivity : ComponentActivity() {
                         interactions.value++
                         viewModel.typeAnswer(text)
                     },
-                    onNextQuestion = viewModel::nextQuestion,
+                    onNextQuestion = {
+                        speaker.stop()
+                        viewModel.nextQuestion()
+                    },
                     isLoading = isLoading,
                     dailyLimitReached = dailyLimitReached,
                     speakingKey = speakingKey,
@@ -172,6 +175,7 @@ class BlockActivity : ComponentActivity() {
         setIntent(intent)
         extractIntentData(intent)
         // Một lần chặn mới: chọn câu mới.
+        speaker.stop()
         viewModel.onBlockedAgain()
     }
 
@@ -196,16 +200,21 @@ class BlockActivity : ComponentActivity() {
     }
 
     private fun speakText(text: String, language: StudyLanguage) {
-        val listening = viewModel.exercise.value?.let { it.mode == ExerciseMode.LISTEN && it.fullSentence == text } == true
-        val result = speaker.toggle(text, language) {
-            if (listening) Toast.makeText(this, R.string.exercise_audio_failed, Toast.LENGTH_SHORT).show()
+        val listening = viewModel.exercise.value?.takeIf { it.mode == ExerciseMode.LISTEN && it.fullSentence == text }
+        val recall = listening?.step as? ExerciseStep.Recall
+        val result = speaker.toggle(text, language, onPlaybackStarted = {
+            if (recall != null) viewModel.listenPlayed(recall)
+        }) {
+            if (listening != null) Toast.makeText(this, R.string.exercise_audio_failed, Toast.LENGTH_SHORT).show()
         }
         when (result) {
-            SpeakResult.SPOKEN -> if (listening) viewModel.listenPlayed()
+            SpeakResult.SPOKEN -> Unit
             SpeakResult.ENGINE_STARTING ->
                 Toast.makeText(this, R.string.phrase_voice_not_ready, Toast.LENGTH_SHORT).show()
             SpeakResult.ENGINE_UNAVAILABLE ->
                 Toast.makeText(this, R.string.phrase_voice_unavailable, Toast.LENGTH_LONG).show()
+            SpeakResult.PLAYBACK_FAILED ->
+                Toast.makeText(this, R.string.exercise_audio_failed, Toast.LENGTH_SHORT).show()
             SpeakResult.VOICE_MISSING ->
                 Toast.makeText(this, getString(R.string.phrase_voice_missing, language.name), Toast.LENGTH_LONG).show()
         }

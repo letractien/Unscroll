@@ -241,9 +241,9 @@ data class ExerciseUi(
     val offersHints: Boolean
         get() = canToggleMeaning || canToggleReading
 
-    /** An optional meaning is on screen while choosing: forced meanings and the answer phase do not count. */
+    /** A meaning hint was shown before checking. Required prompts and results do not count. */
     val optionalMeaningShown: Boolean
-        get() = step is ExerciseStep.Choosing && canToggleMeaning && translationVisible
+        get() = step !is ExerciseStep.Result && canToggleMeaning && translationVisible
 
     val canToggleReading: Boolean
         get() = showsReadingToggle && !readingLocked

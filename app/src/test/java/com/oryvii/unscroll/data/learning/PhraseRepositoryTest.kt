@@ -348,6 +348,20 @@ class PhraseRepositoryTest {
     }
 
     @Test
+    fun dismissingAnUnheardSentenceClearsReuseWithoutRatingIt() = runBlocking {
+        val repo = repository()
+        val shown = checkNotNull(repo.next())
+        val otherLanguage = if (shown.language.tag == first.tag) second.tag else first.tag
+        repo.dismissUnheard(shown.phrase.id, otherLanguage)
+        assertEquals(shown.phrase, PhraseRepository.peekRecent(now)?.phrase)
+
+        repo.dismissUnheard(shown.phrase.id, shown.language.tag)
+        assertNull(PhraseRepository.peekRecent(now))
+        assertEquals(shown.progress, repo.progress(shown.phrase.id, shown.language.tag))
+        assertNotEquals(shown.phrase, repo.next()?.phrase)
+    }
+
+    @Test
     fun changingTheLanguageInvalidatesTheKeptPhrase() = runBlocking {
         val repo = repository()
         assertEquals(first, repo.next()!!.language)

@@ -127,7 +127,7 @@ The first correct answer schedules confirmation one day later. A second correct 
 
 Built-in Taiwanese Mandarin lines, partner turns and words use bundled offline speech. Playback takes a byte range from `learning/speech/zh-TW/course.mp3` using `index.json`. The clips are synthesized using the Xinran voice from [PrimeTTS v2.1](https://huggingface.co/Luigi/PrimeTTS), released under Apache 2.0.
 
-Other text uses Android text-to-speech. Traditional Chinese requires a locally installed Taiwan voice for this fallback. The listening exercise unlocks its choices after playback starts. The learner can turn on pinyin beside the audio while answering. The meaning stays hidden until the result, where both appear automatically. The learner can skip the question even before playback.
+Other text uses Android text-to-speech. Traditional Chinese requires a locally installed Taiwan voice for this fallback. The listening exercise unlocks its choices after playback starts. The learner can turn on pinyin beside the audio while answering. The meaning stays hidden until the result, where both appear automatically. The learner can skip the question even before playback. Skipping before the audio starts leaves the existing review schedule in place.
 
 To refresh the clips after changing text or pinyin, download the pinned model and symbol table. Python needs `numpy`, `onnxruntime` and `pypinyin==0.55.0`. Put `ffmpeg` on the path.
 

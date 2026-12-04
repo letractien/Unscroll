@@ -319,23 +319,24 @@ object ExerciseEngine {
     }
 
     /**
-     * Four meaning options for reading or listening. Built-in material has reviewed alternatives;
-     * other cards use distinct meanings from the same scene first, then the rest of [pool].
+     * Four distinct meaning options for reading or listening, or an empty list when there are too few.
+     * Authored alternatives come first, followed by other meanings from the same scene and then the rest.
      */
     fun meaningOptions(target: Phrase, pool: List<Phrase>, random: Random): List<String> {
-        if (target.meaningDistractors.isNotEmpty()) {
-            return (listOf(target.meaning) + target.meaningDistractors).shuffled(random)
-        }
         val chosen = LinkedHashMap<String, String>()
-        chosen[target.meaning.lowercase()] = target.meaning
-        val others = pool.filter { it.id != target.id && it.meaning.isNotBlank() }
-        val sameScene = others.filter { it.category.id == target.category.id }.shuffled(random)
-        val otherScene = others.filter { it.category.id != target.category.id }.shuffled(random)
-        for (candidate in sameScene + otherScene) {
-            if (chosen.size >= OPTION_COUNT) break
-            chosen.putIfAbsent(candidate.meaning.lowercase(), candidate.meaning)
+        fun add(text: String) {
+            if (text.isNotBlank() && chosen.size < OPTION_COUNT) chosen.putIfAbsent(text.trim().lowercase(), text)
         }
-        return chosen.values.toList().shuffled(random)
+        add(target.meaning)
+        target.meaningDistractors.forEach(::add)
+        if (chosen.size < OPTION_COUNT) {
+            val (sameScene, otherScene) = pool.filter { it.id != target.id }.partition { it.category.id == target.category.id }
+            for (candidate in sameScene.shuffled(random) + otherScene.shuffled(random)) {
+                add(candidate.meaning)
+                if (chosen.size == OPTION_COUNT) break
+            }
+        }
+        return if (chosen.size == OPTION_COUNT) chosen.values.toList().shuffled(random) else emptyList()
     }
 
     /** The ways a heard sentence can be answered, in the order they take turns; only a language with a reading can be answered in writing. */

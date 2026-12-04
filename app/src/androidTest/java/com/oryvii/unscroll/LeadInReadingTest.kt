@@ -58,7 +58,10 @@ class LeadInReadingTest {
         compose.onNodeWithText(checkNotNull(question.previousTurnReading)).assertDoesNotExist()
 
         compose.runOnIdle { exercise.value = question.copy(step = ExerciseStep.Recall(options)).withSavedHints(settings) }
-        mean.assertIsSelected().performClick()
+        mean.assertIsSelected()
+        compose.runOnIdle { assertTrue(exercise.value.optionalMeaningShown) }
+        mean.performClick()
+        compose.runOnIdle { assertFalse(exercise.value.optionalMeaningShown) }
         pinBeforeTheAnswer()
 
         compose.runOnIdle { exercise.value = question.withSavedHints(settings) }

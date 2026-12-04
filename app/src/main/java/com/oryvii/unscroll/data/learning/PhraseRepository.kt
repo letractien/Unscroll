@@ -175,6 +175,12 @@ class PhraseRepository(
 
     suspend fun progress(phraseId: String, language: String): PhraseProgress? = dao.get(phraseId, language)
 
+    /** A listening card left before playback keeps its schedule, but should not be reused as the same open card. */
+    suspend fun dismissUnheard(phraseId: String, language: String) = progressMutex.withLock {
+        val recent = lastShown?.shown
+        if (recent?.phrase?.id == phraseId && recent.language.tag == language) lastShown = null
+    }
+
     suspend fun rate(phraseId: String, language: String, remembered: Boolean): PhraseProgress? = progressMutex.withLock {
         val current = dao.get(phraseId, language) ?: return@withLock null
         // Rated: the next block picks another sentence.

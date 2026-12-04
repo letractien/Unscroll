@@ -116,6 +116,23 @@ class CustomPhrasesTest {
     }
 
     @Test
+    fun myChineseSentencesUseOneAllowanceInsteadOfTheBuiltInWordAllowance() {
+        val builtIn = TestCatalog.full
+        val chinese = builtIn.languages.first { it.readingSystem == "pinyin" }
+        val sample = builtIn.studyTrack(chinese, LearningSource.SAMPLES).first { it.isSentence }
+        val own = entry(chinese, sample.text(chinese), sample.meaning, sample.reading(chinese).orEmpty()).copy(id = "own-quota")
+        val merged = CustomPhrases.merge(builtIn, listOf(own), "Own practice")
+
+        val samples = merged.phrases.studyTrack(chinese, LearningSource.SAMPLES)
+        val mine = merged.phrases.studyTrack(chinese, LearningSource.MINE)
+        assertTrue(SentenceUnlock.usesWordsFirst(samples))
+        assertFalse(SentenceUnlock.usesWordsFirst(mine))
+        assertEquals(listOf(own.id), mine.map { it.id })
+        assertEquals(null, CourseLesson.active(mine, emptySet()))
+        assertEquals(mine, merged.studyTrack(chinese, LearningSource.MINE))
+    }
+
+    @Test
     fun aQuestionAboutACustomSentenceStillGetsFourOptionsFromTheBuiltInOnes() {
         val merged = withCustom(entry(second, "Second language text.", "Nghĩa của câu."))
         val mine = merged.phrases.single { it.isCustom }

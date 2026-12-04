@@ -11,7 +11,11 @@ import com.oryvii.unscroll.data.learning.LearningSettings
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.PhraseRepository
 import com.oryvii.unscroll.ui.block.BlockActivity
+import com.oryvii.unscroll.ui.learning.PhraseSpeaker
+import com.oryvii.unscroll.ui.learning.SpeakResult
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -74,6 +78,27 @@ class LearningDeviceTest {
         } finally {
             database.close()
             PhraseRepository.forgetRecent()
+        }
+    }
+
+    @Test
+    fun bundledPlaybackSignalsStartOnlyAfterTheClipIsPrepared() = runBlocking {
+        val catalog = PhraseCatalog.loadBuiltIn(context)
+        val language = catalog.languages.first { it.readingSystem == "pinyin" }
+        val phrase = checkNotNull(catalog.phrase("person_001"))
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val speaker = PhraseSpeaker(context)
+        val started = CountDownLatch(1)
+        PhraseSpeaker.preloadRecordings(context)
+        try {
+            instrumentation.runOnMainSync {
+                val result = speaker.toggle(phrase.text(language), language, onPlaybackStarted = { started.countDown() })
+                assertEquals(SpeakResult.SPOKEN, result)
+                assertEquals(1L, started.count)
+            }
+            assertTrue("Playback did not start", started.await(5, TimeUnit.SECONDS))
+        } finally {
+            instrumentation.runOnMainSync { speaker.shutdown() }
         }
     }
 

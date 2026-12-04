@@ -397,6 +397,7 @@ class UsageMonitorService : Service() {
             val now = System.currentTimeMillis()
             val elapsed = SystemClock.elapsedRealtime()
             val clockChanged = detectClockChange(now, elapsed)
+            if (clockChanged) exhausted = null
 
             // Both sleeps come before the permission check: with nothing to enforce, or with the screen
             // off, there is nothing to poll for, and a missing permission must not keep waking the loop.
@@ -412,7 +413,7 @@ class UsageMonitorService : Service() {
             // Nothing can be used while the screen is off: sleep until it turns on, then only
             // read the events since it went off.
             if (!isScreenOnFlow.value) {
-                forgetForeground(deep = false)
+                forgetForeground(deep = clockChanged)
                 isScreenOnFlow.first { it }
                 // A pause that expired during deep sleep is resumed by the screen-state collector in startMonitoring.
                 return 0
@@ -422,10 +423,7 @@ class UsageMonitorService : Service() {
                 forgetForeground(deep = true)
                 return PERMISSION_MISSING_DELAY_MS
             }
-            if (clockChanged) {
-                forgetForeground(deep = true)
-                exhausted = null // a clock jump invalidates what was learned about used-up quotas
-            }
+            if (clockChanged) forgetForeground(deep = true)
 
             val reward = currentReward(now)
             val currentApp = resolveForegroundApp(now)
@@ -453,7 +451,10 @@ class UsageMonitorService : Service() {
             emptyTicks = 0
 
             if (reward.config.enabled && reward.config.isValid()) {
-                rewardRuleDelay(currentApp, reward)?.let { return it }
+                rewardRuleDelay(currentApp, reward)?.let { delay ->
+                    stopBonusSpending()
+                    return delay
+                }
             }
 
             val limit = enabledLimits.value[currentApp]

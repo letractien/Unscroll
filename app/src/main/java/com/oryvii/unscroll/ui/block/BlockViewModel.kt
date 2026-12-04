@@ -76,7 +76,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     // True whenever pinyin/reading was enabled at any point during this question: earns no bonus time.
     private var usedReading = false
 
-    // True whenever an optional meaning was on screen while choosing: such an answer is not hint-free (no extra bonus).
+    // True whenever an optional meaning was on screen before checking. It affects the hint-free bonus.
     private var usedMeaning = false
 
     // The learner's own pinyin tap on this card before the answer: it carries from the recall step to the choosing step, not to the next card.
@@ -100,15 +100,13 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     fun setBlockContext(reason: String?) {
         blockReason = reason
         val current = _exercise.value ?: return
-        if (current.step is ExerciseStep.Choosing && current.bonusMaxSeconds == null) {
+        if (current.step is ExerciseStep.Choosing) {
             val (maxSeconds, capLeftMs) = currentBonusPreviewConfig(hintFree(current))
-            if (maxSeconds != null) {
-                _exercise.value = current.copy(bonusMaxSeconds = maxSeconds, bonusCapLeftMs = capLeftMs)
-            }
+            _exercise.value = current.copy(bonusMaxSeconds = maxSeconds, bonusCapLeftMs = capLeftMs)
         }
     }
 
-    /** No optional meaning or reading was shown at any point while choosing; a question with no hint to give up never qualifies. */
+    /** No optional meaning or reading was shown before checking; a question with no hint to give up never qualifies. */
     private fun hintFree(ui: ExerciseUi) = ui.offersHints && !usedReading && !usedMeaning
 
     /** The live ticker follows the hints: turning one on drops the bonus back to the normal amount at once. */
@@ -262,6 +260,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val exercisePool = track.filter {
                 it.isSentence == card.phrase.isSentence && (lesson == null || it.category.lesson == lesson)
             }
+            val meaningChoices by lazy { ExerciseEngine.meaningOptions(card.phrase, exercisePool, Random.Default) }
             val mode = modes.first { candidate ->
                 when (candidate) {
                     ExerciseMode.CLOZE -> {
@@ -280,7 +279,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                     }
                     ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
                     ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
-                    ExerciseMode.MEANING -> exercisePool.size >= ExerciseEngine.OPTION_COUNT
+                    ExerciseMode.MEANING -> meaningChoices.isNotEmpty()
                     ExerciseMode.LISTEN -> {
                         // The kinds take turns; one that cannot be made safely (see listenByEar) is skipped for the next kind.
                         listenAnswer = null
@@ -288,7 +287,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                         val reviewCycle = card.seenCount / (modes.size - 1).coerceAtLeast(1)
                         for (kind in ExerciseEngine.listenAnswersFor(reviewCycle, chinese && hasReading)) {
                             if (kind == ListenAnswer.MEANING) {
-                                if (exercisePool.size >= ExerciseEngine.OPTION_COUNT) listenAnswer = kind
+                                if (meaningChoices.isNotEmpty()) listenAnswer = kind
                             } else {
                                 listenByEar = ExerciseEngine.listenByEar(card.phrase, exercisePool, card.language, kind, Random.Default)
                                 if (listenByEar != null) listenAnswer = kind
@@ -306,8 +305,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
                 ExerciseMode.CLOZE -> cloze!!.options
                 ExerciseMode.ARRANGE, ExerciseMode.ARRANGE_FROM_MEANING, ExerciseMode.ARRANGE_FROM_PINYIN -> arrange!!.tiles
                 ExerciseMode.PINYIN, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> emptyList()
-                ExerciseMode.LISTEN -> byEar?.options ?: ExerciseEngine.meaningOptions(card.phrase, exercisePool, Random.Default)
-                ExerciseMode.MEANING -> ExerciseEngine.meaningOptions(card.phrase, exercisePool, Random.Default)
+                ExerciseMode.LISTEN -> byEar?.options ?: meaningChoices
+                ExerciseMode.MEANING -> meaningChoices
                 ExerciseMode.CHOOSE -> ExerciseEngine.options(card.phrase, exercisePool, card.language, hard = false, Random.Default)
             }
             val targetAnswer = when (mode) {
@@ -410,7 +409,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         // Guided blanks, reading, tiles and typing start at once.
         val revealImmediately = mode == ExerciseMode.MEANING || mode == ExerciseMode.CLOZE || mode.usesTiles || mode.usesTextInput
         usedReading = !revealImmediately && builtExercise.showsReadingBeforeAnswer
-        usedMeaning = false
+        usedMeaning = !revealImmediately && builtExercise.optionalMeaningShown
         readingTap = null
         _exercise.value = builtExercise.copy(readingUsedForQuestion = usedReading)
         if (revealImmediately) revealChoices()
@@ -436,9 +435,9 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         )
     }
 
-    fun listenPlayed() {
+    fun listenPlayed(recall: ExerciseStep.Recall) {
         val current = _exercise.value ?: return
-        if (current.mode == ExerciseMode.LISTEN && !current.audioPlayed) {
+        if (current.mode == ExerciseMode.LISTEN && current.step === recall && !answered && !current.audioPlayed) {
             _exercise.value = current.copy(audioPlayed = true)
         }
     }
@@ -521,25 +520,36 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             is ExerciseStep.Recall -> ExerciseStep.Choosing(s.options, selected = null)
             is ExerciseStep.Result -> return
         }
-        finish(current, step, selected = null, correct = false)
+        finish(current, step, selected = null, correct = false, rateAnswer = current.audioPlayed)
     }
 
     /**
      * The answer is final: credit the bonus, record the rating (right = remembered) and reveal the correct
      * answer right inside the choices so the learner sees immediately which option is right.
      */
-    private fun finish(current: ExerciseUi, step: ExerciseStep.Choosing, selected: Int?, correct: Boolean) {
+    private fun finish(
+        current: ExerciseUi,
+        step: ExerciseStep.Choosing,
+        selected: Int?,
+        correct: Boolean,
+        rateAnswer: Boolean = true
+    ) {
         if (answered) return
         answered = true
         val thinkingMs = SystemClock.elapsedRealtime() - choicesShownAtMs
         viewModelScope.launch {
             var result = ExerciseStep.Result(correct = correct)
-            if (!isRetry) {
+            if (!isRetry && rateAnswer) {
                 retryMissed = !correct
                 guarded {
                     result = creditBonus(correct, thinkingMs, hintFree(current))
                     applyRating(remembered = correct)
                     if (!correct) _card.value?.let { pendingReasks.add(reaskKey(it), it) }
+                }
+            } else if (!rateAnswer) {
+                result = result.copy(balanceMs = bonusBank.balanceMs())
+                _card.value?.let { card ->
+                    guarded { repository.dismissUnheard(card.phrase.id, card.language.tag) }
                 }
             }
             _exercise.value = current.copy(

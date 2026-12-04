@@ -30,10 +30,14 @@ class Catalog(
      * [LearningSource.MINE] and the learner has added sentences in that language, those. Never empty while the catalog has
      * a sentence in the language, so the break screen always has something to ask.
      */
-    fun studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> {
-        val own = phrases.filter { it.isCustom && it.supports(language) }
-        if (source == LearningSource.MINE && own.isNotEmpty()) return own
-        val builtIn = phrases.filter { !it.isCustom && it.inTrackOf(language) }
-        return builtIn.ifEmpty { phrases.filter { it.supports(language) } }
+    fun studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> = phrases.studyTrack(language, source)
+}
+
+internal fun List<Phrase>.studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> {
+    if (source == LearningSource.MINE) {
+        val own = filter { it.isCustom && it.supports(language) }
+        if (own.isNotEmpty()) return own
     }
+    val builtIn = filter { !it.isCustom && it.inTrackOf(language) }
+    return builtIn.ifEmpty { filter { it.supports(language) } }
 }

@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -41,9 +42,10 @@ import com.oryvii.unscroll.data.learning.Category
 import com.oryvii.unscroll.data.learning.CategoryKind
 import com.oryvii.unscroll.data.learning.CourseLesson
 import com.oryvii.unscroll.data.learning.FocusPlan
-import com.oryvii.unscroll.data.learning.LearningSource
 import com.oryvii.unscroll.data.learning.Phrase
 import com.oryvii.unscroll.data.learning.StudyLanguage
+import com.oryvii.unscroll.data.learning.SentenceUnlock
+import com.oryvii.unscroll.data.learning.studyTrack
 import com.oryvii.unscroll.ui.block.BlockConstants
 import com.oryvii.unscroll.ui.components.AnimatedExpandChevron
 import com.oryvii.unscroll.ui.components.localizedText
@@ -85,6 +87,8 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 Toast.makeText(context, R.string.phrase_voice_not_ready, Toast.LENGTH_SHORT).show()
             SpeakResult.ENGINE_UNAVAILABLE ->
                 Toast.makeText(context, R.string.phrase_voice_unavailable, Toast.LENGTH_LONG).show()
+            SpeakResult.PLAYBACK_FAILED ->
+                Toast.makeText(context, R.string.exercise_audio_failed, Toast.LENGTH_SHORT).show()
             SpeakResult.VOICE_MISSING ->
                 Toast.makeText(
                     context,
@@ -179,20 +183,19 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val trackPhrases = remember(ui.phrases, selectedLanguage) {
             ui.phrases.filter { it.inTrackOf(selectedLanguage) }
         }
-        val hasWordCards = remember(trackPhrases) { trackPhrases.any { it.category.kind == CategoryKind.WORD } }
+        val source = ui.settings.of(selectedLanguage.tag).source
+        val course = remember(ui.phrases, selectedLanguage, source) { ui.phrases.studyTrack(selectedLanguage, source) }
+        val hasWordCards = remember(course) { SentenceUnlock.usesWordsFirst(course) }
         val visiblePhrases = remember(trackPhrases, categoryFilter) {
             trackPhrases.filter { phrase ->
                 phrase.isSentence && (categoryFilter == null || phrase.category.id == categoryFilter)
             }
         }
-        val usesOwnSentences = ui.settings.of(selectedLanguage.tag).source == LearningSource.MINE &&
-            ui.custom.any { it.language == selectedLanguage.tag }
-        val activeLesson = remember(trackPhrases, seenIds, selectedLanguage, usesOwnSentences) {
-            if (usesOwnSentences) null else CourseLesson.active(trackPhrases, seenIds[selectedLanguage.tag].orEmpty())
+        val activeLesson = remember(course, seenIds, selectedLanguage) {
+            CourseLesson.active(course, seenIds[selectedLanguage.tag].orEmpty())
         }
-        val trackCategories = remember(ui.categories, trackPhrases) {
-            // The same groups the sentence picker rotates through, so the card names the group that is really in use.
-            FocusPlan.groupsOf(ui.categories.filter { it.kind == CategoryKind.SENTENCE }, trackPhrases)
+        val trackCategories = remember(ui.categories, course) {
+            FocusPlan.groupsOf(ui.categories.filter { it.kind == CategoryKind.SENTENCE }, course)
         }
         val listState = rememberLazyListState()
         var libraryLimit by rememberSaveable(selectedLanguage.tag, categoryFilter, libraryExpanded) {
@@ -976,10 +979,9 @@ private fun FocusPlanCard(
                 text = stringResource(R.string.learning_focus_daily_title),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Column(horizontalAlignment = Alignment.End) {
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                 Text(
                     text = if (newSentencesToday == null) {
                         stringResource(R.string.learning_focus_daily_desc, newToday, dailyNew)
@@ -987,7 +989,8 @@ private fun FocusPlanCard(
                         stringResource(R.string.learning_focus_daily_words_desc, newToday, newSentencesToday, dailyNew)
                     },
                     style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.End
                 )
                 if (newToday >= dailyNew && (newSentencesToday ?: dailyNew) >= dailyNew) {
                     Text(
@@ -1004,51 +1007,53 @@ private fun FocusPlanCard(
             }
         }
 
-        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
+        if (activeLesson != null || weekGroup != null) {
+            Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = if (activeLesson != null) stringResource(R.string.learning_focus_lesson_title, activeLesson.number)
-                        else stringResource(R.string.learning_focus_week_title),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = if (activeLesson != null) {
-                            stringResource(R.string.learning_focus_lesson_badge, activeLesson.seen, activeLesson.total)
-                        } else {
-                            stringResource(R.string.learning_focus_week_badge, weekNum)
-                        },
-                        style = MaterialTheme.typography.labelSmall,
+                        text = if (activeLesson != null) stringResource(R.string.learning_focus_lesson_title, activeLesson.number)
+                            else stringResource(R.string.learning_focus_week_title),
+                        style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                    ) {
+                        Text(
+                            text = if (activeLesson != null) {
+                                stringResource(R.string.learning_focus_lesson_badge, activeLesson.seen, activeLesson.total)
+                            } else {
+                                stringResource(R.string.learning_focus_week_badge, weekNum)
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+                if (activeLesson == null) {
+                    Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
+                    Text(
+                        text = weekGroup?.title(uiLanguage).orEmpty(),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
-            }
-            if (activeLesson == null) {
-                Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
-                Text(
-                    text = weekGroup?.title(uiLanguage).orEmpty(),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
         }
 
