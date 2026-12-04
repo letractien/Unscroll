@@ -21,6 +21,7 @@ import com.oryvii.unscroll.data.learning.PinyinAnswer
 import com.oryvii.unscroll.data.learning.ReviewSchedule
 import com.oryvii.unscroll.data.learning.VocabularyReference
 import com.oryvii.unscroll.data.learning.ShownPhrase
+import com.oryvii.unscroll.data.learning.startOfStudyDay
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
@@ -180,14 +181,21 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         }
     }
 
-    /** The multiple-choice question of the shown sentence: the meaning is the cue, the sentences are the options. */
+    /** Builds the shown card's exercise from its progress and supporting lesson content. */
     private suspend fun startExercise(card: PhraseCardState) {
         val catalog = PhraseCatalog.load(getApplication())
         val sentenceText = card.phrase.text(card.language)
-        val vocabulary = if (card.phrase.isSentence) null else {
-            VocabularyReference.load(getApplication())?.takeIf { it.language == card.language.tag }?.word(sentenceText)
-        }
+        val chinese = card.language.readingSystem == "pinyin"
+        val lesson = card.phrase.category.lesson
+        val reference = if (!card.phrase.isSentence || (chinese && lesson != null)) {
+            VocabularyReference.load(getApplication())?.takeIf { it.language == card.language.tag }
+        } else null
+        val lessonWords = if (card.phrase.isSentence) reference?.lessons?.firstOrNull { it.number == lesson }?.words.orEmpty()
+        else emptyList()
+        val vocabulary = if (card.phrase.isSentence) null else reference?.word(sentenceText)
         val deviceLanguage = Locale.getDefault().language
+        val dayStart = startOfStudyDay(repository.now())
+        val introducedToday = card.firstSeenAt?.let { it >= dayStart } == true
 
         val builtExercise = withContext(Dispatchers.Default) {
             // The distractors come from the same track, so an English question has English-track sentences only.
@@ -195,31 +203,38 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             val track = catalog.phrases.filter { it.inTrackOf(card.language) }
                 .ifEmpty { catalog.phrases.filter { it.supports(card.language) } }
             val hasReading = card.language.hasReading
-            val chinese = card.language.readingSystem == "pinyin"
             val semanticChoice = chinese && card.phrase.isSentence && !card.phrase.isCustom
             val reviewing = card.reviewStage > 0
             val lockHintsUntilAnswered = !ExerciseEngine.readingVisible(card.reviewStage)
             val sentenceReading = card.phrase.reading(card.language)
 
-            // New and missed sentences are chosen; remembered ones take turns through the harder forms.
+            // New and missed sentences are chosen; remembered ones rotate through the formats they support.
             var cloze: ClozeQuestion? = null
             var arrange: ArrangeQuestion? = null
-            val modes = if (card.phrase.isSentence) {
-                ExerciseEngine.modesFor(card.reviewStage, card.seenCount, chinese)
-            } else {
-                ExerciseEngine.wordModesFor(card.phrase.category.kind, card.reviewStage, card.seenCount)
+            val lessonPractice = lessonWords.isNotEmpty()
+            val chunks by lazy {
+                if (lessonPractice) ExerciseEngine.hanChunks(sentenceText, checkNotNull(reference).wordTexts) else emptyList()
             }
-            val lesson = card.phrase.category.lesson
+            val modes = if (card.phrase.isSentence) {
+                ExerciseEngine.modesFor(card.reviewStage, card.seenCount, chinese, lessonPractice, introducedToday)
+            } else {
+                ExerciseEngine.wordModesFor(card.phrase.category.kind, card.reviewStage, card.seenCount, introducedToday && chinese)
+            }
             val exercisePool = track.filter {
                 it.isSentence == card.phrase.isSentence && (lesson == null || it.category.lesson == lesson)
             }
             val mode = modes.first { candidate ->
                 when (candidate) {
-                    ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE ->
-                        ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it }
-                            ?.let { candidate == ExerciseMode.HAN_CLOZE || it.options.size == ExerciseEngine.OPTION_COUNT } == true
+                    ExerciseMode.CLOZE -> {
+                        cloze = if (lessonPractice) ExerciseEngine.lessonCloze(card.phrase, card.language, lessonWords, chunks, Random.Default)
+                        else ExerciseEngine.cloze(card.phrase, card.language, Random.Default)
+                        cloze?.options?.size == ExerciseEngine.OPTION_COUNT
+                    }
+                    ExerciseMode.HAN_CLOZE ->
+                        ExerciseEngine.cloze(card.phrase, card.language, Random.Default).also { cloze = it } != null
                     ExerciseMode.ARRANGE ->
-                        ExerciseEngine.arrange(card.phrase, card.language, Random.Default).also { arrange = it } != null
+                        ExerciseEngine.arrange(card.phrase, card.language, Random.Default, chunks.map { it.text })
+                            .also { arrange = it } != null
                     ExerciseMode.PINYIN -> chinese && ExerciseEngine.canTypeReading(card.phrase, card.language)
                     ExerciseMode.HAN -> chinese && ExerciseEngine.canTypeHan(sentenceText)
                     ExerciseMode.MEANING, ExerciseMode.LISTEN -> exercisePool.size >= ExerciseEngine.OPTION_COUNT
@@ -315,8 +330,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         choicesShownAtMs = 0L
         answered = false
         val mode = builtExercise.mode
-        // Reading, tiles and typing start at once; the others first ask to say the sentence unaided.
-        val revealImmediately = mode == ExerciseMode.MEANING || mode == ExerciseMode.ARRANGE || mode.usesTextInput
+        // Guided blanks, reading, tiles and typing start at once.
+        val revealImmediately = mode in listOf(ExerciseMode.MEANING, ExerciseMode.CLOZE, ExerciseMode.ARRANGE) || mode.usesTextInput
         usedReading = !revealImmediately && builtExercise.showsReadingBeforeAnswer
         _exercise.value = builtExercise.copy(readingUsedForQuestion = usedReading)
         if (revealImmediately) revealChoices()
@@ -388,6 +403,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     fun toggleTile(index: Int) {
         val current = _exercise.value ?: return
         val step = current.step as? ExerciseStep.Choosing ?: return
+        if (current.mode != ExerciseMode.ARRANGE || index !in step.options.indices) return
+        if (index !in step.picked && step.picked.size >= current.arrangeAnswer.size) return
         val picked = if (index in step.picked) step.picked - index else step.picked + index
         _exercise.value = current.copy(step = step.copy(picked = picked))
     }
@@ -401,7 +418,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     fun checkExercise() {
         val current = _exercise.value ?: return
         val step = current.step as? ExerciseStep.Choosing ?: return
-        if (!step.canCheck(current.mode)) return
+        if (!step.canCheck(current.mode, current.arrangeAnswer.size)) return
         val correct = when (current.mode) {
             ExerciseMode.ARRANGE -> ExerciseEngine.matches(step.picked.map { step.options[it] }, current.arrangeAnswer)
             ExerciseMode.PINYIN -> {
@@ -490,7 +507,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
             language = language,
             favorite = progress.favorite,
             reviewStage = progress.reviewStage,
-            seenCount = progress.seenCount
+            seenCount = progress.seenCount,
+            firstSeenAt = progress.firstSeenAt
         )
 
         /**

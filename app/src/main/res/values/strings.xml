@@ -144,7 +144,7 @@ Data stays on your device and is never shared.</string>
     <string name="learning_track_beginner_subtitle">%1$s · Basics</string>
     <string name="learning_focus_daily_title">Today</string>
     <string name="learning_focus_daily_desc">New %1$d · Limit %2$d</string>
-    <string name="learning_focus_daily_practice">Review %1$d · Pinyin %2$d</string>
+    <string name="learning_focus_daily_reviews">Review %1$d</string>
     <string name="learning_focus_daily_full">New cards resume tomorrow.</string>
     <string name="learning_focus_week_title">This week</string>
     <string name="learning_focus_lesson_title">Lesson %1$d</string>
@@ -154,6 +154,8 @@ Data stays on your device and is never shared.</string>
     <string name="learning_focus_month_week_item">W%1$d · %2$s</string>
     <string name="learning_load_failed">Couldn’t load sentences. Reinstall the app.</string>
     <string name="exercise_check">Check</string>
+    <string name="exercise_correct">Correct</string>
+    <string name="exercise_incorrect">Incorrect</string>
     <string name="exercise_dont_know">Skip</string>
     <string name="exercise_prompt">Say it</string>
     <string name="exercise_prompt_word">Pick the word</string>
@@ -192,11 +194,10 @@ Data stays on your device and is never shared.</string>
     <string name="learning_save_sentence">Save</string>
     <string name="learning_listen">Listen</string>
     <string name="learning_stop">Pause</string>
-    <string name="learning_today_title">Cards seen today</string>
+    <string name="learning_today_title">Items seen today</string>
     <string name="learning_today_empty">Nothing today.</string>
     <string name="learning_today_new">New</string>
     <string name="learning_today_review">Review</string>
-    <string name="learning_today_pinyin">Pinyin</string>
     <string name="learning_library_header">Library</string>
     <string name="learning_daily_amount_title">New items per day</string>
     <string name="learning_daily_limit_reached">Daily limit for new items reached.</string>

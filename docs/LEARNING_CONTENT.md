@@ -163,13 +163,13 @@ The first recognition exercise reveals its choices after the learner has a chanc
 | `CHOOSE` | Meaning and optional partner turn | Select the sentence matching the meaning. Built-in Chinese choices are natural sentences from the same lesson. |
 | `HAN_CLOZE` | Meaning and sentence with a blank | Type the missing phrase in traditional characters. |
 | `HAN` | Meaning | Type the sample wording in traditional characters. |
-| `CLOZE` | Meaning and sentence with a blank | Choose the missing phrase when choices are authored. |
+| `CLOZE` | Meaning and sentence with a blank | Fill the blank using the sentence's lesson vocabulary or its authored choices. |
 | `MEANING` | Written text | Choose its meaning. |
-| `ARRANGE` | Meaning and the first tile | Build the sentence from the tiles. |
+| `ARRANGE` | Meaning and the first tile | Build the sentence from shuffled tiles. Chinese lesson tiles keep known words together. |
 | `PINYIN` | Characters | Type pinyin with tone marks or numbers (1–4, 0 or 5 for neutral tone). Ü can be typed as v or u:. |
 | `LISTEN` | Audio | Play the clip and choose the meaning. |
 
-A new or missed sentence uses `CHOOSE`. After the second spaced success the available formats rotate per item. The built-in Chinese recognition exercises always show the meaning because multiple natural replies can fit a partner turn. English keeps its Meaning switch for authored choices. The generator validates the boundaries of each authored cloze.
+A new or missed sentence uses `CHOOSE`. On the first day, repeats of a correctly answered Chinese lesson sentence can move from guided blanks and tiles to listening, reading and typing. Word repeats can reverse the prompt or ask the learner to write the word. The linked pinyin card practises pronunciation. A later spaced confirmation adds harder formats to the scheduled review rotation. Repeating an item on its first day keeps the same progress record and does not increment the review count. The built-in Chinese recognition exercises always show the meaning because multiple natural replies can fit a partner turn. English keeps its Meaning switch for authored choices. The generator validates the boundaries of each authored cloze.
 
 **Bonus time** (off by default; switch and ratio on the Language learning screen, stored in `learning.xml` by `BonusSettingsStore`). With it on, a right answer adds time to the app that was blocked:
 

@@ -8,8 +8,8 @@ internal data class CourseLesson(val number: Int, val seen: Int, val total: Int)
                 .filter { it.id !in seenIds }
                 .mapNotNull { it.category.lesson }
                 .minOrNull() ?: return null
-            val cards = track.filter { it.category.lesson == number }
-            return CourseLesson(number, cards.count { it.id in seenIds }, cards.size)
+            val items = track.filter { it.category.lesson == number && it.introducesStudyItem }
+            return CourseLesson(number, items.count { it.id in seenIds }, items.size)
         }
     }
 }

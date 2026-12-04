@@ -51,6 +51,8 @@ data class ArrangeQuestion(
     val answer: List<String>
 )
 
+internal data class HanChunk(val text: String, val range: IntRange)
+
 /**
  * Pure logic of the exercise: which rung, which units and options to show, how an answer is judged and how
  * much study time and bonus time it credits. It names no language: a sentence is cut into words, or into
@@ -89,34 +91,72 @@ object ExerciseEngine {
     private const val MAX_EXTRA_TILES = 2
 
     /**
-     * Production follows a successful spaced confirmation of this item. Once confirmed, the item alternates
-     * through the available formats. Recognition is always available as a fallback.
+     * Lesson sentences can try harder formats on their first day as the same item reappears.
+     * On later days the review stage also guides format selection.
      */
-    fun modesFor(reviewStage: Int, seenCount: Int, chinese: Boolean): List<ExerciseMode> {
-        if (reviewStage < ReviewSchedule.CONFIRMED_STAGE) return listOf(ExerciseMode.CHOOSE)
+    fun modesFor(
+        reviewStage: Int,
+        seenCount: Int,
+        chinese: Boolean,
+        lessonPractice: Boolean = false,
+        introducedToday: Boolean = false
+    ): List<ExerciseMode> {
+        if (reviewStage <= 0) return listOf(ExerciseMode.CHOOSE)
+        // A sentence met for the first time today: repeats borrow the review formats for variety. This only changes
+        // how it is asked; a repeat that is not yet due never moves the review schedule ([ReviewSchedule.rate]).
+        // Only the Traditional Chinese course does this; other languages keep their recognition-only first day.
+        if (introducedToday && chinese) {
+            return firstDayModes(
+                seenCount,
+                listOf(
+                    ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN, ExerciseMode.MEANING,
+                    ExerciseMode.PINYIN, ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.CHOOSE
+                )
+            )
+        }
+        if (reviewStage < ReviewSchedule.CONFIRMED_STAGE && !lessonPractice) return listOf(ExerciseMode.CHOOSE)
         val ladder = when {
+            reviewStage < ReviewSchedule.CONFIRMED_STAGE ->
+                listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN, ExerciseMode.MEANING)
             chinese && reviewStage == ReviewSchedule.CONFIRMED_STAGE ->
                 listOf(ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.ARRANGE, ExerciseMode.PINYIN, ExerciseMode.LISTEN)
             chinese ->
                 listOf(ExerciseMode.HAN, ExerciseMode.PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.HAN_CLOZE, ExerciseMode.ARRANGE)
             else -> listOf(ExerciseMode.ARRANGE, ExerciseMode.CLOZE, ExerciseMode.MEANING, ExerciseMode.LISTEN)
         }
-        val first = Math.floorMod(seenCount, ladder.size)
-        return ladder.drop(first) + ladder.take(first) + ExerciseMode.CHOOSE
+        val formats = if (lessonPractice && ExerciseMode.CLOZE !in ladder) ladder + ExerciseMode.CLOZE else ladder
+        return rotateModes(formats, seenCount)
     }
 
     /**
-     * The question forms of a word card, best first; the last one is always [ExerciseMode.CHOOSE]. A new word is picked from
-     * four words by its meaning; once remembered, it also comes the other way round (read the word, pick the meaning). A
-     * [CategoryKind.TYPING] card always asks for the reading.
+     * Word recognition starts with meaning-to-character choices and adds the reverse direction and writing.
+     * Its [CategoryKind.TYPING] companion continues to practise the reading.
      */
-    fun wordModesFor(kind: CategoryKind, reviewStage: Int, seenCount: Int): List<ExerciseMode> = when {
+    fun wordModesFor(
+        kind: CategoryKind,
+        reviewStage: Int,
+        seenCount: Int,
+        introducedToday: Boolean = false
+    ): List<ExerciseMode> = when {
         kind == CategoryKind.TYPING -> listOf(ExerciseMode.PINYIN, ExerciseMode.CHOOSE)
         reviewStage <= 0 -> listOf(ExerciseMode.CHOOSE)
+        introducedToday -> firstDayModes(seenCount, listOf(ExerciseMode.MEANING, ExerciseMode.HAN, ExerciseMode.CHOOSE))
         reviewStage >= ReviewSchedule.CONFIRMED_STAGE && seenCount % 2 == 0 ->
             listOf(ExerciseMode.HAN, ExerciseMode.MEANING, ExerciseMode.CHOOSE)
         seenCount % 2 == 0 -> listOf(ExerciseMode.MEANING, ExerciseMode.CHOOSE)
         else -> listOf(ExerciseMode.CHOOSE)
+    }
+
+    /** Adds one supported format per repeat after the first recognition question, then rotates through them. */
+    private fun firstDayModes(seenCount: Int, formats: List<ExerciseMode>): List<ExerciseMode> {
+        val repeatIndex = seenCount.coerceAtLeast(2) - 2
+        return rotateModes(formats.take(repeatIndex + 1), repeatIndex)
+    }
+
+    private fun rotateModes(formats: List<ExerciseMode>, index: Int): List<ExerciseMode> {
+        val first = Math.floorMod(index, formats.size)
+        val ordered = formats.drop(first) + formats.take(first)
+        return if (ExerciseMode.CHOOSE in ordered) ordered else ordered + ExerciseMode.CHOOSE
     }
 
     fun rungFor(stage: Int, firstSession: Boolean): Rung = when {
@@ -262,6 +302,62 @@ object ExerciseEngine {
         return ClozeQuestion(masked, words.first(), words.shuffled(random))
     }
 
+    /** Uses known words as units before falling back to a single Han character. Ranges preserve the original punctuation. */
+    internal fun hanChunks(sentence: String, vocabulary: Set<String>): List<HanChunk> {
+        val wordsByInitial = vocabulary.asSequence()
+            .filter { it.length > 1 && it.all(::isHan) }
+            .sortedByDescending { it.length }
+            .groupBy { it.first() }
+        return buildList {
+            var index = 0
+            while (index < sentence.length) {
+                val initial = sentence[index]
+                if (!isHan(initial)) {
+                    index++
+                    continue
+                }
+                val word = wordsByInitial[initial]?.firstOrNull { sentence.startsWith(it, index) } ?: initial.toString()
+                val end = index + word.length
+                add(HanChunk(word, index until end))
+                index = end
+            }
+        }
+    }
+
+    /** Blanks one word taught in the sentence's lesson. Its authored cloze identifies the part worth practising. */
+    internal fun lessonCloze(
+        target: Phrase,
+        language: StudyLanguage,
+        lessonWords: List<VocabularyWord>,
+        chunks: List<HanChunk>,
+        random: Random
+    ): ClozeQuestion? {
+        val sentence = target.text(language)
+        val words = lessonWords.associateBy { it.text }
+        val authoredRange = target.cloze(language).firstOrNull()?.let { blankRange(sentence, it) }
+        val candidates = chunks.filter { it.text in words && sentence.indexOf(it.text) == sentence.lastIndexOf(it.text) }
+        val focus = candidates.filter { authoredRange != null && it.range.first in authoredRange && it.range.last in authoredRange }
+        val blank = focus.ifEmpty { candidates }.maxByOrNull { it.text.length } ?: return null
+        val answer = words.getValue(blank.text)
+        val answerGlosses = glosses(answer.meaning).toSet()
+        val wrong = lessonWords.asSequence()
+            .filter { word ->
+                word.text.isNotBlank() && word.text !in sentence && answer.text !in word.text &&
+                    word.text !in answer.text && glosses(word.meaning).none { it in answerGlosses }
+            }
+            .map { it.text }
+            .distinct()
+            .toList()
+            .shuffled(random)
+            .sortedBy { kotlin.math.abs(it.length - answer.text.length) }
+            .take(OPTION_COUNT - 1)
+        if (wrong.size != OPTION_COUNT - 1) return null
+        return ClozeQuestion(sentence.replaceRange(blank.range, "____"), answer.text, (wrong + answer.text).shuffled(random))
+    }
+
+    private fun glosses(meaning: String): Sequence<String> =
+        meaning.splitToSequence(',', ';', '/').map { it.trim().lowercase() }
+
     /** The words of [text] as tiles show them: Han characters, or words with their capitals and without punctuation. */
     fun tileUnits(text: String): List<String> =
         if (hasHan(text)) {
@@ -272,22 +368,36 @@ object ExerciseEngine {
 
     /**
      * Tiles to build the sentence from, or null when it is too short or too long for it. The first unit is given,
-     * so a sentence that could be turned around still has one answer. Extra tiles come from the wrong chunks and
-     * wrong sentences written with it.
+     * so a sentence that could be turned around still has one answer. Arrangements without lesson chunks can
+     * add extra tiles from the sentence's authored options.
      */
-    fun arrange(target: Phrase, language: StudyLanguage, random: Random): ArrangeQuestion? {
+    fun arrange(
+        target: Phrase,
+        language: StudyLanguage,
+        random: Random,
+        chunks: List<String> = emptyList()
+    ): ArrangeQuestion? {
         val sentence = target.text(language)
-        val all = tileUnits(sentence)
+        val all = chunks.ifEmpty { tileUnits(sentence) }
         val max = if (hasHan(sentence)) MAX_ARRANGE_HAN else MAX_ARRANGE_WORDS
         if (all.size !in 3..max) return null
-        val extras = (target.cloze(language).drop(1) + target.distractors(language))
+        val extras = if (chunks.isNotEmpty()) emptyList() else (target.cloze(language).drop(1) + target.distractors(language))
             .flatMap { tileUnits(it) }
             .distinct()
             .filter { it !in all }
             .shuffled(random)
             .take(MAX_EXTRA_TILES)
         val rest = all.drop(1)
-        return ArrangeQuestion(all.first(), (rest + extras).shuffled(random), rest)
+        if (rest.distinct().size == 1 && extras.isEmpty()) return null
+        val shuffled = (rest + extras).shuffled(random)
+        val tiles = if (shuffled == rest) {
+            val different = shuffled.indexOfFirst { it != shuffled.first() }
+            shuffled.toMutableList().apply {
+                this[0] = shuffled[different]
+                this[different] = shuffled.first()
+            }
+        } else shuffled
+        return ArrangeQuestion(all.first(), tiles, rest)
     }
 
     fun matchesHan(input: String, expected: String): Boolean {
@@ -311,5 +421,6 @@ object ExerciseEngine {
 
     private fun key(units: List<String>) = units.joinToString("\u0001")
 
-    private fun hasHan(text: String) = text.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
+    private fun isHan(char: Char) = Character.UnicodeScript.of(char.code) == Character.UnicodeScript.HAN
+    private fun hasHan(text: String) = text.any(::isHan)
 }

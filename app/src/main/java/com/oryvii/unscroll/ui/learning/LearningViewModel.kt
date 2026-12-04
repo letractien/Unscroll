@@ -42,18 +42,18 @@ import kotlinx.coroutines.withContext
 data class SavedPhrase(val phrase: Phrase, val language: StudyLanguage)
 
 internal enum class TodayCardStatus {
-    NEW, REVIEW, PINYIN;
+    NEW, REVIEW;
 
     companion object {
-        fun of(phrase: Phrase, row: PhraseProgress, start: Long): TodayCardStatus = when {
-            !phrase.introducesStudyItem -> PINYIN
+        fun of(phrase: Phrase, row: PhraseProgress, start: Long): TodayCardStatus? = when {
+            !phrase.introducesStudyItem -> null
             phrase.introducedSince(row, start) -> NEW
             else -> REVIEW
         }
     }
 }
 
-/** A card shown to the learner today, with its study status and bookmark state. */
+/** A vocabulary or sentence item shown today, with its study status and bookmark state. */
 @Immutable
 internal data class TodayPhrase(
     val phrase: Phrase,
@@ -91,7 +91,7 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
     /** true when the content registry could not be read (corrupt or missing data files). */
     val loadFailed: StateFlow<Boolean> = _loadFailed
 
-    /** Cards seen today, newest first. Use a fresh cutoff at midnight even if no progress rows change. */
+    /** Items seen today, newest first. Use a fresh cutoff at midnight even if no progress rows change. */
     @OptIn(ExperimentalCoroutinesApi::class)
     internal val today: StateFlow<List<TodayPhrase>> = flow {
         while (true) {
@@ -108,7 +108,8 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
                     val phrase = catalog.phrase(row.phraseId) ?: return@mapNotNull null
                     val language = catalog.language(row.language) ?: return@mapNotNull null
                     if (!phrase.supports(language)) return@mapNotNull null
-                    TodayPhrase(phrase, language, TodayCardStatus.of(phrase, row, start), row.favorite)
+                    val status = TodayCardStatus.of(phrase, row, start) ?: return@mapNotNull null
+                    TodayPhrase(phrase, language, status, row.favorite)
                 }
             }
         }

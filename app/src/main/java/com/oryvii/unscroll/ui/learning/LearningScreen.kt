@@ -382,7 +382,6 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                     categories = trackCategories,
                     newToday = todayCounts[TodayCardStatus.NEW] ?: 0,
                     reviewsToday = todayCounts[TodayCardStatus.REVIEW] ?: 0,
-                    pinyinToday = todayCounts[TodayCardStatus.PINYIN] ?: 0,
                     dailyNew = ui.settings.of(selectedLanguage.tag).dailyNew,
                     uiLanguage = uiLanguage,
                     activeLesson = activeLesson
@@ -418,7 +417,6 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                                 when (item.status) {
                                     TodayCardStatus.NEW -> R.string.learning_today_new
                                     TodayCardStatus.REVIEW -> R.string.learning_today_review
-                                    TodayCardStatus.PINYIN -> R.string.learning_today_pinyin
                                 }
                             ),
                             statusHighlighted = item.status == TodayCardStatus.NEW,
@@ -896,7 +894,6 @@ private fun FocusPlanCard(
     categories: List<Category>,
     newToday: Int,
     reviewsToday: Int,
-    pinyinToday: Int,
     dailyNew: Int,
     uiLanguage: String,
     activeLesson: CourseLesson?,
@@ -984,7 +981,7 @@ private fun FocusPlanCard(
                     )
                 }
                 Text(
-                    text = stringResource(R.string.learning_focus_daily_practice, reviewsToday, pinyinToday),
+                    text = stringResource(R.string.learning_focus_daily_reviews, reviewsToday),
                     style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

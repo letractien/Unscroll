@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import kotlin.random.Random
 
 /** Uses the shipped catalog and targeted answer fixtures. */
@@ -159,6 +160,81 @@ class ExerciseEngineTest {
         val advanced = (0..5).map { ExerciseEngine.modesFor(3, it, chinese = true).first() }
         assertEquals(6, advanced.toSet().size)
         assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.modesFor(3, 2, chinese = true).last())
+    }
+
+    @Test
+    fun chineseLessonSentencesUnlockReviewFormatsAcrossFirstDayRepeats() {
+        fun modes(stage: Int, seenCount: Int, today: Boolean = true) =
+            ExerciseEngine.modesFor(stage, seenCount, chinese = true, lessonPractice = true, introducedToday = today)
+
+        assertEquals(listOf(ExerciseMode.CHOOSE), modes(0, 1))
+        assertEquals(listOf(ExerciseMode.CHOOSE), modes(0, 5))
+        assertEquals(listOf(ExerciseMode.CLOZE, ExerciseMode.CHOOSE), modes(1, 2))
+        assertEquals(
+            listOf(
+                ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN, ExerciseMode.MEANING,
+                ExerciseMode.PINYIN, ExerciseMode.HAN_CLOZE, ExerciseMode.HAN, ExerciseMode.CHOOSE
+            ),
+            (2..9).map { modes(1, it).first() }
+        )
+        assertEquals(ExerciseMode.CLOZE, modes(1, 10).first())
+        val earlyReview = modes(1, 3, today = false)
+        assertTrue(earlyReview.containsAll(listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.LISTEN)))
+        assertFalse(ExerciseMode.HAN in earlyReview)
+        val confirmedReview = modes(2, 3, today = false)
+        assertTrue(confirmedReview.containsAll(listOf(ExerciseMode.CLOZE, ExerciseMode.ARRANGE, ExerciseMode.HAN_CLOZE)))
+    }
+
+    @Test
+    fun firstDayVarietyIsOnlyForChinese() {
+        for (seen in 2..12) {
+            assertEquals(listOf(ExerciseMode.CHOOSE), ExerciseEngine.modesFor(1, seen, chinese = false, introducedToday = true))
+        }
+        assertTrue(ExerciseMode.CLOZE in ExerciseEngine.modesFor(1, 2, chinese = true, introducedToday = true))
+    }
+
+    @Test
+    fun everyChineseLessonSuppliesRealVocabularyBlanksAndShuffledWordTiles() {
+        val full = TestCatalog.full
+        val language = checkNotNull(full.language("zh-Hant-TW"))
+        val reference = File("src/main/assets/learning/vocabulary.json").reader().use(VocabularyReference::parse)
+        for (lesson in reference.lessons) {
+            val lessonWords = lesson.words.mapTo(HashSet()) { it.text }
+            val sentences = full.phrases.filter { it.isSentence && it.category.lesson == lesson.number && it.supports(language) }
+            var blanks = 0
+            var arrangements = 0
+            for (phrase in sentences) {
+                val text = phrase.text(language)
+                val chunks = ExerciseEngine.hanChunks(text, reference.wordTexts)
+                val tiles = chunks.map { it.text }
+                assertEquals(phrase.id, ExerciseEngine.units(text).joinToString(""), tiles.joinToString(""))
+                val cloze = ExerciseEngine.lessonCloze(phrase, language, lesson.words, chunks, Random(7))
+                if (cloze != null) {
+                    blanks++
+                    assertTrue(phrase.id, cloze.options.all { it in lessonWords })
+                    assertEquals(phrase.id, ExerciseEngine.OPTION_COUNT, cloze.options.distinct().size)
+                    assertEquals(phrase.id, 1, cloze.options.count { it == cloze.answer })
+                    assertEquals(phrase.id, text, cloze.maskedSentence.replace("____", cloze.answer))
+                }
+                ExerciseEngine.arrange(phrase, language, Random(7), tiles)?.let { arrange ->
+                    arrangements++
+                    assertEquals(phrase.id, tiles, listOf(arrange.start) + arrange.answer)
+                    assertEquals(phrase.id, arrange.answer.sorted(), arrange.tiles.sorted())
+                    assertFalse(phrase.id, ExerciseEngine.matches(arrange.tiles, arrange.answer))
+                }
+            }
+            assertTrue("Lesson ${lesson.number} needs vocabulary blanks", blanks > sentences.size / 2)
+            assertTrue("Lesson ${lesson.number} needs arrangements", arrangements > sentences.size / 2)
+        }
+
+        val phrase = checkNotNull(full.phrase("person_001"))
+        val text = phrase.text(language)
+        val chunks = ExerciseEngine.hanChunks(text, reference.wordTexts)
+        val expected = listOf("vocaba_050", "vocaba_011", "vocaba_002").map { checkNotNull(full.phrase(it)).text(language) }
+        assertEquals(expected, chunks.map { it.text })
+        val cloze = checkNotNull(ExerciseEngine.lessonCloze(phrase, language, reference.lessons.first().words, chunks, Random(7)))
+        assertEquals(text.replace(expected.last(), "____"), cloze.maskedSentence)
+        assertEquals(expected.last(), cloze.answer)
     }
 
     @Test

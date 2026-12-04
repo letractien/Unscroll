@@ -105,12 +105,15 @@ class WordCardsTest {
     }
 
     @Test
-    fun aWordIsPickedFromWordsThenReadFromTheWordTheOtherWayAndATypingCardAsksTheReading() {
+    fun wordPracticeUsesBothDirectionsAndWritingOnTheFirstDayAndInReview() {
         assertEquals(listOf(ExerciseMode.CHOOSE), ExerciseEngine.wordModesFor(CategoryKind.WORD, 0, 5))
+        for ((seenCount, mode) in listOf(ExerciseMode.MEANING, ExerciseMode.HAN, ExerciseMode.CHOOSE).withIndex()) {
+            assertEquals(mode, ExerciseEngine.wordModesFor(CategoryKind.WORD, 1, seenCount + 2, introducedToday = true).first())
+        }
         assertEquals(ExerciseMode.MEANING, ExerciseEngine.wordModesFor(CategoryKind.WORD, 1, 4).first())
         assertEquals(ExerciseMode.HAN, ExerciseEngine.wordModesFor(CategoryKind.WORD, 2, 4).first())
         assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.wordModesFor(CategoryKind.WORD, 2, 5).first())
-        assertEquals(ExerciseMode.PINYIN, ExerciseEngine.wordModesFor(CategoryKind.TYPING, 0, 1).first())
+        assertEquals(ExerciseMode.PINYIN, ExerciseEngine.wordModesFor(CategoryKind.TYPING, 0, 1, introducedToday = true).first())
         assertEquals(ExerciseMode.CHOOSE, ExerciseEngine.wordModesFor(CategoryKind.TYPING, 3, 9).last())
     }
 

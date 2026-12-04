@@ -142,7 +142,8 @@ class PhraseRepositoryTest {
 
         // The current lesson remains open while its vocabulary still has a reading to introduce.
         val seen = dao.rows.values.mapTo(HashSet()) { it.phraseId }
-        assertEquals(CourseLesson(1, firstLesson.size - 1, firstLesson.size), CourseLesson.active(course, seen))
+        val items = firstLesson.count { it.introducesStudyItem }
+        assertEquals(CourseLesson(1, items, items), CourseLesson.active(course, seen))
         val shown = checkNotNull(repo.next()).phrase
         assertEquals(lastReading.id, shown.id)
         repo.rate(shown.id, chinese.tag, true)
@@ -267,9 +268,19 @@ class PhraseRepositoryTest {
             ))
         }
 
-        assertEquals(reading.id, checkNotNull(repo.next()).phrase.id)
+        val pinyinPractice = checkNotNull(repo.next())
+        assertEquals(reading.id, pinyinPractice.phrase.id)
+        assertNull(TodayCardStatus.of(reading, pinyinPractice.progress, today))
+        val seen = dao.rows.values.mapTo(HashSet()) { it.phraseId }
+        assertEquals(CourseLesson(1, 3, 131), CourseLesson.active(course, seen))
         repo.rate(reading.id, chinese.tag, true)
-        assertNotNull(repo.next())
+        val repeat = checkNotNull(repo.next())
+        assertTrue(repeat.phrase.isSentence)
+        assertTrue(repeat.progress.seenCount > 1)
+        assertEquals(TodayCardStatus.NEW, TodayCardStatus.of(repeat.phrase, repeat.progress, today))
+        val repeatedRating = checkNotNull(repo.rate(repeat.phrase.id, chinese.tag, true))
+        assertEquals(repeat.progress.reviewStage, repeatedRating.reviewStage)
+        assertEquals(repeat.progress.nextReviewAt, repeatedRating.nextReviewAt)
         assertEquals(3, dao.rows.values.count { full.phrase(it.phraseId)?.introducesStudyItem == true })
     }
 
@@ -299,7 +310,7 @@ class PhraseRepositoryTest {
             TodayCardStatus.of(checkNotNull(full.phrase(row.phraseId)), row, dayStart)
         }.eachCount()
         assertEquals(96, statuses[TodayCardStatus.NEW])
-        assertTrue(checkNotNull(statuses[TodayCardStatus.PINYIN]) >= 1)
+        assertTrue(checkNotNull(statuses[null]) >= 1)
         assertNull(statuses[TodayCardStatus.REVIEW])
 
         val earlierCard = ReviewSchedule.firstSeen(oldIntroductions.first().id, chinese.tag, dayStart - 1)

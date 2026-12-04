@@ -43,6 +43,8 @@ class VocabularyReference private constructor(
         lessons.forEach { lesson -> lesson.words.forEach { word -> putIfAbsent(word.text, word) } }
     }
 
+    internal val wordTexts: Set<String> get() = wordsByText.keys
+
     fun word(text: String): VocabularyWord? = wordsByText[text]
 
     companion object {

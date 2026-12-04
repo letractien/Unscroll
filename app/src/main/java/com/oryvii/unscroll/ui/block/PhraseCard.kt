@@ -48,7 +48,8 @@ data class PhraseCardState(
     val seenCount: Int = 0,
     val daysUntilReview: Int = 0,
     /** The learner's pinyin switch: off = the reading is not shown under the sentence. */
-    val showReading: Boolean = true
+    val showReading: Boolean = true,
+    val firstSeenAt: Long? = null
 )
 
 /**

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -101,8 +102,8 @@ sealed interface ExerciseStep {
         val picked: List<Int> = emptyList(),
         val typed: String = ""
     ) : ExerciseStep {
-        fun canCheck(mode: ExerciseMode): Boolean = when (mode) {
-            ExerciseMode.ARRANGE -> picked.isNotEmpty()
+        fun canCheck(mode: ExerciseMode, remainingTiles: Int): Boolean = when (mode) {
+            ExerciseMode.ARRANGE -> remainingTiles > 0 && picked.size == remainingTiles
             else -> if (mode.usesTextInput) typed.isNotBlank() else selected != null
         }
     }
@@ -428,7 +429,15 @@ fun ExerciseCard(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 val isResult = step is ExerciseStep.Result
-                                val displaySentence = if (isResult) exercise.fullSentence else (exercise.clozeSentence ?: exercise.fullSentence)
+                                val masked = exercise.clozeSentence ?: exercise.fullSentence
+                                val choice = (step as? ExerciseStep.Choosing)?.let { choosing ->
+                                    choosing.selected?.let { choosing.options.getOrNull(it) }
+                                }
+                                val displaySentence = when {
+                                    isResult -> exercise.fullSentence
+                                    choice != null -> masked.replaceFirst("____", choice)
+                                    else -> masked
+                                }
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -450,21 +459,7 @@ fun ExerciseCard(
                                         }
                                     }
                                     if (isResult) {
-                                        val playing = speakingKey == PhraseSpeaker.keyOf(exercise.fullSentence, exercise.studyLanguageTag)
-                                        FilledTonalIconButton(
-                                            onClick = { onListenOption(exercise.fullSentence) },
-                                            modifier = Modifier.size(32.dp),
-                                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                                                contentColor = MaterialTheme.colorScheme.primary
-                                            )
-                                        ) {
-                                            Icon(
-                                                imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                                contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        }
+                                        SentencePlaybackButton(exercise, speakingKey, onListenOption)
                                     }
                                 }
                             }
@@ -565,7 +560,7 @@ fun ExerciseCard(
                         )
                     }
                 }
-                if (exercise.mode == ExerciseMode.ARRANGE) ArrangeArea(exercise, onToggleTile)
+                if (exercise.mode == ExerciseMode.ARRANGE) ArrangeArea(exercise, onToggleTile, speakingKey, onListenOption)
                 if (exercise.mode.usesTextInput) AnswerInput(exercise, onType, onCheck)
                 val visibleOptions = when (step) {
                     is ExerciseStep.Recall -> emptyList()
@@ -665,7 +660,7 @@ fun ExerciseCard(
                     }
                     Button(
                         onClick = onCheck,
-                        enabled = step.canCheck(exercise.mode),
+                        enabled = step.canCheck(exercise.mode, exercise.arrangeAnswer.size),
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
@@ -709,7 +704,12 @@ fun ExerciseCard(
 /** The sentence being built (its first tile already in place) and the tiles still to place; a tap moves a tile. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ArrangeArea(exercise: ExerciseUi, onToggleTile: (Int) -> Unit) {
+private fun ArrangeArea(
+    exercise: ExerciseUi,
+    onToggleTile: (Int) -> Unit,
+    speakingKey: String?,
+    onListenOption: (String) -> Unit
+) {
     val step = exercise.step
     val tiles: List<String>
     val picked: List<Int>
@@ -738,13 +738,24 @@ private fun ArrangeArea(exercise: ExerciseUi, onToggleTile: (Int) -> Unit) {
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
     if (step is ExerciseStep.Result) {
-        Text(
-            text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-            style = questionTextStyle(exercise.studyLanguageTag),
-            color = if (step.correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-        )
-        exercise.fullSentenceReading?.takeIf { exercise.readingShown }?.let {
-            Text(text = it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(
+                imageVector = if (step.correct) Icons.Filled.CheckCircle else Icons.Filled.Cancel,
+                contentDescription = stringResource(if (step.correct) R.string.exercise_correct else R.string.exercise_incorrect),
+                tint = if (step.correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(20.dp)
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+                    style = questionTextStyle(exercise.studyLanguageTag),
+                    color = MaterialTheme.colorScheme.primary
+                )
+                exercise.fullSentenceReading?.takeIf { exercise.readingShown }?.let {
+                    Text(text = it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+                }
+            }
+            SentencePlaybackButton(exercise, speakingKey, onListenOption)
         }
     } else {
         FlowRow(
@@ -753,9 +764,31 @@ private fun ArrangeArea(exercise: ExerciseUi, onToggleTile: (Int) -> Unit) {
             modifier = Modifier.fillMaxWidth()
         ) {
             tiles.forEachIndexed { index, tile ->
-                if (index !in picked) Tile(tile, exercise.studyLanguageTag, filled = false, onClick = { onToggleTile(index) })
+                if (index !in picked) {
+                    val add = if (picked.size < exercise.arrangeAnswer.size) ({ onToggleTile(index) }) else null
+                    Tile(tile, exercise.studyLanguageTag, filled = false, onClick = add)
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun SentencePlaybackButton(exercise: ExerciseUi, speakingKey: String?, onListenOption: (String) -> Unit) {
+    val playing = speakingKey == PhraseSpeaker.keyOf(exercise.fullSentence, exercise.studyLanguageTag)
+    FilledTonalIconButton(
+        onClick = { onListenOption(exercise.fullSentence) },
+        modifier = Modifier.size(32.dp),
+        colors = IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+            contentColor = MaterialTheme.colorScheme.primary
+        )
+    ) {
+        Icon(
+            imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+            contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
+            modifier = Modifier.size(18.dp)
+        )
     }
 }
 
@@ -764,6 +797,7 @@ private fun Tile(text: String, tag: String, filled: Boolean, onClick: (() -> Uni
     Surface(
         onClick = { onClick?.invoke() },
         enabled = onClick != null,
+        modifier = Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp),
         shape = MaterialTheme.shapes.small,
         color = if (filled) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
