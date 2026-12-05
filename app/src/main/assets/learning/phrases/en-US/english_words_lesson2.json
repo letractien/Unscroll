@@ -1,0 +1,488 @@
+[
+  {
+    "id": "enwordb_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "father",
+      "vi": "cha, bố"
+    },
+    "distractors": {
+      "en-US": [
+        "mother",
+        "brother",
+        "sister"
+      ]
+    },
+    "meaningDistractors": [
+      "mẹ",
+      "anh trai, em trai",
+      "chị gái, em gái"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "mother",
+      "vi": "mẹ"
+    },
+    "distractors": {
+      "en-US": [
+        "brother",
+        "sister",
+        "family"
+      ]
+    },
+    "meaningDistractors": [
+      "anh trai, em trai",
+      "chị gái, em gái",
+      "gia đình"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "brother",
+      "vi": "anh trai, em trai"
+    },
+    "distractors": {
+      "en-US": [
+        "sister",
+        "family",
+        "people"
+      ]
+    },
+    "meaningDistractors": [
+      "chị gái, em gái",
+      "gia đình",
+      "mọi người"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "sister",
+      "vi": "chị gái, em gái"
+    },
+    "distractors": {
+      "en-US": [
+        "family",
+        "people",
+        "man"
+      ]
+    },
+    "meaningDistractors": [
+      "gia đình",
+      "mọi người",
+      "người đàn ông"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "family",
+      "vi": "gia đình"
+    },
+    "distractors": {
+      "en-US": [
+        "people",
+        "man",
+        "woman"
+      ]
+    },
+    "meaningDistractors": [
+      "mọi người",
+      "người đàn ông",
+      "người phụ nữ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "people",
+      "vi": "mọi người"
+    },
+    "distractors": {
+      "en-US": [
+        "man",
+        "woman",
+        "child"
+      ]
+    },
+    "meaningDistractors": [
+      "người đàn ông",
+      "người phụ nữ",
+      "đứa trẻ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "man",
+      "vi": "người đàn ông"
+    },
+    "distractors": {
+      "en-US": [
+        "woman",
+        "child",
+        "house"
+      ]
+    },
+    "meaningDistractors": [
+      "người phụ nữ",
+      "đứa trẻ",
+      "ngôi nhà"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "woman",
+      "vi": "người phụ nữ"
+    },
+    "distractors": {
+      "en-US": [
+        "child",
+        "house",
+        "room"
+      ]
+    },
+    "meaningDistractors": [
+      "đứa trẻ",
+      "ngôi nhà",
+      "phòng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "child",
+      "vi": "đứa trẻ"
+    },
+    "distractors": {
+      "en-US": [
+        "house",
+        "room",
+        "door"
+      ]
+    },
+    "meaningDistractors": [
+      "ngôi nhà",
+      "phòng",
+      "cửa ra vào"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "house",
+      "vi": "ngôi nhà"
+    },
+    "distractors": {
+      "en-US": [
+        "room",
+        "door",
+        "window"
+      ]
+    },
+    "meaningDistractors": [
+      "phòng",
+      "cửa ra vào",
+      "cửa sổ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "room",
+      "vi": "phòng"
+    },
+    "distractors": {
+      "en-US": [
+        "door",
+        "window",
+        "table"
+      ]
+    },
+    "meaningDistractors": [
+      "cửa ra vào",
+      "cửa sổ",
+      "cái bàn"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "door",
+      "vi": "cửa ra vào"
+    },
+    "distractors": {
+      "en-US": [
+        "window",
+        "table",
+        "small"
+      ]
+    },
+    "meaningDistractors": [
+      "cửa sổ",
+      "cái bàn",
+      "nhỏ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "window",
+      "vi": "cửa sổ"
+    },
+    "distractors": {
+      "en-US": [
+        "table",
+        "small",
+        "big"
+      ]
+    },
+    "meaningDistractors": [
+      "cái bàn",
+      "nhỏ",
+      "to, lớn"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "table",
+      "vi": "cái bàn"
+    },
+    "distractors": {
+      "en-US": [
+        "small",
+        "big",
+        "happy"
+      ]
+    },
+    "meaningDistractors": [
+      "nhỏ",
+      "to, lớn",
+      "vui vẻ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "small",
+      "vi": "nhỏ"
+    },
+    "distractors": {
+      "en-US": [
+        "big",
+        "happy",
+        "busy"
+      ]
+    },
+    "meaningDistractors": [
+      "to, lớn",
+      "vui vẻ",
+      "bận"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "big",
+      "vi": "to, lớn"
+    },
+    "distractors": {
+      "en-US": [
+        "happy",
+        "busy",
+        "father"
+      ]
+    },
+    "meaningDistractors": [
+      "vui vẻ",
+      "bận",
+      "cha, bố"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "happy",
+      "vi": "vui vẻ"
+    },
+    "distractors": {
+      "en-US": [
+        "busy",
+        "father",
+        "mother"
+      ]
+    },
+    "meaningDistractors": [
+      "bận",
+      "cha, bố",
+      "mẹ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordb_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "busy",
+      "vi": "bận"
+    },
+    "distractors": {
+      "en-US": [
+        "father",
+        "mother",
+        "brother"
+      ]
+    },
+    "meaningDistractors": [
+      "cha, bố",
+      "mẹ",
+      "anh trai, em trai"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  }
+]

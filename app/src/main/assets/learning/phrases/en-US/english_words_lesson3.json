@@ -1,0 +1,488 @@
+[
+  {
+    "id": "enwordc_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "water",
+      "vi": "nước"
+    },
+    "distractors": {
+      "en-US": [
+        "tea",
+        "coffee",
+        "milk"
+      ]
+    },
+    "meaningDistractors": [
+      "trà",
+      "cà phê",
+      "sữa"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "tea",
+      "vi": "trà"
+    },
+    "distractors": {
+      "en-US": [
+        "coffee",
+        "milk",
+        "rice"
+      ]
+    },
+    "meaningDistractors": [
+      "cà phê",
+      "sữa",
+      "cơm, gạo"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "coffee",
+      "vi": "cà phê"
+    },
+    "distractors": {
+      "en-US": [
+        "milk",
+        "rice",
+        "bread"
+      ]
+    },
+    "meaningDistractors": [
+      "sữa",
+      "cơm, gạo",
+      "bánh mì"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "milk",
+      "vi": "sữa"
+    },
+    "distractors": {
+      "en-US": [
+        "rice",
+        "bread",
+        "apple"
+      ]
+    },
+    "meaningDistractors": [
+      "cơm, gạo",
+      "bánh mì",
+      "táo"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "rice",
+      "vi": "cơm, gạo"
+    },
+    "distractors": {
+      "en-US": [
+        "bread",
+        "apple",
+        "banana"
+      ]
+    },
+    "meaningDistractors": [
+      "bánh mì",
+      "táo",
+      "chuối"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "bread",
+      "vi": "bánh mì"
+    },
+    "distractors": {
+      "en-US": [
+        "apple",
+        "banana",
+        "egg"
+      ]
+    },
+    "meaningDistractors": [
+      "táo",
+      "chuối",
+      "trứng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "apple",
+      "vi": "táo"
+    },
+    "distractors": {
+      "en-US": [
+        "banana",
+        "egg",
+        "eat"
+      ]
+    },
+    "meaningDistractors": [
+      "chuối",
+      "trứng",
+      "ăn"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "banana",
+      "vi": "chuối"
+    },
+    "distractors": {
+      "en-US": [
+        "egg",
+        "eat",
+        "drink"
+      ]
+    },
+    "meaningDistractors": [
+      "trứng",
+      "ăn",
+      "uống"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "egg",
+      "vi": "trứng"
+    },
+    "distractors": {
+      "en-US": [
+        "eat",
+        "drink",
+        "like"
+      ]
+    },
+    "meaningDistractors": [
+      "ăn",
+      "uống",
+      "thích"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "eat",
+      "vi": "ăn"
+    },
+    "distractors": {
+      "en-US": [
+        "drink",
+        "like",
+        "want"
+      ]
+    },
+    "meaningDistractors": [
+      "uống",
+      "thích",
+      "muốn"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "drink",
+      "vi": "uống"
+    },
+    "distractors": {
+      "en-US": [
+        "like",
+        "want",
+        "buy"
+      ]
+    },
+    "meaningDistractors": [
+      "thích",
+      "muốn",
+      "mua"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "like",
+      "vi": "thích"
+    },
+    "distractors": {
+      "en-US": [
+        "want",
+        "buy",
+        "sell"
+      ]
+    },
+    "meaningDistractors": [
+      "muốn",
+      "mua",
+      "bán"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "want",
+      "vi": "muốn"
+    },
+    "distractors": {
+      "en-US": [
+        "buy",
+        "sell",
+        "money"
+      ]
+    },
+    "meaningDistractors": [
+      "mua",
+      "bán",
+      "tiền"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "buy",
+      "vi": "mua"
+    },
+    "distractors": {
+      "en-US": [
+        "sell",
+        "money",
+        "price"
+      ]
+    },
+    "meaningDistractors": [
+      "bán",
+      "tiền",
+      "giá"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "sell",
+      "vi": "bán"
+    },
+    "distractors": {
+      "en-US": [
+        "money",
+        "price",
+        "cheap"
+      ]
+    },
+    "meaningDistractors": [
+      "tiền",
+      "giá",
+      "rẻ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "money",
+      "vi": "tiền"
+    },
+    "distractors": {
+      "en-US": [
+        "price",
+        "cheap",
+        "water"
+      ]
+    },
+    "meaningDistractors": [
+      "giá",
+      "rẻ",
+      "nước"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "price",
+      "vi": "giá"
+    },
+    "distractors": {
+      "en-US": [
+        "cheap",
+        "water",
+        "tea"
+      ]
+    },
+    "meaningDistractors": [
+      "rẻ",
+      "nước",
+      "trà"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordc_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "cheap",
+      "vi": "rẻ"
+    },
+    "distractors": {
+      "en-US": [
+        "water",
+        "tea",
+        "coffee"
+      ]
+    },
+    "meaningDistractors": [
+      "nước",
+      "trà",
+      "cà phê"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  }
+]

@@ -85,12 +85,12 @@ class LearningSimulationTest {
 
     @Test
     fun wordsComeInOrderAndEachReadingFollowsItsWord() {
-        val wordOrder = catalog.phrases.filter { it.category.kind == CategoryKind.WORD }.map { it.id }
+        val wordOrder = catalog.phrases.filter { it.category.kind == CategoryKind.WORD && it.supports(chinese) }.map { it.id }
         val newWords = steps.filter { it.firstTime && it.phrase.category.kind == CategoryKind.WORD }.map { it.phrase.id }
         assertEquals("new words from all five lessons", wordOrder, newWords)
         val firstSeen = steps.filter { it.firstTime }.withIndex().associate { (index, step) -> step.phrase.text(chinese) to index }
         val readingBeforeWord = steps.filter { it.firstTime && it.phrase.category.kind == CategoryKind.TYPING }.filter { reading ->
-            val word = catalog.phrases.first { it.category.kind == CategoryKind.WORD && it.text(chinese) == reading.phrase.text(chinese) }
+            val word = catalog.phrases.first { it.category.kind == CategoryKind.WORD && it.supports(chinese) && it.text(chinese) == reading.phrase.text(chinese) }
             steps.indexOfFirst { it.phrase.id == word.id } > steps.indexOfFirst { it.phrase.id == reading.phrase.id }
         }
         assertTrue("readings before their word: ${readingBeforeWord.size}", readingBeforeWord.isEmpty())

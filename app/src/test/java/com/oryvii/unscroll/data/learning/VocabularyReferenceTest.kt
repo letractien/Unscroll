@@ -38,7 +38,7 @@ class VocabularyReferenceTest {
     fun allStudyCardsUseTheSameReferenceAndTaiwanMandarinPinyin() {
         val catalog = TestCatalog.full
         val language = checkNotNull(catalog.language(reference.language))
-        val cards = catalog.phrases.filter { !it.isSentence }
+        val cards = catalog.phrases.filter { !it.isSentence && it.supports(language) }
         assertEquals(
             reference.lessons.flatMap { it.words }.map { it.text }.toSet(),
             cards.map { it.text(language) }.toSet()

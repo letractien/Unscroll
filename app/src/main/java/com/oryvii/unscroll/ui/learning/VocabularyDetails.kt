@@ -64,7 +64,7 @@ internal fun VocabularyWordRow(
                         style = MaterialTheme.typography.titleLarge.copy(localeList = LocaleList(languageTag)),
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Text(
+                    if (word.pinyin.isNotBlank()) Text(
                         word.pinyin,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
@@ -76,7 +76,7 @@ internal fun VocabularyWordRow(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Text(
+                if (word.hanViet.isNotBlank()) Text(
                     stringResource(R.string.vocabulary_han_viet, word.hanViet),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -130,8 +130,8 @@ internal fun VocabularyDetailsDialog(
                 verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(word.pinyin, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                    Text(
+                    if (word.pinyin.isNotBlank()) Text(word.pinyin, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    if (word.hanViet.isNotBlank()) Text(
                         stringResource(R.string.vocabulary_han_viet, word.hanViet),
                         style = MaterialTheme.typography.bodyMedium
                     )

@@ -1,0 +1,488 @@
+[
+  {
+    "id": "enwordd_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "today",
+      "vi": "hôm nay"
+    },
+    "distractors": {
+      "en-US": [
+        "tomorrow",
+        "yesterday",
+        "morning"
+      ]
+    },
+    "meaningDistractors": [
+      "ngày mai",
+      "hôm qua",
+      "buổi sáng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "tomorrow",
+      "vi": "ngày mai"
+    },
+    "distractors": {
+      "en-US": [
+        "yesterday",
+        "morning",
+        "afternoon"
+      ]
+    },
+    "meaningDistractors": [
+      "hôm qua",
+      "buổi sáng",
+      "buổi chiều"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "yesterday",
+      "vi": "hôm qua"
+    },
+    "distractors": {
+      "en-US": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    "meaningDistractors": [
+      "buổi sáng",
+      "buổi chiều",
+      "buổi tối"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "morning",
+      "vi": "buổi sáng"
+    },
+    "distractors": {
+      "en-US": [
+        "afternoon",
+        "evening",
+        "night"
+      ]
+    },
+    "meaningDistractors": [
+      "buổi chiều",
+      "buổi tối",
+      "ban đêm"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "afternoon",
+      "vi": "buổi chiều"
+    },
+    "distractors": {
+      "en-US": [
+        "evening",
+        "night",
+        "week"
+      ]
+    },
+    "meaningDistractors": [
+      "buổi tối",
+      "ban đêm",
+      "tuần"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "evening",
+      "vi": "buổi tối"
+    },
+    "distractors": {
+      "en-US": [
+        "night",
+        "week",
+        "month"
+      ]
+    },
+    "meaningDistractors": [
+      "ban đêm",
+      "tuần",
+      "tháng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "night",
+      "vi": "ban đêm"
+    },
+    "distractors": {
+      "en-US": [
+        "week",
+        "month",
+        "year"
+      ]
+    },
+    "meaningDistractors": [
+      "tuần",
+      "tháng",
+      "năm"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "week",
+      "vi": "tuần"
+    },
+    "distractors": {
+      "en-US": [
+        "month",
+        "year",
+        "early"
+      ]
+    },
+    "meaningDistractors": [
+      "tháng",
+      "năm",
+      "sớm"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "month",
+      "vi": "tháng"
+    },
+    "distractors": {
+      "en-US": [
+        "year",
+        "early",
+        "late"
+      ]
+    },
+    "meaningDistractors": [
+      "năm",
+      "sớm",
+      "muộn"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "year",
+      "vi": "năm"
+    },
+    "distractors": {
+      "en-US": [
+        "early",
+        "late",
+        "school"
+      ]
+    },
+    "meaningDistractors": [
+      "sớm",
+      "muộn",
+      "trường học"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "early",
+      "vi": "sớm"
+    },
+    "distractors": {
+      "en-US": [
+        "late",
+        "school",
+        "work"
+      ]
+    },
+    "meaningDistractors": [
+      "muộn",
+      "trường học",
+      "làm việc"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "late",
+      "vi": "muộn"
+    },
+    "distractors": {
+      "en-US": [
+        "school",
+        "work",
+        "start"
+      ]
+    },
+    "meaningDistractors": [
+      "trường học",
+      "làm việc",
+      "bắt đầu"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "school",
+      "vi": "trường học"
+    },
+    "distractors": {
+      "en-US": [
+        "work",
+        "start",
+        "finish"
+      ]
+    },
+    "meaningDistractors": [
+      "làm việc",
+      "bắt đầu",
+      "kết thúc"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "work",
+      "vi": "làm việc"
+    },
+    "distractors": {
+      "en-US": [
+        "start",
+        "finish",
+        "go"
+      ]
+    },
+    "meaningDistractors": [
+      "bắt đầu",
+      "kết thúc",
+      "đi"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "start",
+      "vi": "bắt đầu"
+    },
+    "distractors": {
+      "en-US": [
+        "finish",
+        "go",
+        "come"
+      ]
+    },
+    "meaningDistractors": [
+      "kết thúc",
+      "đi",
+      "đến"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "finish",
+      "vi": "kết thúc"
+    },
+    "distractors": {
+      "en-US": [
+        "go",
+        "come",
+        "today"
+      ]
+    },
+    "meaningDistractors": [
+      "đi",
+      "đến",
+      "hôm nay"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "go",
+      "vi": "đi"
+    },
+    "distractors": {
+      "en-US": [
+        "come",
+        "today",
+        "tomorrow"
+      ]
+    },
+    "meaningDistractors": [
+      "đến",
+      "hôm nay",
+      "ngày mai"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enwordd_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "come",
+      "vi": "đến"
+    },
+    "distractors": {
+      "en-US": [
+        "today",
+        "tomorrow",
+        "yesterday"
+      ]
+    },
+    "meaningDistractors": [
+      "hôm nay",
+      "ngày mai",
+      "hôm qua"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  }
+]

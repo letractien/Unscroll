@@ -44,6 +44,7 @@ import com.oryvii.unscroll.data.learning.CategoryKind
 import com.oryvii.unscroll.data.learning.CourseLesson
 import com.oryvii.unscroll.data.learning.FocusPlan
 import com.oryvii.unscroll.data.learning.Phrase
+import com.oryvii.unscroll.data.learning.VocabularyReference
 import com.oryvii.unscroll.data.learning.StudyLanguage
 import com.oryvii.unscroll.data.learning.SentenceUnlock
 import com.oryvii.unscroll.data.learning.studyTrack
@@ -217,14 +218,15 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
         val customForLanguage = remember(ui.custom, selectedLanguage.tag) {
             ui.custom.filter { it.language == selectedLanguage.tag }
         }
-        val vocabulary = remember(ui.vocabulary, selectedLanguage.tag) {
+        val vocabulary = remember(ui.vocabulary, selectedLanguage, trackPhrases) {
             ui.vocabulary?.takeIf { it.language == selectedLanguage.tag }
+                ?: VocabularyReference.fromWordCards(selectedLanguage, trackPhrases)
         }
         val vocabularyCount = remember(vocabulary) {
             vocabulary?.lessons?.sumOf { it.words.size } ?: 0
         }
         val lesson = remember(vocabulary, vocabularyLesson) {
-            vocabulary?.lessons?.firstOrNull { it.number == vocabularyLesson }
+            vocabulary?.lessons?.firstOrNull { it.number == vocabularyLesson } ?: vocabulary?.lessons?.firstOrNull()
         }
         val definition = remember(lesson, vocabularyWord) {
             lesson?.words?.firstOrNull { it.text == vocabularyWord }
@@ -394,6 +396,7 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 val canToggleTrack = !(isTrackEnabled && ui.settings.languages.size <= 1)
                 FocusPlanCard(
                     language = selectedLanguage,
+                    hasWordCards = hasWordCards,
                     enabled = isTrackEnabled,
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
@@ -916,6 +919,7 @@ private fun LearningPhraseCard(
 @Composable
 private fun FocusPlanCard(
     language: StudyLanguage,
+    hasWordCards: Boolean,
     enabled: Boolean,
     canToggle: Boolean,
     onToggle: (Boolean) -> Unit,
@@ -963,7 +967,7 @@ private fun FocusPlanCard(
         ) {
             Text(
                 text = stringResource(
-                    if (language.simplestFirst) R.string.learning_track_beginner_subtitle
+                    if (hasWordCards || language.simplestFirst) R.string.learning_track_beginner_subtitle
                     else R.string.learning_track_sentences_subtitle,
                     levelRange
                 ),

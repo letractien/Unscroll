@@ -1,0 +1,488 @@
+[
+  {
+    "id": "enworde_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "market",
+      "vi": "chợ"
+    },
+    "distractors": {
+      "en-US": [
+        "store",
+        "restaurant",
+        "station"
+      ]
+    },
+    "meaningDistractors": [
+      "cửa hàng",
+      "nhà hàng",
+      "nhà ga"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "store",
+      "vi": "cửa hàng"
+    },
+    "distractors": {
+      "en-US": [
+        "restaurant",
+        "station",
+        "bus"
+      ]
+    },
+    "meaningDistractors": [
+      "nhà hàng",
+      "nhà ga",
+      "xe buýt"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "restaurant",
+      "vi": "nhà hàng"
+    },
+    "distractors": {
+      "en-US": [
+        "station",
+        "bus",
+        "train"
+      ]
+    },
+    "meaningDistractors": [
+      "nhà ga",
+      "xe buýt",
+      "tàu hỏa"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "station",
+      "vi": "nhà ga"
+    },
+    "distractors": {
+      "en-US": [
+        "bus",
+        "train",
+        "ticket"
+      ]
+    },
+    "meaningDistractors": [
+      "xe buýt",
+      "tàu hỏa",
+      "vé"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "bus",
+      "vi": "xe buýt"
+    },
+    "distractors": {
+      "en-US": [
+        "train",
+        "ticket",
+        "street"
+      ]
+    },
+    "meaningDistractors": [
+      "tàu hỏa",
+      "vé",
+      "đường phố"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "train",
+      "vi": "tàu hỏa"
+    },
+    "distractors": {
+      "en-US": [
+        "ticket",
+        "street",
+        "left"
+      ]
+    },
+    "meaningDistractors": [
+      "vé",
+      "đường phố",
+      "bên trái"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "ticket",
+      "vi": "vé"
+    },
+    "distractors": {
+      "en-US": [
+        "street",
+        "left",
+        "right"
+      ]
+    },
+    "meaningDistractors": [
+      "đường phố",
+      "bên trái",
+      "bên phải"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "street",
+      "vi": "đường phố"
+    },
+    "distractors": {
+      "en-US": [
+        "left",
+        "right",
+        "near"
+      ]
+    },
+    "meaningDistractors": [
+      "bên trái",
+      "bên phải",
+      "gần"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "left",
+      "vi": "bên trái"
+    },
+    "distractors": {
+      "en-US": [
+        "right",
+        "near",
+        "far"
+      ]
+    },
+    "meaningDistractors": [
+      "bên phải",
+      "gần",
+      "xa"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "right",
+      "vi": "bên phải"
+    },
+    "distractors": {
+      "en-US": [
+        "near",
+        "far",
+        "open"
+      ]
+    },
+    "meaningDistractors": [
+      "gần",
+      "xa",
+      "mở"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "near",
+      "vi": "gần"
+    },
+    "distractors": {
+      "en-US": [
+        "far",
+        "open",
+        "close"
+      ]
+    },
+    "meaningDistractors": [
+      "xa",
+      "mở",
+      "đóng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "far",
+      "vi": "xa"
+    },
+    "distractors": {
+      "en-US": [
+        "open",
+        "close",
+        "call"
+      ]
+    },
+    "meaningDistractors": [
+      "mở",
+      "đóng",
+      "gọi điện"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "open",
+      "vi": "mở"
+    },
+    "distractors": {
+      "en-US": [
+        "close",
+        "call",
+        "meet"
+      ]
+    },
+    "meaningDistractors": [
+      "đóng",
+      "gọi điện",
+      "gặp"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "close",
+      "vi": "đóng"
+    },
+    "distractors": {
+      "en-US": [
+        "call",
+        "meet",
+        "help"
+      ]
+    },
+    "meaningDistractors": [
+      "gọi điện",
+      "gặp",
+      "giúp đỡ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "call",
+      "vi": "gọi điện"
+    },
+    "distractors": {
+      "en-US": [
+        "meet",
+        "help",
+        "wait"
+      ]
+    },
+    "meaningDistractors": [
+      "gặp",
+      "giúp đỡ",
+      "chờ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "meet",
+      "vi": "gặp"
+    },
+    "distractors": {
+      "en-US": [
+        "help",
+        "wait",
+        "market"
+      ]
+    },
+    "meaningDistractors": [
+      "giúp đỡ",
+      "chờ",
+      "chợ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "help",
+      "vi": "giúp đỡ"
+    },
+    "distractors": {
+      "en-US": [
+        "wait",
+        "market",
+        "store"
+      ]
+    },
+    "meaningDistractors": [
+      "chờ",
+      "chợ",
+      "cửa hàng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworde_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "wait",
+      "vi": "chờ"
+    },
+    "distractors": {
+      "en-US": [
+        "market",
+        "store",
+        "restaurant"
+      ]
+    },
+    "meaningDistractors": [
+      "chợ",
+      "cửa hàng",
+      "nhà hàng"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  }
+]

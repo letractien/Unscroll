@@ -13,13 +13,23 @@ internal object SentenceUnlock {
         internal val index = ExerciseEngine.HanIndex(ids.keys)
     }
 
+    private val englishWord = Regex("[A-Za-z]+")
+
     /** Word text to its card id, for the word cards of [language]. */
     fun lexicon(words: List<Phrase>, language: StudyLanguage): Lexicon =
-        Lexicon(words.filter { it.category.kind == CategoryKind.WORD }.associate { it.text(language) to it.id })
+        Lexicon(words.filter { it.category.kind == CategoryKind.WORD }.associate {
+            val text = it.text(language)
+            (if (language.speechLocale.language == "en") text.lowercase() else text) to it.id
+        })
 
     /** Ids of the word cards the sentence contains, cut with the longest known word first. */
-    fun requiredWordIds(sentence: Phrase, language: StudyLanguage, lexicon: Lexicon): Set<String> =
-        ExerciseEngine.hanChunks(sentence.text(language), lexicon.index).mapNotNullTo(LinkedHashSet()) { lexicon[it.text] }
+    fun requiredWordIds(sentence: Phrase, language: StudyLanguage, lexicon: Lexicon): Set<String> {
+        val text = sentence.text(language)
+        if (language.speechLocale.language == "en") {
+            return englishWord.findAll(text).mapNotNull { lexicon[it.value.lowercase()] }.toCollection(LinkedHashSet())
+        }
+        return ExerciseEngine.hanChunks(text, lexicon.index).mapNotNullTo(LinkedHashSet()) { lexicon[it.text] }
+    }
 
     /**
      * Whether an unseen sentence may open: all of its course words are introduced. A sentence with no course word at all

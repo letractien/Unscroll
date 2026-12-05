@@ -462,6 +462,11 @@
       "lesson": 5,
       "advanced": true
     },
+    {"id": "english_words_lesson1", "idPrefix": "enworda", "pool": "reflex", "title": {"en": "Lesson 1 words"}, "kind": "word", "languages": ["en-US"], "lesson": 1},
+    {"id": "english_words_lesson2", "idPrefix": "enwordb", "pool": "reflex", "title": {"en": "Lesson 2 words"}, "kind": "word", "languages": ["en-US"], "lesson": 2},
+    {"id": "english_words_lesson3", "idPrefix": "enwordc", "pool": "reflex", "title": {"en": "Lesson 3 words"}, "kind": "word", "languages": ["en-US"], "lesson": 3},
+    {"id": "english_words_lesson4", "idPrefix": "enwordd", "pool": "reflex", "title": {"en": "Lesson 4 words"}, "kind": "word", "languages": ["en-US"], "lesson": 4},
+    {"id": "english_words_lesson5", "idPrefix": "enworde", "pool": "reflex", "title": {"en": "Lesson 5 words"}, "kind": "word", "languages": ["en-US"], "lesson": 5},
     {
       "id": "words_lesson1",
       "idPrefix": "vocaba",

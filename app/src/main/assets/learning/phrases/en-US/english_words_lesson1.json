@@ -1,0 +1,488 @@
+[
+  {
+    "id": "enworda_001",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "I",
+      "vi": "tôi"
+    },
+    "distractors": {
+      "en-US": [
+        "you",
+        "he",
+        "she"
+      ]
+    },
+    "meaningDistractors": [
+      "bạn",
+      "anh ấy",
+      "cô ấy"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_002",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "you",
+      "vi": "bạn"
+    },
+    "distractors": {
+      "en-US": [
+        "he",
+        "she",
+        "we"
+      ]
+    },
+    "meaningDistractors": [
+      "anh ấy",
+      "cô ấy",
+      "chúng tôi, chúng ta"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_003",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "he",
+      "vi": "anh ấy"
+    },
+    "distractors": {
+      "en-US": [
+        "she",
+        "we",
+        "they"
+      ]
+    },
+    "meaningDistractors": [
+      "cô ấy",
+      "chúng tôi, chúng ta",
+      "họ"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_004",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "she",
+      "vi": "cô ấy"
+    },
+    "distractors": {
+      "en-US": [
+        "we",
+        "they",
+        "this"
+      ]
+    },
+    "meaningDistractors": [
+      "chúng tôi, chúng ta",
+      "họ",
+      "cái này"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_005",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "we",
+      "vi": "chúng tôi, chúng ta"
+    },
+    "distractors": {
+      "en-US": [
+        "they",
+        "this",
+        "that"
+      ]
+    },
+    "meaningDistractors": [
+      "họ",
+      "cái này",
+      "cái kia"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_006",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "they",
+      "vi": "họ"
+    },
+    "distractors": {
+      "en-US": [
+        "this",
+        "that",
+        "who"
+      ]
+    },
+    "meaningDistractors": [
+      "cái này",
+      "cái kia",
+      "ai"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_007",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "this",
+      "vi": "cái này"
+    },
+    "distractors": {
+      "en-US": [
+        "that",
+        "who",
+        "what"
+      ]
+    },
+    "meaningDistractors": [
+      "cái kia",
+      "ai",
+      "cái gì"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_008",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "that",
+      "vi": "cái kia"
+    },
+    "distractors": {
+      "en-US": [
+        "who",
+        "what",
+        "name"
+      ]
+    },
+    "meaningDistractors": [
+      "ai",
+      "cái gì",
+      "tên"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_009",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "who",
+      "vi": "ai"
+    },
+    "distractors": {
+      "en-US": [
+        "what",
+        "name",
+        "friend"
+      ]
+    },
+    "meaningDistractors": [
+      "cái gì",
+      "tên",
+      "bạn bè"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_010",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "what",
+      "vi": "cái gì"
+    },
+    "distractors": {
+      "en-US": [
+        "name",
+        "friend",
+        "student"
+      ]
+    },
+    "meaningDistractors": [
+      "tên",
+      "bạn bè",
+      "học sinh, sinh viên"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_011",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "name",
+      "vi": "tên"
+    },
+    "distractors": {
+      "en-US": [
+        "friend",
+        "student",
+        "teacher"
+      ]
+    },
+    "meaningDistractors": [
+      "bạn bè",
+      "học sinh, sinh viên",
+      "giáo viên"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_012",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "friend",
+      "vi": "bạn bè"
+    },
+    "distractors": {
+      "en-US": [
+        "student",
+        "teacher",
+        "book"
+      ]
+    },
+    "meaningDistractors": [
+      "học sinh, sinh viên",
+      "giáo viên",
+      "sách"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_013",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "student",
+      "vi": "học sinh, sinh viên"
+    },
+    "distractors": {
+      "en-US": [
+        "teacher",
+        "book",
+        "pen"
+      ]
+    },
+    "meaningDistractors": [
+      "giáo viên",
+      "sách",
+      "bút"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_014",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "teacher",
+      "vi": "giáo viên"
+    },
+    "distractors": {
+      "en-US": [
+        "book",
+        "pen",
+        "desk"
+      ]
+    },
+    "meaningDistractors": [
+      "sách",
+      "bút",
+      "bàn học, bàn làm việc"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_015",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "book",
+      "vi": "sách"
+    },
+    "distractors": {
+      "en-US": [
+        "pen",
+        "desk",
+        "chair"
+      ]
+    },
+    "meaningDistractors": [
+      "bút",
+      "bàn học, bàn làm việc",
+      "ghế"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_016",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "pen",
+      "vi": "bút"
+    },
+    "distractors": {
+      "en-US": [
+        "desk",
+        "chair",
+        "I"
+      ]
+    },
+    "meaningDistractors": [
+      "bàn học, bàn làm việc",
+      "ghế",
+      "tôi"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_017",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "desk",
+      "vi": "bàn học, bàn làm việc"
+    },
+    "distractors": {
+      "en-US": [
+        "chair",
+        "I",
+        "you"
+      ]
+    },
+    "meaningDistractors": [
+      "ghế",
+      "tôi",
+      "bạn"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  },
+  {
+    "id": "enworda_018",
+    "level": "A1",
+    "frequency": 4,
+    "text": {
+      "en-US": "chair",
+      "vi": "ghế"
+    },
+    "distractors": {
+      "en-US": [
+        "I",
+        "you",
+        "he"
+      ]
+    },
+    "meaningDistractors": [
+      "tôi",
+      "bạn",
+      "anh ấy"
+    ],
+    "note": {
+      "vi": "Hãy đọc từ tiếng Anh rồi nhớ nghĩa của từ."
+    },
+    "grammar": {
+      "en-US": "Vocabulary"
+    }
+  }
+]

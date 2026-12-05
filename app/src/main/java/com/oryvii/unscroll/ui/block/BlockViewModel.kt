@@ -23,6 +23,7 @@ import com.oryvii.unscroll.data.learning.PhraseRepository
 import com.oryvii.unscroll.data.learning.PinyinAnswer
 import com.oryvii.unscroll.data.learning.ReaskQueue
 import com.oryvii.unscroll.data.learning.ReviewSchedule
+import com.oryvii.unscroll.data.learning.asVocabularyWord
 import com.oryvii.unscroll.data.learning.VocabularyReference
 import com.oryvii.unscroll.data.learning.ShownPhrase
 import com.oryvii.unscroll.data.learning.startOfStudyDay
@@ -239,12 +240,16 @@ class BlockViewModel internal constructor(
         val sentenceText = card.phrase.text(card.language)
         val chinese = card.language.readingSystem == "pinyin"
         val lesson = card.phrase.category.lesson
-        val reference = if (!card.phrase.isSentence || (chinese && lesson != null)) {
+        val reference = if (chinese && (!card.phrase.isSentence || lesson != null)) {
             VocabularyReference.load(getApplication())?.takeIf { it.language == card.language.tag }
         } else null
         val lessonWords = if (card.phrase.isSentence) reference?.lessons?.firstOrNull { it.number == lesson }?.words.orEmpty()
         else emptyList()
-        val vocabulary = if (card.phrase.isSentence) null else reference?.word(sentenceText)
+        val vocabulary = when {
+            card.phrase.isSentence -> null
+            chinese -> reference?.word(sentenceText)
+            else -> card.phrase.asVocabularyWord(card.language)
+        }
         val deviceLanguage = Locale.getDefault().language
         val dayStart = startOfStudyDay(repository.now())
         val introducedToday = card.firstSeenAt?.let { it >= dayStart } == true

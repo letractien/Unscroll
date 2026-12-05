@@ -14,18 +14,18 @@ class WordCardsTest {
     private val catalog = TestCatalog.full
     private val chinese = catalog.languages.first { it.readingSystem != null }
     private val english = catalog.languages.first { it.readingSystem == null }
-    private val words = catalog.phrases.filter { it.category.kind == CategoryKind.WORD }
+    private val words = catalog.phrases.filter { it.category.kind == CategoryKind.WORD && it.supports(chinese) }
     private val typing = catalog.phrases.filter { it.category.kind == CategoryKind.TYPING }
 
     private fun answered(phrase: Phrase, stage: Int = 1) = PhraseProgress(phrase.id, chinese.tag, 0L, 0L, 1, stage, Long.MAX_VALUE)
 
     @Test
-    fun onlyTheLanguageWithWordCardsHasThemAndEveryWordHasAReadingCard() {
+    fun everyTaiwanMandarinWordHasAReadingCard() {
         assertTrue(words.isNotEmpty())
         assertEquals(words.size, typing.size)
         assertEquals(words.map { it.text(chinese) }, typing.map { it.text(chinese) })
         (words + typing).forEach { assertFalse(it.supports(english)) }
-        assertTrue(catalog.studyTrack(english, LearningSource.SAMPLES).none { !it.isSentence })
+        assertTrue(catalog.studyTrack(english, LearningSource.SAMPLES).none { it.category.kind == CategoryKind.TYPING })
     }
 
     @Test

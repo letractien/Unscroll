@@ -29,6 +29,9 @@ data class VocabularyWord(
     val characters: List<VocabularyCharacter>
 )
 
+internal fun Phrase.asVocabularyWord(language: StudyLanguage) =
+    VocabularyWord(text(language), "", meaning, "", emptyList())
+
 @Immutable
 data class VocabularyLesson(val number: Int, val words: List<VocabularyWord>)
 
@@ -51,6 +54,15 @@ class VocabularyReference private constructor(
 
     companion object {
         const val FILE = "vocabulary.json"
+        internal fun fromWordCards(language: StudyLanguage, track: List<Phrase>): VocabularyReference? {
+            val cards = track.filter { it.category.kind == CategoryKind.WORD && it.category.lesson != null }
+            val meaningLanguage = cards.firstOrNull()?.meaningTag ?: return null
+            val lessons = cards.groupBy { checkNotNull(it.category.lesson) }.toSortedMap().map { (number, words) ->
+                VocabularyLesson(number, words.map { it.asVocabularyWord(language) })
+            }
+            return VocabularyReference(language.tag, meaningLanguage, lessons)
+        }
+
         private val loadLock = Mutex()
         // Held softly like PhraseCatalog: the process stays alive for the monitor service, so UI
         // reference data must be reclaimable when the UI is hidden or memory is low.
