@@ -32,6 +32,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -40,9 +41,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +66,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -84,6 +92,7 @@ import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.ListenAnswer
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.VocabularyWord
+import com.oryvii.unscroll.ui.components.AppIcon
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.VocabularyWordHeading
@@ -91,6 +100,7 @@ import com.oryvii.unscroll.ui.learning.VocabularyWordNotes
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.ExercisePromptStyle
 import com.oryvii.unscroll.ui.theme.Motion
+import com.oryvii.unscroll.util.TimePeriodUtils
 import kotlinx.coroutines.delay
 
 enum class ExerciseBonusExclusion { HINT, RETRY }
@@ -318,6 +328,7 @@ fun ExerciseCard(
     modifier: Modifier = Modifier,
     onNextQuestion: () -> Unit = {},
     blockedAppName: String? = null,
+    blockedPackageName: String? = null,
     onUseBonus: () -> Unit = {},
     onReadingToggle: (Boolean) -> Unit = {},
     onRevealChoices: () -> Unit = {},
@@ -521,18 +532,21 @@ fun ExerciseCard(
                                 Text(
                                     text = stringResource(if (showQuestion) R.string.vocabulary_review_word else R.string.vocabulary_see_question),
                                     textAlign = TextAlign.Center,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 1,
+                                    softWrap = false
                                 )
                             }
                         }
-                        if (step.balanceMs > 0L && blockedAppName != null) {
-                            ExerciseUseBonusButton(
-                                appName = blockedAppName,
-                                balanceMs = step.balanceMs,
-                                onClick = onUseBonus,
-                                modifier = Modifier.weight(1.4f)
-                            )
+                        if (step.balanceMs > 0L && blockedAppName != null && blockedPackageName != null) {
+                            // TooltipBox places its modifier on the inner anchor, so the row sizes this wrapper.
+                            Box(Modifier.weight(1.4f)) {
+                                ExerciseUseBonusButton(
+                                    appName = blockedAppName,
+                                    packageName = blockedPackageName,
+                                    balanceMs = step.balanceMs,
+                                    onClick = onUseBonus
+                                )
+                            }
                         }
                         ExerciseNextButton(onClick = onNextQuestion, modifier = Modifier.weight(0.75f))
                     }
@@ -1329,32 +1343,62 @@ private fun OptionButton(
 
 /** "Open the blocked app now": the bonus bank has time, so the learner does not have to wait. */
 @Composable
-fun ExerciseUseBonusButton(appName: String, balanceMs: Long, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val seconds = (balanceMs / 1000).toInt()
-    val left = when {
-        seconds >= 60 -> "${seconds / 60} min ${seconds % 60} s"
-        seconds == 0 && balanceMs > 0L -> stringResource(R.string.exercise_bonus_under_second)
-        else -> "$seconds s"
+@OptIn(ExperimentalMaterial3Api::class)
+private fun ExerciseUseBonusButton(
+    appName: String,
+    packageName: String,
+    balanceMs: Long,
+    onClick: () -> Unit
+) {
+    val seconds = (balanceMs / 1000).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    val time = if (seconds == 0) {
+        stringResource(R.string.exercise_bonus_under_second)
+    } else {
+        TimePeriodUtils.formatDuration(seconds)
     }
-    OutlinedButton(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
-        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f),
-            contentColor = MaterialTheme.colorScheme.primary
-        )
+    val openDescription = stringResource(R.string.exercise_use_bonus, appName, time)
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+        tooltip = { PlainTooltip { Text(appName) } },
+        state = rememberTooltipState(),
+        focusable = false
     ) {
-        Text(
-            text = stringResource(R.string.exercise_use_bonus, appName, left),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
+        OutlinedButton(
+            onClick = onClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp)
+                .semantics { contentDescription = openDescription },
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 5.dp),
+            shape = MaterialTheme.shapes.medium,
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f),
+                contentColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy((-8).dp),
+                verticalAlignment = Alignment.Bottom
+            ) {
+                AppIcon(packageName = packageName, contentDescription = null, modifier = Modifier.size(32.dp))
+                Surface(
+                    modifier = Modifier.semantics { hideFromAccessibility() },
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Text(
+                        text = time,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -1376,8 +1420,8 @@ fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            maxLines = 1,
+            softWrap = false
         )
     }
 }

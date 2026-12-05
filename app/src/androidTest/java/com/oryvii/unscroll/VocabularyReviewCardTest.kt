@@ -7,12 +7,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.learning.ExerciseMode
@@ -24,6 +27,7 @@ import com.oryvii.unscroll.ui.block.ExerciseUi
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -40,6 +44,8 @@ class VocabularyReviewCardTest {
         val exercise = mutableStateOf(initialQuestion)
         val lastPlayed = mutableStateOf<String?>(null)
         val bonusUsed = mutableStateOf(false)
+        val appName = "An application with a very long name"
+        val packageName = compose.activity.packageName
         compose.setContent {
             UnscrollTheme {
                 ExerciseCard(
@@ -51,13 +57,14 @@ class VocabularyReviewCardTest {
                     onCheck = {
                         val step = exercise.value.step as ExerciseStep.Choosing
                         exercise.value = exercise.value.copy(
-                            step = ExerciseStep.Result(false, balanceMs = 8_000L, options = step.options, selected = step.selected)
+                            step = ExerciseStep.Result(false, balanceMs = 11_000L, options = step.options, selected = step.selected)
                         )
                     },
                     onGiveUp = {},
                     onListenOption = { lastPlayed.value = it },
                     onNextQuestion = { exercise.value = question(distractor, ExerciseMode.CHOOSE, listOf(distractor.text, word.text)) },
-                    blockedAppName = "TikTok",
+                    blockedAppName = appName,
+                    blockedPackageName = packageName,
                     onUseBonus = { bonusUsed.value = true },
                     modifier = Modifier.width(300.dp)
                 )
@@ -66,7 +73,9 @@ class VocabularyReviewCardTest {
 
         val seeQuestion = label(R.string.vocabulary_see_question)
         val reviewWord = label(R.string.vocabulary_review_word)
-        val openApp = compose.onNodeWithText(compose.activity.getString(R.string.exercise_use_bonus, "TikTok", "8 s"))
+        val openApp = compose.onNodeWithContentDescription(compose.activity.getString(R.string.exercise_use_bonus, appName, "11s"))
+        val appNameTooltip = compose.onNodeWithText(appName)
+        val timeBadge = compose.onNodeWithText("11s", useUnmergedTree = true)
         val next = label(R.string.exercise_next)
         val lastCharacter = word.characters.last()
         val lastMnemonic = compose.onNodeWithText(lastCharacter.mnemonic)
@@ -92,6 +101,8 @@ class VocabularyReviewCardTest {
         seeQuestion.assertIsDisplayed()
         openApp.assertIsDisplayed()
         next.assertIsDisplayed()
+        appNameTooltip.assertDoesNotExist()
+        timeBadge.assertIsDisplayed()
 
         val questionBounds = seeQuestion.fetchSemanticsNode().boundsInRoot
         val openBounds = openApp.fetchSemanticsNode().boundsInRoot
@@ -99,6 +110,15 @@ class VocabularyReviewCardTest {
         assertTrue(questionBounds.right <= openBounds.left && openBounds.right <= nextBounds.left)
         assertEquals(questionBounds.center.y, openBounds.center.y, 1f)
         assertEquals(openBounds.center.y, nextBounds.center.y, 1f)
+        val badgeCenter = timeBadge.fetchSemanticsNode().boundsInRoot.center
+        assertTrue(badgeCenter.x > openBounds.center.x && badgeCenter.y > openBounds.center.y)
+
+        openApp.performTouchInput { longClick() }
+        appNameTooltip.assertIsDisplayed()
+        compose.runOnIdle { assertFalse(bonusUsed.value) }
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodesWithText(appName).fetchSemanticsNodes().isEmpty()
+        }
         openApp.performClick()
         compose.runOnIdle { assertTrue(bonusUsed.value) }
 

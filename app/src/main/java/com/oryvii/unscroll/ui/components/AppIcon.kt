@@ -1,8 +1,15 @@
 package com.oryvii.unscroll.ui.components
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Bitmap
-import android.util.LruCache
+import android.graphics.drawable.BitmapDrawable
+import android.os.SystemClock
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
@@ -11,54 +18,88 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
-/** 128px is enough for every icon size used in the app (up to 48dp at xxxhdpi is 192px, scaled down nicely). */
-private const val ICON_SIZE_PX = 128
-private const val CACHE_SIZE_BYTES = 8 * 1024 * 1024
+private const val LARGEST_ICON_DP = 56
+private const val MAX_ICON_PIXELS = 128
+private const val FOREGROUND_CACHE_BYTES = 8 * 1024 * 1024
+private const val RECENT_ICONS_BYTES = 512 * 1024
 
-/** Decoded app icons shared by every screen, so an icon already shown elsewhere draws synchronously. */
-private object AppIconCache {
-    private val cache = object : LruCache<String, ImageBitmap>(CACHE_SIZE_BYTES) {
-        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
-    }
+private object AppIcons {
+    val cache = AppIconCache<ImageBitmap>(
+        maxBytes = FOREGROUND_CACHE_BYTES,
+        sizeOf = { it.width * it.height * 4 },
+        elapsedMillis = SystemClock::elapsedRealtime,
+        dispatcher = Dispatchers.IO.limitedParallelism(2)
+    )
 
-    operator fun get(packageName: String): ImageBitmap? = cache.get(packageName)
+    var packageRevision by mutableIntStateOf(0)
+        private set
+    private var observingPackages = false
 
-    fun clear() = cache.evictAll()
-
-    /** Called off the main thread: decoding and the GPU upload both happen here, not while drawing. */
-    fun load(context: Context, packageName: String): ImageBitmap? = runCatching {
-        val bitmap = context.packageManager.getApplicationIcon(packageName).toBitmap(ICON_SIZE_PX, ICON_SIZE_PX)
-        // A hardware bitmap is already on the GPU, so the RenderThread never has to upload the
-        // icon in the middle of a transition (e.g. when the dashboard slides back into view).
-        val hardware = bitmap.copy(Bitmap.Config.HARDWARE, false)
-        val result = if (hardware != null) {
-            // Reclaim the intermediate software copy right away instead of waiting for GC during picker scrolls.
-            bitmap.recycle()
-            hardware
-        } else {
-            bitmap
+    fun observePackages(context: Context) {
+        if (observingPackages) return
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addAction(Intent.ACTION_PACKAGE_CHANGED)
+            addAction(Intent.ACTION_PACKAGE_REPLACED)
+            addDataScheme("package")
         }
-        result.asImageBitmap()
-    }.getOrNull()?.also { cache.put(packageName, it) }
+        ContextCompat.registerReceiver(context, object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val packageName = intent.data?.schemeSpecificPart ?: return
+                val replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)
+                if (replacing && intent.action != Intent.ACTION_PACKAGE_REPLACED) return
+                cache.invalidate(packageName)
+                packageRevision++
+            }
+        }, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        observingPackages = true
+    }
 }
 
-/**
- * Drops the decoded icons. The process lives as long as the monitor service, so without this the GPU
- * buffers of up to 128 icons would stay pinned long after the last picker was closed.
- */
-fun clearAppIconCache() = AppIconCache.clear()
+/** Keep the few icons most likely to be seen again when a blocked app reopens Unscroll. */
+internal fun trimAppIconCache(keepRecent: Boolean) {
+    AppIcons.cache.trimToSize(if (keepRecent) RECENT_ICONS_BYTES else 0)
+}
+
+private fun decodeAppIcon(context: Context, key: AppIconKey): ImageBitmap? {
+    val drawable = try {
+        context.packageManager.getApplicationIcon(key.packageName)
+    } catch (_: PackageManager.NameNotFoundException) {
+        return null
+    } catch (_: Resources.NotFoundException) {
+        return null
+    } catch (_: SecurityException) {
+        return null
+    }
+    val bitmap = drawable.toBitmap(key.pixels, key.pixels)
+    if (bitmap.config == Bitmap.Config.HARDWARE) return bitmap.asImageBitmap()
+    // Upload once on the loader thread. toBitmap can return PackageManager's own bitmap.
+    val hardware = bitmap.copy(Bitmap.Config.HARDWARE, false) ?: return bitmap.asImageBitmap()
+    if (bitmap !== (drawable as? BitmapDrawable)?.bitmap) bitmap.recycle()
+    return hardware.asImageBitmap()
+}
 
 /**
  * Installed-app icon. A cached icon is drawn in the same frame the screen is built, which keeps
@@ -72,17 +113,22 @@ fun AppIcon(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current.applicationContext
-    // Keyed by package: when a list slot is reused for another app, the previous app's bitmap must
-    // not stay on screen (produceState keeps its value across key changes, which showed one app's
-    // icon on another app's row).
-    val icon = remember(packageName) { mutableStateOf(AppIconCache[packageName]) }
-    LaunchedEffect(packageName) {
-        if (icon.value == null) {
-            icon.value = withContext(Dispatchers.IO) { AppIconCache.load(context, packageName) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val pixels = (LARGEST_ICON_DP * LocalDensity.current.density).roundToInt().coerceIn(1, MAX_ICON_PIXELS)
+    val nightMode = LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    val key = remember(packageName, pixels, nightMode) { AppIconKey(packageName, pixels, nightMode) }
+    val revision = AppIcons.packageRevision
+    var icon by remember(key, revision) { mutableStateOf(AppIcons.cache.get(key)) }
+    if (icon == null) {
+        LaunchedEffect(key, revision, lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                AppIcons.observePackages(context)
+                icon = AppIcons.cache.load(key) { decodeAppIcon(context, key) }
+            }
         }
     }
 
-    val current = icon.value
+    val current = icon
     if (current != null) {
         // Keep transparent pixels truly transparent. A surface-colored background
         // shows through rounded app icons as a faint border around their corners.

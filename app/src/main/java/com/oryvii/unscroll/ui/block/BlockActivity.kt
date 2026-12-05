@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.HourglassBottom
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -93,18 +94,13 @@ class BlockActivity : ComponentActivity() {
                     val pkg = redirectPackageName ?: run { value = null; return@produceState }
                     value = InstalledAppsRepository.cachedLabel(pkg) ?: withContext(Dispatchers.IO) { getAppLabel(pkg) }
                 }
-                val blockedAppName by produceState(
-                    initialValue = blockedAppNameExtra ?: blockedPackage?.let(InstalledAppsRepository::cachedLabel),
-                    key1 = blockedPackage,
-                    key2 = blockedAppNameExtra
-                ) {
-                    val extra = blockedAppNameExtra
-                    if (!extra.isNullOrBlank()) {
-                        value = extra
-                        return@produceState
+                val blockedPackageName = blockedPackage
+                val blockedAppName by key(blockedPackageName, blockedAppNameExtra) {
+                    produceState(initialValue = blockedAppNameExtra ?: blockedPackageName?.let(InstalledAppsRepository::cachedLabel)) {
+                        if (value == null && blockedPackageName != null) {
+                            value = withContext(Dispatchers.IO) { getAppLabel(blockedPackageName) }
+                        }
                     }
-                    val pkg = blockedPackage ?: run { value = null; return@produceState }
-                    value = InstalledAppsRepository.cachedLabel(pkg) ?: withContext(Dispatchers.IO) { getAppLabel(pkg) }
                 }
                 BlockActivityContent(
                     redirectAppName = redirectAppName,
@@ -116,6 +112,7 @@ class BlockActivity : ComponentActivity() {
                     onMeaningToggle = viewModel::setMeaningShown,
                     onListenOption = ::speakText,
                     blockedAppName = blockedAppName,
+                    blockedPackageName = blockedPackageName,
                     onUseBonus = ::useBonus,
                     onSelectOption = viewModel::selectOption,
                     onExerciseCheck = viewModel::checkExercise,
@@ -351,6 +348,7 @@ private fun BlockActivityContent(
     onMeaningToggle: (Boolean) -> Unit,
     onListenOption: (String) -> Unit,
     blockedAppName: String?,
+    blockedPackageName: String?,
     onUseBonus: () -> Unit,
     onSelectOption: (Int) -> Unit,
     onExerciseCheck: () -> Unit,
@@ -395,6 +393,7 @@ private fun BlockActivityContent(
                         onType = onType,
                         onNextQuestion = onNextQuestion,
                         blockedAppName = blockedAppName,
+                        blockedPackageName = blockedPackageName,
                         onUseBonus = onUseBonus,
                         modifier = Modifier.fillMaxWidth()
                     )

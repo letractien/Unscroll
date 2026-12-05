@@ -6,7 +6,7 @@ import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.VocabularyReference
 import com.oryvii.unscroll.service.MonitorWorker
-import com.oryvii.unscroll.ui.components.clearAppIconCache
+import com.oryvii.unscroll.ui.components.trimAppIconCache
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -32,10 +32,9 @@ class UnscrollApplication : Application() {
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        // No screen is visible: release UI-only caches (decoded icons, vocabulary reference, audio index)
-        // so the long-lived monitor service process keeps a minimal memory footprint.
+        // Keep only recent icons for app switches. Release all decoded icons when the process goes on the LRU list.
         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
-            clearAppIconCache()
+            trimAppIconCache(keepRecent = level < ComponentCallbacks2.TRIM_MEMORY_BACKGROUND)
             VocabularyReference.clearCache()
             PhraseSpeaker.clearRecordingCache()
         }

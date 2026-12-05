@@ -177,8 +177,8 @@ Data stays on your device and is never shared.</string>
     <string name="vocabulary_radical">Radical · %1$s (%2$s)</string>
     <string name="vocabulary_structure">Structure</string>
     <string name="vocabulary_mnemonic">Memory aid</string>
-    <string name="vocabulary_review_word">Review word</string>
-    <string name="vocabulary_see_question">See question</string>
+    <string name="vocabulary_review_word">Review</string>
+    <string name="vocabulary_see_question">Question</string>
     <string name="vocabulary_close">Close</string>
     <string name="exercise_toggle_meaning">Mean</string>
     <string name="exercise_toggle_reading">Pin</string>
@@ -190,7 +190,7 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_use_bonus">Open %1$s (%2$s)</string>
     <string name="exercise_bonus_seconds">+%1$d.%2$ds</string>
     <string name="exercise_bonus_under_tenth">+&lt;0.1s</string>
-    <string name="exercise_bonus_under_second">&lt;1 s</string>
+    <string name="exercise_bonus_under_second">&lt;1s</string>
     <string name="exercise_bonus_cap_reached">Daily bonus cap reached</string>
     <string name="exercise_bonus_hint_used">Hint used · No bonus</string>
     <string name="exercise_bonus_retry">Retry · No bonus</string>
