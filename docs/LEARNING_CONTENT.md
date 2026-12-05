@@ -157,7 +157,7 @@ Automated tests cover the content format and question behavior. The content revi
 
 ## 11. Questions and bonus time
 
-The first recognition exercise reveals its choices after the learner has a chance to recall the answer. A correct answer schedules a spaced confirmation. A wrong answer offers one immediate retry without a second rating or bonus, then returns to the easiest format at the next scheduled review.
+The first recognition exercise reveals its choices after the learner has a chance to recall the answer. A correct answer schedules a spaced confirmation. A wrong answer offers one immediate retry and returns to the easiest format at the next scheduled review. Correct retries can earn bonus time. The first answer still determines that turn's spaced review rating.
 
 | Form | Prompt | Response |
 |---|---|---|
@@ -174,13 +174,12 @@ The first recognition exercise reveals its choices after the learner has a chanc
 
 A new or missed sentence uses `CHOOSE`. On the first day, repeats of a correctly answered Chinese lesson sentence can move from guided blanks and tiles to reading and typing. Full-sentence arrangements join the rotation after confirmation. Listening joins at stage 3. Word repeats can reverse the prompt or ask the learner to write the word. The linked pinyin card practises pronunciation. A later spaced confirmation adds harder formats to the scheduled review rotation. Repeating an item on its first day keeps the same progress record and does not increment the review count. The built-in Chinese recognition exercises always show the meaning because multiple natural replies can fit a partner turn. English keeps its Meaning switch for authored choices. The generator validates the boundaries of each authored cloze.
 
-**Bonus time** (off by default; switch and ratio on the Language learning screen, stored in `learning.xml` by `BonusSettingsStore`). With it on, a right answer adds time to the app that was blocked:
+**Bonus time** uses a per-language switch and base seconds per correct answer on the Language learning screen. It starts off and is saved in `learning.xml` by `BonusSettingsStore`.
 
-* A question is worth at most **20 study seconds**, so a right answer earns **at most 4 s at 5:1 and 2 s at 10:1** (`ExerciseEngine.QUESTION_STUDY_SECONDS`); five minutes of right answers buy one minute at 5:1. This is why *Next question* exists: the bonus comes from answering many.
-* **The slower the answer, the smaller the share** (`ExerciseEngine.speedShare`). The time is counted from the moment the choices appear (the 3 recall seconds are not counted): up to 10 s the answer earns the whole bonus, then the share falls in a straight line to 10% at 40 s and stays there, so leaving the screen open and answering later never pays more than answering at once. An answer in under 2 s, a wrong one, a retry, and one given after turning on the faded-out pinyin (see below) earn nothing.
+* Every correct submission can earn bonus time, including retries and answers with hints. The base is configurable from 2 to 20 seconds. When an optional hint is available and left unused, the maximum for that answer is 150% of the base. Wrong answers and skipped questions earn zero.
+* **The slower the answer, the smaller the share** (`ExerciseEngine.speedShare`). The timer starts when the answer controls appear. The share decreases from 100% to 10% over 40 seconds and then holds at 10%. The result shows the amount credited and explains when the daily cap limits it.
 * **The bonus is one bank shared by all limited apps** (`BonusBankStore`, file `bonus_bank.xml`, not backed up) and it **carries over from day to day**. A right answer puts time in, whichever app was blocked; the time earned in a day is capped at `BonusSettings.capMinutes` (30 by default, not shown as a setting). It is earned only against a used-up **daily or period quota**: never for a restricted time window and never when the block comes from the earned-time rule.
 * **It can be spent at once, on any app.** After a right answer the result screen offers *Open <app> now · <time> of bonus left* when the bank has time; the monitor (`UsageMonitorService.spendBonus`) lets a limited app run past its limit while the bank has time and takes the time that passes out of the bank (`BonusSpending.spentMs`: only the gap between two checks up to 5 s, so a screen left off or another app in front spends nothing), so two apps never spend the same minutes. When the bank is empty the app is blocked again. Per-app balances of older builds were not carried over.
-* The ratio chips are 1:1, 2:1, 5:1 and 10:1 (study minutes per bonus minute): at best a question is worth 20 study seconds, so 20 s of bonus at 1:1 and 4 s at 5:1.
 * Questions are shown whether bonus is on or off; the switch only decides whether answers earn time.
 
 ## 12. Daily amount, the two languages, pinyin and your own sentences
@@ -191,7 +190,7 @@ A new or missed sentence uses `CHOOSE`. On the first day, repeats of a correctly
 
 **One language or both.** The switches of the language tabs choose the languages studied on break. With one on, every question is in that language; with both on they take turns, one sentence each (`TrackChooser`: the language shown longest ago goes next).
 
-**Hints fade out.** The learner can use Mean and Pin during the first attempts. After the initial success and two successful scheduled reviews, both hints are locked while answering. The result enables them again to review the answer. Using pinyin while answering forfeits the bonus. A miss sends the card back to stage 0 and makes hints available again.
+**Hints fade out.** The learner can use Mean and Pin when the exercise offers them. Using an optional hint keeps the base reward. A miss sends the card back to stage 0 and makes hints available again. The target translation stays visible when choosing or typing a missing word.
 
 **Your own sentences.** *Which sentences* chooses the built-in sentences or the learner's own (`LearningSource`). With *My sentences* a language that has none of the learner's sentences uses the built-in ones, so a break always has a question. A sentence of your own is added with a form whose fields are the fields of an entry of `phrases/<category>.json`, for one study language:
 

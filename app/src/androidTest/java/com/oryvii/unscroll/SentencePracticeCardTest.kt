@@ -1,16 +1,22 @@
 package com.oryvii.unscroll
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.learning.ExerciseEngine
@@ -35,7 +41,7 @@ class SentencePracticeCardTest {
 
     @Test
     fun selectingAWordFillsTheBlankAndCheckingRevealsTheSentence() {
-        val sample = question(ExerciseMode.CLOZE)
+        val sample = question(ExerciseMode.CLOZE).copy(meaningShown = false, lockMeaningUntilAnswered = true)
         val masked = checkNotNull(sample.clozeSentence)
         val maskedReading = compose.onNodeWithText(checkNotNull(sample.clozeReading))
         val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
@@ -86,6 +92,58 @@ class SentencePracticeCardTest {
 
     @Test
     fun buildTheEntireSentenceFromItsPinyin() = verifyArrangement(ExerciseMode.ARRANGE_FROM_PINYIN)
+
+    @Test
+    fun wrongArrangementsUseAnErrorBorderWithoutAnIcon() {
+        val sample = question(ExerciseMode.ARRANGE)
+        val exercise = mutableStateOf(sample)
+        var errorColor = Color.Unspecified
+        compose.setContent {
+            UnscrollTheme {
+                errorColor = MaterialTheme.colorScheme.error
+                ExerciseCard(exercise.value, onSelect = {}, onCheck = {}, onGiveUp = {})
+            }
+        }
+        for (mode in ExerciseMode.entries.filter { it.usesTiles }) {
+            val question = question(mode)
+            val step = question.step as ExerciseStep.Choosing
+            compose.runOnIdle {
+                exercise.value = question.copy(step = ExerciseStep.Result(
+                    false, options = step.options, picked = step.options.indices.toList()
+                ))
+            }
+            val incorrect = compose.activity.getString(R.string.exercise_incorrect)
+            compose.onNodeWithText(question.fullSentence).assert(
+                SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, incorrect)
+            )
+            compose.onNodeWithContentDescription(incorrect).assertDoesNotExist()
+
+            val pixels = compose.onRoot().captureToImage().toPixelMap()
+            val expected = errorColor.toArgb()
+            val hasBorder = (0 until pixels.height).any { y ->
+                (0 until pixels.width).count { x -> pixels[x, y].toArgb() == expected } > pixels.width / 3
+            }
+            assertTrue("Expected a horizontal error border for $mode", hasBorder)
+        }
+    }
+
+    @Test
+    fun resultShowsTheAwardedTimeAndExplainsWhenTheCapIsReached() {
+        val sample = question(ExerciseMode.ARRANGE)
+        val exercise = mutableStateOf(sample.copy(step = ExerciseStep.Result(correct = true, bonusMs = 400L)))
+        compose.setContent {
+            UnscrollTheme { ExerciseCard(exercise.value, onSelect = {}, onCheck = {}, onGiveUp = {}) }
+        }
+        val award = compose.onNodeWithText(compose.activity.getString(R.string.exercise_bonus_seconds, 0, 4))
+        val cap = compose.onNodeWithText(compose.activity.getString(R.string.exercise_bonus_cap_reached))
+        award.assertExists()
+        cap.assertDoesNotExist()
+        compose.runOnIdle {
+            exercise.value = exercise.value.copy(step = ExerciseStep.Result(correct = true, capReached = true))
+        }
+        award.assertDoesNotExist()
+        cap.assertExists()
+    }
 
     private fun verifyArrangement(mode: ExerciseMode) {
         val sample = question(mode)

@@ -111,7 +111,7 @@ sealed interface ExerciseStep {
         }
     }
 
-    /** [bonusMs] is the bonus time this answer earned; [capReached] when it earned nothing because the day's cap is full. */
+    /** [bonusMs] is the time credited; [capReached] indicates the daily cap reduced that amount. */
     @Immutable
     data class Result(
         val correct: Boolean,
@@ -157,8 +157,6 @@ data class ExerciseUi(
     val optionReadings: Map<String, String> = emptyMap(),
     /** Whether the readings are shown now; remembered across cards via settings. */
     val readingShown: Boolean = true,
-    /** True whenever reading was enabled at any point during this question: forfeits bonus time for this question. */
-    val readingUsedForQuestion: Boolean = false,
     /** What the reading is called (for example "pinyin"), for the switch that toggles it. */
     val readingName: String? = null,
     /** Elapsed-realtime timestamp when the choices appeared, used for the live bonus time ticker. */
@@ -234,7 +232,7 @@ data class ExerciseUi(
         get() = mode != ExerciseMode.HAN && !pinyinIsPrompt && !meaningIsAnswer && when {
             isListening || step is ExerciseStep.Result -> true
             needsMeaningPrompt -> mode == ExerciseMode.CHOOSE && wordCard && reviewing
-            else -> reviewing || !wordCard && (meaningSwitchable || mode == ExerciseMode.CLOZE)
+            else -> reviewing || !wordCard && meaningSwitchable
         }
 
     /** The question has at least one optional hint the learner can choose to use. */
@@ -251,8 +249,9 @@ data class ExerciseUi(
     private val needsMeaningPrompt: Boolean
         get() = step !is ExerciseStep.Result && when (mode) {
             ExerciseMode.CHOOSE -> wordCard || !meaningSwitchable
-            ExerciseMode.ARRANGE, ExerciseMode.ARRANGE_FROM_MEANING, ExerciseMode.HAN, ExerciseMode.HAN_CLOZE -> true
-            ExerciseMode.CLOZE, ExerciseMode.ARRANGE_FROM_PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
+            ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE, ExerciseMode.HAN,
+            ExerciseMode.ARRANGE, ExerciseMode.ARRANGE_FROM_MEANING -> true
+            ExerciseMode.ARRANGE_FROM_PINYIN, ExerciseMode.MEANING, ExerciseMode.LISTEN, ExerciseMode.PINYIN -> false
         }
 
     val canToggleMeaning: Boolean
@@ -285,7 +284,7 @@ internal fun ExerciseUi.withSavedHints(settings: LearningSettingsStore): Exercis
     if (reviewingAnswer && mode == ExerciseMode.LISTEN) {
         return copy(meaningShown = canToggleMeaning, readingShown = canToggleReading)
     }
-    val defaultMeaning = reviewingAnswer || (meaningSwitchable || mode == ExerciseMode.CLOZE) && settings.questionMeaningDefault(studyLanguageTag)
+    val defaultMeaning = reviewingAnswer || meaningSwitchable && settings.questionMeaningDefault(studyLanguageTag)
     val defaultReading = reviewingAnswer || mode != ExerciseMode.LISTEN && settings.showReading() &&
         (choosesSentence || mode == ExerciseMode.CLOZE || hasPreviousTurnReading)
     return copy(
@@ -403,11 +402,17 @@ fun ExerciseCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        if (step is ExerciseStep.Choosing && exercise.bonusMaxSeconds != null && !exercise.readingUsedForQuestion) {
+                        if (step is ExerciseStep.Choosing && exercise.bonusMaxSeconds != null) {
                             LiveBonusTickerChip(
                                 choicesShownAtMs = exercise.choicesShownAtMs,
                                 maxSeconds = exercise.bonusMaxSeconds,
                                 capLeftMs = exercise.bonusCapLeftMs
+                            )
+                        }
+                        if (step is ExerciseStep.Result && step.bonusMs > 0L) {
+                            val tenths = bonusTenths(step.bonusMs)
+                            BonusTimeChip(
+                                if (tenths > 0) bonusTimeLabel(tenths) else stringResource(R.string.exercise_bonus_under_tenth)
                             )
                         }
                         ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
@@ -715,6 +720,13 @@ fun ExerciseCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
+                    if (step.capReached) {
+                        Text(
+                            text = stringResource(R.string.exercise_bonus_cap_reached),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     if (word != null) {
                         TextButton(onClick = { showVocabulary = true }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.vocabulary_details))
@@ -777,21 +789,13 @@ private fun ArrangeArea(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
         if (step is ExerciseStep.Result) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (!step.correct) {
-                    Icon(
-                        imageVector = Icons.Filled.Cancel,
-                        contentDescription = stringResource(R.string.exercise_incorrect),
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
                 Column(modifier = Modifier.weight(1f)) {
-                    val correctLabel = stringResource(R.string.exercise_correct)
+                    val resultLabel = stringResource(if (step.correct) R.string.exercise_correct else R.string.exercise_incorrect)
                     Text(
                         text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
                         style = questionTextStyle(exercise.studyLanguageTag),
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = if (step.correct) Modifier.semantics { stateDescription = correctLabel } else Modifier
+                        modifier = Modifier.semantics { stateDescription = resultLabel }
                     )
                     exercise.fullSentenceReading?.takeIf { exercise.readingVisible }?.let {
                         Text(text = it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
@@ -824,7 +828,7 @@ private fun ArrangeArea(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.medium,
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            border = BorderStroke(1.dp, if (step.correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
         ) {
             Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 content()
@@ -1069,7 +1073,7 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
     fun computeTenths(elapsedMs: Long): Int {
         val ms = ExerciseEngine.choiceBonusMsForSeconds(correct = true, thinkingMs = elapsedMs, maxSeconds = maxSeconds)
             .coerceAtMost(capLeftMs)
-        return ((ms + 50L) / 100L).toInt()
+        return bonusTenths(ms)
     }
     var tenthsLeft by remember(choicesShownAtMs, maxSeconds, capLeftMs) {
         val elapsed = (SystemClock.elapsedRealtime() - choicesShownAtMs).coerceAtLeast(0L)
@@ -1089,7 +1093,7 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
                     thinkingMs = elapsed,
                     maxSeconds = maxSeconds
                 )
-                val currentTenths = ((rawMs.coerceAtMost(capLeftMs) + 50L) / 100L).toInt()
+                val currentTenths = bonusTenths(rawMs.coerceAtMost(capLeftMs))
                 tenthsLeft = currentTenths
                 if (currentTenths <= 0 || elapsed >= ExerciseEngine.SLOWEST_BONUS_MS) break
                 val nextThresholdMs = ((currentTenths * 100L) - 50L).coerceAtLeast(0L)
@@ -1102,7 +1106,17 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
             }
         }
     }
-    val active = tenthsLeft > 0
+    BonusTimeChip(bonusTimeLabel(tenthsLeft), active = tenthsLeft > 0)
+}
+
+private fun bonusTenths(ms: Long): Int = ((ms + 50L) / 100L).toInt()
+
+@Composable
+private fun bonusTimeLabel(tenths: Int): String =
+    stringResource(R.string.exercise_bonus_seconds, tenths / 10, tenths % 10)
+
+@Composable
+private fun BonusTimeChip(label: String, active: Boolean = true) {
     Surface(
         shape = CircleShape,
         color = if (active) {
@@ -1123,7 +1137,7 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
                 modifier = Modifier.size(13.dp)
             )
             Text(
-                text = "+${tenthsLeft / 10}.${tenthsLeft % 10}s",
+                text = label,
                 style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.Bold,
                 color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1257,9 +1271,11 @@ private fun OptionButton(
 /** "Open the blocked app now": the bonus bank has time, so the learner does not have to wait. */
 @Composable
 fun ExerciseUseBonusButton(appName: String, balanceMs: Long, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val left = remember(balanceMs) {
-        val seconds = (balanceMs / 1000).toInt()
-        if (seconds >= 60) "${seconds / 60} min ${seconds % 60} s" else "$seconds s"
+    val seconds = (balanceMs / 1000).toInt()
+    val left = when {
+        seconds >= 60 -> "${seconds / 60} min ${seconds % 60} s"
+        seconds == 0 && balanceMs > 0L -> stringResource(R.string.exercise_bonus_under_second)
+        else -> "$seconds s"
     }
     OutlinedButton(
         onClick = onClick,

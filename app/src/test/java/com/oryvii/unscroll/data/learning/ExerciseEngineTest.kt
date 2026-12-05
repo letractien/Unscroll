@@ -319,6 +319,28 @@ class ExerciseEngineTest {
     }
 
     @Test
+    fun theVietnamNationalityBlankDoesNotOfferOtherCountries() {
+        val catalog = TestCatalog.full
+        val language = checkNotNull(catalog.language("zh-Hant-TW"))
+        val phrase = checkNotNull(catalog.phrase("country_001"))
+        val american = checkNotNull(catalog.phrase("country_004"))
+        val reference = File("src/main/assets/learning/vocabulary.json").reader().use(VocabularyReference::parse)
+        val vietnam = phrase.cloze(language).single().dropLast(1)
+        val unitedStates = american.cloze(language).single().drop(1).dropLast(1)
+        val countries = reference.slotGroups.single { vietnam in it }
+        assertTrue(unitedStates in countries)
+        val chunks = ExerciseEngine.hanChunks(phrase.text(language), reference.wordTexts)
+        repeat(64) { seed ->
+            val question = checkNotNull(ExerciseEngine.lessonCloze(
+                phrase, language, reference.lessons.first().words, chunks, Random(seed), reference.slotGroups
+            ))
+            assertEquals(phrase.text(language).replace(vietnam, "____"), question.maskedSentence)
+            assertEquals(vietnam, question.answer)
+            assertEquals(listOf(vietnam), question.options.filter { it in countries })
+        }
+    }
+
+    @Test
     fun everyBuiltInSentenceHasABlankTilesAndMeaningChoices() {
         catalog.languages.forEach { language ->
             val track = catalog.phrases.filter { it.inTrackOf(language) }

@@ -187,6 +187,10 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_listen_choices">Show choices</string>
     <string name="exercise_audio_failed">Audio could not play.</string>
     <string name="exercise_use_bonus">Open %1$s (%2$s)</string>
+    <string name="exercise_bonus_seconds">+%1$d.%2$ds</string>
+    <string name="exercise_bonus_under_tenth">+&lt;0.1s</string>
+    <string name="exercise_bonus_under_second">&lt;1 s</string>
+    <string name="exercise_bonus_cap_reached">Daily bonus cap reached</string>
     <string name="exercise_next">Next</string>
     <string name="bonus_title">Bonus time</string>
     <string name="bonus_description">Max %1$d min/day</string>

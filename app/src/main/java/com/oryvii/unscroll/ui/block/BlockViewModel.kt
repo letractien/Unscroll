@@ -9,9 +9,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.oryvii.unscroll.data.AppDatabase
 import com.oryvii.unscroll.data.learning.ArrangeQuestion
-import com.oryvii.unscroll.data.learning.ClozeQuestion
 import com.oryvii.unscroll.data.learning.BonusBankStore
+import com.oryvii.unscroll.data.learning.BonusSettings
 import com.oryvii.unscroll.data.learning.BonusSettingsStore
+import com.oryvii.unscroll.data.learning.ClozeQuestion
 import com.oryvii.unscroll.data.learning.ExerciseEngine
 import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
@@ -41,9 +42,16 @@ import kotlinx.coroutines.withContext
  * "reading, do not auto close" flag are not lost. A failure in the learning part must never break the
  * block screen: the card just does not appear.
  */
-class BlockViewModel(application: Application, private val saved: SavedStateHandle) : AndroidViewModel(application) {
-    private val settingsStore = LearningSettingsStore(application)
-    private val repository = createRepository(application, settingsStore)
+class BlockViewModel internal constructor(
+    application: Application,
+    private val saved: SavedStateHandle,
+    private val repository: PhraseRepository,
+    preferenceContext: Context
+) : AndroidViewModel(application) {
+    constructor(application: Application, saved: SavedStateHandle) :
+        this(application, saved, createRepository(application), application)
+
+    private val settingsStore = LearningSettingsStore(preferenceContext)
     private val learningEnabledAtInit = settingsStore.isEnabled()
 
     private val _card = MutableStateFlow<PhraseCardState?>(
@@ -59,8 +67,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
 
     private var loadJob: Job? = null
 
-    private val bonusSettings = BonusSettingsStore(application)
-    private val bonusBank = BonusBankStore(application)
+    private val bonusSettings = BonusSettingsStore(preferenceContext)
+    private val bonusBank = BonusBankStore(preferenceContext)
     private val _exercise = MutableStateFlow<ExerciseUi?>(null)
 
     /** The multiple-choice question of the current sentence; null only while it is being prepared or when learning is off. */
@@ -73,21 +81,19 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     private var choicesShownAtMs = 0L
     private var answered = false
 
-    // True whenever pinyin/reading was enabled at any point during this question: earns no bonus time.
+    // Optional hints used at any point before checking remove the hint-free boost.
     private var usedReading = false
-
-    // True whenever an optional meaning was on screen before checking. It affects the hint-free bonus.
     private var usedMeaning = false
 
     // The learner's own pinyin tap on this card before the answer: it carries from the recall step to the choosing step, not to the next card.
     private var readingTap: Boolean? = null
 
-    // A miss is asked again straight away; that second try is practice only: no rating and no bonus.
+    // An immediate retry can earn time, but does not change the spaced review rating.
     private var retryMissed = false
     private var isRetry = false
 
     // A missed sentence also comes back once more after a few other questions (spacing helps memory more than asking twice in a row).
-    // Like the immediate retry it is practice only (isRetry): no rating and no bonus, so wrong-then-right cannot be farmed.
+    // Like the immediate retry, this does not change the spaced review rating.
     private val pendingReasks = ReaskQueue<PhraseCardState>()
 
     private fun reaskKey(card: PhraseCardState) = "${card.language.tag}|${card.phrase.id}"
@@ -117,14 +123,17 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     }
 
     private fun currentBonusPreviewConfig(hintFree: Boolean): Pair<Int?, Long> {
-        // Bonus time is set per language: the one of the question counts.
-        val tag = _card.value?.language?.tag ?: return null to 0L
-        val settings = bonusSettings.read(tag)
-        val eligible = !isRetry && settings.enabled && (blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
-            blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED)
-        if (!eligible) return null to 0L
+        val settings = eligibleBonusSettings() ?: return null to 0L
         val capLeftMs = (settings.capMinutes * 60_000L - bonusBank.read().earnedTodayMs).coerceAtLeast(0L)
         return (if (capLeftMs > 0L) ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree) else null) to capLeftMs
+    }
+
+    private fun eligibleBonusSettings(): BonusSettings? {
+        val tag = _card.value?.language?.tag ?: return null
+        if (blockReason != LimitConfigConstants.REASON_DAILY_LIMIT_REACHED &&
+            blockReason != LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED
+        ) return null
+        return bonusSettings.read(tag).takeIf { it.enabled }
     }
 
     /** The activity is still alive and got another block: a sentence is picked again. */
@@ -411,7 +420,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         usedReading = !revealImmediately && builtExercise.showsReadingBeforeAnswer
         usedMeaning = !revealImmediately && builtExercise.optionalMeaningShown
         readingTap = null
-        _exercise.value = builtExercise.copy(readingUsedForQuestion = usedReading)
+        _exercise.value = builtExercise
         if (revealImmediately) revealChoices()
     }
 
@@ -428,7 +437,6 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         usedMeaning = usedMeaning || choosing.optionalMeaningShown
         val (bonusMaxSeconds, bonusCapLeftMs) = currentBonusPreviewConfig(hintFree(choosing))
         _exercise.value = choosing.copy(
-            readingUsedForQuestion = usedReading,
             choicesShownAtMs = choicesShownAtMs,
             bonusMaxSeconds = bonusMaxSeconds,
             bonusCapLeftMs = bonusCapLeftMs
@@ -456,7 +464,7 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
         }
         readingTap = shown
         usedReading = usedReading || updated.showsReadingBeforeAnswer
-        _exercise.value = refreshBonusPreview(updated.copy(readingUsedForQuestion = usedReading))
+        _exercise.value = refreshBonusPreview(updated)
         _card.value = _card.value?.copy(showReading = shown)
     }
 
@@ -536,18 +544,19 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
     ) {
         if (answered) return
         answered = true
-        val thinkingMs = SystemClock.elapsedRealtime() - choicesShownAtMs
+        val thinkingMs = (SystemClock.elapsedRealtime() - choicesShownAtMs).coerceAtLeast(0L)
+        val hintFree = hintFree(current)
+        val retry = isRetry
         viewModelScope.launch {
             var result = ExerciseStep.Result(correct = correct)
-            if (!isRetry && rateAnswer) {
+            guarded { result = creditBonus(correct, thinkingMs, hintFree) }
+            if (!retry && rateAnswer) {
                 retryMissed = !correct
                 guarded {
-                    result = creditBonus(correct, thinkingMs, hintFree(current))
                     applyRating(remembered = correct)
                     if (!correct) _card.value?.let { pendingReasks.add(reaskKey(it), it) }
                 }
             } else if (!rateAnswer) {
-                result = result.copy(balanceMs = bonusBank.balanceMs())
                 _card.value?.let { card ->
                     guarded { repository.dismissUnheard(card.phrase.id, card.language.tag) }
                 }
@@ -560,11 +569,8 @@ class BlockViewModel(application: Application, private val saved: SavedStateHand
 
     /** Puts the bonus a right answer earns into the shared bank, under the daily cap; any limited app can spend it. */
     private fun creditBonus(correct: Boolean, thinkingMs: Long, hintFree: Boolean): ExerciseStep.Result {
-        val tag = _card.value?.language?.tag ?: return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
-        val settings = bonusSettings.read(tag)
-        val eligible = settings.enabled && (blockReason == LimitConfigConstants.REASON_DAILY_LIMIT_REACHED ||
-            blockReason == LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED)
-        if (!correct || !eligible || usedReading) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
+        val settings = eligibleBonusSettings()
+        if (!correct || settings == null) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
         val earnedMs = ExerciseEngine.choiceBonusMsForSeconds(
             correct, thinkingMs, ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree)
         )

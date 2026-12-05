@@ -1,22 +1,39 @@
 package com.oryvii.unscroll
 
+import android.app.Application
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.util.Log
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.AppDatabase
+import com.oryvii.unscroll.data.learning.BonusBankStore
+import com.oryvii.unscroll.data.learning.BonusSettings
+import com.oryvii.unscroll.data.learning.BonusSettingsStore
 import com.oryvii.unscroll.data.learning.LearningSettings
+import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.PhraseRepository
 import com.oryvii.unscroll.ui.block.BlockActivity
+import com.oryvii.unscroll.ui.block.BlockViewModel
+import com.oryvii.unscroll.ui.block.ExerciseStep
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.SpeakResult
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
+import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -99,6 +116,81 @@ class LearningDeviceTest {
             assertTrue("Playback did not start", started.await(5, TimeUnit.SECONDS))
         } finally {
             instrumentation.runOnMainSync { speaker.shutdown() }
+        }
+    }
+
+    @Test
+    fun correctAnswersCreditTheBankAfterUsingPinyinAndAfterRetrying() = runBlocking {
+        val app = context.applicationContext as Application
+        val suffix = UUID.randomUUID()
+        val isolated = object : ContextWrapper(app) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int) = super.getSharedPreferences("$name-$suffix", mode)
+        }
+        val settingsStore = LearningSettingsStore(isolated)
+        val bank = BonusBankStore(isolated)
+        val catalog = PhraseCatalog.loadBuiltIn(context).sentencesOnly()
+        val language = catalog.languages.first { it.readingSystem == "pinyin" }
+        val bonus = BonusSettings(enabled = true)
+        settingsStore.write(LearningSettings(true, setOf(language.tag), showReading = false))
+        BonusSettingsStore(isolated).write(language.tag, bonus, listOf(language.tag))
+        val database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
+        val repository = PhraseRepository(database.phraseProgressDao(), { catalog }, { settingsStore.read(it.languages) }, Random(5))
+        PhraseRepository.forgetRecent()
+        val model = withContext(Dispatchers.Main) {
+            BlockViewModel(app, SavedStateHandle(), repository, isolated).apply {
+                setBlockContext(LimitConfigConstants.REASON_DAILY_LIMIT_REACHED)
+            }
+        }
+        suspend fun presentQuestion() {
+            withTimeout(10_000) { model.exercise.filterNotNull().first { it.step !is ExerciseStep.Result } }
+            withContext(Dispatchers.Main) { model.revealChoices() }
+        }
+        suspend fun answer(correct: Boolean): ExerciseStep.Result {
+            withContext(Dispatchers.Main) {
+                val ui = checkNotNull(model.exercise.value)
+                val choosing = ui.step as ExerciseStep.Choosing
+                val option = choosing.options.indexOfFirst { (it == ui.target) == correct }
+                check(option >= 0)
+                model.selectOption(option)
+                model.checkExercise()
+                model.checkExercise()
+            }
+            return withTimeout(10_000) {
+                model.exercise.filterNotNull().first { it.step is ExerciseStep.Result }.step as ExerciseStep.Result
+            }
+        }
+
+        try {
+            presentQuestion()
+            withContext(Dispatchers.Main) {
+                assertTrue(checkNotNull(model.exercise.value).canToggleReading)
+                model.setReadingShown(true)
+                assertTrue(checkNotNull(model.exercise.value).readingVisible)
+                assertEquals(bonus.bonusSeconds, model.exercise.value?.bonusMaxSeconds)
+            }
+            val hinted = answer(correct = true)
+            assertTrue(hinted.bonusMs in 1..bonus.bonusSeconds * 1000L)
+            assertEquals(hinted.bonusMs, bank.read().earnedTodayMs)
+
+            withContext(Dispatchers.Main) { model.nextQuestion() }
+            presentQuestion()
+            val missed = checkNotNull(model.exercise.value).fullSentence
+            assertEquals(0L, answer(correct = false).bonusMs)
+
+            withContext(Dispatchers.Main) { model.nextQuestion() }
+            presentQuestion()
+            assertEquals(missed, model.exercise.value?.fullSentence)
+            assertTrue(model.exercise.value?.bonusMaxSeconds != null)
+            val retry = answer(correct = true)
+            assertTrue(retry.bonusMs > 0L)
+            assertEquals(hinted.bonusMs + retry.bonusMs, bank.balanceMs())
+        } finally {
+            withContext(Dispatchers.Main) { model.viewModelScope.cancel() }
+            database.close()
+            PhraseRepository.forgetRecent()
+            context.deleteSharedPreferences("learning-$suffix")
+            context.deleteSharedPreferences("bonus_bank-$suffix")
         }
     }
 
