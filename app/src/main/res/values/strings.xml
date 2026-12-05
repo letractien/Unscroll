@@ -140,7 +140,6 @@ Data stays on your device and is never shared.</string>
     <string name="learning_enable_title">Practice on break</string>
     <string name="learning_enable_turns">Alternating: %1$s</string>
     <string name="learning_enable_only">%1$s only</string>
-    <string name="learning_track_sentences_subtitle">%1$s · Sentences</string>
     <string name="learning_track_beginner_subtitle">%1$s · Basics</string>
     <string name="learning_focus_daily_title">Today</string>
     <string name="learning_focus_daily_desc">Sentences %1$d · Limit %2$d</string>

@@ -396,7 +396,6 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
                 val canToggleTrack = !(isTrackEnabled && ui.settings.languages.size <= 1)
                 FocusPlanCard(
                     language = selectedLanguage,
-                    hasWordCards = hasWordCards,
                     enabled = isTrackEnabled,
                     canToggle = canToggleTrack,
                     onToggle = { checked -> model.setLanguage(selectedLanguage, checked) },
@@ -919,7 +918,6 @@ private fun LearningPhraseCard(
 @Composable
 private fun FocusPlanCard(
     language: StudyLanguage,
-    hasWordCards: Boolean,
     enabled: Boolean,
     canToggle: Boolean,
     onToggle: (Boolean) -> Unit,
@@ -967,8 +965,7 @@ private fun FocusPlanCard(
         ) {
             Text(
                 text = stringResource(
-                    if (hasWordCards || language.simplestFirst) R.string.learning_track_beginner_subtitle
-                    else R.string.learning_track_sentences_subtitle,
+                    R.string.learning_track_beginner_subtitle,
                     levelRange
                 ),
                 style = MaterialTheme.typography.titleMedium,
