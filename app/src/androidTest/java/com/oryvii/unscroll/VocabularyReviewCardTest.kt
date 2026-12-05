@@ -1,7 +1,9 @@
 package com.oryvii.unscroll
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
@@ -11,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.VocabularyReference
@@ -21,6 +24,7 @@ import com.oryvii.unscroll.ui.block.ExerciseUi
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,6 +39,7 @@ class VocabularyReviewCardTest {
         val initialQuestion = question(word, ExerciseMode.CHOOSE, listOf(distractor.text, word.text))
         val exercise = mutableStateOf(initialQuestion)
         val lastPlayed = mutableStateOf<String?>(null)
+        val bonusUsed = mutableStateOf(false)
         compose.setContent {
             UnscrollTheme {
                 ExerciseCard(
@@ -46,18 +51,22 @@ class VocabularyReviewCardTest {
                     onCheck = {
                         val step = exercise.value.step as ExerciseStep.Choosing
                         exercise.value = exercise.value.copy(
-                            step = ExerciseStep.Result(false, options = step.options, selected = step.selected)
+                            step = ExerciseStep.Result(false, balanceMs = 8_000L, options = step.options, selected = step.selected)
                         )
                     },
                     onGiveUp = {},
                     onListenOption = { lastPlayed.value = it },
-                    onNextQuestion = { exercise.value = question(distractor, ExerciseMode.CHOOSE, listOf(distractor.text, word.text)) }
+                    onNextQuestion = { exercise.value = question(distractor, ExerciseMode.CHOOSE, listOf(distractor.text, word.text)) },
+                    blockedAppName = "TikTok",
+                    onUseBonus = { bonusUsed.value = true },
+                    modifier = Modifier.width(300.dp)
                 )
             }
         }
 
         val seeQuestion = label(R.string.vocabulary_see_question)
         val reviewWord = label(R.string.vocabulary_review_word)
+        val openApp = compose.onNodeWithText(compose.activity.getString(R.string.exercise_use_bonus, "TikTok", "8 s"))
         val next = label(R.string.exercise_next)
         val lastCharacter = word.characters.last()
         val lastMnemonic = compose.onNodeWithText(lastCharacter.mnemonic)
@@ -80,7 +89,19 @@ class VocabularyReviewCardTest {
         val radical = compose.activity.getString(R.string.vocabulary_radical, lastCharacter.radical, lastCharacter.radicalName)
         compose.onNodeWithText(radical).assertExists()
         compose.onNodeWithText(lastCharacter.structure.last()).assertExists()
+        seeQuestion.assertIsDisplayed()
+        openApp.assertIsDisplayed()
         next.assertIsDisplayed()
+
+        val questionBounds = seeQuestion.fetchSemanticsNode().boundsInRoot
+        val openBounds = openApp.fetchSemanticsNode().boundsInRoot
+        val nextBounds = next.fetchSemanticsNode().boundsInRoot
+        assertTrue(questionBounds.right <= openBounds.left && openBounds.right <= nextBounds.left)
+        assertEquals(questionBounds.center.y, openBounds.center.y, 1f)
+        assertEquals(openBounds.center.y, nextBounds.center.y, 1f)
+        openApp.performClick()
+        compose.runOnIdle { assertTrue(bonusUsed.value) }
+
         seeQuestion.performClick()
         lastMnemonic.assertDoesNotExist()
         compose.onNodeWithText(distractor.text).assertIsNotEnabled()

@@ -507,15 +507,35 @@ fun ExerciseCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    if (word != null) {
-                        TextButton(onClick = { showQuestion = !showQuestion }, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(if (showQuestion) R.string.vocabulary_review_word else R.string.vocabulary_see_question))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (word != null) {
+                            TextButton(
+                                onClick = { showQuestion = !showQuestion },
+                                modifier = Modifier.weight(1f).heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
+                                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(if (showQuestion) R.string.vocabulary_review_word else R.string.vocabulary_see_question),
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
+                        if (step.balanceMs > 0L && blockedAppName != null) {
+                            ExerciseUseBonusButton(
+                                appName = blockedAppName,
+                                balanceMs = step.balanceMs,
+                                onClick = onUseBonus,
+                                modifier = Modifier.weight(1.4f)
+                            )
+                        }
+                        ExerciseNextButton(onClick = onNextQuestion, modifier = Modifier.weight(0.75f))
                     }
-                    if (step.balanceMs > 0L && blockedAppName != null) {
-                        ExerciseUseBonusButton(appName = blockedAppName, balanceMs = step.balanceMs, onClick = onUseBonus)
-                    }
-                    ExerciseNextButton(onClick = onNextQuestion)
                 }
             }
         }
@@ -1319,6 +1339,7 @@ fun ExerciseUseBonusButton(appName: String, balanceMs: Long, onClick: () -> Unit
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
         colors = ButtonDefaults.outlinedButtonColors(
@@ -1330,7 +1351,9 @@ fun ExerciseUseBonusButton(appName: String, balanceMs: Long, onClick: () -> Unit
             text = stringResource(R.string.exercise_use_bonus, appName, left),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            maxLines = 2
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
@@ -1340,6 +1363,7 @@ fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
         shape = MaterialTheme.shapes.medium,
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
         colors = ButtonDefaults.buttonColors(
@@ -1351,7 +1375,9 @@ fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             text = stringResource(R.string.exercise_next),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            maxLines = 1
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
