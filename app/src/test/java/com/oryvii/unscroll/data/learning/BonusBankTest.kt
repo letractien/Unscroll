@@ -12,7 +12,7 @@ class BonusBankTest {
     @Test
     fun aRightAnswerPutsTimeInTheSharedBank() {
         val (bank, added) = BonusBank("d1").credit(english, 4_000, 30 * minute)
-        assertEquals(BonusCredit(4_000L, 0L), added)
+        assertEquals(4_000L, added)
         assertEquals(4_000L, bank.balanceMs)
         assertEquals(4_000L, bank.earnedTodayMs(english))
     }
@@ -22,11 +22,11 @@ class BonusBankTest {
         val cap = 10 * minute
         val (first, _) = BonusBank("d1").credit(english, 8 * minute, cap)
         val (second, added) = first.credit(english, 8 * minute, cap)
-        assertEquals(BonusCredit(2 * minute, 0L), added)
+        assertEquals(2 * minute, added)
         assertEquals(cap, second.earnedTodayMs(english))
-        assertEquals(BonusCredit(0L, 0L), second.credit(english, 1_000, cap).second)
+        assertEquals(0L, second.credit(english, 1_000, cap).second)
         val (both, chineseAdded) = second.credit(chinese, cap, cap)
-        assertEquals(BonusCredit(cap, 0L), chineseAdded)
+        assertEquals(cap, chineseAdded)
         assertEquals(2 * cap, both.balanceMs)
     }
 
@@ -34,13 +34,13 @@ class BonusBankTest {
     fun overCapCreditsCountWhenTheCapIsRestoredForThatLanguage() {
         val cap = 10 * minute
         val (start, underCap) = BonusBank("d1").credit(english, cap - 2_000L, cap, allowOverCap = true)
-        assertEquals(BonusCredit(cap - 2_000L, 0L), underCap)
+        assertEquals(cap - 2_000L, underCap)
         val (bank, added) = start.credit(english, minute + 2_000L, cap, allowOverCap = true)
-        assertEquals(BonusCredit(minute + 2_000L, minute), added)
+        assertEquals(minute + 2_000L, added)
         assertEquals(cap + minute, bank.earnedTodayMs(english))
         assertEquals(0L, bank.remainingTodayMs(english, cap))
-        assertEquals(BonusCredit(0L, 0L), bank.credit(english, 1_000, cap).second)
-        assertEquals(BonusCredit(1_000L, 1_000L), bank.credit(english, 1_000, cap, allowOverCap = true).second)
+        assertEquals(0L, bank.credit(english, 1_000, cap).second)
+        assertEquals(1_000L, bank.credit(english, 1_000, cap, allowOverCap = true).second)
         assertEquals(cap, bank.remainingTodayMs(chinese, cap))
     }
 
@@ -67,7 +67,7 @@ class BonusBankTest {
         assertEquals(0L, today.earnedTodayMs(english))
         assertEquals(0L, today.earnedTodayMs(chinese))
         assertEquals(yesterday, yesterday.forDay("d1"))
-        assertTrue(today.credit(english, 4_000, 30 * minute).second.addedMs > 0)
+        assertTrue(today.credit(english, 4_000, 30 * minute).second > 0)
     }
 
     @Test

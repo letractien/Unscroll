@@ -127,9 +127,7 @@ sealed interface ExerciseStep {
         val selected: Int? = null,
         val picked: List<Int> = emptyList(),
         val typed: String = "",
-        val bonusExclusion: ExerciseBonusExclusion? = null,
-        /** The portion of [bonusMs] credited beyond the study language's daily cap. */
-        val bonusOverCapMs: Long = 0L
+        val bonusExclusion: ExerciseBonusExclusion? = null
     ) : ExerciseStep
 }
 
@@ -415,7 +413,10 @@ fun ExerciseCard(
                             )
                         }
                         if (step is ExerciseStep.Result && step.bonusMs > 0L) {
-                            BonusTimeChip(bonusAwardLabel(step.bonusMs))
+                            val tenths = bonusTenths(step.bonusMs)
+                            BonusTimeChip(
+                                if (tenths > 0) bonusTimeLabel(tenths) else stringResource(R.string.exercise_bonus_under_tenth)
+                            )
                         }
                         ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
                     }
@@ -722,25 +723,6 @@ fun ExerciseCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    if (step.bonusOverCapMs > 0L) {
-                        Surface(
-                            shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Icon(Icons.Filled.Timer, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Text(
-                                    text = stringResource(R.string.exercise_bonus_over_cap, bonusAwardLabel(step.bonusOverCapMs)),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-                        }
-                    }
                     val bonusMessage = when {
                         step.capReached -> R.string.exercise_bonus_cap_reached
                         step.bonusExclusion == ExerciseBonusExclusion.HINT -> R.string.exercise_bonus_hint_used
@@ -1137,12 +1119,6 @@ private fun LiveBonusTickerChip(choicesShownAtMs: Long, maxSeconds: Int, capLeft
 }
 
 private fun bonusTenths(ms: Long): Int = ((ms + 50L) / 100L).toInt()
-
-@Composable
-private fun bonusAwardLabel(ms: Long): String {
-    val tenths = bonusTenths(ms)
-    return if (tenths > 0) bonusTimeLabel(tenths) else stringResource(R.string.exercise_bonus_under_tenth)
-}
 
 @Composable
 private fun bonusTimeLabel(tenths: Int): String =

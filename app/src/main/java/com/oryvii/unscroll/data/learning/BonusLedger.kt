@@ -8,8 +8,6 @@ import com.oryvii.unscroll.util.QuotaPolicy
 import java.util.Calendar
 import kotlin.math.abs
 
-data class BonusCredit(val addedMs: Long, val overCapMs: Long)
-
 /**
  * The bonus time earned by answering questions, in milliseconds: one **bank shared by all limited apps** that carries
  * over from day to day. A right answer puts time in; time an app spends beyond its own limit is taken out
@@ -31,18 +29,16 @@ data class BonusBank(
     fun remainingTodayMs(tag: String, dailyCapMs: Long): Long =
         (dailyCapMs - earnedTodayMs(tag)).coerceAtLeast(0L)
 
-    /** Credits [tag] and reports the part of the award beyond its daily cap. */
-    fun credit(tag: String, ms: Long, dailyCapMs: Long, allowOverCap: Boolean = false): Pair<BonusBank, BonusCredit> {
-        val remaining = remainingTodayMs(tag, dailyCapMs)
+    /** Credits [tag] up to its daily cap unless [allowOverCap] is enabled. */
+    fun credit(tag: String, ms: Long, dailyCapMs: Long, allowOverCap: Boolean = false): Pair<BonusBank, Long> {
         val requested = ms.coerceAtLeast(0L)
-        val added = if (allowOverCap) requested else requested.coerceAtMost(remaining)
-        val credit = BonusCredit(added, (added - remaining).coerceAtLeast(0L))
-        if (added == 0L) return this to credit
+        val added = if (allowOverCap) requested else requested.coerceAtMost(remainingTodayMs(tag, dailyCapMs))
+        if (added == 0L) return this to 0L
         val languageTotal = (earnedByLanguageMs[tag] ?: 0L) + added
         return copy(
             balanceMs = balanceMs + added,
             earnedByLanguageMs = earnedByLanguageMs + (tag to languageTotal)
-        ) to credit
+        ) to added
     }
 
     /** Takes [ms] out; the balance never goes below 0. */
@@ -75,10 +71,10 @@ class BonusBankStore(
     fun balanceMs(): Long = read().balanceMs
 
     /** Credits [tag] and returns what was actually added to the shared balance. */
-    fun credit(tag: String, ms: Long, capMs: Long, allowOverCap: Boolean = false): BonusCredit = synchronized(lock) {
-        val (updated, credit) = load().forDay(today()).credit(tag, ms, capMs, allowOverCap)
-        if (credit.addedMs > 0L) persistNow(updated)
-        credit
+    fun credit(tag: String, ms: Long, capMs: Long, allowOverCap: Boolean = false): Long = synchronized(lock) {
+        val (updated, added) = load().forDay(today()).credit(tag, ms, capMs, allowOverCap)
+        if (added > 0L) persistNow(updated)
+        added
     }
 
     /**

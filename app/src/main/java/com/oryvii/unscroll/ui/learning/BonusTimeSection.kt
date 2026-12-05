@@ -140,9 +140,7 @@ internal fun BonusTimeContent(
                 Text(
                     text = stringResource(
                         R.string.bonus_hint_free_preview,
-                        ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree = true),
-                        stringResource(R.string.exercise_toggle_meaning),
-                        stringResource(R.string.exercise_toggle_reading)
+                        ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree = true)
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

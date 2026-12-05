@@ -599,14 +599,8 @@ class BlockViewModel internal constructor(
             correct, thinkingMs, ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, offeredHints)
         )
         if (earnedMs <= 0L) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
-        val credit = bonusBank.credit(studyLanguageTag, earnedMs, settings.dailyCapMs, settings.allowOverCap)
-        return ExerciseStep.Result(
-            correct,
-            bonusMs = credit.addedMs,
-            capReached = credit.addedMs < earnedMs,
-            balanceMs = bonusBank.balanceMs(),
-            bonusOverCapMs = credit.overCapMs
-        )
+        val added = bonusBank.credit(studyLanguageTag, earnedMs, settings.dailyCapMs, settings.allowOverCap)
+        return ExerciseStep.Result(correct, bonusMs = added, capReached = added < earnedMs, balanceMs = bonusBank.balanceMs())
     }
 
     private suspend fun guarded(block: suspend () -> Unit) {

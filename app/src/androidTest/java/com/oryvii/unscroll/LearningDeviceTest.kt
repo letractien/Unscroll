@@ -236,7 +236,7 @@ class LearningDeviceTest {
             assertEquals(awarded, bank.balanceMs())
 
             val cap = bonus.dailyCapMs
-            assertEquals(cap - awarded, bank.credit(language.tag, cap, cap).addedMs)
+            assertEquals(cap - awarded, bank.credit(language.tag, cap, cap))
             nextQuestion()
             assertNull(model.exercise.value?.bonusMaxSeconds)
             val capped = answer(correct = true)
@@ -250,7 +250,6 @@ class LearningDeviceTest {
             val overCap = answer(correct = true)
             assertFalse(overCap.capReached)
             assertTrue(overCap.bonusMs > 0L)
-            assertEquals(overCap.bonusMs, overCap.bonusOverCapMs)
             assertEquals(cap + overCap.bonusMs, bank.read().earnedTodayMs(language.tag))
 
             bonusSettings.write(language.tag, bonus, tags)
@@ -289,12 +288,12 @@ class LearningDeviceTest {
             val original = BonusSettings(enabled = true, capMinutes = 10)
             assertEquals(original, settings.read(english))
             assertEquals(original, settings.read(chinese))
-            assertEquals(0L, store.credit(english, 4_000, cap).addedMs)
+            assertEquals(0L, store.credit(english, 4_000, cap))
             settings.write(chinese, original.copy(allowOverCap = true), tags)
             assertTrue(BonusSettingsStore(isolated).read(chinese).allowOverCap)
             assertEquals(original, settings.read(english))
             val chineseBonus = settings.read(chinese)
-            assertEquals(4_000L, store.credit(chinese, 4_000, chineseBonus.dailyCapMs, chineseBonus.allowOverCap).overCapMs)
+            assertEquals(4_000L, store.credit(chinese, 4_000, chineseBonus.dailyCapMs, chineseBonus.allowOverCap))
             assertEquals(13_000L, store.balanceMs())
             // Switch the store cache to other preferences so the next read has to load from disk-backed storage.
             BonusBankStore(context).read()
@@ -302,7 +301,7 @@ class LearningDeviceTest {
             assertEquals(cap, store.read().earnedTodayMs(english))
 
             day = "d2"
-            assertEquals(8_000L, store.credit(english, 8_000, cap).addedMs)
+            assertEquals(8_000L, store.credit(english, 8_000, cap))
             BonusBankStore(context).read()
             assertEquals(0L, store.read().earnedTodayMs(chinese))
             assertEquals(8_000L, store.read().earnedTodayMs(english))
