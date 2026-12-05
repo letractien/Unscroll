@@ -110,6 +110,10 @@ class VocabularyReviewCardTest {
         assertTrue(questionBounds.right <= openBounds.left && openBounds.right <= nextBounds.left)
         assertEquals(questionBounds.center.y, openBounds.center.y, 1f)
         assertEquals(openBounds.center.y, nextBounds.center.y, 1f)
+        assertEquals(questionBounds.width, openBounds.width, 1f)
+        assertEquals(openBounds.width, nextBounds.width, 1f)
+        assertEquals(questionBounds.height, openBounds.height, 1f)
+        assertEquals(openBounds.height, nextBounds.height, 1f)
         val badgeCenter = timeBadge.fetchSemanticsNode().boundsInRoot.center
         assertTrue(badgeCenter.x > openBounds.center.x && badgeCenter.y > openBounds.center.y)
 

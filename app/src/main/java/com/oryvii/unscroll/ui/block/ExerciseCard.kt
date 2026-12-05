@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -519,14 +522,15 @@ fun ExerciseCard(
                         )
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().height(BlockConstants.RESULT_BUTTON_HEIGHT.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (word != null) {
                             TextButton(
                                 onClick = { showQuestion = !showQuestion },
-                                modifier = Modifier.weight(1f).heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                shape = MaterialTheme.shapes.medium,
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                             ) {
                                 Text(
@@ -539,7 +543,7 @@ fun ExerciseCard(
                         }
                         if (step.balanceMs > 0L && blockedAppName != null && blockedPackageName != null) {
                             // TooltipBox places its modifier on the inner anchor, so the row sizes this wrapper.
-                            Box(Modifier.weight(1.4f)) {
+                            Box(Modifier.weight(1f).fillMaxHeight()) {
                                 ExerciseUseBonusButton(
                                     appName = blockedAppName,
                                     packageName = blockedPackageName,
@@ -548,7 +552,7 @@ fun ExerciseCard(
                                 )
                             }
                         }
-                        ExerciseNextButton(onClick = onNextQuestion, modifier = Modifier.weight(0.75f))
+                        ExerciseNextButton(onClick = onNextQuestion, modifier = Modifier.weight(1f).fillMaxHeight())
                     }
                 }
             }
@@ -1366,8 +1370,7 @@ private fun ExerciseUseBonusButton(
         OutlinedButton(
             onClick = onClick,
             modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp)
+                .fillMaxSize()
                 .semantics { contentDescription = openDescription },
             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 5.dp),
             shape = MaterialTheme.shapes.medium,
@@ -1377,13 +1380,14 @@ private fun ExerciseUseBonusButton(
                 contentColor = MaterialTheme.colorScheme.primary
             )
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy((-8).dp),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                AppIcon(packageName = packageName, contentDescription = null, modifier = Modifier.size(32.dp))
+            Box {
+                AppIcon(
+                    packageName = packageName,
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 14.dp, bottom = 4.dp).size(32.dp)
+                )
                 Surface(
-                    modifier = Modifier.semantics { hideFromAccessibility() },
+                    modifier = Modifier.align(Alignment.BottomEnd).semantics { hideFromAccessibility() },
                     shape = CircleShape,
                     color = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -1403,10 +1407,10 @@ private fun ExerciseUseBonusButton(
 }
 
 @Composable
-fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier) {
     Button(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth().heightIn(min = BlockConstants.BUTTON_MIN_HEIGHT.dp),
+        modifier = modifier,
         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
         shape = MaterialTheme.shapes.medium,
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
