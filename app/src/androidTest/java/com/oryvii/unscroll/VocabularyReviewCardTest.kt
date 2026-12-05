@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
@@ -14,8 +15,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oryvii.unscroll.data.learning.ExerciseMode
@@ -75,7 +78,6 @@ class VocabularyReviewCardTest {
         val reviewWord = label(R.string.vocabulary_review_word)
         val openApp = compose.onNodeWithContentDescription(compose.activity.getString(R.string.exercise_use_bonus, appName, "11s"))
         val appNameTooltip = compose.onNodeWithText(appName)
-        val timeBadge = compose.onNodeWithText("11s", useUnmergedTree = true)
         val next = label(R.string.exercise_next)
         val lastCharacter = word.characters.last()
         val lastMnemonic = compose.onNodeWithText(lastCharacter.mnemonic)
@@ -102,7 +104,7 @@ class VocabularyReviewCardTest {
         openApp.assertIsDisplayed()
         next.assertIsDisplayed()
         appNameTooltip.assertDoesNotExist()
-        timeBadge.assertIsDisplayed()
+        assertOpenLabelFits("11s")
 
         val questionBounds = seeQuestion.fetchSemanticsNode().boundsInRoot
         val openBounds = openApp.fetchSemanticsNode().boundsInRoot
@@ -114,8 +116,6 @@ class VocabularyReviewCardTest {
         assertEquals(openBounds.width, nextBounds.width, 1f)
         assertEquals(questionBounds.height, openBounds.height, 1f)
         assertEquals(openBounds.height, nextBounds.height, 1f)
-        val badgeCenter = timeBadge.fetchSemanticsNode().boundsInRoot.center
-        assertTrue(badgeCenter.x > openBounds.center.x && badgeCenter.y > openBounds.center.y)
 
         openApp.performTouchInput { longClick() }
         appNameTooltip.assertIsDisplayed()
@@ -125,6 +125,12 @@ class VocabularyReviewCardTest {
         }
         openApp.performClick()
         compose.runOnIdle { assertTrue(bonusUsed.value) }
+
+        compose.runOnIdle {
+            val result = exercise.value.step as ExerciseStep.Result
+            exercise.value = exercise.value.copy(step = result.copy(balanceMs = 3_723_000L))
+        }
+        assertOpenLabelFits("1:02:03")
 
         seeQuestion.performClick()
         lastMnemonic.assertDoesNotExist()
@@ -168,6 +174,16 @@ class VocabularyReviewCardTest {
     }
 
     private fun label(id: Int) = compose.onNodeWithText(compose.activity.getString(id))
+
+    private fun assertOpenLabelFits(time: String) {
+        val text = compose.activity.getString(R.string.exercise_use_bonus_label, time)
+        val results = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(text, useUnmergedTree = true)
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+        assertEquals(1, results.single().lineCount)
+        assertFalse(results.single().hasVisualOverflow)
+    }
 
     private fun words() = runBlocking { checkNotNull(VocabularyReference.load(compose.activity)).lessons.first().words }
 

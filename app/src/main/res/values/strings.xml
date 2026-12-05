@@ -188,6 +188,7 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_listen_choices">Show choices</string>
     <string name="exercise_audio_failed">Audio could not play.</string>
     <string name="exercise_use_bonus">Open %1$s (%2$s)</string>
+    <string name="exercise_use_bonus_label">Open (%1$s)</string>
     <string name="exercise_bonus_seconds">+%1$d.%2$ds</string>
     <string name="exercise_bonus_under_tenth">+&lt;0.1s</string>
     <string name="exercise_bonus_under_second">&lt;1s</string>

@@ -1,6 +1,7 @@
 package com.oryvii.unscroll.ui.block
 
 import android.os.SystemClock
+import android.text.format.DateUtils
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
@@ -24,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
@@ -85,6 +87,7 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -95,7 +98,6 @@ import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.ListenAnswer
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.VocabularyWord
-import com.oryvii.unscroll.ui.components.AppIcon
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.VocabularyWordHeading
@@ -546,7 +548,6 @@ fun ExerciseCard(
                             Box(Modifier.weight(1f).fillMaxHeight()) {
                                 ExerciseUseBonusButton(
                                     appName = blockedAppName,
-                                    packageName = blockedPackageName,
                                     balanceMs = step.balanceMs,
                                     onClick = onUseBonus
                                 )
@@ -1350,7 +1351,6 @@ private fun OptionButton(
 @OptIn(ExperimentalMaterial3Api::class)
 private fun ExerciseUseBonusButton(
     appName: String,
-    packageName: String,
     balanceMs: Long,
     onClick: () -> Unit
 ) {
@@ -1361,6 +1361,8 @@ private fun ExerciseUseBonusButton(
         TimePeriodUtils.formatDuration(seconds)
     }
     val openDescription = stringResource(R.string.exercise_use_bonus, appName, time)
+    val buttonTime = if (seconds < 60) time else DateUtils.formatElapsedTime(seconds.toLong())
+    val labelStyle = MaterialTheme.typography.labelLarge
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = { PlainTooltip { Text(appName) } },
@@ -1380,28 +1382,16 @@ private fun ExerciseUseBonusButton(
                 contentColor = MaterialTheme.colorScheme.primary
             )
         ) {
-            Box {
-                AppIcon(
-                    packageName = packageName,
-                    contentDescription = null,
-                    modifier = Modifier.padding(end = 14.dp, bottom = 4.dp).size(32.dp)
-                )
-                Surface(
-                    modifier = Modifier.align(Alignment.BottomEnd).semantics { hideFromAccessibility() },
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                ) {
-                    Text(
-                        text = time,
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-            }
+            Text(
+                text = stringResource(R.string.exercise_use_bonus_label, buttonTime),
+                modifier = Modifier.semantics { hideFromAccessibility() },
+                style = labelStyle,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                softWrap = false,
+                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = labelStyle.fontSize, stepSize = 1.sp)
+            )
         }
     }
 }
