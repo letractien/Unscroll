@@ -198,10 +198,10 @@ Data stays on your device and is never shared.</string>
     <string name="bonus_description">Max %1$d min/day</string>
     <string name="bonus_no_daily_cap">No daily bonus cap</string>
     <string name="bonus_allow_over_cap">Allow over daily cap</string>
-    <string name="bonus_allow_over_cap_description">Keep earning past the cap.</string>
+    <string name="bonus_allow_over_cap_description">Earn beyond cap.</string>
     <string name="bonus_ratio">Base per unassisted answer</string>
     <string name="bonus_ratio_value">%1$ds</string>
-    <string name="bonus_hint_free_preview">Up to %1$ds if correct with hints left off.</string>
+    <string name="bonus_hint_free_preview">Up to %1$ds hint-free.</string>
     <string name="learning_saved_title">Saved</string>
     <string name="learning_saved_empty">Nothing saved yet.</string>
     <string name="learning_remove_saved">Unsave</string>
