@@ -68,13 +68,18 @@ class LearningDeviceTest {
     }
 
     @Test
-    fun pickingIsFastAndInOrderOnThePhone() = runBlocking {
+    fun pickingIsFastAndInOrderOnThePhone() = runBlocking { measurePicking("zh-Hant-TW") }
+
+    @Test
+    fun pickingEnglishIsFastOnThePhone() = runBlocking { measurePicking("en-US") }
+
+    private suspend fun measurePicking(languageTag: String) {
         val catalog = PhraseCatalog.loadBuiltIn(context)
-        val chinese = catalog.languages.first { it.readingSystem == "pinyin" }
+        val language = checkNotNull(catalog.language(languageTag))
         val database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
         try {
             var now = System.currentTimeMillis()
-            val settings = LearningSettings(true, setOf(chinese.tag)).withSettings(chinese.tag) { it.copy(dailyNew = 30) }
+            val settings = LearningSettings(true, setOf(language.tag)).withSettings(language.tag) { it.copy(dailyNew = 30) }
             val repository = PhraseRepository(database.phraseProgressDao(), { catalog }, { settings }, Random(5), { now })
             val lessonOf = catalog.categories.associate { it.id to (it.lesson ?: Int.MAX_VALUE) }
             val times = ArrayList<Long>()
@@ -85,15 +90,15 @@ class LearningDeviceTest {
                 val phrase = checkNotNull(repository.next()).phrase
                 times += System.nanoTime() - started
                 if (seen.add(phrase.id) && phrase.isSentence) newSentenceLessons += lessonOf.getValue(phrase.category.id)
-                repository.rate(phrase.id, chinese.tag, true)
+                repository.rate(phrase.id, language.tag, true)
                 PhraseRepository.forgetRecent()
                 now += 60 * 60 * 1000L
             }
             times.sort()
             val median = times[times.size / 2] / 1_000_000.0
             val p99 = times[times.size * 99 / 100] / 1_000_000.0
-            Log.i("LearningDevice", "pick on device: median %.2f ms, p99 %.2f ms over %d picks".format(median, p99, times.size))
-            assertEquals(newSentenceLessons.sorted(), newSentenceLessons)
+            Log.i("LearningDevice", "$languageTag pick: median %.2f ms, p99 %.2f ms over %d picks".format(median, p99, times.size))
+            if (language.hasReading) assertEquals(newSentenceLessons.sorted(), newSentenceLessons)
             assertTrue("median $median ms", median < 30.0)
             assertTrue("p99 $p99 ms", p99 < 150.0)
         } finally {

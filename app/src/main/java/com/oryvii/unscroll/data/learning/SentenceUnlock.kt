@@ -1,5 +1,7 @@
 package com.oryvii.unscroll.data.learning
 
+import java.util.concurrent.ConcurrentHashMap
+
 /**
  * In a course with word cards, the daily allowance counts words, and a sentence only opens once every course word it contains has
  * been introduced. Characters that are not course words (names, a plural suffix, a particle) never block a sentence.
@@ -10,7 +12,8 @@ internal object SentenceUnlock {
 
     /** Word text to its card id, with the cutting index built once so every sentence reuses it. */
     class Lexicon(private val ids: Map<String, String>) : Map<String, String> by ids {
-        internal val index = ExerciseEngine.HanIndex(ids.keys)
+        internal val index by lazy { ExerciseEngine.HanIndex(ids.keys) }
+        internal val requiredByText = ConcurrentHashMap<String, Set<String>>()
     }
 
     private val englishWord = Regex("[A-Za-z]+")
@@ -25,10 +28,14 @@ internal object SentenceUnlock {
     /** Ids of the word cards the sentence contains, cut with the longest known word first. */
     fun requiredWordIds(sentence: Phrase, language: StudyLanguage, lexicon: Lexicon): Set<String> {
         val text = sentence.text(language)
-        if (language.speechLocale.language == "en") {
-            return englishWord.findAll(text).mapNotNull { lexicon[it.value.lowercase()] }.toCollection(LinkedHashSet())
+        return lexicon.requiredByText.computeIfAbsent(text) {
+            if (language.speechLocale.language == "en") {
+                englishWord.findAll(text).mapNotNullTo(LinkedHashSet()) { lexicon[it.value.lowercase()] }
+            } else {
+                ExerciseEngine.hanChunks(text, lexicon.index).mapNotNullTo(LinkedHashSet()) { lexicon[it.text] }
+            }
         }
-        return ExerciseEngine.hanChunks(text, lexicon.index).mapNotNullTo(LinkedHashSet()) { lexicon[it.text] }
+
     }
 
     /**
@@ -62,7 +69,7 @@ internal object SentenceUnlock {
         dayStart: Long
     ): List<Phrase> {
         val anchored = openable.filter { sentence ->
-            requiredWordIds(sentence, language, lexicon).any { id -> (progress[id]?.firstSeenAt ?: 0L) >= dayStart && id in progress }
+            requiredWordIds(sentence, language, lexicon).any { id -> progress[id]?.let { it.firstSeenAt >= dayStart } == true }
         }
         return anchored.ifEmpty { openable }
     }

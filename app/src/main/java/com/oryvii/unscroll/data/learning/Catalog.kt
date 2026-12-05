@@ -1,5 +1,7 @@
 package com.oryvii.unscroll.data.learning
 
+import java.util.concurrent.ConcurrentHashMap
+
 /** Everything the learning feature knows, loaded from the manifest and the phrase files. */
 class Catalog(
     /** BCP 47 tag of the learner's own language: meanings and notes are in it. */
@@ -30,7 +32,14 @@ class Catalog(
      * [LearningSource.MINE] and the learner has added sentences in that language, those. Never empty while the catalog has
      * a sentence in the language, so the break screen always has something to ask.
      */
-    fun studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> = phrases.studyTrack(language, source)
+    fun studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> =
+        tracks.computeIfAbsent(language to source) { phrases.studyTrack(language, source) }
+
+    internal fun studyLexicon(language: StudyLanguage, source: LearningSource): SentenceUnlock.Lexicon =
+        lexicons.computeIfAbsent(language to source) { SentenceUnlock.lexicon(studyTrack(language, source), language) }
+
+    private val tracks = ConcurrentHashMap<Pair<StudyLanguage, LearningSource>, List<Phrase>>()
+    private val lexicons = ConcurrentHashMap<Pair<StudyLanguage, LearningSource>, SentenceUnlock.Lexicon>()
 }
 
 internal fun List<Phrase>.studyTrack(language: StudyLanguage, source: LearningSource): List<Phrase> {

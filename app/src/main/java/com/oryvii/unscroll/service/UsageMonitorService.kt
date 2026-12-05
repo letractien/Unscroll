@@ -361,6 +361,7 @@ class UsageMonitorService : Service() {
             val seq = RewardRepository.changes.value
             if (seq != lastRewardChangeSeq) {
                 lastRewardChangeSeq = seq
+                lastRewardSettleMs = 0L
                 cachedReward = rewardRepository.snapshot()
             }
             return cachedReward
@@ -425,8 +426,10 @@ class UsageMonitorService : Service() {
             }
             if (clockChanged) forgetForeground(deep = true)
 
-            val reward = currentReward(now)
+            latestRewardSnapshot()
+            val previousApp = lastForegroundApp
             val currentApp = resolveForegroundApp(now)
+            val reward = currentReward(now, currentApp, previousApp != currentApp, clockChanged)
             if (currentApp.isNullOrBlank() || currentApp == applicationContext.packageName) {
                 stopBonusSpending()
                 // Our own screen in front means a block worked: forget earlier failed attempts.
@@ -501,6 +504,7 @@ class UsageMonitorService : Service() {
             stopBonusSpending()
             lastAppPackage = null
             foregroundTracker.reset()
+            lastForegroundApp = null
             scanWindow.reset(deep, screenOffAtMs)
         }
 
@@ -542,30 +546,14 @@ class UsageMonitorService : Service() {
 
         private fun isKeyguardLocked(): Boolean = runCatching { keyguardManager.isKeyguardLocked }.getOrDefault(false)
 
-        /**
-         * The balance only runs down while a reward app is in front, so the ledger is settled every second
-         * there and only occasionally otherwise. A focus app needs no fast settle: what it earns is computed
-         * from the usage events, so the next settle (at the latest when a reward app comes to the front)
-         * credits all of it.
-         */
-        private fun currentReward(now: Long): RewardSnapshot {
-            val seq = RewardRepository.changes.value
-            val configChanged = seq != lastRewardChangeSeq
-            val snapshot = if (configChanged) {
-                lastRewardChangeSeq = seq
-                rewardRepository.snapshot()
-            } else {
-                cachedReward
-            }
-            if (!snapshot.config.enabled) {
-                cachedReward = snapshot
-                return snapshot
-            }
-            val app = lastForegroundApp
-            val inRewardApp = app != null && app in snapshot.config.targets
-            val interval = if (inRewardApp) REWARD_SETTLE_ACTIVE_MS else REWARD_SETTLE_IDLE_MS
-            // abs(): after the clock is set back, "now - last" would stay negative and freeze the ledger.
-            if (configChanged || abs(now - lastRewardSettleMs) >= interval || cachedReward.config != snapshot.config) {
+        private fun currentReward(now: Long, currentApp: String?, appChanged: Boolean, clockChanged: Boolean): RewardSnapshot {
+            val snapshot = latestRewardSnapshot()
+            if (!snapshot.config.enabled) return snapshot
+            val inTarget = currentApp in snapshot.config.targets
+            val elapsedSinceSettle = now - lastRewardSettleMs
+            // Entering a target settles recent earnings before its access decision.
+            // Near zero we settle at the deadline; with time left, foreground checks still run every second.
+            if (clockChanged || MonitorTiming.rewardSettleDue(inTarget, appChanged, snapshot.remainingMs, elapsedSinceSettle)) {
                 lastRewardSettleMs = now
                 cachedReward = rewardRepository.settle()
             }
@@ -584,7 +572,9 @@ class UsageMonitorService : Service() {
                 // Earned time left: always allowed, regular limits do not apply. Re-check by the
                 // time the balance would run out.
                 lastAppPackage = null
-                return reward.remainingMs.coerceIn(REWARD_MIN_POLL_MS, REWARD_POLL_MS)
+                val untilSettle = MonitorTiming.rewardSettleIntervalMs(inTarget = true, remainingMs = reward.remainingMs) -
+                    (System.currentTimeMillis() - lastRewardSettleMs).coerceAtLeast(0L)
+                return untilSettle.coerceIn(REWARD_MIN_POLL_MS, REWARD_POLL_MS)
             }
             val limitConfig = allLimits.value[currentApp]
             if (limitConfig != null && !limitConfig.enabled) {
@@ -830,8 +820,6 @@ class UsageMonitorService : Service() {
         const val LIMITED_APP_POLL_MS = 1_000L
         const val REWARD_POLL_MS = 1_000L
         const val REWARD_MIN_POLL_MS = 250L
-        const val REWARD_SETTLE_ACTIVE_MS = 1_000L
-        const val REWARD_SETTLE_IDLE_MS = 30_000L
 
         // Compile-time int constants; on Android 8-9 the system simply never emits the newer ones.
         @SuppressLint("InlinedApi")
