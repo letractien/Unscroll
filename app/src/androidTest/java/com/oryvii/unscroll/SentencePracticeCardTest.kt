@@ -139,12 +139,26 @@ class SentencePracticeCardTest {
         }
         val award = compose.onNodeWithText(compose.activity.getString(R.string.exercise_bonus_seconds, 0, 4))
         val cap = compose.onNodeWithText(compose.activity.getString(R.string.exercise_bonus_cap_reached))
+        val overCap = compose.onNodeWithText(
+            compose.activity.getString(
+                R.string.exercise_bonus_over_cap,
+                compose.activity.getString(R.string.exercise_bonus_seconds, 0, 2)
+            )
+        )
         award.assertExists()
+        cap.assertDoesNotExist()
+        overCap.assertDoesNotExist()
+        compose.runOnIdle {
+            exercise.value = sample.copy(step = ExerciseStep.Result(correct = true, bonusMs = 400L, bonusOverCapMs = 200L))
+        }
+        award.assertExists()
+        overCap.assertExists()
         cap.assertDoesNotExist()
         compose.runOnIdle {
             exercise.value = exercise.value.copy(step = ExerciseStep.Result(correct = true, capReached = true))
         }
         award.assertDoesNotExist()
+        overCap.assertDoesNotExist()
         cap.assertExists()
         for ((reason, message) in listOf(
             ExerciseBonusExclusion.HINT to R.string.exercise_bonus_hint_used,

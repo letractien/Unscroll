@@ -120,7 +120,9 @@ class BlockViewModel internal constructor(
     private fun currentBonusPreviewConfig(current: ExerciseUi): Pair<Int?, Long> {
         if (isRetry || usedAnswerHint) return null to 0L
         val settings = eligibleBonusSettings(current.studyLanguageTag) ?: return null to 0L
-        val capLeftMs = (settings.capMinutes * 60_000L - bonusBank.read().earnedTodayMs).coerceAtLeast(0L)
+        val capLeftMs = if (settings.allowOverCap) Long.MAX_VALUE else {
+            bonusBank.read().remainingTodayMs(current.studyLanguageTag, settings.dailyCapMs)
+        }
         return (if (capLeftMs > 0L) ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, current.offersHints) else null) to capLeftMs
     }
 
@@ -562,7 +564,7 @@ class BlockViewModel internal constructor(
         viewModelScope.launch {
             var result = ExerciseStep.Result(correct = correct)
             guarded {
-                result = creditBonus(correct, settings, noBonus, thinkingMs, current.offersHints)
+                result = creditBonus(correct, current.studyLanguageTag, settings, noBonus, thinkingMs, current.offersHints)
             }
             if (!retry && rateAnswer) {
                 retryMissed = !correct
@@ -581,9 +583,10 @@ class BlockViewModel internal constructor(
         }
     }
 
-    /** Puts the bonus a right answer earns into the shared bank, under the daily cap; any limited app can spend it. */
+    /** Credits a right answer according to its study language's bonus settings. */
     private fun creditBonus(
         correct: Boolean,
+        studyLanguageTag: String,
         settings: BonusSettings?,
         exclusion: ExerciseBonusExclusion?,
         thinkingMs: Long,
@@ -596,8 +599,14 @@ class BlockViewModel internal constructor(
             correct, thinkingMs, ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, offeredHints)
         )
         if (earnedMs <= 0L) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
-        val added = bonusBank.credit(earnedMs, settings.capMinutes * 60_000L)
-        return ExerciseStep.Result(correct, bonusMs = added, capReached = added < earnedMs, balanceMs = bonusBank.balanceMs())
+        val credit = bonusBank.credit(studyLanguageTag, earnedMs, settings.dailyCapMs, settings.allowOverCap)
+        return ExerciseStep.Result(
+            correct,
+            bonusMs = credit.addedMs,
+            capReached = credit.addedMs < earnedMs,
+            balanceMs = bonusBank.balanceMs(),
+            bonusOverCapMs = credit.overCapMs
+        )
     }
 
     private suspend fun guarded(block: suspend () -> Unit) {

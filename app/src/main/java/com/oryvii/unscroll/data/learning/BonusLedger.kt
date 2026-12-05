@@ -8,24 +8,41 @@ import com.oryvii.unscroll.util.QuotaPolicy
 import java.util.Calendar
 import kotlin.math.abs
 
+data class BonusCredit(val addedMs: Long, val overCapMs: Long)
+
 /**
  * The bonus time earned by answering questions, in milliseconds: one **bank shared by all limited apps** that carries
  * over from day to day. A right answer puts time in; time an app spends beyond its own limit is taken out
- * (see [spend]), whichever app it is. [earnedTodayMs] is what was put in on [day] and is capped per day
- * (see [credit]); [balanceMs] is what is left to spend and is never reset at midnight.
+ * (see [spend]), whichever app it is. Each study language has its own daily earnings. [balanceMs] is shared
+ * across languages and is never reset at midnight.
  */
-data class BonusBank(val day: String, val earnedTodayMs: Long = 0L, val balanceMs: Long = 0L) {
+data class BonusBank(
+    val day: String,
+    val balanceMs: Long = 0L,
+    val earnedByLanguageMs: Map<String, Long> = emptyMap(),
+    val legacyEarnedTodayMs: Long = 0L
+) {
     /** This bank on [today]: the amount earned today starts again at 0, the balance is kept. */
-    fun forDay(today: String): BonusBank = if (day == today) this else BonusBank(today, 0L, balanceMs)
+    fun forDay(today: String): BonusBank = if (day == today) this else BonusBank(today, balanceMs)
 
-    /**
-     * Puts [ms] in without taking what was earned today over [dailyCapMs]. Returns the new bank and the milliseconds
-     * really added (0 once the day's cap is reached).
-     */
-    fun credit(ms: Long, dailyCapMs: Long): Pair<BonusBank, Long> {
-        val added = ms.coerceIn(0L, (dailyCapMs - earnedTodayMs).coerceAtLeast(0L))
-        if (added == 0L) return this to 0L
-        return copy(earnedTodayMs = earnedTodayMs + added, balanceMs = balanceMs + added) to added
+    // Older versions counted all languages together. Keep that amount against each cap until midnight.
+    fun earnedTodayMs(tag: String): Long = legacyEarnedTodayMs + (earnedByLanguageMs[tag] ?: 0L)
+
+    fun remainingTodayMs(tag: String, dailyCapMs: Long): Long =
+        (dailyCapMs - earnedTodayMs(tag)).coerceAtLeast(0L)
+
+    /** Credits [tag] and reports the part of the award beyond its daily cap. */
+    fun credit(tag: String, ms: Long, dailyCapMs: Long, allowOverCap: Boolean = false): Pair<BonusBank, BonusCredit> {
+        val remaining = remainingTodayMs(tag, dailyCapMs)
+        val requested = ms.coerceAtLeast(0L)
+        val added = if (allowOverCap) requested else requested.coerceAtMost(remaining)
+        val credit = BonusCredit(added, (added - remaining).coerceAtLeast(0L))
+        if (added == 0L) return this to credit
+        val languageTotal = (earnedByLanguageMs[tag] ?: 0L) + added
+        return copy(
+            balanceMs = balanceMs + added,
+            earnedByLanguageMs = earnedByLanguageMs + (tag to languageTotal)
+        ) to credit
     }
 
     /** Takes [ms] out; the balance never goes below 0. */
@@ -57,11 +74,11 @@ class BonusBankStore(
     /** Milliseconds of bonus that can still be spent, by any app. */
     fun balanceMs(): Long = read().balanceMs
 
-    /** Puts [ms] in under the daily [capMs]; returns what was really added. */
-    fun credit(ms: Long, capMs: Long): Long = synchronized(lock) {
-        val (updated, added) = load().forDay(today()).credit(ms, capMs)
-        if (added > 0L) persistNow(updated)
-        added
+    /** Credits [tag] and returns what was actually added to the shared balance. */
+    fun credit(tag: String, ms: Long, capMs: Long, allowOverCap: Boolean = false): BonusCredit = synchronized(lock) {
+        val (updated, credit) = load().forDay(today()).credit(tag, ms, capMs, allowOverCap)
+        if (credit.addedMs > 0L) persistNow(updated)
+        credit
     }
 
     /**
@@ -98,10 +115,16 @@ class BonusBankStore(
 
     private fun load(): BonusBank {
         if (cachedPrefs === prefs) cachedBank?.let { return it }
+        val languageEarnings = prefs.all.mapNotNull { (key, value) ->
+            if (key.startsWith(KEY_LANGUAGE_EARNED_PREFIX) && value is Long) {
+                key.removePrefix(KEY_LANGUAGE_EARNED_PREFIX) to value
+            } else null
+        }.toMap()
         return BonusBank(
             day = prefs.getString(KEY_DAY, "").orEmpty(),
-            earnedTodayMs = prefs.getLong(KEY_EARNED, 0L),
-            balanceMs = prefs.getLong(KEY_BALANCE, 0L)
+            balanceMs = prefs.getLong(KEY_BALANCE, 0L),
+            earnedByLanguageMs = languageEarnings,
+            legacyEarnedTodayMs = prefs.getLong(KEY_LEGACY_EARNED, 0L)
         ).also {
             cachedPrefs = prefs
             cachedBank = it
@@ -115,15 +138,22 @@ class BonusBankStore(
         dirty = false
         lastPersistElapsed = nowElapsed
         prefs.edit {
+            if (bank.day != prefs.getString(KEY_DAY, "")) {
+                prefs.all.keys.filter { it.startsWith(KEY_LANGUAGE_EARNED_PREFIX) }.forEach { remove(it) }
+                remove(KEY_LEGACY_EARNED)
+            }
             putString(KEY_DAY, bank.day)
-            putLong(KEY_EARNED, bank.earnedTodayMs)
             putLong(KEY_BALANCE, bank.balanceMs)
+            bank.earnedByLanguageMs.forEach { (tag, earnedMs) ->
+                putLong(KEY_LANGUAGE_EARNED_PREFIX + tag, earnedMs)
+            }
         }
     }
 
     private companion object {
         const val KEY_DAY = "day"
-        const val KEY_EARNED = "earned_today_ms"
+        const val KEY_LEGACY_EARNED = "earned_today_ms"
+        const val KEY_LANGUAGE_EARNED_PREFIX = "earned_today_ms_"
         const val KEY_BALANCE = "balance_ms"
         const val PERSIST_INTERVAL_MS = 15_000L
         val lock = Any()

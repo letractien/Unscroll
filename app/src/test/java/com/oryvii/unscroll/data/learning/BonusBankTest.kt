@@ -6,43 +6,68 @@ import org.junit.Test
 
 class BonusBankTest {
     private val minute = 60_000L
+    private val english = "en-US"
+    private val chinese = "zh-Hant-TW"
 
     @Test
     fun aRightAnswerPutsTimeInTheSharedBank() {
-        val (bank, added) = BonusBank("d1").credit(4_000, 30 * minute)
-        assertEquals(4_000L, added)
+        val (bank, added) = BonusBank("d1").credit(english, 4_000, 30 * minute)
+        assertEquals(BonusCredit(4_000L, 0L), added)
         assertEquals(4_000L, bank.balanceMs)
-        assertEquals(4_000L, bank.earnedTodayMs)
+        assertEquals(4_000L, bank.earnedTodayMs(english))
     }
 
     @Test
     fun whatIsEarnedInADayIsCappedButTheBalanceIsNot() {
         val cap = 10 * minute
-        val (first, _) = BonusBank("d1").credit(8 * minute, cap)
-        val (second, added) = first.credit(8 * minute, cap)
-        assertEquals(2 * minute, added)
-        assertEquals(10 * minute, second.earnedTodayMs)
-        assertEquals(0L, second.credit(1_000, cap).second)
+        val (first, _) = BonusBank("d1").credit(english, 8 * minute, cap)
+        val (second, added) = first.credit(english, 8 * minute, cap)
+        assertEquals(BonusCredit(2 * minute, 0L), added)
+        assertEquals(cap, second.earnedTodayMs(english))
+        assertEquals(BonusCredit(0L, 0L), second.credit(english, 1_000, cap).second)
+        val (both, chineseAdded) = second.credit(chinese, cap, cap)
+        assertEquals(BonusCredit(cap, 0L), chineseAdded)
+        assertEquals(2 * cap, both.balanceMs)
+    }
+
+    @Test
+    fun overCapCreditsCountWhenTheCapIsRestoredForThatLanguage() {
+        val cap = 10 * minute
+        val (start, underCap) = BonusBank("d1").credit(english, cap - 2_000L, cap, allowOverCap = true)
+        assertEquals(BonusCredit(cap - 2_000L, 0L), underCap)
+        val (bank, added) = start.credit(english, minute + 2_000L, cap, allowOverCap = true)
+        assertEquals(BonusCredit(minute + 2_000L, minute), added)
+        assertEquals(cap + minute, bank.earnedTodayMs(english))
+        assertEquals(0L, bank.remainingTodayMs(english, cap))
+        assertEquals(BonusCredit(0L, 0L), bank.credit(english, 1_000, cap).second)
+        assertEquals(BonusCredit(1_000L, 1_000L), bank.credit(english, 1_000, cap, allowOverCap = true).second)
+        assertEquals(cap, bank.remainingTodayMs(chinese, cap))
     }
 
     @Test
     fun spendingTakesTimeOutOfTheBankAndNeverGoesBelowZero() {
-        val bank = BonusBank("d1", 5_000, 5_000)
+        val (bank, _) = BonusBank("d1").credit(chinese, 5_000, 30 * minute)
         assertEquals(3_000L, bank.spend(2_000).balanceMs)
         assertEquals(0L, bank.spend(60_000).balanceMs)
         assertEquals(5_000L, bank.spend(-1).balanceMs)
         // Spending does not change what was earned: the daily cap stays what it was.
-        assertEquals(5_000L, bank.spend(2_000).earnedTodayMs)
+        assertEquals(5_000L, bank.spend(2_000).earnedTodayMs(chinese))
     }
 
     @Test
     fun theBalanceCarriesOverToTheNextDayAndTheDailyCapStartsAgain() {
-        val yesterday = BonusBank("d1", earnedTodayMs = 30 * minute, balanceMs = 7_000)
+        val yesterday = BonusBank(
+            "d1",
+            balanceMs = 7_000,
+            earnedByLanguageMs = mapOf(english to 30 * minute, chinese to 5_000),
+            legacyEarnedTodayMs = 4_000
+        )
         val today = yesterday.forDay("d2")
         assertEquals(7_000L, today.balanceMs)
-        assertEquals(0L, today.earnedTodayMs)
+        assertEquals(0L, today.earnedTodayMs(english))
+        assertEquals(0L, today.earnedTodayMs(chinese))
         assertEquals(yesterday, yesterday.forDay("d1"))
-        assertTrue(today.credit(4_000, 30 * minute).second > 0)
+        assertTrue(today.credit(english, 4_000, 30 * minute).second.addedMs > 0)
     }
 
     @Test

@@ -136,9 +136,11 @@ class LearningDeviceTest {
         val catalog = PhraseCatalog.loadBuiltIn(context).sentencesOnly()
         val language = catalog.languages.first { it.readingSystem == "pinyin" }
         val bonus = BonusSettings(enabled = true)
+        val bonusSettings = BonusSettingsStore(isolated)
+        val tags = catalog.languages.map { it.tag }
         settingsStore.write(LearningSettings(true, setOf(language.tag), showReading = true)
             .withSettings(language.tag) { it.copy(dailyNew = 10) })
-        BonusSettingsStore(isolated).write(language.tag, bonus, listOf(language.tag))
+        bonusSettings.write(language.tag, bonus, tags)
         val database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
         val repository = PhraseRepository(database.phraseProgressDao(), { catalog }, { settingsStore.read(it.languages) }, Random(5))
         PhraseRepository.forgetRecent()
@@ -177,7 +179,7 @@ class LearningDeviceTest {
             assertTrue(model.exercise.value?.bonusMaxSeconds != null)
             val first = answer(correct = true)
             assertTrue(first.bonusMs > 0L)
-            assertEquals(first.bonusMs, bank.read().earnedTodayMs)
+            assertEquals(first.bonusMs, bank.read().earnedTodayMs(language.tag))
 
             nextQuestion()
             withContext(Dispatchers.Main) {
@@ -232,12 +234,82 @@ class LearningDeviceTest {
             assertEquals(ExerciseBonusExclusion.RETRY, spacedRetry.bonusExclusion)
             assertEquals(0L, spacedRetry.bonusMs)
             assertEquals(awarded, bank.balanceMs())
+
+            val cap = bonus.dailyCapMs
+            assertEquals(cap - awarded, bank.credit(language.tag, cap, cap).addedMs)
+            nextQuestion()
+            assertNull(model.exercise.value?.bonusMaxSeconds)
+            val capped = answer(correct = true)
+            assertTrue(capped.capReached)
+            assertEquals(0L, capped.bonusMs)
+
+            bonusSettings.write(language.tag, bonus.copy(allowOverCap = true), tags)
+            assertFalse(BonusSettingsStore(isolated).read(tags.first { it != language.tag }).allowOverCap)
+            nextQuestion()
+            assertTrue(model.exercise.value?.bonusMaxSeconds != null)
+            val overCap = answer(correct = true)
+            assertFalse(overCap.capReached)
+            assertTrue(overCap.bonusMs > 0L)
+            assertEquals(overCap.bonusMs, overCap.bonusOverCapMs)
+            assertEquals(cap + overCap.bonusMs, bank.read().earnedTodayMs(language.tag))
+
+            bonusSettings.write(language.tag, bonus, tags)
+            nextQuestion()
+            assertNull(model.exercise.value?.bonusMaxSeconds)
+            assertTrue(answer(correct = true).capReached)
+            assertEquals(cap + overCap.bonusMs, bank.balanceMs())
         } finally {
             withContext(Dispatchers.Main) { model.viewModelScope.cancel() }
             database.close()
             PhraseRepository.forgetRecent()
             context.deleteSharedPreferences("learning-$suffix")
             context.deleteSharedPreferences("bonus_bank-$suffix")
+        }
+    }
+
+    @Test
+    fun bonusStoreKeepsLegacyBalanceAndResetsBothLanguageTotalsAtMidnight() {
+        val suffix = UUID.randomUUID()
+        val isolated = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int) = super.getSharedPreferences("$name-$suffix", mode)
+        }
+        val english = "en-US"
+        val chinese = "zh-Hant-TW"
+        val tags = listOf(english, chinese)
+        val cap = 600_000L
+        var day = "d1"
+        val prefs = isolated.getSharedPreferences("bonus_bank", Context.MODE_PRIVATE)
+        val learningPrefs = isolated.getSharedPreferences("learning", Context.MODE_PRIVATE)
+        try {
+            assertTrue(prefs.edit().putString("day", day).putLong("earned_today_ms", cap).putLong("balance_ms", 9_000).commit())
+            assertTrue(learningPrefs.edit().putBoolean("bonus_enabled", true).putInt("bonus_cap_minutes", 10).commit())
+            val store = BonusBankStore(isolated) { day }
+            val settings = BonusSettingsStore(isolated)
+            val original = BonusSettings(enabled = true, capMinutes = 10)
+            assertEquals(original, settings.read(english))
+            assertEquals(original, settings.read(chinese))
+            assertEquals(0L, store.credit(english, 4_000, cap).addedMs)
+            settings.write(chinese, original.copy(allowOverCap = true), tags)
+            assertTrue(BonusSettingsStore(isolated).read(chinese).allowOverCap)
+            assertEquals(original, settings.read(english))
+            val chineseBonus = settings.read(chinese)
+            assertEquals(4_000L, store.credit(chinese, 4_000, chineseBonus.dailyCapMs, chineseBonus.allowOverCap).overCapMs)
+            assertEquals(13_000L, store.balanceMs())
+            // Switch the store cache to other preferences so the next read has to load from disk-backed storage.
+            BonusBankStore(context).read()
+            assertEquals(cap + 4_000L, store.read().earnedTodayMs(chinese))
+            assertEquals(cap, store.read().earnedTodayMs(english))
+
+            day = "d2"
+            assertEquals(8_000L, store.credit(english, 8_000, cap).addedMs)
+            BonusBankStore(context).read()
+            assertEquals(0L, store.read().earnedTodayMs(chinese))
+            assertEquals(8_000L, store.read().earnedTodayMs(english))
+            assertEquals(21_000L, store.balanceMs())
+        } finally {
+            context.deleteSharedPreferences("bonus_bank-$suffix")
+            context.deleteSharedPreferences("learning-$suffix")
         }
     }
 

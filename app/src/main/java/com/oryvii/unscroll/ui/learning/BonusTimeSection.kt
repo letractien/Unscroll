@@ -28,8 +28,7 @@ import com.oryvii.unscroll.ui.components.PresetChip
 import com.oryvii.unscroll.ui.theme.Motion
 
 /**
- * The "Bonus time from learning" section of the Language learning screen: a switch and the choice of bonus seconds.
- * It uses the same switch row, expansion motion and preset chips as Limit Config and Earn Time.
+ * Bonus settings for the currently selected study language.
  */
 @Composable
 internal fun BonusTimeContent(
@@ -56,7 +55,11 @@ internal fun BonusTimeContent(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = stringResource(R.string.bonus_description, settings.capMinutes),
+                    text = if (settings.allowOverCap) {
+                        stringResource(R.string.bonus_no_daily_cap)
+                    } else {
+                        stringResource(R.string.bonus_description, settings.capMinutes)
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -75,6 +78,32 @@ internal fun BonusTimeContent(
                     .padding(top = dimensionResource(R.dimen.spacing_medium)),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .toggleable(
+                            value = settings.allowOverCap,
+                            role = Role.Switch,
+                            onValueChange = { onUpdate(settings.copy(allowOverCap = it)) }
+                        ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.bonus_allow_over_cap),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = stringResource(R.string.bonus_allow_over_cap_description),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(Modifier.width(dimensionResource(R.dimen.spacing_medium)))
+                    Switch(checked = settings.allowOverCap, onCheckedChange = null)
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
