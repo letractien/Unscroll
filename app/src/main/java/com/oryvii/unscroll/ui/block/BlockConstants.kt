@@ -19,7 +19,8 @@ object BlockConstants {
     const val VERTICAL_SPACING_SMALL = 6
     const val VERTICAL_SPACING_LARGE = 20
     const val BUTTON_MIN_HEIGHT = 42
-    const val RESULT_BUTTON_HEIGHT = 48
+    const val RESULT_BUTTON_MIN_HEIGHT = 32
+    const val RESULT_BUTTON_VERTICAL_PADDING = 3
     const val CARD_CORNER_RADIUS = 20
 
     // Question text: one size for every sentence and option the learner reads (the theme has no 18 sp step).

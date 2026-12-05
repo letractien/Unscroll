@@ -68,6 +68,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -523,8 +524,13 @@ fun ExerciseCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                    val buttonHeight = with(LocalDensity.current) {
+                        val textHeight = MaterialTheme.typography.labelLarge.lineHeight.toDp()
+                        (textHeight + BlockConstants.RESULT_BUTTON_VERTICAL_PADDING.dp * 2)
+                            .coerceAtLeast(BlockConstants.RESULT_BUTTON_MIN_HEIGHT.dp)
+                    }
                     Row(
-                        modifier = Modifier.fillMaxWidth().height(BlockConstants.RESULT_BUTTON_HEIGHT.dp),
+                        modifier = Modifier.fillMaxWidth().height(buttonHeight),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -533,7 +539,10 @@ fun ExerciseCard(
                                 onClick = { showQuestion = !showQuestion },
                                 modifier = Modifier.weight(1f).fillMaxHeight(),
                                 shape = MaterialTheme.shapes.medium,
-                                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
+                                contentPadding = PaddingValues(
+                                    horizontal = 4.dp,
+                                    vertical = BlockConstants.RESULT_BUTTON_VERTICAL_PADDING.dp
+                                )
                             ) {
                                 Text(
                                     text = stringResource(if (showQuestion) R.string.vocabulary_review_word else R.string.vocabulary_see_question),
@@ -1374,7 +1383,7 @@ private fun ExerciseUseBonusButton(
             modifier = Modifier
                 .fillMaxSize()
                 .semantics { contentDescription = openDescription },
-            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 5.dp),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = BlockConstants.RESULT_BUTTON_VERTICAL_PADDING.dp),
             shape = MaterialTheme.shapes.medium,
             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
             colors = ButtonDefaults.outlinedButtonColors(
@@ -1401,7 +1410,7 @@ private fun ExerciseNextButton(onClick: () -> Unit, modifier: Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = BlockConstants.RESULT_BUTTON_VERTICAL_PADDING.dp),
         shape = MaterialTheme.shapes.medium,
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
         colors = ButtonDefaults.buttonColors(

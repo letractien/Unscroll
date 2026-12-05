@@ -4,9 +4,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -116,6 +118,10 @@ class VocabularyReviewCardTest {
         assertEquals(openBounds.width, nextBounds.width, 1f)
         assertEquals(questionBounds.height, openBounds.height, 1f)
         assertEquals(openBounds.height, nextBounds.height, 1f)
+        val resources = compose.activity.resources
+        val density = resources.displayMetrics.density
+        val defaultFontScale = resources.configuration.fontScale <= 1f
+        if (defaultFontScale) assertEquals(32f * density, openBounds.height, 1f)
 
         openApp.performTouchInput { longClick() }
         appNameTooltip.assertIsDisplayed()
@@ -123,7 +129,8 @@ class VocabularyReviewCardTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText(appName).fetchSemanticsNodes().isEmpty()
         }
-        openApp.performClick()
+        val tapY = if (defaultFontScale) openBounds.height + 4f * density else openBounds.height / 2
+        openApp.performTouchInput { click(Offset(openBounds.width / 2, tapY)) }
         compose.runOnIdle { assertTrue(bonusUsed.value) }
 
         compose.runOnIdle {
