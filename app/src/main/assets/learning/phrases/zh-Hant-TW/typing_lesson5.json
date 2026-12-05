@@ -495,6 +495,11 @@
     "reading": {
       "zh-Hant-TW": "pián yí"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "pián yi"
+      ]
+    },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
     },
@@ -1816,6 +1821,11 @@
     },
     "reading": {
       "zh-Hant-TW": "chā"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "chà"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."

@@ -245,11 +245,8 @@ class BlockViewModel internal constructor(
         } else null
         val lessonWords = if (card.phrase.isSentence) reference?.lessons?.firstOrNull { it.number == lesson }?.words.orEmpty()
         else emptyList()
-        val vocabulary = when {
-            card.phrase.isSentence -> null
-            chinese -> reference?.word(sentenceText)
-            else -> card.phrase.asVocabularyWord(card.language)
-        }
+        val vocabulary = if (card.phrase.isSentence) null
+        else reference?.word(sentenceText) ?: card.phrase.asVocabularyWord(card.language)
         val deviceLanguage = Locale.getDefault().language
         val dayStart = startOfStudyDay(repository.now())
         val introducedToday = card.firstSeenAt?.let { it >= dayStart } == true

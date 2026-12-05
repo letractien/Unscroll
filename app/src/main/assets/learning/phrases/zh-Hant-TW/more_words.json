@@ -108,6 +108,13 @@
     "reading": {
       "zh-Hant-TW": "Duì bù qǐ, wǒ bù zhī dào."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Duì bù qǐ, wǒ bù zhī dao.",
+        "Duì bu qǐ, wǒ bù zhī dào.",
+        "Duì bu qǐ, wǒ bù zhī dao."
+      ]
+    },
     "note": {
       "vi": "Hãy trả lời một câu hỏi mà bạn chưa biết đáp án."
     },

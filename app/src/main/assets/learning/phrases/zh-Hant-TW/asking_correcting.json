@@ -403,21 +403,21 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "你是不是學生？",
-        "他是不是阮老師？",
+        "那是誰的筆？",
+        "這是書嗎？",
         "阮文日是哪國人？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Nǐ shì bú shì xué shēng?",
-        "Tā shì bú shì Ruǎn lǎo shī?",
+        "Nà shì shéi de bǐ?",
+        "Zhè shì shū ma?",
         "Ruǎn Wén rì shì nǎ guó rén?"
       ]
     },
     "meaningDistractors": [
-      "Bạn có phải là học sinh không?",
-      "Anh ấy có phải là thầy Nguyễn không?",
+      "Kia là bút của ai?",
+      "Đây có phải là sách không?",
       "Nguyễn Văn Nhật là người nước nào?"
     ],
     "cloze": {

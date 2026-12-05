@@ -76,20 +76,20 @@
       "zh-Hant-TW": [
         "我是越南人。",
         "她是臺灣人。",
-        "大衛是美國人。"
+        "瑪麗是英國人。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
         "Wǒ shì Yuè nán rén.",
         "Tā shì Tái wān rén.",
-        "Dà wèi shì Měi guó rén."
+        "Mǎ lì shì Yīng guó rén."
       ]
     },
     "meaningDistractors": [
       "Tôi là người Việt Nam.",
       "Cô ấy là người Đài Loan.",
-      "David là người Mỹ."
+      "Mary là người Anh."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -270,20 +270,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "他是不是阮老師？",
+        "這是書嗎？",
         "你們是不是同學？",
         "這是哪本書？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Tā shì bú shì Ruǎn lǎo shī?",
+        "Zhè shì shū ma?",
         "Nǐ men shì bú shì tóng xué?",
         "Zhè shì nǎ běn shū?"
       ]
     },
     "meaningDistractors": [
-      "Anh ấy có phải là thầy Nguyễn không?",
+      "Đây có phải là sách không?",
       "Các bạn có phải là bạn học không?",
       "Đây là quyển sách nào?"
     ],

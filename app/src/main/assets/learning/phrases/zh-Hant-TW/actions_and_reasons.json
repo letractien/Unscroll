@@ -103,7 +103,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "我是沒有空，不是不想吃。",
-      "vi": "Tôi bận chứ không phải không muốn ăn."
+      "vi": "Tôi không có thời gian, chứ không phải không muốn ăn."
     },
     "reading": {
       "zh-Hant-TW": "Wǒ shì méi yǒu kòng, bú shì bù xiǎng chī."
@@ -141,7 +141,7 @@
       ]
     },
     "meaningDistractors": [
-      "Bạn ấy ở nhà, để cô gọi bạn ấy.",
+      "Mary có nhà, để cô gọi con bé.",
       "Bình thường ông ấy đi bộ đi làm.",
       "Bố tôi làm việc ở bệnh viện."
     ],

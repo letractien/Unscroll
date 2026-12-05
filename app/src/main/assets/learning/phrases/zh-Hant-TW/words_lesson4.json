@@ -255,7 +255,7 @@
     "meaningDistractors": [
       "tặng",
       "đón",
-      "món ăn"
+      "rau, món ăn"
     ]
   },
   {
@@ -440,7 +440,7 @@
     "meaningDistractors": [
       "đi bộ",
       "xe hơi",
-      "làm sao"
+      "làm sao, thế nào"
     ]
   },
   {
@@ -449,7 +449,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "怎麼",
-      "vi": "làm sao"
+      "vi": "làm sao, thế nào"
     },
     "reading": {
       "zh-Hant-TW": "zěn me"
@@ -527,6 +527,11 @@
     },
     "reading": {
       "zh-Hant-TW": "xué xí"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "xué xi"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -958,7 +963,7 @@
     "meaningDistractors": [
       "tìm",
       "alô, này (tiếng gọi)",
-      "món ăn"
+      "rau, món ăn"
     ]
   },
   {
@@ -2924,7 +2929,7 @@
     "meaningDistractors": [
       "ưa thích, ham thích",
       "tuy",
-      "ông chủ"
+      "chủ cửa hàng, chủ doanh nghiệp"
     ]
   },
   {
@@ -3007,7 +3012,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "老闆",
-      "vi": "ông chủ"
+      "vi": "chủ cửa hàng, chủ doanh nghiệp"
     },
     "reading": {
       "zh-Hant-TW": "lǎo bǎn"
@@ -3070,7 +3075,7 @@
       ]
     },
     "meaningDistractors": [
-      "ông chủ",
+      "chủ cửa hàng, chủ doanh nghiệp",
       "có việc",
       "rảnh"
     ]
@@ -3109,7 +3114,7 @@
     "meaningDistractors": [
       "công nhân",
       "rảnh",
-      "ông chủ"
+      "chủ cửa hàng, chủ doanh nghiệp"
     ]
   },
   {
@@ -3625,7 +3630,7 @@
       ]
     },
     "meaningDistractors": [
-      "làm sao",
+      "làm sao, thế nào",
       "ở đâu",
       "trời mưa"
     ]
@@ -3662,7 +3667,7 @@
       ]
     },
     "meaningDistractors": [
-      "làm sao",
+      "làm sao, thế nào",
       "tấm ảnh",
       "xe hơi"
     ]
@@ -3701,7 +3706,7 @@
     "meaningDistractors": [
       "trời mưa",
       "ngon (đồ ăn)",
-      "làm sao"
+      "làm sao, thế nào"
     ]
   },
   {
@@ -3932,7 +3937,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "菜",
-      "vi": "món ăn"
+      "vi": "rau, món ăn"
     },
     "reading": {
       "zh-Hant-TW": "cài"
@@ -3995,7 +4000,7 @@
       ]
     },
     "meaningDistractors": [
-      "món ăn",
+      "rau, món ăn",
       "tặng",
       "mời"
     ]
@@ -4071,7 +4076,7 @@
     "meaningDistractors": [
       "xem",
       "đón",
-      "món ăn"
+      "rau, món ăn"
     ]
   },
   {

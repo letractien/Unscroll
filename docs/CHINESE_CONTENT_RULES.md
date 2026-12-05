@@ -50,9 +50,9 @@ Trong `bai_NN.json`:
 ### Ngôn ngữ Đài Loan
 * Phồn thể theo cách dùng Đài Loan, kể cả khi PDF viết khác: `辭典` (không `詞典`), `沒關係`, `號`, `豬`, `河內`.
 * Ưu tiên nghĩa và cách đọc của từ hiện đại theo [國語辭典簡編本](https://dict.concised.moe.edu.tw/). Dùng [重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) để kiểm tra nghĩa hoặc âm đọc bổ sung. Với tên riêng và cụm không có mục tra riêng, đối chiếu từng thành phần và nghĩa của cả cụm. Bản dữ liệu đối chiếu của cả hai từ điển là 2026-09-29.
-* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu, tên riêng và phần tên đứng sau họ. Thẻ từ và phần tra cứu hiện thanh gốc của 一 và 不, còn câu luyện và âm thanh dùng biến điệu theo ngữ cảnh. Khi gõ pinyin, cả thẻ từ lẫn câu chấp nhận thanh gốc ghi trong từ điển và biến điệu đúng của 一 và 不. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`. [Quy ước biến điệu của Bộ Giáo dục Đài Loan](https://dict.concised.moe.edu.tw/page.jsp?ID=55&la=1&powerMode=0)
+* Pinyin có dấu thanh và tách âm tiết để dễ luyện thanh. Hậu tố 兒 trong 這兒 nhập vào âm trước thành `zhèr`. Viết hoa đầu câu, tên riêng và phần tên đứng sau họ. Thẻ từ và phần tra cứu hiện thanh gốc của 一 và 不. Câu luyện hiện biến điệu theo ngữ cảnh. Dữ liệu âm thanh đi theo pinyin của mục tương ứng. Khi gõ pinyin, cả thẻ từ lẫn câu chấp nhận thanh gốc ghi trong từ điển và biến điệu đúng của 一 và 不. Liên từ 和 hiển thị `hàn` và chấp nhận cả `hé`. Lượng từ 個 hiển thị `gè` và chấp nhận cả `ge`. [Quy ước biến điệu của Bộ Giáo dục Đài Loan](https://dict.concised.moe.edu.tw/page.jsp?ID=55&la=1&powerMode=0)
 * Tra bộ thủ theo [CNS11643](https://data.gov.tw/dataset/5961). Tra âm Hán Việt theo [Hán Việt tự điển của Thiều Chửu](https://github.com/catusf/tudien) và [Từ điển Hán Nôm](https://hvdic.thivien.net/), chọn âm phù hợp với nghĩa đang dạy. Ví dụ, 好 trong 好喝 đọc Hán Việt là *hảo* và trong 愛好 là *hiếu*.
-* Đã chọn giữ theo PDF: `姐姐`, `護士`.
+* Khóa giữ `姐姐` và `護士` theo PDF. Thẻ `護士` ghi rõ đây là cách gọi cũ tại Đài Loan. Chức danh hiện dùng là `護理師`. [Mục 護士 trong bản giản biên](https://dict.concised.moe.edu.tw/dictView.jsp?ID=20023&la=0&powerMode=0).
 
 ### Đối chiếu từ vựng 5 bài
 
@@ -66,9 +66,13 @@ Với 23 mục ngoài danh sách mục từ chính, cách đọc được đối
 
 不客氣 trên thẻ là lời đáp cảm ơn theo kho ngữ liệu của Viện Nghiên cứu Giáo dục Quốc gia Đài Loan (NAER). Thẻ hiện thanh gốc `bù kè qì` và chấp nhận cách nói `bú kè qì`. Nghĩa hỏi tuổi của 多大 được đối chiếu với mẫu hỏi tuổi hiện đại. [Không có gì trong kho ngữ liệu NAER](https://coct.naer.edu.tw/corevoc.jsp?page=39), [cách dùng 多大 của NAER](https://coct.naer.edu.tw/corevoc.jsp?page=2).
 
-Phần câu gồm 376 câu, mỗi câu có lời dẫn, bản dịch và ba phương án nhiễu. Câu dẫn ở mọi nhóm được kiểm tra theo thứ tự dạy cấu trúc của năm PDF. Bài 4 giữ câu 你去中國不去？ theo tài liệu và ghi cách thường dùng trong hội thoại Đài Loan là 你去不去中國？. [Bảng ngữ pháp TBCL](https://coct.naer.edu.tw/MTSS/grammar.jsp), [phân tích mẫu câu hỏi chính phản trong tiếng Hoa Đài Loan](https://tdr.lib.ntu.edu.tw/retrieve/9b5cec8b-f4fa-40a7-9552-b1a66d28442a/ntu-113-2.pdf#page=34).
+Phần câu gồm 376 câu và 376 lượt câu dẫn. Pinyin được đối chiếu với mục từ hoặc âm của các thành phần trong hai bản từ điển. Nghĩa tiếng Việt được đọc lại cùng câu nguồn và ngữ cảnh. Bài 4 dùng mẫu `去不去` trước địa điểm trong câu `那你明天去不去中國？`. [Bảng ngữ pháp TBCL](https://coct.naer.edu.tw/MTSS/grammar.jsp).
 
-舒服 hiển thị `shū fú` và chấp nhận `shū fu`. Bài gõ pinyin cũng chấp nhận thanh nhẹ ở âm cuối trong 衣服, 早上 và 晚上. [Mục 舒服 trong bản giản biên](https://dict.concised.moe.edu.tw/dictView.jsp?ID=35270), [mục 衣服 trong bản tu đính](https://dict.revised.moe.edu.tw/dictView.jsp?ID=150032), [mục 早上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=37147), [mục 晚上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43749).
+Đợt rà soát này sửa nghĩa `老闆` thành “chủ cửa hàng, chủ doanh nghiệp” vì từ này dùng cho cả nam và nữ. `菜` bao gồm rau và món ăn. Trong đoạn giới thiệu ở bài 4, `我給你介紹我的老師` nói người được giới thiệu là giáo viên của người nói. [老闆](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479&la=0&powerMode=0) · [菜](https://dict.concised.moe.edu.tw/search.jsp?word=%3D%E8%8F%9C) · [介紹](https://dict.concised.moe.edu.tw/dictView.jsp?ID=22224&q=1).
+
+Khi hai bản từ điển ghi các âm khác nhau cho cùng nghĩa, khóa giữ âm hiển thị theo bản giản biên và cho phép biến thể đã đối chiếu trong bài gõ. Ví dụ, 舒服 chấp nhận `shū fu` bên cạnh `shū fú`, và 差 với nghĩa thiếu về số lượng hay thời gian chấp nhận `chà` bên cạnh `chā`. Với 東西 chỉ đồ vật, thẻ từ dùng `dōng xi`. Trong cụm 買東西, bài gõ cũng chấp nhận `mǎi dōng xī` theo mục từ trong bản tu đính. [舒服](https://dict.concised.moe.edu.tw/dictView.jsp?ID=35270) · [差 trong bản tu đính](https://dict.revised.moe.edu.tw/search.jsp?word=%E5%B7%AE) · [買東西 trong bản tu đính](https://dict.revised.moe.edu.tw/search.jsp?word=%E8%B2%B7%E6%9D%B1%E8%A5%BF).
+
+Âm Hán Việt của 399 chữ và các cách đọc theo cụm được kiểm tra bằng bản Thiều Chửu đã số hóa, dữ liệu Unihan và các mục Hán Việt của Hanzii. Với âm có nhiều cách đọc, lựa chọn theo nghĩa đang học. [Thiều Chửu](https://github.com/catusf/tudien) · [Unihan](https://www.unicode.org/reports/tr38/) · [Từ điển Hán Nôm](https://hvdic.thivien.net/).
 
 Bài 2 dùng 山羊 khi bản dịch gọi cụ thể là dê. Các câu luyện số dân dùng 大約 để thể hiện số làm tròn. [Mục 羊 trong bản giản biên](https://dict.concised.moe.edu.tw/dictView.jsp?ID=42232), [dân số Việt Nam năm 2025](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/), [dân số Đài Loan tháng 10/2026](https://www.moi.gov.tw/News_Content.aspx?n=2&s=342970&sms=9009).
 
@@ -113,6 +117,16 @@ Script `node tools/generate_beginner_curriculum.mjs` sinh thẻ nhận mặt ch�
 * Thẻ nhận mặt chữ **luôn hiện nghĩa tiếng Việt** của từ (đó là câu hỏi), đề là "Pick the word", không hiện nhãn loại; nút Meaning không có, chỉ có nút Pin. Nghĩa viết gọn, một từ hoặc cụm ngắn.
 * Đáp án sai của thẻ từ là từ cùng loại, không phải từ đồng nghĩa với đáp án.
 * Từ nào không có đủ chỗ trong câu thì ghi vào `cardOnlyVocabulary` của bài (kèm `cardOnlyReason`): chỉ học bằng thẻ, bộ kiểm tra không đòi câu cho từ đó.
+
+Mỗi chữ trong `tools/lessons/han_characters.json` có âm Hán Việt, số bộ thủ, mô tả các thành phần theo vị trí và một mẹo nhớ tiếng Việt (`mnemonic`). Mẹo dùng hình chữ phồn thể hiện nay và nghĩa trong bài để tạo một cảnh dễ hình dung. Nhãn **Memory aid** báo cho người học đây là liên tưởng. Ví dụ, có thể nhớ 問 bằng cảnh ghé miệng 口 vào cửa 門 để hỏi. Tư liệu chữ cổ ghi 門 gợi âm. [Hán ngữ đa công năng tự khố của Đại học Trung Văn Hồng Kông](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E5%95%8F).
+
+Trong câu hỏi của khóa, 什 đọc Hán Việt là *thậm* theo mục 什麼 của từ điển Trần Văn Chánh. Vì vậy 什麼 là *thậm ma* và 為什麼 là *vị thậm ma*. [Mục 什 trong Từ điển Hán Nôm](https://hvdic.thivien.net/whv/%E4%BB%80).
+
+Lượt rà soát ngày 05/12/2026 đã tra 399 mục chữ phồn thể trên Hanzii, bao phủ 405 từ và cụm từ của khóa. Mẹo trong app được viết bằng lời mới dựa trên hình chữ và nghĩa đang học. Mục công khai của 媽 và 瑪 cung cấp thông tin cấu tạo. Mẹo cho hai chữ này dùng cặp thành phần 女 và 馬, 玉 và 馬 theo dạng chữ trong khóa. [Hướng dẫn Hanzii](https://hanzii.net/other/help/?hl=vi) · [Mục 媽](https://hanzii.net/search/kanji/%E5%AA%BD?hl=vi) · [Mục 瑪](https://hanzii.net/search/kanji/%E7%91%AA?hl=vi).
+
+Khi mục Hanzii và CNS11643 dùng cách xếp bộ hoặc đếm nét khác nhau, khóa học theo chuẩn Đài Loan. Chẳng hạn, 視 được xếp bộ 見 trong CNS11643 và vẫn có 礻 bên trái. Với 服, khóa hiển thị bộ, dạng nhìn thấy ở bên trái và các phần bên phải theo dữ liệu Đài Loan. [Mục 視 trên Hanzii](https://hanzii.net/search/kanji/%E8%A6%96?hl=vi) · [Mục 服 trên Hanzii](https://hanzii.net/search/kanji/%E6%9C%8D?hl=vi) · [Dữ liệu CNS11643](https://data.gov.tw/dataset/5961).
+
+Sau khi chấm câu hỏi từ vựng, thẻ mở mặt ôn tập ngay trong bài. Mặt này hiện chữ, pinyin, nghĩa, Hán Việt, bộ thủ, cấu tạo, mẹo nhớ và nút nghe khi có thông tin tương ứng. **See question** mở lại câu đã chấm, **Review word** trở về mặt ôn tập. Người học có thể chọn **Next** ngay.
 
 ## 3c. Giao diện (áp dụng khi sửa màn hình học)
 

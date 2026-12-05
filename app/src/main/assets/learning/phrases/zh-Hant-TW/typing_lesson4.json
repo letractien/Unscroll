@@ -389,7 +389,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "怎麼",
-      "vi": "làm sao"
+      "vi": "làm sao, thế nào"
     },
     "reading": {
       "zh-Hant-TW": "zěn me"
@@ -457,6 +457,11 @@
     },
     "reading": {
       "zh-Hant-TW": "xué xí"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "xué xi"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -2602,7 +2607,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "老闆",
-      "vi": "ông chủ"
+      "vi": "chủ cửa hàng, chủ doanh nghiệp"
     },
     "reading": {
       "zh-Hant-TW": "lǎo bǎn"
@@ -3402,7 +3407,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "菜",
-      "vi": "món ăn"
+      "vi": "rau, món ăn"
     },
     "reading": {
       "zh-Hant-TW": "cài"

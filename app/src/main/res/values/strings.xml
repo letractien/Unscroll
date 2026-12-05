@@ -176,7 +176,9 @@ Data stays on your device and is never shared.</string>
     <string name="vocabulary_character_reading">%1$s · %2$s</string>
     <string name="vocabulary_radical">Radical · %1$s (%2$s)</string>
     <string name="vocabulary_structure">Structure</string>
-    <string name="vocabulary_details">Details</string>
+    <string name="vocabulary_mnemonic">Memory aid</string>
+    <string name="vocabulary_review_word">Review word</string>
+    <string name="vocabulary_see_question">See question</string>
     <string name="vocabulary_close">Close</string>
     <string name="exercise_toggle_meaning">Mean</string>
     <string name="exercise_toggle_reading">Pin</string>

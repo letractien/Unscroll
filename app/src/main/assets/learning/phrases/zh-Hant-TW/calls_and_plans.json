@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "她在，我去叫她。",
-      "vi": "Bạn ấy ở nhà, để cô gọi bạn ấy."
+      "vi": "Mary có nhà, để cô gọi con bé."
     },
     "reading": {
       "zh-Hant-TW": "Tā zài, wǒ qù jiào tā."
@@ -18,7 +18,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "喂，我找瑪麗，請問她在家嗎？",
-      "vi": "Alô, cháu tìm Mary, bạn ấy có ở nhà không ạ?"
+      "vi": "Alô, cho cháu gặp Mary ạ. Bạn ấy có ở nhà không ạ?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Wèi, wǒ zhǎo Mǎ lì, qǐng wèn tā zài jiā ma?"
@@ -108,7 +108,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "我給你介紹我的老師。",
-      "vi": "Tôi sẽ giới thiệu bạn với giáo viên của tôi."
+      "vi": "Tôi sẽ giới thiệu giáo viên của tôi với bạn."
     },
     "reading": {
       "zh-Hant-TW": "Wǒ gěi nǐ jiè shào wǒ de lǎo shī."
@@ -142,7 +142,7 @@
     },
     "meaningDistractors": [
       "Anh ấy đã không đến trường.",
-      "Bạn ấy ở nhà, để cô gọi bạn ấy.",
+      "Mary có nhà, để cô gọi con bé.",
       "Cô ấy không uống trà sữa."
     ],
     "cloze": {
@@ -251,7 +251,7 @@
     "meaningDistractors": [
       "Bố tôi làm việc ở bệnh viện.",
       "Bình thường ông ấy đi bộ đi làm.",
-      "Bạn ấy ở nhà, để cô gọi bạn ấy."
+      "Mary có nhà, để cô gọi con bé."
     ],
     "cloze": {
       "zh-Hant-TW": [

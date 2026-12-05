@@ -314,6 +314,11 @@
     "reading": {
       "zh-Hant-TW": "Xiàn zài chā shí fēn jiù jiǔ diǎn le."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Xiàn zài chà shí fēn jiù jiǔ diǎn le."
+      ]
+    },
     "note": {
       "vi": "Hãy dùng 差十分 để nói một giờ còn thiếu mười phút."
     },

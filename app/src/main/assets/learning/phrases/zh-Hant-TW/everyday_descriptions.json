@@ -218,13 +218,21 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
+        "Zhè gè fáng jiān hěn liàng, yǒu yí gè dà chuāng hu.",
         "Zhè gè fáng jiān hěn liàng, yǒu yí ge dà chuāng hù.",
+        "Zhè gè fáng jiān hěn liàng, yǒu yí ge dà chuāng hu.",
         "Zhè ge fáng jiān hěn liàng, yǒu yí gè dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yí gè dà chuāng hu.",
         "Zhè ge fáng jiān hěn liàng, yǒu yí ge dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yí ge dà chuāng hu.",
         "Zhè gè fáng jiān hěn liàng, yǒu yī gè dà chuāng hù.",
+        "Zhè gè fáng jiān hěn liàng, yǒu yī gè dà chuāng hu.",
         "Zhè gè fáng jiān hěn liàng, yǒu yī ge dà chuāng hù.",
+        "Zhè gè fáng jiān hěn liàng, yǒu yī ge dà chuāng hu.",
         "Zhè ge fáng jiān hěn liàng, yǒu yī gè dà chuāng hù.",
-        "Zhè ge fáng jiān hěn liàng, yǒu yī ge dà chuāng hù."
+        "Zhè ge fáng jiān hěn liàng, yǒu yī gè dà chuāng hu.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yī ge dà chuāng hù.",
+        "Zhè ge fáng jiān hěn liàng, yǒu yī ge dà chuāng hu."
       ]
     },
     "note": {
@@ -378,6 +386,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Nǐ tài kè qì le!"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ tài kè qi le!"
+      ]
     },
     "note": {
       "vi": "Hãy đáp lại khi một người bạn cảm ơn bạn."

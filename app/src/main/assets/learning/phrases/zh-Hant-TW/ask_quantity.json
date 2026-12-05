@@ -67,8 +67,12 @@
     "readingAlternatives": {
       "zh-Hant-TW": [
         "Wǒ zhǐ rèn shì yí ge.",
+        "Wǒ zhǐ rèn shi yí gè.",
+        "Wǒ zhǐ rèn shi yí ge.",
         "Wǒ zhǐ rèn shì yī gè.",
-        "Wǒ zhǐ rèn shì yī ge."
+        "Wǒ zhǐ rèn shì yī ge.",
+        "Wǒ zhǐ rèn shi yī gè.",
+        "Wǒ zhǐ rèn shi yī ge."
       ]
     },
     "note": {
@@ -198,7 +202,7 @@
     },
     "meaningDistractors": [
       "Bạn muốn mấy ly cà phê?",
-      "Xin hỏi, cái này bao nhiêu?",
+      "Xin hỏi, cái này giá bao nhiêu?",
       "Một ngày bạn uống mấy ly nước?"
     ],
     "cloze": {
@@ -269,7 +273,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Tā rèn shì shí jǐ ge Zhōng guó péng yǒu."
+        "Tā rèn shì shí jǐ ge Zhōng guó péng yǒu.",
+        "Tā rèn shi shí jǐ gè Zhōng guó péng yǒu.",
+        "Tā rèn shi shí jǐ ge Zhōng guó péng yǒu."
       ]
     },
     "note": {
@@ -316,7 +322,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "請問，這個多少？",
-      "vi": "Xin hỏi, cái này bao nhiêu?"
+      "vi": "Xin hỏi, cái này giá bao nhiêu?"
     },
     "reading": {
       "zh-Hant-TW": "Qǐng wèn, zhè gè duō shǎo?"
@@ -374,6 +380,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Méi yǒu duō shǎo rén rèn shì tā."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Méi yǒu duō shǎo rén rèn shi tā."
+      ]
     },
     "note": {
       "vi": "Hãy dùng 沒有多少 để nói là có rất ít."

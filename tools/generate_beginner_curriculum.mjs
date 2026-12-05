@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pinyin } from "./pinyin.mjs";
 import { vocabularyReference } from "./vocabulary_reference.mjs";
@@ -6,7 +6,15 @@ import { questions } from "./curriculum_questions.mjs";
 import { run as checkLessons } from "./check_lessons.mjs";
 
 const root = process.cwd();
-const phraseRoot = join(root, "app", "src", "main", "assets", "learning", "phrases");
+const learningRoot = join(root, "app", "src", "main", "assets", "learning");
+const phraseRoot = join(learningRoot, "phrases");
+const manifestPath = join(learningRoot, "manifest.json");
+// The English word cards are maintained directly in the assets and manifest.
+const englishWordCategories = existsSync(manifestPath)
+  ? JSON.parse(readFileSync(manifestPath, "utf8")).categories.filter(
+    ({ kind, languages }) => kind === "word" && languages?.length === 1 && languages[0] === "en-US",
+  )
+  : [];
 
 const categories = [
   {
@@ -291,7 +299,7 @@ const categories = [
       ["這兩位都是王老師的學生。", null, "Hai vị này đều là học sinh của thầy Vương.", "These two are both Teacher Wang's students.", "Hãy dùng 位 khi giới thiệu lịch sự hai người.", "這 + Num+M + 都是 + N + 的 + N", "These + Num + be + both + N"],
       ["家裡有一張床和兩把椅子，沒有桌子。", null, "Trong nhà có một cái giường và hai cái ghế, không có bàn.", "At home there's a bed and two chairs, but no table.", "Hãy mô tả đồ đạc có và thiếu bằng đúng lượng từ.", "Place + 有 + Num+M + N + 和 + Num+M + N + 沒有 + N", "At + home + there + be + N + and + Num + N + but + no + N"],
       ["我生日是二月二日，妹妹的是二月十二日。", null, "Sinh nhật tôi là ngày 2 tháng 2, của em gái tôi là ngày 12 tháng 2.", "My birthday is February second. My younger sister's is February twelfth.", "Hãy phân biệt 二 và 兩 khi nói hai ngày sinh gần nhau.", "S + 生日 + 是 + Time + N + 的 + 是 + Time", "My + birthday + be + Time + My + N + be + Time"],
-      ["這個號碼是二零三，不是二三零。", null, "Số này là hai, không, ba, không phải hai, ba, không.", "This number is two zero three, not two three zero.", "Hãy đọc chậm từng chữ số để sửa thứ tự của một mã.", "這個 + N + 是 + Num + 不是 + Num", "This + N + be + Num + not + Num"],
+      ["這個號碼是二零三，不是二三零。", null, "Mã này là 203, không phải 230.", "This number is two zero three, not two three zero.", "Hãy đọc chậm từng chữ số để sửa thứ tự của một mã.", "這個 + N + 是 + Num + 不是 + Num", "This + N + be + Num + not + Num"],
     ],
   },
   {
@@ -399,7 +407,7 @@ const categories = [
       ["你明天有空嗎？", null, "Ngày mai bạn có rảnh không?", "Are you free tomorrow?", "Hãy hỏi một người có rảnh vào cuối tuần không.", "S + Time + 有空 + 嗎？", "Be + S + free + Time?"],
       ["你們都去日本，是嗎？", null, "Các bạn đều đi Nhật Bản, phải không?", "You are all going to Japan, right?", "Hãy xác nhận lại một việc bằng 是嗎.", "S + 都 + V + O， + 是嗎？", "S + be + all + V + O, + right?"],
       ["你喜歡不喜歡這部電影？", null, "Bạn có thích bộ phim này không?", "Do you like this movie?", "Hãy hỏi cảm nhận về một bộ phim bằng 部.", "S + V + 不 + V + 這 + 部 + N？", "Do + S + like + this + N?"],
-      ["你去中國不去？", null, "Bạn đi Trung Quốc hay không?", "Are you going to China or not?", "Bài có mẫu đặt tân ngữ trước 不去. Trong hội thoại Đài Loan, cách hỏi 你去不去中國？ phổ biến hơn.", "S + 去 + Place + 不去", "be + S + going + to + Place + or + not"],
+      ["那你明天去不去中國？", null, "Vậy ngày mai bạn có đi Trung Quốc không?", "So, are you going to China tomorrow?", "Hãy hỏi bạn có đi một nơi khác vào ngày mai không.", "那 + S + Time + 去不去 + Place", "So, + be + S + going + to + Place + tomorrow"],
     ],
   },
   {
@@ -432,7 +440,7 @@ const categories = [
       ["下雨的時候，他搭公車。", null, "Khi trời mưa, anh ấy đi xe buýt.", "When it rains, he takes the bus.", "Hãy nói khi trời mưa bạn đi làm bằng gì.", "下雨 + 的 + 時候， + S + 搭 + N。", "When + it + rains, + S + takes + the + N."],
       ["週末，我喜歡跟朋友聊天。", null, "Cuối tuần tôi thích trò chuyện với bạn bè.", "On weekends, I like to chat with friends.", "Hãy nói cuối tuần bạn thích làm gì với bạn bè.", "S + 喜歡 + 跟 + N + V。", "S + like + to + V + with + N."],
       ["好啊，我今天晚上有空。", null, "Được đấy, tối nay tôi rảnh.", "Sure, I'm free tonight.", "Hãy nhận lời hẹn và nói khi nào bạn rảnh.", "好啊， + S + Time + 有空。", "Sure, + S + be + free + Time."],
-      ["喂，我找瑪麗。", null, "Alô, tôi tìm Mary.", "Hello, I am looking for Mary.", "Hãy gọi điện và nói bạn tìm ai.", "喂， + S + 找 + O。", "Hello, + I + be + looking + for + O."],
+      ["喂，我找瑪麗。", null, "Alô, cho tôi gặp Mary.", "Hello, may I speak to Mary?", "Hãy gọi điện và nói bạn muốn gặp ai.", "喂， + S + 找 + O。", "Hello, + may + I + speak + to + O."],
       ["明天我們一起去吃飯，好嗎？", null, "Ngày mai chúng ta cùng đi ăn nhé?", "Shall we go eat together tomorrow?", "Hãy rủ một người bạn đi ăn bằng 好嗎.", "Time + S + 一起 + 去 + V + O， + 好嗎？", "Shall + we + go + V + together + Time?"],
       ["請問，您怎麼稱呼？", null, "Xin hỏi, tôi nên xưng hô với anh thế nào ạ?", "May I ask how to address you?", "Hãy dùng 您 khi hỏi cách xưng hô trong lần đầu gặp mặt.", "請問 + S + 怎麼 + 稱呼", "May + S + ask + how + to + V + O"],
       ["王太太週末喜歡在家做飯。", null, "Cuối tuần bà Vương thích nấu ăn ở nhà.", "Mrs. Wang likes to cook at home on weekends.", "Hãy kể một việc bạn thích làm ở nhà cuối tuần.", "S + 週末 + 喜歡 + 在 + Place + 做飯", "S + likes + to + V + at + Place + on + Time"],
@@ -450,7 +458,7 @@ const categories = [
       ["你來北京多少年了？", null, "Bạn đến Bắc Kinh được bao nhiêu năm rồi?", "How many years have you been in Beijing?", "Hãy hỏi một người ở một nơi đã bao lâu.", "S + 來 + Place + 多少 + 年 + 了？", "How + many + years + have + S + been + Place?"],
       ["這幾天我很累。", null, "Mấy ngày nay tôi rất mệt.", "I am very tired these days.", "Hãy dùng 這幾天 để nói về mấy ngày gần đây.", "這 + 幾 + N + S + 很 + Adj。", "S + be + very + Adj + these + days."],
       ["他認識十幾個中國朋友。", null, "Anh ấy quen mười mấy người bạn Trung Quốc.", "He knows a dozen or so Chinese friends.", "Hãy dùng 十幾 để nói một số lượng từ mười một đến mười chín.", "S + V + 十幾 + M + N。", "S + V + a + dozen + or + so + N."],
-      ["請問，這個多少？", null, "Xin hỏi, cái này bao nhiêu?", "Excuse me, how much is this one?", "Hãy hỏi giá một món đồ đang cầm trên tay.", "請問， + 這個 + 多少？", "Excuse + me, + how + much + be + this + one?"],
+      ["請問，這個多少？", null, "Xin hỏi, cái này giá bao nhiêu?", "Excuse me, how much is this one?", "Hãy hỏi giá một món đồ đang cầm trên tay.", "請問， + 這個 + 多少？", "Excuse + me, + how + much + be + this + one?"],
       ["沒有多少人認識他。", null, "Ít người biết anh ấy.", "Not many people know him.", "Hãy dùng 沒有多少 để nói là có rất ít.", "沒有 + 多少 + N + V + O。", "Not + many + N + V + O."],
       ["你一天喝幾杯水？", null, "Một ngày bạn uống mấy ly nước?", "How many glasses of water do you drink a day?", "Hãy hỏi một người uống bao nhiêu ly nước mỗi ngày.", "S + 一天 + V + 幾 + 杯 + N？", "How + many + glasses + of + N + do + S + V + a + day?"],
       ["這所學校有多少個學生？", null, "Trường này có bao nhiêu học sinh?", "How many students attend this school?", "Hãy đổi ngành học hoặc lớp để hỏi về một nhóm đông.", "這所 + N + 有 + 多少 + M + N", "How + many + N + attend + this + N"],
@@ -551,7 +559,7 @@ const categories = [
     pool: "application",
     title: { en: "Health and safety" },
     items: [
-      ["警察先生，我女兒不見了。", null, "Thưa anh cảnh sát, con gái tôi bị lạc rồi.", "Officer, my daughter is missing.", "Hãy nói bạn cần tìm ai khi nhờ cảnh sát giúp.", "N + 我女兒 + 不見了", "N + S + be + missing"],
+      ["警察先生，我女兒不見了。", null, "Thưa anh cảnh sát, tôi không thấy con gái mình đâu cả.", "Officer, my daughter is missing.", "Hãy nói bạn cần tìm ai khi nhờ cảnh sát giúp.", "N + 我女兒 + 不見了", "N + S + be + missing"],
       ["請問，你女兒幾歲了？", null, "Xin hỏi, con gái anh mấy tuổi rồi?", "May I ask how old your daughter is?", "Hãy thay con gái bằng một người khác rồi hỏi tuổi.", "請問 + N + 幾歲 + 了", "May + S + ask + how + old + N + be"],
       ["她今年五歲了。", null, "Năm nay bé năm tuổi rồi.", "She's five years old this year.", "Hãy thay năm tuổi bằng số tuổi khác.", "S + 今年 + Num + 歲 + 了", "S + be + Num + years + old + this + year"],
       ["你女兒長什麼樣子？", null, "Con gái anh trông như thế nào?", "What does your daughter look like?", "Hãy tập hỏi đặc điểm nhận dạng của một người.", "S + 長 + 什麼樣子", "What + does + N + look + like"],
@@ -601,9 +609,9 @@ const categories = [
     pool: "application",
     title: { en: "Calls and plans" },
     items: [
-      ["她在，我去叫她。", null, "Bạn ấy ở nhà, để cô gọi bạn ấy.", "She's home. I'll go get her.", "Hãy đáp lại khi có người gọi điện tìm người nhà.", "S + 在 + S + 去 + 叫 + O", "S + be + home + S + go + get + O"],
+      ["她在，我去叫她。", null, "Mary có nhà, để cô gọi con bé.", "She's home. I'll go get her.", "Hãy đáp lại khi có người gọi điện tìm người nhà.", "S + 在 + S + 去 + 叫 + O", "S + be + home + S + go + get + O"],
       ["你今天晚上有空嗎？", null, "Tối nay bạn có rảnh không?", "Are you free this evening?", "Hãy hỏi người khác có rảnh vào một buổi khác không.", "S + 今天晚上 + 有空 + 嗎", "be + S + free + Time"],
-      ["我給你介紹我的老師。", null, "Tôi sẽ giới thiệu bạn với giáo viên của tôi.", "I'll introduce you to my teacher.", "Hãy thay giáo viên bằng người bạn muốn giới thiệu.", "S + 給 + O + 介紹 + N", "S + introduce + O + to + N"],
+      ["我給你介紹我的老師。", null, "Tôi sẽ giới thiệu giáo viên của tôi với bạn.", "I'll introduce my teacher to you.", "Hãy thay giáo viên bằng người bạn muốn giới thiệu.", "S + 給 + O + 介紹 + N", "S + introduce + O + to + N"],
       ["你可以給我介紹一兩本越文書嗎？", null, "Bạn có thể giới thiệu cho tôi một hai quyển sách tiếng Việt không?", "Could you recommend a Vietnamese book or two?", "Hãy dùng 一兩本 khi nhờ giới thiệu một hai quyển sách.", "S + 可以 + 給 + O + 介紹 + Num+M + N + 嗎", "could + S + recommend + N + or + two"],
       ["和平路有一家很好吃的中國餐廳。", null, "Đường Hòa Bình có một nhà hàng Trung Hoa rất ngon.", "There's a great Chinese restaurant on Heping Road.", "Hãy giới thiệu chỗ ăn ngon gần nhà cho bạn.", "Place + 有 + Num+M + 很好吃 + 的 + N", "There + be + N + on + Place"],
       ["我開車來接你，好不好？", null, "Tôi lái xe đến đón bạn nhé?", "How about I come pick you up by car?", "Hãy đề nghị đón một người bạn đi ăn cùng.", "S + 開車 + 來 + 接 + O + 好不好", "How + about + S + come + pick + O + up + by + N"],
@@ -619,7 +627,7 @@ const categories = [
     items: [
       ["我媽開餐廳，她是老闆。", null, "Mẹ tôi mở nhà hàng, bà là chủ quán.", "My mom runs a restaurant. She's the owner.", "Hãy nói người nhà làm công việc gì và ở đâu.", "S + 開 + N + S + 是 + N", "S + runs + N + S + be + N"],
       ["他沒有在吃飯。", null, "Bây giờ anh ấy không ăn cơm.", "He isn't eating right now.", "Hãy phủ định một hành động đang diễn ra bằng 沒有在.", "S + 沒有在 + 吃飯", "S + be + V-ing + right + now"],
-      ["我是沒有空，不是不想吃。", null, "Tôi bận chứ không phải không muốn ăn.", "It's that I'm busy, not that I don't want to eat.", "Hãy giải thích lý do thật khi từ chối một lời mời.", "S + 是 + 沒有空 + 不是 + 不想吃", "S + be + busy + not + that + S + don't + want + to + eat"],
+      ["我是沒有空，不是不想吃。", null, "Tôi không có thời gian, chứ không phải không muốn ăn.", "I have no time, though I do want to eat.", "Hãy giải thích lý do thật khi từ chối một lời mời.", "S + 是 + 沒有空 + 不是 + 不想吃", "S + have + no + N + though + S + do + want + to + V"],
       ["他是不是在睡覺？", null, "Anh ấy có phải đang ngủ không?", "Is he sleeping right now?", "Hãy hỏi xem ai đó có đang làm một việc không.", "S + 是不是 + 在 + 睡覺", "be + S + V-ing + right + now"],
       ["她每天都上課。", null, "Ngày nào cô ấy cũng lên lớp.", "She goes to class every day.", "Hãy đổi hoạt động để nói việc bạn làm hằng ngày.", "S + 每天 + 都 + 上課", "S + goes + to + N + every + day"],
       ["學生們在寫漢字。", null, "Các học sinh đang viết chữ Hán.", "The students are writing Chinese characters.", "Hãy đổi chủ ngữ và nói ai đang viết chữ Hán.", "S + 在 + 寫 + N", "S + be + V-ing + N"],
@@ -634,7 +642,7 @@ const categories = [
     title: { en: "Making arrangements" },
     shortTitle: { en: "Arrangements" },
     items: [
-      ["我沒在上課，我在公車上。", null, "Tôi không ở trong lớp. Tôi đang đi xe buýt.", "I'm not in class. I'm on the bus.", "Hãy đính chính mình đang ở đâu khi có người gọi điện hỏi.", "S + 沒在 + 上課 + S + 在 + Place", "S + be + not + in + N + S + be + on + N"],
+      ["我沒在上課，我在公車上。", null, "Tôi đâu có đang học trên lớp. Tôi đang ở trên xe buýt.", "I'm not in class. I'm on the bus.", "Hãy đính chính mình đang ở đâu khi có người gọi điện hỏi.", "S + 沒在 + 上課 + S + 在 + Place", "S + be + not + in + N + S + be + on + N"],
       ["今天我沒空，明天再一起吃飯，好嗎？", null, "Hôm nay tôi không rảnh, ngày mai ăn cùng nhau nhé?", "I'm busy today. Shall we eat together tomorrow instead?", "Hãy từ chối lịch hôm nay rồi đề xuất một ngày khác.", "Time + S + 沒空 + Time + 再 + 一起 + 吃飯 + 好嗎", "S + be + busy + Time + shall + S + V + together + Time + instead"],
       ["你可以給我介紹一家日本餐廳嗎？", null, "Bạn có thể giới thiệu cho tôi một nhà hàng Nhật không?", "Could you recommend a Japanese restaurant to me?", "Hãy nhờ người quen giới thiệu một chỗ ăn theo món bạn thích.", "S + 可以 + 給 + O + 介紹 + Num+M + N + 嗎", "Could + S + recommend + N + to + O"],
       ["我先去書店買書，再去學校上課。", null, "Tôi đến hiệu sách mua sách trước, sau đó đến trường học.", "I'll buy a book at the bookstore, then go to school for class.", "Hãy dùng 先 và 再 để nói hai việc theo thứ tự.", "S + 先 + 去 + Place + 買 + N + 再 + 去 + Place + 上課", "S + buy + N + at + Place + then + go + to + Place + for + N"],
@@ -818,11 +826,20 @@ const reference = vocabularyReference(lessons, hanCharacters, readingOf, (word, 
 
 function readingAlternatives(text, reading, otherReading) {
   const chars = [...text.replaceAll("這兒", "這")].filter((ch) => /\p{Script=Han}/u.test(ch));
-  const alternates = { 和: ["hàn", "hé"], 個: ["gè", "ge"] };
-  const wordAlternates = { 舒服: ["fú", "fu"], 衣服: ["fú", "fu"], 早上: ["shàng", "shang"], 晚上: ["shàng", "shang"], 哎呀: ["yā", "ya"] };
+  const alternates = { 和: ["hàn", "hé"], 個: ["gè", "ge"], 差: ["chā", "chà"] };
+  // Alternate readings recorded for the senses taught in this course.
+  const wordAlternates = {
+    知道: ["dào", "dao"], 漂亮: ["liàng", "liang"], 厲害: ["hài", "hai"], 窗戶: ["hù", "hu"],
+    客氣: ["qì", "qi"], 認識: ["shì", "shi"], 學習: ["xí", "xi"], 便宜: ["yí", "yi"],
+    舒服: ["fú", "fu"], 衣服: ["fú", "fu"], 早上: ["shàng", "shang"], 晚上: ["shàng", "shang"], 哎呀: ["yā", "ya"],
+    沒關係: ["xì", "xi"], 買東西: ["xi", "xī"],
+  };
   const variants = (form) => form.split(" ").reduce((prefixes, syllable, index) => {
     const word = chars.slice(Math.max(0, index - 1), index + 1).join("");
-    const pair = wordAlternates[word] ?? alternates[chars[index]];
+    const longerWord = index < 2 ? "" : chars.slice(index - 2, index + 1).join("");
+    const pair = chars[index + 1] === "起" && word === "對不"
+      ? ["bù", "bu"]
+      : wordAlternates[longerWord] ?? wordAlternates[word] ?? alternates[chars[index]];
     const alternate = pair ? syllable.replace(new RegExp(`^${pair[0]}`, "iu"), (match) =>
       match === pair[0] ? pair[1] : pair[1][0].toUpperCase() + pair[1].slice(1)) : syllable;
     return prefixes.flatMap((prefix) => [...new Set([syllable, alternate])].map((variant) => [...prefix, variant]));
@@ -877,7 +894,8 @@ function writeWordCards() {
 function writeLanguage(tag, makePhrase) {
   const dir = join(phraseRoot, tag);
   mkdirSync(dir, { recursive: true });
-  const currentIds = new Set([...categories, ...(tag === "zh-Hant-TW" ? wordCategories : [])].map(({ id }) => id));
+  const languageWords = tag === "zh-Hant-TW" ? wordCategories : englishWordCategories;
+  const currentIds = new Set([...categories, ...languageWords].map(({ id }) => id));
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isFile() && entry.name.endsWith(".json") && !currentIds.has(entry.name.slice(0, -5))) {
       unlinkSync(join(dir, entry.name));
@@ -1041,7 +1059,7 @@ writeWordCards();
 // Words that fill the same slot of a sentence: a blank never offers two of them together.
 const { slotGroups } = JSON.parse(readFileSync(join(root, "tools", "lessons", "shared.json"), "utf8"));
 writeFileSync(
-  join(phraseRoot, "..", "vocabulary.json"),
+  join(learningRoot, "vocabulary.json"),
   `${JSON.stringify({ language: reference.language, meaningLanguage: reference.meaningLanguage, slotGroups, lessons: reference.lessons, characters: reference.characters }, null, 2)}\n`,
   "utf8",
 );
@@ -1079,12 +1097,13 @@ const manifest = {
     ...categories.map(({ id, prefix, pool, title, shortTitle }) => ({
       id, idPrefix: prefix, pool, title: { en: title.en }, shortTitle, lesson: lessonOf(id), advanced: advancedGroups.has(id) || undefined,
     })),
+    ...englishWordCategories,
     ...wordCategories.map(({ id, prefix, kind, title }, index) => ({ id, idPrefix: prefix, pool: "reflex", title: { en: title.en }, kind, languages: ["zh-Hant-TW"], lesson: Math.floor(index / 2) + 1 })),
   ],
 };
 
 writeFileSync(
-  join(root, "app", "src", "main", "assets", "learning", "manifest.json"),
+  manifestPath,
   `${JSON.stringify(manifest, null, 2)}\n`,
   "utf8",
 );

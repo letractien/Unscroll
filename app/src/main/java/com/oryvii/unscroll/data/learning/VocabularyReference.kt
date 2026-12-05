@@ -17,7 +17,8 @@ data class VocabularyCharacter(
     val hanViet: String,
     val radical: String,
     val radicalName: String,
-    val structure: List<String>
+    val structure: List<String>,
+    val mnemonic: String
 )
 
 @Immutable
@@ -30,7 +31,7 @@ data class VocabularyWord(
 )
 
 internal fun Phrase.asVocabularyWord(language: StudyLanguage) =
-    VocabularyWord(text(language), "", meaning, "", emptyList())
+    VocabularyWord(text(language), reading(language).orEmpty(), meaning, "", emptyList())
 
 @Immutable
 data class VocabularyLesson(val number: Int, val words: List<VocabularyWord>)
@@ -107,7 +108,8 @@ class VocabularyReference private constructor(
                     structure.isNotEmpty() && structure.none { it.isBlank() }) {
                     "Incomplete character details for $text"
                 }
-                text to VocabularyCharacter(text, "", radical, radicalName, structure)
+                val mnemonic = details.get("mnemonic")?.asString.orEmpty()
+                text to VocabularyCharacter(text, "", radical, radicalName, structure, mnemonic)
             }
             val lessons = root.getAsJsonArray("lessons").map { value ->
                 val lesson = value.asJsonObject

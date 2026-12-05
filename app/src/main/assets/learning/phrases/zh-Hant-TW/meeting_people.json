@@ -10,6 +10,11 @@
     "reading": {
       "zh-Hant-TW": "Nǐ hǎo, hěn gāo xìng rèn shì nǐ!"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nǐ hǎo, hěn gāo xìng rèn shi nǐ!"
+      ]
+    },
     "note": {
       "vi": "Hãy chào một người mới quen bằng 很高興認識你."
     },
@@ -370,6 +375,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè shì niú nǎi, nǐ men hē ba, bié kè qì!"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè shì niú nǎi, nǐ men hē ba, bié kè qi!"
+      ]
+    },
     "note": {
       "vi": "Hãy mời khách dùng đồ uống bằng 別客氣."
     },
@@ -467,6 +477,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Ā yí, zǎo ān! Hěn gāo xìng rèn shì nín."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Ā yí, zǎo ān! Hěn gāo xìng rèn shi nín."
+      ]
     },
     "note": {
       "vi": "Hãy chào mẹ của một người bạn lần đầu gặp."

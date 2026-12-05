@@ -64,7 +64,11 @@ export function vocabularyReference(lessons, source, readingOf, meaningOf) {
           if (!structure.length || structure.some((part) => typeof part !== "string" || !part.trim())) {
             throw new Error(`Missing structure for ${letter}`);
           }
-          characters[letter] = { radical: radical.glyph, radicalName: radical.name, structure };
+          const { mnemonic } = entry;
+          if (typeof mnemonic !== "string" || !mnemonic.trim() || mnemonic !== mnemonic.trim()) {
+            throw new Error(`Missing or invalid mnemonic for ${letter}`);
+          }
+          characters[letter] = { radical: radical.glyph, radicalName: radical.name, structure, mnemonic };
         }
         return entry.hanViet;
       });

@@ -46,10 +46,14 @@ class DialogueChoicesTest {
     fun conflictingRepliesAreNeverOptionsForTheSameContext() {
         val conflictingPairs = listOf(
             "react_001" to "react_002",
+            "country_002" to "country_004",
+            "ask_008" to "ask_002",
             "num_002" to "num_004",
             "num_003" to "num_005",
             "adjq_001" to "adjq_003",
+            "b03e_007" to "adjq_001",
             "room_002" to "room_003",
+            "verbq_006" to "verbq_010",
             "time_001" to "time_007",
             "cost_006" to "b05e_007"
         )

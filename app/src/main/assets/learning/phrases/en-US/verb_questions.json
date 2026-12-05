@@ -310,14 +310,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Are you going to China or not?",
-      "vi": "Bạn đi Trung Quốc hay không?"
+      "en-US": "So, are you going to China tomorrow?",
+      "vi": "Vậy ngày mai bạn có đi Trung Quốc không?"
     },
     "note": {
-      "vi": "Bài có mẫu đặt tân ngữ trước 不去. Trong hội thoại Đài Loan, cách hỏi 你去不去中國？ phổ biến hơn."
+      "vi": "Hãy hỏi bạn có đi một nơi khác vào ngày mai không."
     },
     "grammar": {
-      "en-US": "be + S + going + to + Place + or + not"
+      "en-US": "So, + be + S + going + to + Place + tomorrow"
     },
     "leadIn": {
       "en-US": "I want to go to China too, but I have class tomorrow.",

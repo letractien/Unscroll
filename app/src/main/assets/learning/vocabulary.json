@@ -180,7 +180,7 @@
         {
           "text": "護士",
           "pinyin": "hù shì",
-          "meaning": "y tá",
+          "meaning": "y tá (cách gọi cũ tại Đài Loan)",
           "hanViet": "hộ sĩ"
         },
         {
@@ -217,7 +217,7 @@
           "text": "什麼",
           "pinyin": "shén me",
           "meaning": "gì",
-          "hanViet": "thập ma"
+          "hanViet": "thậm ma"
         },
         {
           "text": "中文",
@@ -270,7 +270,7 @@
         {
           "text": "好",
           "pinyin": "hǎo",
-          "meaning": "tốt",
+          "meaning": "tốt, hay, đẹp",
           "hanViet": "hảo"
         },
         {
@@ -929,7 +929,7 @@
           "text": "什麼樣",
           "pinyin": "shén me yàng",
           "meaning": "kiểu gì, loại nào",
-          "hanViet": "thập ma dạng"
+          "hanViet": "thậm ma dạng"
         },
         {
           "text": "呢",
@@ -1719,7 +1719,7 @@
         {
           "text": "老闆",
           "pinyin": "lǎo bǎn",
-          "meaning": "ông chủ",
+          "meaning": "chủ cửa hàng, chủ doanh nghiệp",
           "hanViet": "lão bản"
         },
         {
@@ -1833,7 +1833,7 @@
         {
           "text": "怎麼",
           "pinyin": "zěn me",
-          "meaning": "làm sao",
+          "meaning": "làm sao, thế nào",
           "hanViet": "chẩm ma"
         },
         {
@@ -1917,7 +1917,7 @@
         {
           "text": "菜",
           "pinyin": "cài",
-          "meaning": "món ăn",
+          "meaning": "rau, món ăn",
           "hanViet": "thái"
         },
         {
@@ -2391,7 +2391,7 @@
           "text": "為什麼",
           "pinyin": "wèi shén me",
           "meaning": "tại sao",
-          "hanViet": "vị thập ma"
+          "hanViet": "vị thậm ma"
         },
         {
           "text": "上",
@@ -2607,7 +2607,7 @@
           "text": "什麼時候",
           "pinyin": "shén me shí hòu",
           "meaning": "khi nào",
-          "hanViet": "thập ma thời hậu"
+          "hanViet": "thậm ma thời hậu"
         },
         {
           "text": "多大年紀",
@@ -2768,7 +2768,7 @@
         {
           "text": "想",
           "pinyin": "xiǎng",
-          "meaning": "muốn",
+          "meaning": "muốn, nghĩ",
           "hanViet": "tưởng"
         },
         {
@@ -2780,7 +2780,7 @@
         {
           "text": "開心",
           "pinyin": "kāi xīn",
-          "meaning": "vui",
+          "meaning": "vui vẻ",
           "hanViet": "khai tâm"
         },
         {
@@ -2792,7 +2792,7 @@
         {
           "text": "怎麼",
           "pinyin": "zěn me",
-          "meaning": "thế nào",
+          "meaning": "làm sao, thế nào",
           "hanViet": "chẩm ma"
         },
         {
@@ -2822,7 +2822,7 @@
         {
           "text": "護士",
           "pinyin": "hù shì",
-          "meaning": "y tá",
+          "meaning": "y tá (cách gọi cũ tại Đài Loan)",
           "hanViet": "hộ sĩ"
         },
         {
@@ -2865,7 +2865,8 @@
       "structure": [
         "Trên 耂",
         "Dưới 匕"
-      ]
+      ],
+      "mnemonic": "Phía dưới dáng 耂 có nét cong như cây gậy 匕. Tưởng tượng một người già chống gậy đi chậm."
     },
     "師": {
       "radical": "巾",
@@ -2873,7 +2874,8 @@
       "structure": [
         "Trái là phần giống 阜 lược nét 十 ở đáy.",
         "Phải 一 ở trên 巾."
-      ]
+      ],
+      "mnemonic": "Bên phải là 一 trên 巾 như lá cờ lớp học. Tưởng tượng thầy giáo đứng cạnh cờ, ra hiệu cả lớp ngồi xuống."
     },
     "學": {
       "radical": "子",
@@ -2881,7 +2883,8 @@
       "structure": [
         "Trên 爻 nằm giữa hai bên của khung 臼, bên dưới có 冖.",
         "Dưới 子."
-      ]
+      ],
+      "mnemonic": "Phần trên như hai tay xếp các que 爻, phần dưới có trẻ 子 dưới 冖. Đứa trẻ nhìn rồi tập xếp theo."
     },
     "生": {
       "radical": "生",
@@ -2889,7 +2892,8 @@
       "structure": [
         "Trên 牛",
         "Dưới 一"
-      ]
+      ],
+      "mnemonic": "Nét sổ xuyên mặt đất rồi nhô lên thành mầm. Nhìn mầm vừa mọc để nhớ sinh ra và 生日."
     },
     "醫": {
       "radical": "酉",
@@ -2897,7 +2901,8 @@
       "structure": [
         "Trên 殹",
         "Dưới 酉"
-      ]
+      ],
+      "mnemonic": "Dưới 殹 có 酉 như chiếc bình. Tưởng tượng thầy thuốc mở bình để đong thuốc."
     },
     "越": {
       "radical": "走",
@@ -2905,7 +2910,8 @@
       "structure": [
         "Bao từ góc dưới trái 走",
         "Bên trong 戉"
-      ]
+      ],
+      "mnemonic": "Bước chân 走 đi vượt qua mốc dáng lưỡi rìu 戉. Từ «vượt qua» nhớ chữ Việt trong 越南."
     },
     "南": {
       "radical": "十",
@@ -2913,14 +2919,16 @@
       "structure": [
         "Trên 十.",
         "Dưới khung 冂 chứa hai nét chấm, phẩy và phần giống 干."
-      ]
+      ],
+      "mnemonic": "Dưới 十 treo một khung có các nét như mặt la bàn. Kim chỉ xuống nam và chỉ đường về 越南."
     },
     "中": {
       "radical": "丨",
       "radicalName": "cổn",
       "structure": [
         "Nét sổ 丨 xuyên qua giữa khung 口."
-      ]
+      ],
+      "mnemonic": "Kẻ một đường 丨 xuyên đúng giữa khung vuông 口. Người đứng trên đường ấy đang ở giữa sân."
     },
     "國": {
       "radical": "囗",
@@ -2928,22 +2936,25 @@
       "structure": [
         "Khung bao kín 囗",
         "Bên trong 或"
-      ]
+      ],
+      "mnemonic": "Hình dung phần 或 là vùng đất trên bản đồ. Vạch đường biên 囗 bao quanh để thấy một quốc gia."
     },
     "人": {
       "radical": "人",
       "radicalName": "nhân",
       "structure": [
         "Nét phẩy tỏa sang trái và nét mác tỏa sang phải."
-      ]
+      ],
+      "mnemonic": "Hai nét xòe từ cùng một điểm như hai chân người đang bước. Khi đứng bên trái chữ ghép, dáng người thu lại thành 亻."
     },
     "書": {
       "radical": "曰",
       "radicalName": "viết",
       "structure": [
-        "Trên 聿",
-        "Dưới 日"
-      ]
+        "Trên là 聿, dáng tay cầm bút.",
+        "Dưới là ô có một vạch ngang, dáng 曰."
+      ],
+      "mnemonic": "Bút 聿 đặt trên một ô dáng 曰 như trang có dòng kẻ. Viết nhiều trang rồi đóng thành sách."
     },
     "筆": {
       "radical": "竹",
@@ -2951,7 +2962,8 @@
       "structure": [
         "Trên đầu tre ⺮.",
         "Dưới 聿."
-      ]
+      ],
+      "mnemonic": "Trên là đầu tre ⺮, dưới là tay cầm bút 聿. Cầm cán tre chấm mực rồi đặt bút lên giấy."
     },
     "報": {
       "radical": "土",
@@ -2959,7 +2971,8 @@
       "structure": [
         "Trái 幸.",
         "Phải 卩 ở trên 又."
-      ]
+      ],
+      "mnemonic": "Bên phải có tay 又 dưới 卩, bên trái là 幸. Tưởng tượng bàn tay trao mẩu tin để xưởng in làm thành 報紙."
     },
     "紙": {
       "radical": "糸",
@@ -2967,7 +2980,8 @@
       "structure": [
         "Trái 糹",
         "Phải 氏"
-      ]
+      ],
+      "mnemonic": "Sợi tơ 糹 ở trái, nét dài của 氏 ở phải. Trải các sợi thành một tờ giấy mỏng."
     },
     "是": {
       "radical": "日",
@@ -2975,7 +2989,8 @@
       "structure": [
         "Trên 日.",
         "Dưới một nét ngang và phần chân giống 止 kéo nét mác sang phải."
-      ]
+      ],
+      "mnemonic": "Mặt trời 日 soi rõ cụm nét dưới như dấu chân. Nhìn kỹ rồi gật đầu «đúng, là chỗ đó»."
     },
     "這": {
       "radical": "辵",
@@ -2983,7 +2998,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 言"
-      ]
+      ],
+      "mnemonic": "Bước 辶 đi tới lời gọi 言. Ai đó gọi «ở đây» và bạn bước đến đúng chỗ họ chỉ."
     },
     "那": {
       "radical": "邑",
@@ -2991,7 +3007,8 @@
       "structure": [
         "Trái dạng nét 刀 kéo dài, có hai nét ngang.",
         "Phải 阝, dạng bên phải của 邑."
-      ]
+      ],
+      "mnemonic": "Nét 阝 bên phải là dạng bộ 邑 chỉ nơi chốn. Hai vạch ở trái như tay chỉ thẳng về phía «kia»."
     },
     "阮": {
       "radical": "阜",
@@ -2999,7 +3016,8 @@
       "structure": [
         "Trái 阝",
         "Phải 元"
-      ]
+      ],
+      "mnemonic": "Bên trái là gò 阝 của 阜, bên phải 元 như biển có hai chân. Đặt biển ghi họ Nguyễn ở chân gò."
     },
     "文": {
       "radical": "文",
@@ -3007,14 +3025,16 @@
       "structure": [
         "Trên 亠",
         "Dưới 乂"
-      ]
+      ],
+      "mnemonic": "Dưới 亠 có hai nét giao như hoa văn. Chấm một hoa văn lên trang để đánh dấu quyển sách 中文."
     },
     "日": {
       "radical": "日",
       "radicalName": "nhật",
       "structure": [
         "Khung 口 có một nét ngang bên trong."
-      ]
+      ],
+      "mnemonic": "Vẽ mặt trời tròn có chấm sáng ở tâm, rồi đổi vòng tròn thành khung và kéo chấm thành vạch ngang. Mỗi lần mặt trời lên báo một ngày."
     },
     "王": {
       "radical": "玉",
@@ -3022,14 +3042,16 @@
       "structure": [
         "Trên 一",
         "Dưới 土"
-      ]
+      ],
+      "mnemonic": "Một đường dọc xuyên ba vạch như trục đỡ vương miện. Hình dung đội vương miện ấy lên đầu vua."
     },
     "小": {
       "radical": "小",
       "radicalName": "tiểu",
       "structure": [
         "Nét sổ móc ở giữa, hai nét ngắn tỏa sang trái và phải."
-      ]
+      ],
+      "mnemonic": "Một nét móc ở giữa, hai nét bé tỏa sang hai phía. Tưởng tượng hai chú chim non nép cạnh chim mẹ."
     },
     "明": {
       "radical": "日",
@@ -3037,7 +3059,8 @@
       "structure": [
         "Trái 日",
         "Phải 月"
-      ]
+      ],
+      "mnemonic": "Ngày có mặt trời 日, đêm có mặt trăng 月. Qua đủ một ngày đêm, trời sáng trở lại là sang 明天."
     },
     "大": {
       "radical": "大",
@@ -3045,7 +3068,8 @@
       "structure": [
         "Thành phần thứ nhất chồng nét 人",
         "Thành phần thứ hai 一"
-      ]
+      ],
+      "mnemonic": "Một người 人 dang tay thành nét ngang. Tay dang càng rộng, hình người trông càng lớn."
     },
     "衛": {
       "radical": "行",
@@ -3053,7 +3077,8 @@
       "structure": [
         "Trái 徫",
         "Phải 亍"
-      ]
+      ],
+      "mnemonic": "Hai bên như lối đi của 行, chính giữa có dáng 韋. Hình dung người canh gác đứng giữa lối và nhớ chữ Vệ trong 大衛."
     },
     "瑪": {
       "radical": "玉",
@@ -3061,7 +3086,8 @@
       "structure": [
         "Trái 王",
         "Phải 馬"
-      ]
+      ],
+      "mnemonic": "Bên ngọc viết giống 王 là 馬, gợi âm «mã». Nhìn một chú ngựa khắc trên viên ngọc để nhớ 瑪 trong tên 瑪麗."
     },
     "麗": {
       "radical": "鹿",
@@ -3069,7 +3095,8 @@
       "structure": [
         "Trên 丽",
         "Dưới 鹿"
-      ]
+      ],
+      "mnemonic": "Hai cụm của 丽 cân hai bên trên hươu 鹿. Tưởng tượng nhìn đôi sừng cân xứng rất đẹp."
     },
     "安": {
       "radical": "宀",
@@ -3077,7 +3104,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 女"
-      ]
+      ],
+      "mnemonic": "Người 女 về trú dưới mái 宀. Ngoài trời mưa to, cô ngồi yên và an tâm."
     },
     "臺": {
       "radical": "至",
@@ -3086,7 +3114,8 @@
         "Trên 吉",
         "Giữa 冖",
         "Dưới 至"
-      ]
+      ],
+      "mnemonic": "Dáng 吉 phía trên, mái 冖 giữa và chân đế 至 dưới. Tưởng tượng đặt tấm biển 臺灣 lên một bục cao."
     },
     "灣": {
       "radical": "水",
@@ -3094,7 +3123,8 @@
       "structure": [
         "Trái 氵",
         "Phải 彎"
-      ]
+      ],
+      "mnemonic": "Nước 氵 đứng cạnh 彎 gợi đường cong. Đường bờ cong ôm nước thành một vịnh."
     },
     "美": {
       "radical": "羊",
@@ -3102,7 +3132,8 @@
       "structure": [
         "Trên phần 羊 lược nét sổ dài.",
         "Dưới 大."
-      ]
+      ],
+      "mnemonic": "Phần giống 羊 ở trên dáng người 大. Tưởng tượng một người dang tay đội đôi sừng trang trí rất đẹp."
     },
     "英": {
       "radical": "艸",
@@ -3110,14 +3141,16 @@
       "structure": [
         "Trên 艹",
         "Dưới 央"
-      ]
+      ],
+      "mnemonic": "Dưới cỏ 艹 có 央 gợi chính giữa. Cắm một lá cờ Anh giữa bãi cỏ để nhớ 英國."
     },
     "工": {
       "radical": "工",
       "radicalName": "công",
       "structure": [
         "Nét sổ nối hai nét ngang, nét dưới dài hơn."
-      ]
+      ],
+      "mnemonic": "Nét sổ chống giữa hai thanh ngang như một cái dầm. Ghép ba nét lại như người thợ đang làm việc."
     },
     "程": {
       "radical": "禾",
@@ -3125,7 +3158,8 @@
       "structure": [
         "Trái 禾",
         "Phải 呈"
-      ]
+      ],
+      "mnemonic": "Bên cây lúa 禾 có 呈. Dựng từng cột mốc bên ruộng để đo chặng đường đi qua."
     },
     "護": {
       "radical": "言",
@@ -3133,21 +3167,24 @@
       "structure": [
         "Trái 言",
         "Phải 蒦"
-      ]
+      ],
+      "mnemonic": "Bên 言 là 蒦 có dáng bàn tay bên dưới chim. Che tay cho chim non rồi dặn mọi người đừng chạm."
     },
     "士": {
       "radical": "士",
       "radicalName": "sĩ",
       "structure": [
         "Hai nét ngang, nét trên dài hơn. Nét sổ nối chúng."
-      ]
+      ],
+      "mnemonic": "Nét ngang trên rộng như vai, nét dưới ngắn như chỗ đặt chân. Nhớ dáng người đứng thẳng và gặp lại chữ trong 護士."
     },
     "不": {
       "radical": "一",
       "radicalName": "nhất",
       "structure": [
         "Nét ngang ở trên. Bên dưới là nét phẩy, nét sổ và nét chấm."
-      ]
+      ],
+      "mnemonic": "Vạch ngang trên cùng như thanh rào, ba nét dưới như người khựng lại. Hãy hình dung người gác lắc đầu «không»."
     },
     "而": {
       "radical": "而",
@@ -3155,7 +3192,8 @@
       "structure": [
         "Trên 一 và một nét phẩy ngắn.",
         "Dưới khung 冂 với hai nét sổ ở trong."
-      ]
+      ],
+      "mnemonic": "Các nét sổ rủ xuống như một chùm râu liền nhau. Nhớ nét liền để gợi một chữ nối hai ý."
     },
     "嗎": {
       "radical": "口",
@@ -3163,7 +3201,8 @@
       "structure": [
         "Trái 口",
         "Phải 馬"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh con ngựa 馬. Tưởng tượng hỏi ngựa «Có muốn ăn cỏ không?» và đặt 嗎 ở cuối câu."
     },
     "誰": {
       "radical": "言",
@@ -3171,7 +3210,8 @@
       "structure": [
         "Trái 言",
         "Phải 隹"
-      ]
+      ],
+      "mnemonic": "Lời 言 đứng cạnh chim 隹. Nghe tiếng động giống chim gọi, bạn quay sang hỏi «ai đó?»."
     },
     "哪": {
       "radical": "口",
@@ -3179,7 +3219,8 @@
       "structure": [
         "Trái 口",
         "Phải 那"
-      ]
+      ],
+      "mnemonic": "Miệng 口 đứng cạnh 那, chữ chỉ «kia». Chưa biết món kia là món nào thì mở miệng hỏi."
     },
     "什": {
       "radical": "人",
@@ -3187,7 +3228,8 @@
       "structure": [
         "Trái 亻",
         "Phải 十"
-      ]
+      ],
+      "mnemonic": "Người 亻 giơ tấm thẻ ghi số mười 十 rồi hỏi «cái gì?». Nhớ tấm thẻ để nhận mặt chữ, và đọc 什麼 là «thậm ma»."
     },
     "麼": {
       "radical": "麻",
@@ -3195,7 +3237,8 @@
       "structure": [
         "Bao từ góc trên trái 麻",
         "Bên trong 幺"
-      ]
+      ],
+      "mnemonic": "Dưới 麻 như bụi gai có 幺 như một sợi nhỏ. Thấy một sợi mắc ở đó, bạn cúi nhìn rồi hỏi «cái gì vậy?» như 什麼."
     },
     "辭": {
       "radical": "辛",
@@ -3203,7 +3246,8 @@
       "structure": [
         "Trái là cụm nét có 爫 phía trên và 又 bên dưới bên phải.",
         "Phải 辛."
-      ]
+      ],
+      "mnemonic": "Dáng tay ở bên trái, 辛 ở bên phải. Tưởng tượng lật nhiều trang mới chọn được lời cho đúng trong 辭典."
     },
     "典": {
       "radical": "八",
@@ -3211,14 +3255,16 @@
       "structure": [
         "Trên là khung giống 曲, đáy khung có nét ngang dài.",
         "Dưới hai nét tỏa giống 八."
-      ]
+      ],
+      "mnemonic": "Dáng quyển sách nằm trên hai nét đỡ như 八. Nhấc sách khỏi giá để tra một chữ trong 辭典."
     },
     "也": {
       "radical": "乙",
       "radicalName": "ất",
       "structure": [
         "Nét ngang gập móc bên trái, nét sổ ở giữa và nét sổ cong móc ở dưới."
-      ]
+      ],
+      "mnemonic": "Chiếc móc cuối quét sang phải như bàn tay kéo thêm một bạn vào hàng. «Bạn ấy cũng đi» gợi nghĩa của 也."
     },
     "都": {
       "radical": "邑",
@@ -3226,7 +3272,8 @@
       "structure": [
         "Trái 者",
         "Phải 阝"
-      ]
+      ],
+      "mnemonic": "Bên 者 là 阝 của 邑 như khu có nhiều nhà. Tưởng tượng mọi người trong khu đều có mặt."
     },
     "同": {
       "radical": "口",
@@ -3234,7 +3281,8 @@
       "structure": [
         "Ngoài 冂.",
         "Trong 一 ở trên 口."
-      ]
+      ],
+      "mnemonic": "Trong cùng một khung 冂, ô miệng 口 nói chung một lời. Học chung dưới cùng mái lớp là 同學."
     },
     "哥": {
       "radical": "口",
@@ -3242,7 +3290,8 @@
       "structure": [
         "Trên 可",
         "Dưới 可"
-      ]
+      ],
+      "mnemonic": "Hai chữ 可 xếp như hai ô cửa trên hai tầng. Anh trai thò đầu từ tầng trên gọi em."
     },
     "弟": {
       "radical": "弓",
@@ -3250,7 +3299,8 @@
       "structure": [
         "Trên 丷.",
         "Dưới là phần giống 弓, có nét sổ và nét phẩy kéo xuống trái."
-      ]
+      ],
+      "mnemonic": "Hai nét trên như hai đầu dây trên chiếc cung dáng 弓. Em trai khoác cung đồ chơi chạy theo anh."
     },
     "家": {
       "radical": "宀",
@@ -3258,7 +3308,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 豕"
-      ]
+      ],
+      "mnemonic": "Mái 宀 che một con heo 豕. Tưởng tượng đến cổng nhà là nghe heo kêu trong sân."
     },
     "好": {
       "radical": "女",
@@ -3266,7 +3317,8 @@
       "structure": [
         "Trái 女",
         "Phải 子"
-      ]
+      ],
+      "mnemonic": "Nữ 女 ngồi bên con 子, hai người trò chuyện vui. Cảnh cả hai bình an gợi «tốt» trong 你好."
     },
     "謝": {
       "radical": "言",
@@ -3274,7 +3326,8 @@
       "structure": [
         "Trái 言",
         "Phải 射"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 có 射 với dáng người và tay. Quay cả người về phía người vừa giúp và nói lời cảm ơn."
     },
     "客": {
       "radical": "宀",
@@ -3282,7 +3335,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 各"
-      ]
+      ],
+      "mnemonic": "Mỗi người 各 bước vào dưới mái 宀 và được chủ nhà mời ngồi. Nhớ người đến thăm là 客."
     },
     "氣": {
       "radical": "气",
@@ -3290,7 +3344,8 @@
       "structure": [
         "Bao từ góc trên phải 气",
         "Bên trong 米"
-      ]
+      ],
+      "mnemonic": "Hơi 气 bốc từ nồi gạo 米. Nhìn làn hơi để nhớ «khí» trong 冷氣."
     },
     "對": {
       "radical": "寸",
@@ -3298,7 +3353,8 @@
       "structure": [
         "Trái phần trên 业 và phần dưới giống 羊.",
         "Phải 寸."
-      ]
+      ],
+      "mnemonic": "Một bên có nhiều vạch chia, bên kia là 寸 như thước đo. So thước với vạch xem hai bên có khớp."
     },
     "起": {
       "radical": "走",
@@ -3306,7 +3362,8 @@
       "structure": [
         "Bao từ góc dưới trái 走",
         "Bên trong 己"
-      ]
+      ],
+      "mnemonic": "Bước 走 ở dưới cạnh 己 như người đang co. Chống chân rồi đứng dậy khỏi giường."
     },
     "沒": {
       "radical": "水",
@@ -3314,7 +3371,8 @@
       "structure": [
         "Trái 氵.",
         "Phải khung mở phía dưới, có 又 ở dưới."
-      ]
+      ],
+      "mnemonic": "Ba giọt 氵 bên trái, bàn tay 又 ở dưới phía phải. Thò tay xuống tìm, vớt lên mà chẳng có gì."
     },
     "關": {
       "radical": "門",
@@ -3322,7 +3380,8 @@
       "structure": [
         "Ngoài 門.",
         "Trong là hai 幺 phía trên các nét dọc và gập."
-      ]
+      ],
+      "mnemonic": "Trong cửa 門 có hai cụm 幺 như sợi buộc. Hình dung cột hai cánh với nhau, rồi nhớ hai người được nối trong 關係."
     },
     "係": {
       "radical": "人",
@@ -3330,7 +3389,8 @@
       "structure": [
         "Trái 亻",
         "Phải 系"
-      ]
+      ],
+      "mnemonic": "Một người 亻 cầm đầu sợi 系 nối tới người bên kia. Sợi dây giữa hai người nhắc 關係."
     },
     "再": {
       "radical": "冂",
@@ -3338,7 +3398,8 @@
       "structure": [
         "Trên 一",
         "Dưới 冉"
-      ]
+      ],
+      "mnemonic": "Nhấc đồ khỏi mặt kệ 一, rồi đặt lại lên phần giống 冉. Động tác lặp lần nữa gợi 再."
     },
     "見": {
       "radical": "見",
@@ -3346,7 +3407,8 @@
       "structure": [
         "Trên 目",
         "Dưới 儿"
-      ]
+      ],
+      "mnemonic": "Con mắt 目 có hai chân 儿 ở dưới. Bước sát lại để nhìn thấy rõ."
     },
     "和": {
       "radical": "口",
@@ -3354,7 +3416,8 @@
       "structure": [
         "Trái 禾",
         "Phải 口"
-      ]
+      ],
+      "mnemonic": "Bên lúa 禾 có miệng 口 gọi hai người đến ăn cùng. Ghép hai tên bằng 和 để nhớ nghĩa «và»."
     },
     "先": {
       "radical": "儿",
@@ -3362,7 +3425,8 @@
       "structure": [
         "Trên là 土 có nét phẩy ở góc trên trái.",
         "Dưới 儿."
-      ]
+      ],
+      "mnemonic": "Dưới phần trên có nét phẩy là hai chân 儿. Tưởng tượng đôi chân có gắn cờ, vừa chạm vạch đích trước tiên."
     },
     "太": {
       "radical": "大",
@@ -3370,7 +3434,8 @@
       "structure": [
         "Trên 大",
         "Dưới 丶"
-      ]
+      ],
+      "mnemonic": "Chữ 大 đã lớn, còn một chấm được thêm ở dưới. Thêm quá một chút thì thành «quá»."
     },
     "姐": {
       "radical": "女",
@@ -3378,7 +3443,8 @@
       "structure": [
         "Trái 女",
         "Phải 且"
-      ]
+      ],
+      "mnemonic": "Bên 女 là 且 như cái thang ngang. Chị gái đứng bậc trên, đưa tay đỡ em lên."
     },
     "阿": {
       "radical": "阜",
@@ -3386,7 +3452,8 @@
       "structure": [
         "Trái 阝",
         "Phải 可"
-      ]
+      ],
+      "mnemonic": "Nét 阝 của 阜 như lối qua gò, chữ 可 có ô miệng. Đứng ở gò gọi người quen, mở đầu bằng âm «a»."
     },
     "知": {
       "radical": "矢",
@@ -3394,7 +3461,8 @@
       "structure": [
         "Trái 矢",
         "Phải 口"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh mũi tên 矢. Người biết đáp án vừa mở miệng đã nói trúng đích."
     },
     "道": {
       "radical": "辵",
@@ -3402,7 +3470,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 首"
-      ]
+      ],
+      "mnemonic": "Nét đi 辶 nằm dưới đầu 首. Đầu nhìn về phía nào, chân chọn con đường phía đó."
     },
     "我": {
       "radical": "戈",
@@ -3410,7 +3479,8 @@
       "structure": [
         "Bên trái có nét phẩy, nét ngang, nét sổ móc và nét hất.",
         "Bên phải có nét móc xiên, nét phẩy và nét chấm."
-      ]
+      ],
+      "mnemonic": "Phần phải như một cây qua 戈. Tưởng tượng tay trái giữ cây qua, tay kia chỉ vào ngực để nói «tôi đây»."
     },
     "你": {
       "radical": "人",
@@ -3418,7 +3488,8 @@
       "structure": [
         "Trái 亻",
         "Phải 尔"
-      ]
+      ],
+      "mnemonic": "Người 亻 ghé nói chuyện với bạn nhỏ, hình 小 nằm dưới hai nét đầu của 尔. Thấy người đứng đối diện thì nói «bạn»."
     },
     "他": {
       "radical": "人",
@@ -3426,7 +3497,8 @@
       "structure": [
         "Trái 亻",
         "Phải 也"
-      ]
+      ],
+      "mnemonic": "Bên phải là 也, gợi chữ «cũng». Chỉ người 亻 vừa tới và nói «anh ấy cũng đến»."
     },
     "她": {
       "radical": "女",
@@ -3434,7 +3506,8 @@
       "structure": [
         "Trái 女",
         "Phải 也"
-      ]
+      ],
+      "mnemonic": "Đổi người đứng 亻 trong 他 thành 女 mà giữ nguyên 也. Bạn đang chỉ sang «cô ấy»."
     },
     "們": {
       "radical": "人",
@@ -3442,7 +3515,8 @@
       "structure": [
         "Trái 亻",
         "Phải 門"
-      ]
+      ],
+      "mnemonic": "Một người 亻 mở cửa 門 cho cả nhóm ùa qua. Thêm 們 vào sau 我 để chuyển từ «tôi» sang «chúng tôi»."
     },
     "您": {
       "radical": "心",
@@ -3450,7 +3524,8 @@
       "structure": [
         "Trên 你",
         "Dưới 心"
-      ]
+      ],
+      "mnemonic": "Nhìn chữ 你 trên tim 心 và hình dung bạn đặt tay lên tim khi chào một vị khách lớn tuổi. Cách chào ấy gợi 您."
     },
     "零": {
       "radical": "雨",
@@ -3458,28 +3533,32 @@
       "structure": [
         "Trên 雨",
         "Dưới 令"
-      ]
+      ],
+      "mnemonic": "Thấy 雨 trên tấm lệnh 令, hãy tưởng tượng trạm báo mưa giơ biển chỉ số 0. Đã hết mưa, không còn giọt nào."
     },
     "一": {
       "radical": "一",
       "radicalName": "nhất",
       "structure": [
         "Một nét ngang."
-      ]
+      ],
+      "mnemonic": "Trên bàn chỉ còn một que đếm đặt ngang. Một que là 一."
     },
     "二": {
       "radical": "二",
       "radicalName": "nhị",
       "structure": [
         "Hai nét ngang. Nét dưới dài hơn."
-      ]
+      ],
+      "mnemonic": "Xếp hai que đếm nằm ngang, que dưới nhô ra hai bên. Đếm được hai, nét dưới dài hơn."
     },
     "三": {
       "radical": "一",
       "radicalName": "nhất",
       "structure": [
         "Ba nét ngang xếp từ trên xuống. Nét dưới cùng dài nhất."
-      ]
+      ],
+      "mnemonic": "Xếp ba vạch như ba bậc thang nằm ngang. Bậc sát đất dài nhất, đếm từ trên xuống được ba."
     },
     "四": {
       "radical": "囗",
@@ -3487,14 +3566,16 @@
       "structure": [
         "Khung bao kín 囗",
         "Bên trong 儿"
-      ]
+      ],
+      "mnemonic": "Đôi nét cong nép trong khung 囗 bốn cạnh. Dò quanh khung, đếm đủ bốn cạnh để nhận số bốn."
     },
     "五": {
       "radical": "二",
       "radicalName": "nhị",
       "structure": [
         "Hai nét ngang ở đáy và đỉnh, phần giữa có nét sổ và ngang gập."
-      ]
+      ],
+      "mnemonic": "Tưởng tượng cái cửa gập mắc giữa thanh nóc và thanh sàn. Hãy gắn biển số 5 lên cửa."
     },
     "六": {
       "radical": "八",
@@ -3502,35 +3583,40 @@
       "structure": [
         "Trên 亠.",
         "Dưới hai nét tỏa giống 八."
-      ]
+      ],
+      "mnemonic": "Hai nét dưới 亠 xòe như chân một mái trạm. Treo số 6 lên mái để nhớ hình chữ."
     },
     "七": {
       "radical": "一",
       "radicalName": "nhất",
       "structure": [
         "Một nét ngang giao với một nét sổ cong có móc."
-      ]
+      ],
+      "mnemonic": "Tưởng tượng treo chiếc thẻ số 7 vào nét móc đang cắt qua vạch ngang. Nét móc ở dưới giúp nhận ra 七."
     },
     "八": {
       "radical": "八",
       "radicalName": "bát",
       "structure": [
         "Nét phẩy tỏa sang trái và nét mác tỏa sang phải. Hai nét tách nhau."
-      ]
+      ],
+      "mnemonic": "Hai nét xoè ra mà không chạm nhau, như hai chân đứng tách. Đặt tấm biển số 8 vào khoảng trống."
     },
     "九": {
       "radical": "乙",
       "radicalName": "ất",
       "structure": [
         "Một nét phẩy giao với nét ngang gập cong móc."
-      ]
+      ],
+      "mnemonic": "Nét phẩy nghiêng gặp nét cong móc như hai sợi dây thắt lại. Treo tấm biển số 9 vào móc ấy."
     },
     "十": {
       "radical": "十",
       "radicalName": "thập",
       "structure": [
         "Nét ngang 一 giao với nét sổ 丨."
-      ]
+      ],
+      "mnemonic": "Một nét ngang bị nét sổ cắt qua, như dấu cộng. Dùng dấu này đánh mốc sau khi đếm đến mười."
     },
     "百": {
       "radical": "白",
@@ -3538,7 +3624,8 @@
       "structure": [
         "Trên 丆",
         "Dưới 日"
-      ]
+      ],
+      "mnemonic": "Trên phần giống 白 có một vạch đánh mốc. Tưởng tượng đủ một trăm hạt gạo trắng mới chạm vạch."
     },
     "千": {
       "radical": "十",
@@ -3546,7 +3633,8 @@
       "structure": [
         "Trên 丿",
         "Dưới 十"
-      ]
+      ],
+      "mnemonic": "Thêm nét phẩy như cờ trên mốc 十. Tưởng tượng lá cờ đánh dấu đã đi đủ một nghìn bước."
     },
     "萬": {
       "radical": "禸",
@@ -3554,7 +3642,8 @@
       "structure": [
         "Trên 艹",
         "Dưới 禺"
-      ]
+      ],
+      "mnemonic": "Nhìn phần 禺 như thân có đuôi móc, phía trên có hai nét nhô như càng. Tưởng tượng bọ cạp đuôi cong mang tấm biển 10.000."
     },
     "億": {
       "radical": "人",
@@ -3562,7 +3651,8 @@
       "structure": [
         "Trái 亻",
         "Phải 意"
-      ]
+      ],
+      "mnemonic": "Người 亻 trong đầu nghĩ 意 đến một số 1 có tám số 0 theo sau. Con số đó là 一億."
     },
     "電": {
       "radical": "雨",
@@ -3570,7 +3660,8 @@
       "structure": [
         "Trên 雨.",
         "Dưới 日 có nét sổ cong móc 乚 đi xuyên qua."
-      ]
+      ],
+      "mnemonic": "Dưới mưa 雨 có ô bị nét móc xuyên qua. Tưởng tượng một tia chớp uốn khúc lao qua màn mưa."
     },
     "話": {
       "radical": "言",
@@ -3578,7 +3669,8 @@
       "structure": [
         "Trái 言",
         "Phải 舌"
-      ]
+      ],
+      "mnemonic": "Lời 言 đứng cạnh lưỡi 舌. Khi nói vào điện thoại, lưỡi chuyển động để thành lời."
     },
     "號": {
       "radical": "虍",
@@ -3586,7 +3678,8 @@
       "structure": [
         "Trái 号",
         "Phải 虎"
-      ]
+      ],
+      "mnemonic": "Miệng trong 号 đứng cạnh 虎. Tưởng tượng người gọi số thứ tự to đến mức vang như hổ gầm."
     },
     "碼": {
       "radical": "石",
@@ -3594,7 +3687,8 @@
       "structure": [
         "Trái 石",
         "Phải 馬"
-      ]
+      ],
+      "mnemonic": "Gắn một thẻ số bằng đá 石 lên yên ngựa 馬. Nhìn thẻ để nhớ nghĩa «mã, số» trong 號碼."
     },
     "多": {
       "radical": "夕",
@@ -3602,7 +3696,8 @@
       "structure": [
         "Trên 夕",
         "Dưới 夕"
-      ]
+      ],
+      "mnemonic": "Hai dáng 夕 chồng lên nhau như hai vầng trăng lưỡi liềm. Đếm từng vầng rồi chồng thêm để thấy «nhiều»."
     },
     "少": {
       "radical": "小",
@@ -3610,7 +3705,8 @@
       "structure": [
         "Trên 小",
         "Dưới 丿"
-      ]
+      ],
+      "mnemonic": "Lấy chữ 小 rồi phẩy bớt một phần bằng nét 丿 dưới cùng. Sau khi gạt, đồ còn ít."
     },
     "的": {
       "radical": "白",
@@ -3618,7 +3714,8 @@
       "structure": [
         "Trái 白",
         "Phải 勺"
-      ]
+      ],
+      "mnemonic": "Bên 白 có 勺 như muỗng. Dán tên lên chiếc muỗng trắng để ai cũng biết đó là muỗng của mình."
     },
     "幾": {
       "radical": "幺",
@@ -3626,21 +3723,24 @@
       "structure": [
         "Trên hai cụm 幺.",
         "Dưới phần 人 và nét xiên móc của 戈."
-      ]
+      ],
+      "mnemonic": "Hai sợi 幺 mắc trên các nét móc ở dưới. Tháo ra từng sợi rồi hỏi «có mấy sợi?»."
     },
     "年": {
       "radical": "干",
       "radicalName": "can",
       "structure": [
         "Trên nét phẩy và ngang. Dưới là các nét ngang, sổ và nét ngắn bên trái."
-      ]
+      ],
+      "mnemonic": "Nét phẩy trên như bàn tay lật lịch, nét sổ như gáy lịch. Lật hết cuốn là qua một năm."
     },
     "月": {
       "radical": "月",
       "radicalName": "nguyệt",
       "structure": [
         "Hai nét bao ngoài mở ở dưới. Bên trong có hai nét ngang."
-      ]
+      ],
+      "mnemonic": "Hai vạch sáng nằm trong khung hẹp như hai vệt trên trăng. Chờ trăng khuyết rồi tròn lại để nhớ một tháng."
     },
     "個": {
       "radical": "人",
@@ -3648,7 +3748,8 @@
       "structure": [
         "Trái 亻",
         "Phải 固"
-      ]
+      ],
+      "mnemonic": "Người 亻 chia đồ vào các ô như ô vuông 固. Mỗi ô đúng một cái, 一個."
     },
     "位": {
       "radical": "人",
@@ -3656,7 +3757,8 @@
       "structure": [
         "Trái 亻",
         "Phải 立"
-      ]
+      ],
+      "mnemonic": "Người 亻 đứng 立 vào đúng vị trí. Mời từng người đứng vào hàng rồi đếm lịch sự bằng 位."
     },
     "隻": {
       "radical": "隹",
@@ -3664,14 +3766,16 @@
       "structure": [
         "Trên 隹",
         "Dưới 又"
-      ]
+      ],
+      "mnemonic": "Một con chim 隹 đứng trên bàn tay 又. Tay đỡ đúng một con, gợi cách đếm 一隻雞."
     },
     "本": {
       "radical": "木",
       "radicalName": "mộc",
       "structure": [
         "木 có thêm một nét ngang ngắn ở gốc."
-      ]
+      ],
+      "mnemonic": "Sát gốc cây 木 có một nét ngang ngắn. Từ cây làm sách rồi đếm từng cuốn bằng 本."
     },
     "張": {
       "radical": "弓",
@@ -3679,7 +3783,8 @@
       "structure": [
         "Trái 弓",
         "Phải 長"
-      ]
+      ],
+      "mnemonic": "Kéo cái cung 弓 để dây duỗi dài 長. Hình dung kéo phẳng một tờ giấy rồi đếm bằng 張."
     },
     "把": {
       "radical": "手",
@@ -3687,7 +3792,8 @@
       "structure": [
         "Trái 扌",
         "Phải 巴"
-      ]
+      ],
+      "mnemonic": "Tay 扌 nắm nét cong 巴 như tay cầm. Cầm một con dao lên rồi đếm bằng 把."
     },
     "條": {
       "radical": "木",
@@ -3695,7 +3801,8 @@
       "structure": [
         "Bao từ góc trên trái 攸",
         "Bên trong 朩"
-      ]
+      ],
+      "mnemonic": "Khối 攸 nối với 朩 như một cành dài. Tưởng tượng kéo thẳng cành rồi đếm một con đường bằng 條."
     },
     "件": {
       "radical": "人",
@@ -3703,7 +3810,8 @@
       "structure": [
         "Trái 亻",
         "Phải 牛"
-      ]
+      ],
+      "mnemonic": "Người 亻 dắt bò 牛 qua cửa kiểm đếm. Đếm từng món đi qua như khi nói 一件衣服."
     },
     "狗": {
       "radical": "犬",
@@ -3711,7 +3819,8 @@
       "structure": [
         "Trái 犭",
         "Phải 句"
-      ]
+      ],
+      "mnemonic": "Bên trái 犭 gợi con vật, bên phải 句 có ô miệng 口. Chó vừa ngẩng đầu đã há miệng sủa."
     },
     "貓": {
       "radical": "豸",
@@ -3719,7 +3828,8 @@
       "structure": [
         "Trái 豸",
         "Phải 苗"
-      ]
+      ],
+      "mnemonic": "Bên trái 豸 gợi thú, bên phải 苗 như mầm cỏ trên ruộng. Tưởng tượng con mèo rình dưới đám mạ."
     },
     "桌": {
       "radical": "木",
@@ -3727,14 +3837,16 @@
       "structure": [
         "Trên ⺊ và 日 ở trên 一.",
         "Dưới 木."
-      ]
+      ],
+      "mnemonic": "Phần trên là 卓 trông như mặt kê cao, dưới là gỗ 木. Đặt sách lên mặt gỗ để nhớ «bàn»."
     },
     "子": {
       "radical": "子",
       "radicalName": "tử",
       "structure": [
         "Nét ngang gập ở trên, sổ móc ở giữa và ngang ở dưới."
-      ]
+      ],
+      "mnemonic": "Hình trên là đầu em bé, nét ngang dưới là hai tay đưa ra. Hãy tưởng tượng đứa trẻ đang đòi bế."
     },
     "椅": {
       "radical": "木",
@@ -3742,22 +3854,25 @@
       "structure": [
         "Trái 木",
         "Phải 奇"
-      ]
+      ],
+      "mnemonic": "Bên trái 木 là chân gỗ, bên phải 奇 có dáng người ở trên. Ghép thành chiếc ghế để người ngồi."
     },
     "刀": {
       "radical": "刀",
       "radicalName": "đao",
       "structure": [
         "Nét ngang gập móc bao bên trên và phải. Nét phẩy ở trái."
-      ]
+      ],
+      "mnemonic": "Nét gập móc làm sống dao, nét phẩy làm cạnh lưỡi. Nhìn lưỡi nghiêng xuống thớt để nhớ 刀."
     },
     "路": {
       "radical": "足",
       "radicalName": "túc",
       "structure": [
-        "Trái dạng đứng bên trái của 足.",
+        "Trái ⻊, dạng đứng bên trái của 足.",
         "Phải 各."
-      ]
+      ],
+      "mnemonic": "Chân 足 thu gọn đứng cạnh 各 gợi từng người. Mỗi người đặt chân lên một lối riêng."
     },
     "蛇": {
       "radical": "虫",
@@ -3765,7 +3880,8 @@
       "structure": [
         "Trái 虫",
         "Phải 它"
-      ]
+      ],
+      "mnemonic": "Bên 虫 có 它 với nét cong dưới mái. Hình dung con rắn cuộn mình trong một góc nhà kho."
     },
     "衣": {
       "radical": "衣",
@@ -3773,7 +3889,8 @@
       "structure": [
         "Trên 亠.",
         "Dưới phần nét phẩy, sổ hất và mác tạo thân chữ."
-      ]
+      ],
+      "mnemonic": "Dưới 亠 tỏa ra hai vạt như chiếc áo khoác mở. Thấy vạt áo, nhớ 衣服."
     },
     "服": {
       "radical": "月",
@@ -3781,14 +3898,16 @@
       "structure": [
         "Trái 月.",
         "Phải 卩 ở trên 又."
-      ]
+      ],
+      "mnemonic": "Bên trái trông như 月, bên phải có tay 又 dưới 卩. Hình dung bàn tay kéo tay áo cho ngay ngắn, gợi 衣服."
     },
     "事": {
       "radical": "亅",
       "radicalName": "quyết",
       "structure": [
         "Trên 一, giữa 口. Dưới là cụm nét gập và ngang. Nét sổ móc đi qua giữa."
-      ]
+      ],
+      "mnemonic": "Nét sổ móc ghim các tầng ngang và ô 口 như ghim giấy. Mỗi tầng là một việc đang chờ xử lý."
     },
     "情": {
       "radical": "心",
@@ -3796,7 +3915,8 @@
       "structure": [
         "Trái 忄",
         "Phải 青"
-      ]
+      ],
+      "mnemonic": "Bên tim 忄 có 青 gợi màu xanh. Vừa thấy màu quen ấy, lòng nhớ ngay một chuyện cũ."
     },
     "雞": {
       "radical": "隹",
@@ -3804,7 +3924,8 @@
       "structure": [
         "Trái 奚",
         "Phải 隹"
-      ]
+      ],
+      "mnemonic": "Bên phải là chim 隹, bên trái 奚 có dáng bàn tay. Xòe tay để con gà con bước xuống sân."
     },
     "有": {
       "radical": "月",
@@ -3812,7 +3933,8 @@
       "structure": [
         "Trên trái là nét ngang và nét phẩy.",
         "Dưới phải 月."
-      ]
+      ],
+      "mnemonic": "Hai nét đầu như bàn tay giữ hình 月. Giơ món đang cầm lên để người đối diện biết mình có nó."
     },
     "豬": {
       "radical": "豕",
@@ -3820,14 +3942,16 @@
       "structure": [
         "Trái 豕",
         "Phải 者"
-      ]
+      ],
+      "mnemonic": "Con heo 豕 cạnh 者 như người trông chuồng. Người trông chuồng rải cám thì heo chạy đến."
     },
     "羊": {
       "radical": "羊",
       "radicalName": "dương",
       "structure": [
         "Trên hai nét chấm, phẩy. Dưới ba nét ngang có nét sổ đi qua."
-      ]
+      ],
+      "mnemonic": "Hai nét đầu làm sừng, nét dọc giữa giống sống mũi. Hãy nhìn thẳng vào đầu con cừu."
     },
     "鴨": {
       "radical": "鳥",
@@ -3835,14 +3959,16 @@
       "structure": [
         "Trái 甲",
         "Phải 鳥"
-      ]
+      ],
+      "mnemonic": "Bên trái 甲 như chiếc giáp, bên phải 鳥 là chim. Tưởng tượng vịt mặc một chiếc giáp nổi và bơi qua ao."
     },
     "牛": {
       "radical": "牛",
       "radicalName": "ngưu",
       "structure": [
         "Một nét phẩy ngắn, hai nét ngang và nét sổ kéo xuống giữa."
-      ]
+      ],
+      "mnemonic": "Nét phẩy đầu như sừng, nét sổ như sống mũi của bò. Hình dung con bò cúi đầu nhìn bạn."
     },
     "魚": {
       "radical": "魚",
@@ -3851,7 +3977,8 @@
         "Trên ⺈ (dạng đầu của 刀).",
         "Giữa 田.",
         "Dưới 灬."
-      ]
+      ],
+      "mnemonic": "Đầu nhọn ở trên, thân giống 田 ở giữa, bốn chấm ở đuôi. Hình dung cá quay dọc, quẫy đuôi làm bắn nước."
     },
     "頭": {
       "radical": "頁",
@@ -3859,7 +3986,8 @@
       "structure": [
         "Trái 豆",
         "Phải 頁"
-      ]
+      ],
+      "mnemonic": "Bên phải 頁 gợi đầu, bên trái 豆 giống cái đế. Tưởng tượng một bức tượng đầu người đặt lên đế."
     },
     "天": {
       "radical": "大",
@@ -3867,21 +3995,24 @@
       "structure": [
         "Trên 一",
         "Dưới 大"
-      ]
+      ],
+      "mnemonic": "Nhìn vạch 一 nằm trên đầu người đang dang tay 大. Hãy ngước cao hơn vạch ấy để thấy trời."
     },
     "兩": {
       "radical": "入",
       "radicalName": "nhập",
       "structure": [
         "Trên 一. Nét sổ chia khung 冂 bên dưới, hai bên có dạng 入."
-      ]
+      ],
+      "mnemonic": "Nhìn hai dáng 入 nằm hai bên vạch ngăn trong khung. Cả hai cùng vào, nhắc «hai» trong 兩個."
     },
     "今": {
       "radical": "人",
       "radicalName": "nhân",
       "structure": [
         "Trên 人, giữa nét chấm, dưới nét ngang gập."
-      ]
+      ],
+      "mnemonic": "Trên có dáng 人, dưới có chấm và nét gập như mảnh lịch. Tưởng tượng người đó khoanh đúng ô hôm nay, 今天."
     },
     "媽": {
       "radical": "女",
@@ -3889,7 +4020,8 @@
       "structure": [
         "Trái 女",
         "Phải 馬"
-      ]
+      ],
+      "mnemonic": "Bên trái 女 là người mẹ, bên phải 馬 gợi âm. Tưởng tượng mẹ dắt ngựa về, em bé chạy ra gọi «mẹ ơi!»."
     },
     "妹": {
       "radical": "女",
@@ -3897,7 +4029,8 @@
       "structure": [
         "Trái 女",
         "Phải 未"
-      ]
+      ],
+      "mnemonic": "Bên 女 là 未, gợi «chưa». Em gái còn chưa cao tới vai chị, nhắc 妹."
     },
     "床": {
       "radical": "广",
@@ -3905,7 +4038,8 @@
       "structure": [
         "Bao từ góc trên trái 广",
         "Bên trong 木"
-      ]
+      ],
+      "mnemonic": "Dưới mái 广 có khung gỗ 木. Đặt nệm lên khung là có một chiếc giường."
     },
     "河": {
       "radical": "水",
@@ -3913,7 +4047,8 @@
       "structure": [
         "Trái 氵",
         "Phải 可"
-      ]
+      ],
+      "mnemonic": "Nước 氵 chảy cạnh 可 như chiếc bến có ô cửa. Đứng ở bến nhìn cả dòng sông chảy."
     },
     "內": {
       "radical": "入",
@@ -3921,23 +4056,26 @@
       "structure": [
         "Thành phần thứ nhất chồng nét 入",
         "Thành phần thứ hai 冂"
-      ]
+      ],
+      "mnemonic": "Đưa dáng 入 chui hẳn vào khung 冂. Người đã lọt qua khung thì đứng bên trong."
     },
     "前": {
       "radical": "刀",
       "radicalName": "đao",
       "structure": [
-        "Trên 䒑",
-        "Dưới 刖"
-      ]
+        "Trên 䒑, gồm hai nét ngắn và một nét ngang.",
+        "Dưới là dáng 月 bên trái và 刂 bên phải."
+      ],
+      "mnemonic": "Trước giờ trăng 月 lên, dùng dao 刂 khắc hai dấu lên mũi thuyền. Nhớ hai dấu ở đầu chữ bằng cảnh đánh dấu phía trước."
     },
     "面": {
       "radical": "面",
       "radicalName": "diện",
       "structure": [
-        "Phía trên là 丆.",
-        "Phía dưới là 回 (khung trong khung)."
-      ]
+        "Trên có nét ngang và nét phẩy.",
+        "Dưới là khung, trong khung có hai nét sổ ngắn và một nét ngang."
+      ],
+      "mnemonic": "Nhìn khung ngoài như viền mặt và khung trong như vùng mắt mũi. Khi bạn quay mặt về phía mình, đó là phía trước trong 前面."
     },
     "新": {
       "radical": "斤",
@@ -3945,7 +4083,8 @@
       "structure": [
         "Trái 亲",
         "Phải 斤"
-      ]
+      ],
+      "mnemonic": "Bên trái có dáng cây, bên phải là rìu 斤. Bổ một nhát rồi sờ mặt gỗ mới lộ ra."
     },
     "舊": {
       "radical": "臼",
@@ -3953,7 +4092,8 @@
       "structure": [
         "Trên 萑",
         "Dưới 臼"
-      ]
+      ],
+      "mnemonic": "Có cụm 萑 ở trên cái cối 臼. Nhấc cỏ ra, lộ một chiếc cối cũ lâu ngày không dùng."
     },
     "漂": {
       "radical": "水",
@@ -3961,7 +4101,8 @@
       "structure": [
         "Trái 氵",
         "Phải 票"
-      ]
+      ],
+      "mnemonic": "Tờ vé 票 đang nổi trên nước 氵. Vớt lên thấy hoa văn còn đẹp nguyên, nhớ 漂 trong 漂亮."
     },
     "亮": {
       "radical": "亠",
@@ -3970,7 +4111,8 @@
         "Trên 亠",
         "Giữa 口",
         "Dưới 冗"
-      ]
+      ],
+      "mnemonic": "Trên mái 亠 có ô cửa 口, dưới có dáng chân đỡ. Tưởng tượng một chiếc đèn có chân chiếu sáng cả cửa sổ."
     },
     "厲": {
       "radical": "厂",
@@ -3978,7 +4120,8 @@
       "structure": [
         "Bao từ góc trên trái 厂",
         "Bên trong 萬"
-      ]
+      ],
+      "mnemonic": "Dưới vách 厂 có chữ 萬. Tưởng tượng tiếng vang dội lại từ vách đá mạnh đến kinh ngạc, như cảm thán 厲害."
     },
     "害": {
       "radical": "宀",
@@ -3987,7 +4130,8 @@
         "Trên 宀.",
         "Giữa ba nét ngang có một nét sổ đi qua.",
         "Dưới 口."
-      ]
+      ],
+      "mnemonic": "Dưới mái 宀, các vạch giữa như thanh gỗ đổ gần cái miệng 口. Tiếng kêu báo có nguy hiểm và có thể gây hại."
     },
     "認": {
       "radical": "言",
@@ -3995,15 +4139,17 @@
       "structure": [
         "Trái 言",
         "Phải 忍"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 là 忍, có tim ở dưới. Nghe tên người vừa giới thiệu rồi ghi vào lòng để lần sau nhận ra."
     },
     "真": {
       "radical": "目",
       "radicalName": "mục",
       "structure": [
-        "Trên 直",
-        "Dưới 八"
-      ]
+        "Trên 十",
+        "Dưới 具"
+      ],
+      "mnemonic": "Phía trên như dấu 十, phía dưới giống một con mắt có hai chân đỡ. Soi tận mắt dưới dấu kiểm mới biết món đó có thật."
     },
     "點": {
       "radical": "黑",
@@ -4011,7 +4157,8 @@
       "structure": [
         "Trái 黑",
         "Phải 占"
-      ]
+      ],
+      "mnemonic": "Mực đen 黑 cạnh 占 có một ô miệng. Chấm mực vào ô trên đồng hồ để đánh dấu giờ."
     },
     "很": {
       "radical": "彳",
@@ -4019,14 +4166,16 @@
       "structure": [
         "Trái 彳",
         "Phải 艮"
-      ]
+      ],
+      "mnemonic": "Hai bước 彳 đến bên 艮 có phần cuối như chân dừng. Đi rất xa rồi mới dừng chân, gợi «rất»."
     },
     "非": {
       "radical": "非",
       "radicalName": "phi",
       "structure": [
         "Hai nét sổ song song. Mỗi bên có ba nét ngang chìa ra ngoài."
-      ]
+      ],
+      "mnemonic": "Hai hàng nét rẽ ngược phía như hai người quay lưng. Cả hai cùng lắc đầu «không»."
     },
     "常": {
       "radical": "巾",
@@ -4034,14 +4183,16 @@
       "structure": [
         "Trên 龸",
         "Dưới 吊"
-      ]
+      ],
+      "mnemonic": "Dáng mái trên và 吊 ở dưới như chỗ treo khăn. Ngày nào cũng treo khăn đúng đó, gợi «thường xuyên»."
     },
     "了": {
       "radical": "亅",
       "radicalName": "quyết",
       "structure": [
         "Nét ngang gập ở trên và nét sổ móc ở giữa."
-      ]
+      ],
+      "mnemonic": "Hình dung nét trên như nắp hộp và nét móc như chốt. Gài chốt lại để nhớ tiếng báo việc đã xong hoặc tình hình đã đổi."
     },
     "開": {
       "radical": "門",
@@ -4049,7 +4200,8 @@
       "structure": [
         "Khung mở phía dưới 門",
         "Bên trong 开"
-      ]
+      ],
+      "mnemonic": "Trong cửa 門 có hai tay như đang nhấc then. Then vừa bật, hai cánh cửa mở ra."
     },
     "心": {
       "radical": "心",
@@ -4058,7 +4210,8 @@
         "Trái 丶",
         "Giữa (Bao từ góc dưới trái 乚 · Bên trong 丶)",
         "Phải 丶"
-      ]
+      ],
+      "mnemonic": "Tưởng tượng nét móc là một trái tim đang đập, ba chấm là ba nhịp nảy lên. Khi đứng bên trái thường thấy 忄."
     },
     "漢": {
       "radical": "水",
@@ -4066,7 +4219,8 @@
       "structure": [
         "Trái 氵.",
         "Phải là cụm có phần đầu dạng 廿, giữa 口 và chân hai nét xòe."
-      ]
+      ],
+      "mnemonic": "Bên trái là nước 氵, bên phải là cụm có ô 口 ở giữa. Tưởng tượng gặp tấm biển ghi «Hán» bên bờ sông, rồi nhớ 漢語."
     },
     "語": {
       "radical": "言",
@@ -4074,7 +4228,8 @@
       "structure": [
         "Trái 言",
         "Phải 吾"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 là 吾 gợi «tôi». Tập tự giới thiệu bằng lời của một ngôn ngữ mới."
     },
     "難": {
       "radical": "隹",
@@ -4082,7 +4237,8 @@
       "structure": [
         "Trái có dạng 廿 phía trên, 口 ở giữa và hai nét xòe dưới.",
         "Phải 隹."
-      ]
+      ],
+      "mnemonic": "Chim 隹 bên cụm nhiều nét sít nhau. Chim chen mãi qua bụi rậm mới ra được, gợi «khó»."
     },
     "容": {
       "radical": "宀",
@@ -4090,7 +4246,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 谷"
-      ]
+      ],
+      "mnemonic": "Dưới mái 宀 có 谷 như một lòng trũng rộng. Hình dung đặt món đồ vào chỗ trống rất dễ dàng, gợi 容易."
     },
     "易": {
       "radical": "日",
@@ -4098,7 +4255,8 @@
       "structure": [
         "Trên 日",
         "Dưới 勿"
-      ]
+      ],
+      "mnemonic": "Mặt trời 日 soi lên các nét nghiêng của 勿 như mấy bậc dốc. Thấy rõ từng bậc thì bước lên dễ dàng."
     },
     "高": {
       "radical": "高",
@@ -4107,7 +4265,8 @@
         "Trên 亠",
         "Giữa 口",
         "Dưới 冋"
-      ]
+      ],
+      "mnemonic": "Dưới mái 亠 có hai tầng ô. Đứng tận tầng dưới nhìn lên mái để cảm thấy tòa nhà cao."
     },
     "視": {
       "radical": "見",
@@ -4115,7 +4274,8 @@
       "structure": [
         "Trái 礻",
         "Phải 見"
-      ]
+      ],
+      "mnemonic": "Bên trái là 礻, bên phải 見 như mắt có chân. Tưởng tượng bước đến trước màn hình rồi nhìn chăm chú, gợi 電視."
     },
     "忙": {
       "radical": "心",
@@ -4123,7 +4283,8 @@
       "structure": [
         "Trái 忄",
         "Phải 亡"
-      ]
+      ],
+      "mnemonic": "Tim 忄 đứng cạnh 亡 gợi mất. Việc dồn đến mức mất cả giờ nghỉ, nhớ «bận»."
     },
     "怎": {
       "radical": "心",
@@ -4131,7 +4292,8 @@
       "structure": [
         "Trên 乍",
         "Dưới 心"
-      ]
+      ],
+      "mnemonic": "Đặt cụm 乍 như vạch dừng trên tim 心. Vừa khựng lại đã tự hỏi «làm thế nào bây giờ?»."
     },
     "樣": {
       "radical": "木",
@@ -4139,7 +4301,8 @@
       "structure": [
         "Trái 木",
         "Phải 羕"
-      ]
+      ],
+      "mnemonic": "Gỗ 木 bên cạnh 羕 có những nét như dòng nước. Khắc một mẫu sóng lên gỗ để nhớ «mẫu, dáng»."
     },
     "呢": {
       "radical": "口",
@@ -4147,7 +4310,8 @@
       "structure": [
         "Trái 口",
         "Phải 尼"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh 尼. Hãy tưởng tượng vừa trả lời xong, hé miệng hỏi tiếp «còn bạn thì sao?»."
     },
     "房": {
       "radical": "戶",
@@ -4155,7 +4319,8 @@
       "structure": [
         "Bao từ góc trên trái 户",
         "Bên trong 方"
-      ]
+      ],
+      "mnemonic": "Qua cánh cửa 戶 thấy 方 như mũi tên chỉ hướng. Đi theo mũi tên là tới đúng phòng."
     },
     "間": {
       "radical": "門",
@@ -4163,7 +4328,8 @@
       "structure": [
         "Khung mở phía dưới 門",
         "Bên trong 日"
-      ]
+      ],
+      "mnemonic": "Mặt trời 日 lọt giữa hai cánh 門. Vệt nắng chiếu đúng vào khoảng giữa gian phòng."
     },
     "窗": {
       "radical": "穴",
@@ -4171,14 +4337,16 @@
       "structure": [
         "Trên 穴",
         "Dưới 囱"
-      ]
+      ],
+      "mnemonic": "Dưới mái 穴 có khung 囱 như ô thông gió. Mở ô ra thì gió thổi vào nhà."
     },
     "戶": {
       "radical": "戶",
       "radicalName": "hộ",
       "structure": [
         "Nét phẩy ngắn ở trên và phần khung cửa ở dưới."
-      ]
+      ],
+      "mnemonic": "Nét phẩy ở đầu như mái, phần dưới như một cánh cửa hé. Nhớ 戶 là một cánh, 門 trông như hai cánh."
     },
     "冷": {
       "radical": "冫",
@@ -4186,7 +4354,8 @@
       "structure": [
         "Trái 冫",
         "Phải 令"
-      ]
+      ],
+      "mnemonic": "Bên cạnh 令, hai nét 冫 như vụn băng. Tưởng tượng có tiếng báo rét, vừa mở cửa đã lạnh."
     },
     "櫃": {
       "radical": "木",
@@ -4194,7 +4363,8 @@
       "structure": [
         "Trái 木",
         "Phải 匱"
-      ]
+      ],
+      "mnemonic": "Gỗ 木 đứng cạnh 匱 như cái hộp có khung. Cất quần áo vào, đóng cửa tủ lại."
     },
     "但": {
       "radical": "人",
@@ -4202,7 +4372,8 @@
       "structure": [
         "Trái 亻",
         "Phải 旦"
-      ]
+      ],
+      "mnemonic": "Người 亻 thấy trời sáng 旦 và định ra cửa, nhưng trời lại đổ mưa. Nhớ chỗ đổi ý ở chữ 但."
     },
     "覺": {
       "radical": "見",
@@ -4210,7 +4381,8 @@
       "structure": [
         "Trên 爻 nằm giữa hai bên của khung 臼, bên dưới có 冖.",
         "Dưới 見."
-      ]
+      ],
+      "mnemonic": "Cụm trên giống phần đầu của 學, dưới là 見. Tưởng tượng ngủ một giấc rồi mở mắt, nhớ 覺 trong 睡覺."
     },
     "得": {
       "radical": "彳",
@@ -4218,7 +4390,8 @@
       "structure": [
         "Trái 彳",
         "Phải 㝵"
-      ]
+      ],
+      "mnemonic": "Bước chân 彳 đến nơi có một ô sáng 㝵. Đến tận nơi mới nhận được món mình cần."
     },
     "聰": {
       "radical": "耳",
@@ -4226,14 +4399,16 @@
       "structure": [
         "Trái 耳",
         "Phải 悤"
-      ]
+      ],
+      "mnemonic": "Tai 耳 bên 悤 có tim 心 ở dưới. Nghe hết câu, để tâm suy nghĩ rồi mới đáp."
     },
     "長": {
       "radical": "長",
       "radicalName": "trường",
       "structure": [
         "Trên là các nét ngang ngắn và nét sổ. Dưới là phần sổ hất, phẩy và mác."
-      ]
+      ],
+      "mnemonic": "Các nét ngang ngắn tụ ở trên, nét cuối duỗi dài sang phải. Tưởng tượng một lọn tóc được kéo ra để đo độ dài."
     },
     "可": {
       "radical": "口",
@@ -4241,7 +4416,8 @@
       "structure": [
         "Bao từ góc trên phải 丁",
         "Bên trong 口"
-      ]
+      ],
+      "mnemonic": "Một nét cong như then cửa nằm trên ô miệng 口. Nhấc then lên rồi nói «được vào»."
     },
     "愛": {
       "radical": "心",
@@ -4249,7 +4425,8 @@
       "structure": [
         "Trên 爫 và 冖.",
         "Dưới 心 rồi 夂."
-      ]
+      ],
+      "mnemonic": "Tay 爫 ở đầu như đang che, tim 心 nằm giữa và nét chân ở dưới. Vừa che cho người mình thương vừa bước cùng họ về nhà."
     },
     "姨": {
       "radical": "女",
@@ -4257,7 +4434,8 @@
       "structure": [
         "Trái 女",
         "Phải 夷"
-      ]
+      ],
+      "mnemonic": "Nữ 女 cạnh nét dang rộng của 夷. Tưởng tượng dì vừa thấy cháu đã mở rộng tay đón."
     },
     "裡": {
       "radical": "衣",
@@ -4265,7 +4443,8 @@
       "structure": [
         "Trái 衤",
         "Phải 里"
-      ]
+      ],
+      "mnemonic": "Bên trái giống vạt áo 衤, bên phải 里. Thọc tay qua lớp áo để tìm chiếc túi ở bên trong."
     },
     "腦": {
       "radical": "肉",
@@ -4273,7 +4452,8 @@
       "structure": [
         "Trái 月 (dạng của bộ 肉).",
         "Phải 巛 ở trên khung 囗 có 乂 bên trong."
-      ]
+      ],
+      "mnemonic": "Bên trái là bộ thịt viết như 月, bên phải có 巛 như những nếp gấp. Hãy đặt các nếp gấp ấy vào trong hộp sọ."
     },
     "所": {
       "radical": "戶",
@@ -4281,14 +4461,16 @@
       "structure": [
         "Trái 户",
         "Phải 斤"
-      ]
+      ],
+      "mnemonic": "Đặt chiếc rìu 斤 sau cánh cửa 戶. Cánh cửa chỉ nơi cất dụng cụ, gợi «chỗ, nơi»."
     },
     "以": {
       "radical": "人",
       "radicalName": "nhân",
       "structure": [
         "Trái là nét sổ hất và nét chấm, phải là 人."
-      ]
+      ],
+      "mnemonic": "Hai nét nhỏ bên trái như dụng cụ, 人 bên phải như người đang dùng. Nhớ «dùng cái này để làm» rồi nối sang 可以."
     },
     "喜": {
       "radical": "口",
@@ -4296,7 +4478,8 @@
       "structure": [
         "Trên 壴",
         "Dưới 口"
-      ]
+      ],
+      "mnemonic": "Chiếc trống 壴 nằm trên miệng 口 đang cười. Trống vừa nổi lên, ai nấy vui mừng."
     },
     "歡": {
       "radical": "欠",
@@ -4304,7 +4487,8 @@
       "structure": [
         "Trái 雚",
         "Phải 欠"
-      ]
+      ],
+      "mnemonic": "Bên trái 雚 gợi con chim, bên phải 欠 như miệng hé. Vừa nghe chim ríu rít, bạn bật cười vui."
     },
     "每": {
       "radical": "毋",
@@ -4312,7 +4496,8 @@
       "structure": [
         "Trên nét phẩy ngắn và nét ngang.",
         "Dưới 母."
-      ]
+      ],
+      "mnemonic": "Nhìn phần dưới như chữ 母, phía trên hai nét ngắn như tay ghi lịch. Mẹ đánh dấu từng ngày để nhớ 每天."
     },
     "早": {
       "radical": "日",
@@ -4320,7 +4505,8 @@
       "structure": [
         "Trên 日",
         "Dưới 十"
-      ]
+      ],
+      "mnemonic": "Mặt trời 日 vừa nhô qua cột 十. Đỉnh cột là chỗ đầu tiên hứng nắng sớm."
     },
     "上": {
       "radical": "一",
@@ -4328,7 +4514,8 @@
       "structure": [
         "Trên ⺊ (nét sổ và nét ngang ngắn).",
         "Dưới 一 (nét ngang dài)."
-      ]
+      ],
+      "mnemonic": "Lấy nét ngang dài 一 làm mặt bàn. Dấu chỉ nằm phía trên mặt bàn nên đọc nghĩa «trên»."
     },
     "下": {
       "radical": "一",
@@ -4336,7 +4523,8 @@
       "structure": [
         "Trên 一 (nét ngang dài).",
         "Dưới 卜 (nét sổ và chấm)."
-      ]
+      ],
+      "mnemonic": "Lấy nét ngang dài 一 làm mặt bàn. Nét sổ và chấm nằm phía dưới, như một vật treo dưới bàn."
     },
     "午": {
       "radical": "十",
@@ -4344,7 +4532,8 @@
       "structure": [
         "Trên nét phẩy ngắn và nét ngang.",
         "Dưới 十."
-      ]
+      ],
+      "mnemonic": "Nét phẩy ngắn trên cụm 十 như bóng rất ngắn của một cột. Bóng ngắn vào giữa trưa, 中午."
     },
     "晚": {
       "radical": "日",
@@ -4352,7 +4541,8 @@
       "structure": [
         "Trái 日",
         "Phải 免"
-      ]
+      ],
+      "mnemonic": "Ngày 日 ở bên 免 có nét đuôi cong. Tưởng tượng cái đuôi kéo mặt trời xuống lúc chiều muộn."
     },
     "興": {
       "radical": "臼",
@@ -4360,7 +4550,8 @@
       "structure": [
         "Trên 同 nằm giữa hai phần của 臼.",
         "Dưới hai nét tỏa giống 八."
-      ]
+      ],
+      "mnemonic": "Hai phía giống tay cùng nâng 同, hai nét dưới choãi ra. Nâng được món nặng, mọi người reo vui, gợi 高興."
     },
     "識": {
       "radical": "言",
@@ -4368,14 +4559,16 @@
       "structure": [
         "Trái 言",
         "Phải 戠"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 có 戠, trong đó có dáng 音 và nét xiên. Nghe tiếng nói quen là nhận ra người ấy."
     },
     "久": {
       "radical": "丿",
       "radicalName": "phiệt",
       "structure": [
         "Trên là nét phẩy và nét ngang gập. Nét mác kéo từ giữa sang phải."
-      ]
+      ],
+      "mnemonic": "Nét mác cuối kéo dài như bóng cây lúc chiều xuống. Nhìn bóng dài dần để nhớ mình đã chờ lâu."
     },
     "叫": {
       "radical": "口",
@@ -4383,7 +4576,8 @@
       "structure": [
         "Trái 口",
         "Phải 丩"
-      ]
+      ],
+      "mnemonic": "Ô miệng 口 ở bên trái, nét 丩 bên phải như móc kéo ai quay lại. Há miệng gọi người đó."
     },
     "名": {
       "radical": "口",
@@ -4391,7 +4585,8 @@
       "structure": [
         "Trên 夕",
         "Dưới 口"
-      ]
+      ],
+      "mnemonic": "Trời tối 夕, khuôn mặt không nhìn rõ. Mở miệng 口 gọi tên để người kia nhận ra mình."
     },
     "字": {
       "radical": "子",
@@ -4399,14 +4594,16 @@
       "structure": [
         "Trên 宀",
         "Dưới 子"
-      ]
+      ],
+      "mnemonic": "Trẻ 子 tập viết từng nét dưới mái 宀. Viết hết một ô thì có thêm một chữ."
     },
     "口": {
       "radical": "口",
       "radicalName": "khẩu",
       "structure": [
         "Khung kín ba nét, mở lòng bên trong."
-      ]
+      ],
+      "mnemonic": "Vẽ khung miệng mở như một ô vuông nhỏ. Khi gặp 國, nhớ khung bao lớn 囗 là bộ khác."
     },
     "意": {
       "radical": "心",
@@ -4414,7 +4611,8 @@
       "structure": [
         "Trên 音",
         "Dưới 心"
-      ]
+      ],
+      "mnemonic": "Một tiếng 音 lọt vào tim 心. Nghe xong, bạn bỗng nảy ra một ý."
     },
     "思": {
       "radical": "心",
@@ -4422,7 +4620,8 @@
       "structure": [
         "Trên 田",
         "Dưới 心"
-      ]
+      ],
+      "mnemonic": "Ô giống 田 ở trên như bảng chia bốn ý, dưới là tim 心. Suy nghĩ từng ý trước khi chọn."
     },
     "請": {
       "radical": "言",
@@ -4430,7 +4629,8 @@
       "structure": [
         "Trái 言",
         "Phải 青"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 là 青, tưởng tượng tấm thẻ xanh để xin lượt. Giơ thẻ rồi mở lời lịch sự «xin hỏi»."
     },
     "問": {
       "radical": "口",
@@ -4438,7 +4638,8 @@
       "structure": [
         "Khung mở phía dưới 門",
         "Bên trong 口"
-      ]
+      ],
+      "mnemonic": "Cửa 門 bao lấy miệng 口. Hãy hình dung gọi qua cánh cửa «Nhà mình có ai không?»."
     },
     "歲": {
       "radical": "止",
@@ -4446,7 +4647,8 @@
       "structure": [
         "Trên 止.",
         "Dưới phần bao giống 戌 và các nét ngắn ở trong."
-      ]
+      ],
+      "mnemonic": "Trên 止 như dấu dừng, dưới có nét móc dài. Đứng sát thước và gạch dấu mới sau mỗi sinh nhật."
     },
     "朋": {
       "radical": "月",
@@ -4454,7 +4656,8 @@
       "structure": [
         "Trái 月",
         "Phải 月"
-      ]
+      ],
+      "mnemonic": "Hai hình 月 giống hai chiếc đèn đi cạnh nhau. Hình dung đôi bạn cầm đèn cùng đi về."
     },
     "友": {
       "radical": "又",
@@ -4462,7 +4665,8 @@
       "structure": [
         "Trên trái là nét ngang và nét phẩy.",
         "Dưới phải 又."
-      ]
+      ],
+      "mnemonic": "Hai dáng tay gặp nhau, nét dưới là 又. Tưởng tượng hai người bạn vừa gặp đã bắt tay."
     },
     "奶": {
       "radical": "女",
@@ -4470,7 +4674,8 @@
       "structure": [
         "Trái 女",
         "Phải 乃"
-      ]
+      ],
+      "mnemonic": "Nữ 女 đứng cạnh 乃 như quai của một bình sữa. Hình dung người bế bé cầm quai bình, rồi nhớ 奶 là sữa."
     },
     "喝": {
       "radical": "口",
@@ -4478,7 +4683,8 @@
       "structure": [
         "Trái 口",
         "Phải 曷"
-      ]
+      ],
+      "mnemonic": "Miệng 口 ở bên 曷 như đang hướng về phía chiếc ly. Khi khát, đưa ly lên miệng và nhớ 喝水."
     },
     "別": {
       "radical": "刀",
@@ -4486,7 +4692,8 @@
       "structure": [
         "Trái là 口 ở trên nét ngang gập móc và nét phẩy.",
         "Phải 刂."
-      ]
+      ],
+      "mnemonic": "Lưỡi 刂 nằm riêng ở phải, như vạch ngăn sau ô miệng 口. Vạch ấy nhắc phân biệt hai bên hoặc ngăn ai làm việc gì trong 別說."
     },
     "警": {
       "radical": "言",
@@ -4494,7 +4701,8 @@
       "structure": [
         "Trên 敬",
         "Dưới 言"
-      ]
+      ],
+      "mnemonic": "Trên 敬 gợi sự nghiêm, dưới là lời 言. Người gác cất giọng nghiêm để cảnh báo."
     },
     "察": {
       "radical": "宀",
@@ -4502,7 +4710,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 祭"
-      ]
+      ],
+      "mnemonic": "Mái 宀 che một buổi lễ 祭. Người đứng ngoài chăm chú nhìn từng động tác, gợi quan sát."
     },
     "叔": {
       "radical": "又",
@@ -4510,7 +4719,8 @@
       "structure": [
         "Trái 尗",
         "Phải 又"
-      ]
+      ],
+      "mnemonic": "Tay 又 đặt bên dáng cây 尗. Nhớ người chú bằng cảnh chú mình vươn tay hái quả cho cháu."
     },
     "髮": {
       "radical": "髟",
@@ -4518,7 +4728,8 @@
       "structure": [
         "Trên 髟",
         "Dưới 犮"
-      ]
+      ],
+      "mnemonic": "Bên trên là 髟 với ba nét như tóc rủ, dưới có 犮. Tưởng tượng kéo chiếc lược qua một lọn tóc."
     },
     "眼": {
       "radical": "目",
@@ -4526,7 +4737,8 @@
       "structure": [
         "Trái 目",
         "Phải 艮"
-      ]
+      ],
+      "mnemonic": "Mắt 目 cạnh 艮 như một đường gập. Tưởng tượng mắt nhìn sát một quả nhãn vừa bóc, tròn như con ngươi."
     },
     "睛": {
       "radical": "目",
@@ -4534,7 +4746,8 @@
       "structure": [
         "Trái 目",
         "Phải 青"
-      ]
+      ],
+      "mnemonic": "Bên mắt 目 có 青 gợi màu xanh. Nhìn sát để thấy màu quanh con ngươi, nhớ 眼睛."
     },
     "鼻": {
       "radical": "鼻",
@@ -4542,7 +4755,8 @@
       "structure": [
         "Trên 自",
         "Dưới 畀"
-      ]
+      ],
+      "mnemonic": "Tìm dáng mũi 自 ở trên, rồi tưởng tượng đặt nó lên phần dưới 畀 như đặt lên bệ. Mũi nhô rõ giữa mặt."
     },
     "穿": {
       "radical": "穴",
@@ -4550,7 +4764,8 @@
       "structure": [
         "Trên 穴",
         "Dưới 牙"
-      ]
+      ],
+      "mnemonic": "Một đầu nhọn như răng 牙 hướng xuống lỗ 穴. Hình dung xuyên kim qua vải hoặc luồn tay qua ống áo."
     },
     "紅": {
       "radical": "糸",
@@ -4558,7 +4773,8 @@
       "structure": [
         "Trái 糸",
         "Phải 工"
-      ]
+      ],
+      "mnemonic": "Bên sợi tơ có 工 như khung dệt. Treo một sợi vừa nhuộm đỏ lên khung."
     },
     "色": {
       "radical": "色",
@@ -4566,7 +4782,8 @@
       "structure": [
         "Trên ⺈ (dạng đầu của 刀).",
         "Dưới 巴."
-      ]
+      ],
+      "mnemonic": "Hai nét trên giống đầu thẻ, 巴 dưới cong như chỗ để cầm. Rút từng thẻ màu ra khỏi quạt mẫu."
     },
     "蘭": {
       "radical": "艸",
@@ -4574,14 +4791,16 @@
       "structure": [
         "Trên 艹",
         "Dưới 闌"
-      ]
+      ],
+      "mnemonic": "Giàn cỏ 艹 ở trên 闌 có khung 門. Treo một giò lan ngay trên cổng."
     },
     "女": {
       "radical": "女",
       "radicalName": "nữ",
       "structure": [
         "Nét phẩy gập, nét phẩy và một nét ngang cắt qua."
-      ]
+      ],
+      "mnemonic": "Nét ngang vắt qua dáng người ngồi. Nhớ dáng ba nét ấy trước khi tìm 女 ở bên trái của 她, 姐 và 媽."
     },
     "兒": {
       "radical": "儿",
@@ -4589,7 +4808,8 @@
       "structure": [
         "Trên 臼",
         "Dưới 儿"
-      ]
+      ],
+      "mnemonic": "Khung trên như cái đầu, 儿 dưới như cặp chân vừa tập đi. Em bé đầu to chân ngắn nhắc 兒."
     },
     "它": {
       "radical": "宀",
@@ -4597,7 +4817,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 匕"
-      ]
+      ],
+      "mnemonic": "Dưới mái 宀 có nét 匕 cong như đuôi. Chỉ vào con vật đang cuộn mình và nói «nó ở kia»."
     },
     "舒": {
       "radical": "舌",
@@ -4605,15 +4826,17 @@
       "structure": [
         "Trái 舍",
         "Phải 予"
-      ]
+      ],
+      "mnemonic": "Bước vào nhà trọ 舍, chủ nhà 予 đưa ngay chiếc gối. Ngả đầu lên gối thì thấy thư thái, như 舒服."
     },
     "其": {
       "radical": "八",
       "radicalName": "bát",
       "structure": [
-        "Trên 甘",
-        "Dưới 丌"
-      ]
+        "Trên có hai nét sổ nối các nét ngang, đáy là một nét ngang dài.",
+        "Dưới có hai nét tỏa giống 八."
+      ],
+      "mnemonic": "Nhìn hai nét 八 như chân giá đỡ cái nia. Nhấc nia lên để xem «thật ra» có gì dưới đó, gợi 其實."
     },
     "實": {
       "radical": "宀",
@@ -4621,7 +4844,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 貫"
-      ]
+      ],
+      "mnemonic": "Dưới mái 宀 có một xâu tiền 貫. Tận tay đếm từng đồng mới biết món tiền là có thật."
     },
     "習": {
       "radical": "羽",
@@ -4629,7 +4853,8 @@
       "structure": [
         "Trên 羽",
         "Dưới 白"
-      ]
+      ],
+      "mnemonic": "Hai cánh 羽 ở trên vùng sáng 白. Chim non vỗ cánh hết lần này đến lần khác để tập bay."
     },
     "作": {
       "radical": "人",
@@ -4637,7 +4862,8 @@
       "structure": [
         "Trái 亻",
         "Phải 乍"
-      ]
+      ],
+      "mnemonic": "Người 亻 đứng cạnh 乍 như chiếc giá dụng cụ. Đeo tạp dề, bắt tay làm việc trong 工作."
     },
     "睡": {
       "radical": "目",
@@ -4645,7 +4871,8 @@
       "structure": [
         "Trái 目",
         "Phải 垂"
-      ]
+      ],
+      "mnemonic": "Bên mắt 目 là 垂 gợi rũ xuống. Mí mắt vừa rũ đã khép lại vì buồn ngủ."
     },
     "吃": {
       "radical": "口",
@@ -4653,7 +4880,8 @@
       "structure": [
         "Trái 口",
         "Phải 乞"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh 乞 như người đang xin. Vừa xin được một miếng bánh thì đưa lên miệng ăn."
     },
     "給": {
       "radical": "糸",
@@ -4661,7 +4889,8 @@
       "structure": [
         "Trái 糸",
         "Phải 合"
-      ]
+      ],
+      "mnemonic": "Thắt sợi tơ quanh phần 合 gợi khép. Gói kín quà rồi đưa cho người nhận."
     },
     "買": {
       "radical": "貝",
@@ -4669,7 +4898,8 @@
       "structure": [
         "Trên 罒",
         "Dưới 貝"
-      ]
+      ],
+      "mnemonic": "Cái lưới 罒 phủ trên vỏ tiền 貝. Gom tiền như gom vào lưới rồi mang ra chợ mua hàng."
     },
     "賣": {
       "radical": "貝",
@@ -4677,7 +4907,8 @@
       "structure": [
         "Trên 士",
         "Dưới 買"
-      ]
+      ],
+      "mnemonic": "Phần trên có dáng 士 như biển hiệu cắm trên quầy. Tưởng tượng dựng bảng rao món đang bán."
     },
     "教": {
       "radical": "攴",
@@ -4685,15 +4916,17 @@
       "structure": [
         "Trái 孝",
         "Phải 攵"
-      ]
+      ],
+      "mnemonic": "Bên trái có 孝, bên phải 攵 như tay đang làm mẫu. Người lớn làm thử một lần để dạy trẻ làm theo."
     },
     "來": {
       "radical": "人",
       "radicalName": "nhân",
       "structure": [
-        "Thành phần thứ nhất chồng nét 十",
-        "Thành phần thứ hai (Trên 从 · Dưới 人)"
-      ]
+        "Giữa là nét ngang và nét sổ của thân cây, chân xòe hai nét.",
+        "Hai bên thân có hai dáng người 人 nhỏ."
+      ],
+      "mnemonic": "Hai dáng người nhỏ đứng hai bên một thân lúa mì. Hình dung cả hai cùng bước đến xem bông lúa."
     },
     "去": {
       "radical": "厶",
@@ -4701,7 +4934,8 @@
       "structure": [
         "Trên 土",
         "Dưới 厶"
-      ]
+      ],
+      "mnemonic": "Trên còn mảnh đất 土, dưới có nét cong 厶 như dấu giày. Người đi rồi chỉ để lại một dấu."
     },
     "校": {
       "radical": "木",
@@ -4709,7 +4943,8 @@
       "structure": [
         "Trái 木",
         "Phải 交"
-      ]
+      ],
+      "mnemonic": "Cây 木 đứng cạnh 交 có nét giao nhau. Rẽ ở ngã tư dưới cây là tới trường 學校."
     },
     "昨": {
       "radical": "日",
@@ -4717,22 +4952,25 @@
       "structure": [
         "Trái 日",
         "Phải 乍"
-      ]
+      ],
+      "mnemonic": "Bên mặt trời 日 có 乍 như vạch đánh dấu lịch. Dời dấu về trước một ô được ngày hôm qua, 昨天."
     },
     "跟": {
       "radical": "足",
       "radicalName": "túc",
       "structure": [
-        "Trái dạng đứng bên trái của 足.",
+        "Trái ⻊, dạng đứng bên trái của 足.",
         "Phải 艮."
-      ]
+      ],
+      "mnemonic": "Bên trái là chân 足 thu gọn, bên phải 艮 như một dấu chân gập. Bước theo đúng dấu người phía trước."
     },
     "水": {
       "radical": "水",
       "radicalName": "thủy",
       "structure": [
         "Giữa nét sổ móc. Trái nét ngang gập. Phải nét phẩy và nét mác."
-      ]
+      ],
+      "mnemonic": "Một dòng nước dọc giữa chữ, tách ra thành những nhánh hai bên. Khi bộ thủy đứng trái, các nhánh thu thành ba giọt 氵."
     },
     "陳": {
       "radical": "阜",
@@ -4740,7 +4978,8 @@
       "structure": [
         "Trái 阝",
         "Phải 東"
-      ]
+      ],
+      "mnemonic": "Bên trái là gò 阝 của 阜, bên phải 東 là đông. Tưởng tượng tìm nhà họ Trần ở phía đông ngọn gò."
     },
     "唱": {
       "radical": "口",
@@ -4748,7 +4987,8 @@
       "structure": [
         "Trái 口",
         "Phải 昌"
-      ]
+      ],
+      "mnemonic": "Miệng 口 bên 昌 có hai ô sáng. Tưởng tượng đèn sân khấu bật hai lượt, người ca sĩ cất tiếng hát."
     },
     "歌": {
       "radical": "欠",
@@ -4756,15 +4996,17 @@
       "structure": [
         "Trái 哥",
         "Phải 欠"
-      ]
+      ],
+      "mnemonic": "哥 có hai ô như miệng trên hai tầng, 欠 gợi người đang lấy hơi. Lấy đủ hơi rồi cất tiếng hát."
     },
     "跳": {
       "radical": "足",
       "radicalName": "túc",
       "structure": [
-        "Trái dạng đứng bên trái của 足.",
+        "Trái ⻊, dạng đứng bên trái của 足.",
         "Phải 兆."
-      ]
+      ],
+      "mnemonic": "Chân 足 thu gọn cạnh 兆 có nét bắn ra. Khi bật nhảy, bụi bay sang hai phía."
     },
     "舞": {
       "radical": "舛",
@@ -4773,7 +5015,8 @@
         "Trên nét phẩy ngắn và ngang.",
         "Giữa là cụm nét sổ song song.",
         "Dưới 舛."
-      ]
+      ],
+      "mnemonic": "Các nét dọc phía trên như tua, 舛 phía dưới gợi hai chân đổi hướng. Hình dung tua bay theo mỗi bước múa."
     },
     "做": {
       "radical": "人",
@@ -4781,14 +5024,16 @@
       "structure": [
         "Trái 亻",
         "Phải 故"
-      ]
+      ],
+      "mnemonic": "Người 亻 mở lại việc cũ 故 bỏ dở và ngồi làm nốt. Động tác bắt tay làm nhắc 做."
     },
     "業": {
       "radical": "木",
       "radicalName": "mộc",
       "structure": [
         "Trên 业. Dưới cụm nét có dạng 羊 và hai nét tỏa sang bên."
-      ]
+      ],
+      "mnemonic": "Nhiều nét dọc trên giống giá treo, các nét dưới như chân đỡ. Hết buổi làm việc, cất đồ nghề lên giá."
     },
     "運": {
       "radical": "辵",
@@ -4796,7 +5041,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 軍"
-      ]
+      ],
+      "mnemonic": "Bước 辶 kéo 軍 có xe 車 ở trong. Cho xe lăn bánh chở đồ để nhớ «vận chuyển»."
     },
     "動": {
       "radical": "力",
@@ -4804,7 +5050,8 @@
       "structure": [
         "Trái 重",
         "Phải 力"
-      ]
+      ],
+      "mnemonic": "Bên trái có vật nặng 重, bên phải có sức 力. Kéo đến khi vật nhúc nhích, nhớ 動."
     },
     "打": {
       "radical": "手",
@@ -4812,7 +5059,8 @@
       "structure": [
         "Trái 扌",
         "Phải 丁"
-      ]
+      ],
+      "mnemonic": "Tay 扌 giữ chiếc đinh 丁 để gõ. Nhớ động tác tay bấm số trong 打電話."
     },
     "遊": {
       "radical": "辵",
@@ -4820,7 +5068,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 斿"
-      ]
+      ],
+      "mnemonic": "Nét đi 辶 ôm 斿, trong đó có 子. Đứa trẻ đi theo cờ nhỏ, ra ngoài chơi."
     },
     "戲": {
       "radical": "戈",
@@ -4828,7 +5077,8 @@
       "structure": [
         "Trái 䖒",
         "Phải 戈"
-      ]
+      ],
+      "mnemonic": "Bên phải là 戈, bên trái là dáng 䖒 như đạo cụ. Người trên sân khấu múa cây qua giả trong một trò diễn."
     },
     "聽": {
       "radical": "耳",
@@ -4836,7 +5086,8 @@
       "structure": [
         "Trái 耳 ở trên 壬.",
         "Phải lần lượt 十, 罒, 一 và 心."
-      ]
+      ],
+      "mnemonic": "Nhìn tai 耳 bên trái, rồi tìm 十, 罒, 一 và 心 bên phải. Tưởng tượng dồn cả tai lẫn tâm vào lời người đang nói."
     },
     "音": {
       "radical": "音",
@@ -4844,7 +5095,8 @@
       "structure": [
         "Trên 立",
         "Dưới 日"
-      ]
+      ],
+      "mnemonic": "Đặt dáng 立 lên ô dưới như chiếc loa có chân. Đứng cạnh, bạn nghe âm thanh phát từ ô loa."
     },
     "樂": {
       "radical": "木",
@@ -4852,7 +5104,8 @@
       "structure": [
         "Trên 白 nằm giữa hai 幺.",
         "Dưới 木."
-      ]
+      ],
+      "mnemonic": "Hai sợi như 幺 nằm hai bên 白, dưới là đế 木. Gảy dây trên thân gỗ để nhớ âm nhạc 音樂."
     },
     "玩": {
       "radical": "玉",
@@ -4860,14 +5113,16 @@
       "structure": [
         "Trái 王",
         "Phải 元"
-      ]
+      ],
+      "mnemonic": "Ngọc viết giống 王 đứng cạnh 元. Tưởng tượng hai bạn chuyền một viên bi ngọc qua lại."
     },
     "手": {
       "radical": "手",
       "radicalName": "thủ",
       "structure": [
         "Một nét phẩy ngang, hai nét ngang và một nét sổ móc."
-      ]
+      ],
+      "mnemonic": "Các nét ngang như ngón xòe, móc dưới như cổ tay. Khi ghép ở bên trái, bàn tay thu thành 扌."
     },
     "機": {
       "radical": "木",
@@ -4875,7 +5130,8 @@
       "structure": [
         "Trái 木",
         "Phải 幾"
-      ]
+      ],
+      "mnemonic": "Hai sợi 幺 trong 幾 nằm sát khung gỗ 木. Kéo sợi qua khung như một cỗ máy dệt."
     },
     "飯": {
       "radical": "食",
@@ -4883,7 +5139,8 @@
       "structure": [
         "Trái 飠",
         "Phải 反"
-      ]
+      ],
+      "mnemonic": "Bên trái 飠 gợi đồ ăn, bên phải 反 gợi lật lại. Xới cơm một vòng cho hạt ở đáy nồi trở lên trên."
     },
     "聊": {
       "radical": "耳",
@@ -4891,7 +5148,8 @@
       "structure": [
         "Trái 耳",
         "Phải 卯"
-      ]
+      ],
+      "mnemonic": "Bên tai 耳 là 卯 có hai phía quay vào nhau. Hình dung hai bạn trò chuyện, thay nhau nói và nghiêng tai nghe."
     },
     "聲": {
       "radical": "耳",
@@ -4899,7 +5157,8 @@
       "structure": [
         "Trên 殸",
         "Dưới 耳"
-      ]
+      ],
+      "mnemonic": "Phía trên như vật gõ 殸, phía dưới là tai 耳. Gõ nhẹ một cái, tai vẫn nghe tiếng vang."
     },
     "旅": {
       "radical": "方",
@@ -4907,7 +5166,8 @@
       "structure": [
         "Trái 方.",
         "Phải nét phẩy ngắn và ngang ở trên, phần gấu chữ 衣 ở dưới."
-      ]
+      ],
+      "mnemonic": "Phương 方 ở trái như cờ chỉ đường, phần phải dưới như vạt áo. Theo lá cờ, vạt áo bay trên chuyến đi."
     },
     "行": {
       "radical": "行",
@@ -4915,7 +5175,8 @@
       "structure": [
         "Trái 彳",
         "Phải 亍"
-      ]
+      ],
+      "mnemonic": "Hai bên 彳 và 亍 giống hai lượt bước nối nhau. Cứ bước đều trên đường đi."
     },
     "讀": {
       "radical": "言",
@@ -4923,15 +5184,17 @@
       "structure": [
         "Trái 言",
         "Phải 賣"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 có 賣 gợi người bán. Người bán nhìn vào bảng rồi đọc từng giá tiền cho khách."
     },
     "北": {
       "radical": "匕",
       "radicalName": "chủy",
       "structure": [
-        "Trái 丬",
-        "Phải 匕"
-      ]
+        "Trái có nét ngang ngắn, nét sổ và nét hất.",
+        "Phải 匕."
+      ],
+      "mnemonic": "Nhìn hai dáng quay lưng, bên phải như 匕. Một người quay về phía bắc, hướng tới 北京."
     },
     "京": {
       "radical": "亠",
@@ -4940,7 +5203,8 @@
         "Trên 亠",
         "Giữa 口",
         "Dưới 小"
-      ]
+      ],
+      "mnemonic": "Thấy mái 亠, ô cửa 口 và dáng 小 kê ở dưới. Ghép chúng thành cổng cao của kinh đô để nhớ 北京."
     },
     "花": {
       "radical": "艸",
@@ -4948,7 +5212,8 @@
       "structure": [
         "Trên 艹",
         "Dưới 化"
-      ]
+      ],
+      "mnemonic": "Cỏ 艹 nằm trên 化 gợi thay đổi. Nụ xanh đổi màu khi nở thành hoa."
     },
     "課": {
       "radical": "言",
@@ -4956,7 +5221,8 @@
       "structure": [
         "Trái 言",
         "Phải 果"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 là quả 果. Thầy kể chuyện một cái cây ra quả trong tiết học."
     },
     "雨": {
       "radical": "雨",
@@ -4964,7 +5230,8 @@
       "structure": [
         "Trên 一.",
         "Dưới khung 冂, có nét sổ giữa và bốn chấm hai bên."
-      ]
+      ],
+      "mnemonic": "Vạch 一 ở trên giống mây, bốn chấm nằm trong khung. Hình dung mưa rơi thành bốn giọt trước cửa sổ."
     },
     "回": {
       "radical": "囗",
@@ -4972,14 +5239,16 @@
       "structure": [
         "Khung bao kín 囗",
         "Bên trong 口"
-      ]
+      ],
+      "mnemonic": "Một ô nhỏ nằm trong khung lớn. Đi vòng ngoài một lượt rồi trở về ô xuất phát."
     },
     "門": {
       "radical": "門",
       "radicalName": "môn",
       "structure": [
         "Hai cánh trái và phải tạo thành khung mở phía dưới, mỗi cánh có hai khoang."
-      ]
+      ],
+      "mnemonic": "Hai cánh đứng đối nhau, mỗi cánh có ô nhỏ. Khoảng trống giữa hai cánh là lối vào."
     },
     "部": {
       "radical": "邑",
@@ -4987,7 +5256,8 @@
       "structure": [
         "Trái 咅",
         "Phải 阝"
-      ]
+      ],
+      "mnemonic": "Bên 咅 có ô miệng, bên phải là 阝 của 邑. Hình dung ở cổng khu làm việc, có người gọi từng bộ phận."
     },
     "影": {
       "radical": "彡",
@@ -4995,7 +5265,8 @@
       "structure": [
         "Trái 景",
         "Phải 彡"
-      ]
+      ],
+      "mnemonic": "Bên cảnh 景 có ba vệt 彡 kéo xiên như bóng đổ. Khi đèn chiếu lên màn, hình bóng gợi 電影."
     },
     "車": {
       "radical": "車",
@@ -5003,7 +5274,8 @@
       "structure": [
         "Thành phần thứ nhất chồng nét 十",
         "Thành phần thứ hai 旦"
-      ]
+      ],
+      "mnemonic": "Khung giữa như thùng xe, đường sổ xuyên qua như trục. Nhìn chiếc xe từ trên cao."
     },
     "茶": {
       "radical": "艸",
@@ -5012,7 +5284,8 @@
         "Trên 艹.",
         "Giữa 人.",
         "Dưới cụm nét giống 木, tách hai nét bên."
-      ]
+      ],
+      "mnemonic": "Có cỏ 艹 ở trên, người 人 ở giữa và dáng cây ở dưới. Tưởng tượng người hái những lá chè non."
     },
     "咖": {
       "radical": "口",
@@ -5020,7 +5293,8 @@
       "structure": [
         "Trái 口",
         "Phải 加"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh 加 gợi «thêm». Nhấp cà phê xong, mở miệng gọi «thêm sữa»."
     },
     "啡": {
       "radical": "口",
@@ -5028,7 +5302,8 @@
       "structure": [
         "Trái 口",
         "Phải 非"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh hai dãy nét của 非. Ngồi giữa hai dãy bàn, nhấp ngụm cà phê và nhớ chữ thứ hai của 咖啡."
     },
     "酒": {
       "radical": "酉",
@@ -5036,7 +5311,8 @@
       "structure": [
         "Trái 氵",
         "Phải 酉"
-      ]
+      ],
+      "mnemonic": "Ba giọt nước 氵 cạnh bình 酉. Nghiêng bình xuống, rượu chảy thành dòng."
     },
     "杯": {
       "radical": "木",
@@ -5044,7 +5320,8 @@
       "structure": [
         "Trái 木",
         "Phải 不"
-      ]
+      ],
+      "mnemonic": "Ghép gỗ 木 với 不 gợi câu «đừng làm đổ». Hai tay giữ chắc chiếc cốc gỗ."
     },
     "還": {
       "radical": "辵",
@@ -5052,7 +5329,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 睘"
-      ]
+      ],
+      "mnemonic": "Nét đi 辶 vòng quanh 睘 như vòng qua một cổng. Hết vòng lại trở về cổng cũ."
     },
     "介": {
       "radical": "人",
@@ -5060,7 +5338,8 @@
       "structure": [
         "Trên 人",
         "Dưới (Trái 丿 · Phải 丨)"
-      ]
+      ],
+      "mnemonic": "Dáng 人 đứng trên hai vạch tách đôi. Tưởng tượng một người ở giữa giới thiệu hai bạn đứng hai bên."
     },
     "紹": {
       "radical": "糸",
@@ -5068,7 +5347,8 @@
       "structure": [
         "Trái 糸",
         "Phải 召"
-      ]
+      ],
+      "mnemonic": "Bên tơ là 召 gợi gọi lại. Gọi hai người đến rồi dùng sợi chỉ tưởng tượng nối họ, như khi giới thiệu."
     },
     "首": {
       "radical": "首",
@@ -5076,7 +5356,8 @@
       "structure": [
         "Trên 䒑",
         "Dưới 自"
-      ]
+      ],
+      "mnemonic": "Hai nét trên như tóc, dưới 自 như mũi. Nhìn từ tóc xuống mũi để nhớ «đầu», rồi tập đếm bài hát bằng 首."
     },
     "寫": {
       "radical": "宀",
@@ -5084,7 +5365,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 舄"
-      ]
+      ],
+      "mnemonic": "Dưới mái 宀, đặt bàn có mấy giọt mực như phần cuối 舄. Ngồi vào bàn và viết tên mình."
     },
     "想": {
       "radical": "心",
@@ -5092,7 +5374,8 @@
       "structure": [
         "Trên 相",
         "Dưới 心"
-      ]
+      ],
+      "mnemonic": "Trong 相 có mắt 目 nhìn cây 木, bên dưới là tim 心. Thấy cái cây cũ, bạn nghĩ đến người từng ngồi dưới đó."
     },
     "禮": {
       "radical": "示",
@@ -5100,7 +5383,8 @@
       "structure": [
         "Trái 示",
         "Phải 豊"
-      ]
+      ],
+      "mnemonic": "Bên 示 là khay đồ lễ 豊. Đặt lễ vật lên khay rồi cúi chào."
     },
     "物": {
       "radical": "牛",
@@ -5108,7 +5392,8 @@
       "structure": [
         "Trái 牛",
         "Phải 勿"
-      ]
+      ],
+      "mnemonic": "Bò 牛 bên 勿 có những nét như dây buộc. Buộc thẻ vào từng món hàng con bò chở."
     },
     "說": {
       "radical": "言",
@@ -5116,7 +5401,8 @@
       "structure": [
         "Trái 言",
         "Phải 兑"
-      ]
+      ],
+      "mnemonic": "Bên lời 言 có 兌 chứa một ô miệng trên hai chân. Đứng lên, mở miệng và nói."
     },
     "在": {
       "radical": "土",
@@ -5124,7 +5410,8 @@
       "structure": [
         "Góc trên trái có nét ngang và nét phẩy, giữa là nét sổ.",
         "Dưới phải 土."
-      ]
+      ],
+      "mnemonic": "Nét sổ ngay trên mảnh đất 土 như cọc địa chỉ. Cắm cọc xuống đúng nơi người đó đang ở."
     },
     "院": {
       "radical": "阜",
@@ -5132,7 +5419,8 @@
       "structure": [
         "Trái 阝",
         "Phải 完"
-      ]
+      ],
+      "mnemonic": "Bên trái là gò 阝 của 阜, bên phải 完 có mái trên cùng. Hình dung một khu có nhiều nhà dưới chân gò, như 醫院."
     },
     "週": {
       "radical": "辵",
@@ -5140,14 +5428,16 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 周"
-      ]
+      ],
+      "mnemonic": "Nét đi 辶 bao lấy 周 như một vòng đường. Đi hết bảy ngày rồi quay về đầu một tuần mới."
     },
     "末": {
       "radical": "木",
       "radicalName": "mộc",
       "structure": [
         "Dạng 木 có thêm nét ngang dài ở trên cùng."
-      ]
+      ],
+      "mnemonic": "Một nét ngang nằm ở tận ngọn cây 木. Ngọn là đầu cuối của cây, gợi 週末."
     },
     "或": {
       "radical": "戈",
@@ -5155,7 +5445,8 @@
       "structure": [
         "Ngoài 戈 ở trên và bên phải.",
         "Trong 口 với 一 bên dưới."
-      ]
+      ],
+      "mnemonic": "Bên trong lưỡi 戈 có 口 và vạch ngang. Tưởng tượng hai lựa chọn, hoặc mở miệng nói, hoặc giơ vũ khí."
     },
     "者": {
       "radical": "老",
@@ -5163,7 +5454,8 @@
       "structure": [
         "Trên 耂",
         "Dưới 日"
-      ]
+      ],
+      "mnemonic": "Dưới dáng 耂 có ô như thẻ. Đeo thẻ chỉ người làm việc đó, như 記者 là người làm báo."
     },
     "雖": {
       "radical": "隹",
@@ -5171,7 +5463,8 @@
       "structure": [
         "Trái 虽",
         "Phải 隹"
-      ]
+      ],
+      "mnemonic": "Bên trái 虽 có 虫 ở dưới, bên phải là chim 隹. Tuy sâu núp dưới lá, chim vẫn nhìn thấy."
     },
     "然": {
       "radical": "火",
@@ -5179,7 +5472,8 @@
       "structure": [
         "Trên trái phần dạng 夕 có hai chấm, trên phải 犬.",
         "Dưới 灬."
-      ]
+      ],
+      "mnemonic": "Bên trên như miếng thịt và 犬, dưới có lửa 灬. Thấy khói, nhìn lại bếp rồi thốt «thì ra là vậy»."
     },
     "錢": {
       "radical": "金",
@@ -5187,7 +5481,8 @@
       "structure": [
         "Trái 金",
         "Phải 戔"
-      ]
+      ],
+      "mnemonic": "Bên kim loại 金 là hai nét xiên móc trong 戔. Tưởng tượng dụng cụ khắc giá trị lên mặt đồng tiền."
     },
     "闆": {
       "radical": "門",
@@ -5195,7 +5490,8 @@
       "structure": [
         "Khung mở phía dưới 門",
         "Bên trong 品"
-      ]
+      ],
+      "mnemonic": "Trong cửa 門 có 品 với ba ô miệng 口. Ông chủ quán đứng ở cửa nghe ba khách cùng gọi món."
     },
     "空": {
       "radical": "穴",
@@ -5203,7 +5499,8 @@
       "structure": [
         "Trên 穴",
         "Dưới 工"
-      ]
+      ],
+      "mnemonic": "Dưới hang 穴 chỉ có một thanh đỡ 工. Nhìn qua thanh gỗ, bên trong vẫn trống."
     },
     "借": {
       "radical": "人",
@@ -5211,14 +5508,16 @@
       "structure": [
         "Trái 亻",
         "Phải 昔"
-      ]
+      ],
+      "mnemonic": "Người 亻 nhìn lại ảnh 昔 của hôm trước, nhớ ra cuốn sách bạn cho mượn vẫn chưa trả."
     },
     "班": {
       "radical": "玉",
       "radicalName": "ngọc",
       "structure": [
         "Trái và phải là 王. Ở giữa có một nét chấm và một nét phẩy."
-      ]
+      ],
+      "mnemonic": "Hai bên đều có dáng 王, giữa là nét như đường phân ca. Đến lượt nhóm mình thì vào làm, gợi 上班."
     },
     "公": {
       "radical": "八",
@@ -5226,7 +5525,8 @@
       "structure": [
         "Trên 八",
         "Dưới 厶"
-      ]
+      ],
+      "mnemonic": "八 xòe về hai phía, bên dưới có 厶 gợi một phần riêng. Chia phần riêng cho mọi người dùng chung, như xe 公車."
     },
     "司": {
       "radical": "口",
@@ -5234,7 +5534,8 @@
       "structure": [
         "Ngoài là nét ngang gập móc mở về trái.",
         "Trong là 一 ở trên 口."
-      ]
+      ],
+      "mnemonic": "Trong khung nét móc có 一 và 口 như mặt quầy có người lên tiếng. Người quản việc gọi mọi người đến 公司."
     },
     "餐": {
       "radical": "食",
@@ -5242,7 +5543,8 @@
       "structure": [
         "Trên là 歹 và 又, có nét sổ ở góc trên trái.",
         "Dưới 食."
-      ]
+      ],
+      "mnemonic": "Tay 又 ở phía trên, thức ăn 食 nằm dưới. Bày thức ăn lên bàn thì cả nhà bắt đầu dùng bữa."
     },
     "廳": {
       "radical": "广",
@@ -5250,7 +5552,8 @@
       "structure": [
         "Bao từ góc trên trái 广",
         "Bên trong 聽"
-      ]
+      ],
+      "mnemonic": "Bên trong mái lớn 广 có chữ 聽. Hình dung cả phòng rộng ngồi im nghe người ở đầu phòng nói."
     },
     "超": {
       "radical": "走",
@@ -5258,7 +5561,8 @@
       "structure": [
         "Bao từ góc dưới trái 走",
         "Bên trong 召"
-      ]
+      ],
+      "mnemonic": "Bên bước 走 có 召 gợi tiếng gọi. Nghe gọi, người chạy bước vượt qua vạch."
     },
     "市": {
       "radical": "巾",
@@ -5266,7 +5570,8 @@
       "structure": [
         "Trên 亠",
         "Dưới 巾"
-      ]
+      ],
+      "mnemonic": "Dưới mái 亠 treo một tấm khăn 巾. Nhiều mái cùng treo khăn rao bán là khu chợ."
     },
     "搭": {
       "radical": "手",
@@ -5274,7 +5579,8 @@
       "structure": [
         "Trái 扌",
         "Phải 荅"
-      ]
+      ],
+      "mnemonic": "Thấy tay 扌 cạnh 荅 có dáng 合 như chỗ ghép. Nắm tay vịn khi bước lên xe, như 搭公車."
     },
     "騎": {
       "radical": "馬",
@@ -5282,7 +5588,8 @@
       "structure": [
         "Trái 馬",
         "Phải 奇"
-      ]
+      ],
+      "mnemonic": "Con ngựa 馬 cạnh 奇 có dáng người 大 ở trên. Hình dung người ngồi cao trên lưng ngựa."
     },
     "摩": {
       "radical": "手",
@@ -5290,7 +5597,8 @@
       "structure": [
         "Bao từ góc trên trái 麻",
         "Bên trong 手"
-      ]
+      ],
+      "mnemonic": "Tay 手 phía dưới chà lên tấm vải gai 麻. Nhớ âm «ma» trong 摩托車 qua động tác xoa."
     },
     "托": {
       "radical": "手",
@@ -5298,7 +5606,8 @@
       "structure": [
         "Trái 扌",
         "Phải 乇"
-      ]
+      ],
+      "mnemonic": "Bàn tay 扌 đội cụm 乇 lên như đỡ đồ trên yên xe. Hình dung đang đỡ chiếc xe khỏi nghiêng trong 摩托車."
     },
     "自": {
       "radical": "自",
@@ -5306,7 +5615,8 @@
       "structure": [
         "Trên 丿",
         "Dưới 目"
-      ]
+      ],
+      "mnemonic": "Phần dưới giống mắt 目, nét phẩy trên như sống mũi nhô ra. Chỉ vào mũi để nói «chính mình»."
     },
     "走": {
       "radical": "走",
@@ -5314,7 +5624,8 @@
       "structure": [
         "Trên 土",
         "Dưới 龰"
-      ]
+      ],
+      "mnemonic": "Trên có đất 土, dưới như bàn chân duỗi ra. Đặt chân xuống đất và đi từng bước."
     },
     "遠": {
       "radical": "辵",
@@ -5322,7 +5633,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 袁"
-      ]
+      ],
+      "mnemonic": "Nét đi 辶 bên 袁 có cụm như vạt áo. Hình dung người đi xa dần, đến lúc chỉ còn thấy vạt áo bé xíu."
     },
     "汽": {
       "radical": "水",
@@ -5330,7 +5642,8 @@
       "structure": [
         "Trái 氵",
         "Phải 气"
-      ]
+      ],
+      "mnemonic": "Ba giọt 氵 nằm cạnh hơi 气. Nước bốc hơi làm bạn nghĩ tới đầu máy cũ, rồi nhớ chữ 汽 trong 汽車."
     },
     "照": {
       "radical": "火",
@@ -5338,14 +5651,16 @@
       "structure": [
         "Trên 昭",
         "Dưới 灬"
-      ]
+      ],
+      "mnemonic": "Dưới 昭 gợi sáng có bốn chấm lửa 灬. Rọi đèn vào mặt cho đủ sáng rồi chụp ảnh."
     },
     "片": {
       "radical": "片",
       "radicalName": "phiến",
       "structure": [
         "Trái nét phẩy dài, phải là cụm nét sổ, nét ngang và nét ngang gập."
-      ]
+      ],
+      "mnemonic": "Nét phẩy dài giống mép vừa cắt, các nét gập là miếng mỏng đã tách. Cầm miếng mỏng như cầm một tấm ảnh."
     },
     "現": {
       "radical": "玉",
@@ -5353,22 +5668,25 @@
       "structure": [
         "Trái 王",
         "Phải 見"
-      ]
+      ],
+      "mnemonic": "Bên ngọc dáng 王 có 見 gợi nhìn thấy. Lau bụi đi, ánh ngọc hiện ra trước mắt."
     },
     "東": {
       "radical": "木",
       "radicalName": "mộc",
       "structure": [
-        "Thành phần thứ nhất chồng nét 十",
-        "Thành phần thứ hai (Trên 日 · Dưới 人)"
-      ]
+        "Giữa là khung như 日 nằm trên thân cây.",
+        "Nét sổ xuyên khung. Trên có nét ngang, dưới có hai nét tỏa."
+      ],
+      "mnemonic": "Hình 日 nằm giữa các cành như một vầng mặt trời bị thân cây chắn ngang. Tưởng tượng nắng vừa ló phía đông."
     },
     "西": {
       "radical": "襾",
       "radicalName": "á",
       "structure": [
         "Trên 一. Bên dưới là khung 囗 chứa hai nét cong ngắn."
-      ]
+      ],
+      "mnemonic": "Dưới nét ngang có khung ôm hai nét cong. Tưởng tượng nhìn qua cửa sổ thấy mặt trời lặn về phía tây."
     },
     "貴": {
       "radical": "貝",
@@ -5376,7 +5694,8 @@
       "structure": [
         "Trên 中 và 一.",
         "Dưới 貝."
-      ]
+      ],
+      "mnemonic": "Ở dưới cùng là vỏ tiền 貝. Tưởng tượng món hàng đặt cao trên quầy, giá bằng cả một xâu vỏ nên rất đắt."
     },
     "姓": {
       "radical": "女",
@@ -5384,7 +5703,8 @@
       "structure": [
         "Trái 女",
         "Phải 生"
-      ]
+      ],
+      "mnemonic": "Người mẹ 女 bế đứa bé mới sinh 生. Cả nhà chọn một họ để ghi vào giấy khai sinh."
     },
     "稱": {
       "radical": "禾",
@@ -5392,7 +5712,8 @@
       "structure": [
         "Trái 禾",
         "Phải 爯"
-      ]
+      ],
+      "mnemonic": "Bên trái là 禾, bên phải 爯 có dáng tay nhấc. Tưởng tượng nhấc bao thóc lên cân rồi đọc tên người gửi."
     },
     "呼": {
       "radical": "口",
@@ -5400,7 +5721,8 @@
       "structure": [
         "Trái 口",
         "Phải 乎"
-      ]
+      ],
+      "mnemonic": "Miệng 口 đặt bên 乎. Tưởng tượng chụm môi gọi thật dài «hô!», gợi tiếng gọi trong 稱呼."
     },
     "喂": {
       "radical": "口",
@@ -5408,7 +5730,8 @@
       "structure": [
         "Trái 口",
         "Phải 畏"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh 畏 gợi lo lắng. Đầu dây im bặt, bạn áp máy sát miệng gọi «a lô?»."
     },
     "找": {
       "radical": "手",
@@ -5416,7 +5739,8 @@
       "structure": [
         "Trái 扌",
         "Phải 戈"
-      ]
+      ],
+      "mnemonic": "Tay 扌 lần quanh tủ tìm vật có dáng lưỡi 戈. Cứ nhớ bàn tay lục tìm."
     },
     "菜": {
       "radical": "艸",
@@ -5424,7 +5748,8 @@
       "structure": [
         "Trên 艹",
         "Dưới 采"
-      ]
+      ],
+      "mnemonic": "Bên trên là ngọn cỏ 艹, bên dưới 采 như tay đang hái. Hái rau đem về nấu thành món ăn."
     },
     "接": {
       "radical": "手",
@@ -5432,7 +5757,8 @@
       "structure": [
         "Trái 扌",
         "Phải 妾"
-      ]
+      ],
+      "mnemonic": "Tay 扌 bên 妾 có 立 trên 女. Tưởng tượng người vừa đứng dậy giơ tay đỡ em bé để nhớ «đón, nhận»."
     },
     "送": {
       "radical": "辵",
@@ -5440,7 +5766,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 关"
-      ]
+      ],
+      "mnemonic": "Bước 辶 ôm 关 như hình một gói đồ. Mang gói đi tận nơi rồi đưa cho người nhận."
     },
     "看": {
       "radical": "目",
@@ -5448,7 +5775,8 @@
       "structure": [
         "Trên 龵",
         "Dưới 目"
-      ]
+      ],
+      "mnemonic": "Bàn tay 龵 nằm ngay trên mắt 目. Che nắng bằng tay rồi nhìn ra xa."
     },
     "爸": {
       "radical": "父",
@@ -5456,7 +5784,8 @@
       "structure": [
         "Trên 父",
         "Dưới 巴"
-      ]
+      ],
+      "mnemonic": "Cha 父 ở trên 巴, thành phần nhắc âm. Tưởng tượng cha đứng trên bục và em bé gọi với «ba ơi!»."
     },
     "累": {
       "radical": "糸",
@@ -5464,7 +5793,8 @@
       "structure": [
         "Trên 田",
         "Dưới 糸"
-      ]
+      ],
+      "mnemonic": "Trên là ruộng 田, dưới là bó chỉ 糸. Làm ngoài ruộng xong còn phải gỡ chỉ rối, nghĩ đến thôi đã thấy mệt."
     },
     "只": {
       "radical": "口",
@@ -5472,16 +5802,17 @@
       "structure": [
         "Trên 口",
         "Dưới 八"
-      ]
+      ],
+      "mnemonic": "Miệng 口 nằm trên hai nét 八. Tưởng tượng miệng đọc hai lựa chọn rồi chốt «chỉ lấy một»."
     },
     "養": {
       "radical": "食",
       "radicalName": "thực",
       "structure": [
-        "Trên 䒑",
-        "Giữa 夫",
-        "Dưới 良"
-      ]
+        "Trên là phần dạng 羊, với hai nét ngắn như sừng.",
+        "Dưới là dạng của 食, phần gấu giống 良."
+      ],
+      "mnemonic": "Tưởng tượng cho dê ăn mỗi sáng. Hai nét trên như sừng, phần dưới có dạng 食, nhắc «cho ăn để nuôi»."
     },
     "林": {
       "radical": "木",
@@ -5489,7 +5820,8 @@
       "structure": [
         "Trái 木",
         "Phải 木"
-      ]
+      ],
+      "mnemonic": "Đặt hai cây 木 sát cạnh nhau. Trồng thêm cây nữa là thành một khoảng rừng."
     },
     "要": {
       "radical": "襾",
@@ -5497,7 +5829,8 @@
       "structure": [
         "Trên 覀",
         "Dưới 女"
-      ]
+      ],
+      "mnemonic": "Một người 女 đứng dưới nắp 覀. Cô chỉ món đồ có nắp rồi nói «tôi muốn cái này»."
     },
     "碗": {
       "radical": "石",
@@ -5505,7 +5838,8 @@
       "structure": [
         "Trái 石",
         "Phải 宛"
-      ]
+      ],
+      "mnemonic": "Bên đá 石 có 宛 với nét cong dưới mái. Khoét một hốc tròn vào hòn đá để làm bát."
     },
     "次": {
       "radical": "欠",
@@ -5513,7 +5847,8 @@
       "structure": [
         "Trái 二",
         "Phải 欠"
-      ]
+      ],
+      "mnemonic": "Hai nét ngắn ở trái như hai dấu đếm, phía 欠 như người lấy hơi. Mỗi lần làm lại, thêm một dấu."
     },
     "輛": {
       "radical": "車",
@@ -5521,14 +5856,16 @@
       "structure": [
         "Trái 車",
         "Phải 兩"
-      ]
+      ],
+      "mnemonic": "Xe 車 cạnh 兩 chứa hai dáng giống nhau. Xếp hai chiếc cạnh nhau rồi đếm từng chiếc bằng 輛."
     },
     "失": {
       "radical": "大",
       "radicalName": "đại",
       "structure": [
         "Nét phẩy ngắn và hai nét ngang ở trên. Hai nét tỏa xuống giống 人."
-      ]
+      ],
+      "mnemonic": "Phần trên như tay tuột món đồ, hai nét dưới xòe như đồ đang rơi. Rơi khỏi tay là mất."
     },
     "望": {
       "radical": "月",
@@ -5536,7 +5873,8 @@
       "structure": [
         "Trên (Trái 亡 · Phải 月)",
         "Dưới 王"
-      ]
+      ],
+      "mnemonic": "Thấy trăng 月 bên 亡, ở dưới có dáng 王. Đứng ngóng lên nhìn trăng để nhớ «mong, ngóng»."
     },
     "商": {
       "radical": "口",
@@ -5545,7 +5883,8 @@
         "Trên 亠",
         "Giữa 丷",
         "Dưới 冏"
-      ]
+      ],
+      "mnemonic": "Mái 亠 trên mặt quầy có các ô miệng. Hình dung người bán đứng dưới mái, gọi khách ghé 商店."
     },
     "店": {
       "radical": "广",
@@ -5553,7 +5892,8 @@
       "structure": [
         "Bao từ góc trên trái 广",
         "Bên trong 占"
-      ]
+      ],
+      "mnemonic": "Góc mái 广 che ô quầy của 占. Tưởng tượng người bán mở cửa rồi đứng sau quầy."
     },
     "洗": {
       "radical": "水",
@@ -5561,7 +5901,8 @@
       "structure": [
         "Trái 氵",
         "Phải 先"
-      ]
+      ],
+      "mnemonic": "Trước 先 hết là lấy nước 氵. Vừa về nhà, việc đầu tiên là rửa tay."
     },
     "漱": {
       "radical": "水",
@@ -5569,7 +5910,8 @@
       "structure": [
         "Trái 氵",
         "Phải 欶"
-      ]
+      ],
+      "mnemonic": "Bên nước 氵 là 欶, phần 欠 giống miệng há. Súc một ngụm rồi nhổ ra."
     },
     "澡": {
       "radical": "水",
@@ -5577,7 +5919,8 @@
       "structure": [
         "Trái 氵",
         "Phải 喿"
-      ]
+      ],
+      "mnemonic": "Bên 氵, chữ 喿 có ba ô miệng phía trên cây. Tưởng tượng ba vòi cùng phun nước vào người đang tắm."
     },
     "陪": {
       "radical": "阜",
@@ -5585,7 +5928,8 @@
       "structure": [
         "Trái 阝",
         "Phải 咅"
-      ]
+      ],
+      "mnemonic": "Một bên có gò 阝, bên 咅 có ô miệng. Vừa trò chuyện vừa đi cùng bạn qua gò."
     },
     "法": {
       "radical": "水",
@@ -5593,7 +5937,8 @@
       "structure": [
         "Trái 氵",
         "Phải 去"
-      ]
+      ],
+      "mnemonic": "Nước 氵 cạnh 去, gợi đi ra. Chỉ cho nước đi đúng một lối để nhớ «cách» trong 方法."
     },
     "趣": {
       "radical": "走",
@@ -5601,7 +5946,8 @@
       "structure": [
         "Bao từ góc dưới trái 走",
         "Bên trong 取"
-      ]
+      ],
+      "mnemonic": "Bước chân 走 đi tới 取 gợi đưa tay lấy. Thấy món thú vị, bạn bước nhanh tới xem."
     },
     "始": {
       "radical": "女",
@@ -5609,7 +5955,8 @@
       "structure": [
         "Trái 女",
         "Phải 台"
-      ]
+      ],
+      "mnemonic": "Người phụ nữ 女 bước lên bục 台. Vừa đứng vào bục, cô ra hiệu bắt đầu."
     },
     "辦": {
       "radical": "辛",
@@ -5617,7 +5964,8 @@
       "structure": [
         "Khung bao kín 辡",
         "Bên trong 力"
-      ]
+      ],
+      "mnemonic": "Đặt sức 力 vào giữa hai chữ 辛 như bị kẹp giữa hai việc khó. Muốn xử lý cho xong, phải bỏ sức và tìm cách."
     },
     "等": {
       "radical": "竹",
@@ -5625,14 +5973,16 @@
       "structure": [
         "Trên đầu tre ⺮.",
         "Dưới 寺."
-      ]
+      ],
+      "mnemonic": "Cây tre ⺮ mọc phía trên chùa 寺. Đứng ngoài cổng chùa dưới bóng tre để đợi bạn."
     },
     "已": {
       "radical": "己",
       "radicalName": "kỷ",
       "structure": [
         "Nét ngang gập bao phía trên, phần thân là nét sổ cong móc. Đầu nét sổ chạm nét ngang giữa."
-      ]
+      ],
+      "mnemonic": "Nét móc bên trong đã lên chạm vạch ngang giữa. Hình dung then đã gài vào nấc giữa để nhớ «đã»."
     },
     "經": {
       "radical": "糸",
@@ -5640,7 +5990,8 @@
       "structure": [
         "Trái 糸",
         "Phải 巠"
-      ]
+      ],
+      "mnemonic": "Sợi tơ đi qua các vạch của 巠 như qua khung cửi. Dệt qua một lượt để nhớ ý đã trải qua, gợi 已經."
     },
     "秒": {
       "radical": "禾",
@@ -5648,7 +5999,8 @@
       "structure": [
         "Trái 禾",
         "Phải 少"
-      ]
+      ],
+      "mnemonic": "Cạnh cây lúa 禾 có 少 gợi ít. Một hạt vừa chạm đất đã qua một giây."
     },
     "分": {
       "radical": "刀",
@@ -5656,7 +6008,8 @@
       "structure": [
         "Trên 八",
         "Dưới 刀"
-      ]
+      ],
+      "mnemonic": "Dao 刀 cắt vật thành hai phía xòe như 八. Chia giờ thành từng phần nhỏ để nhớ nghĩa «phút» của 分."
     },
     "刻": {
       "radical": "刀",
@@ -5664,22 +6017,25 @@
       "structure": [
         "Trái 亥",
         "Phải 刂"
-      ]
+      ],
+      "mnemonic": "Dùng lưỡi 刂 khắc một mốc bên cạnh 亥. Mỗi lần kim đồng hồ qua một mốc lại thêm một khắc."
     },
     "差": {
       "radical": "工",
       "radicalName": "công",
       "structure": [
-        "Bao từ góc trên trái 羊",
-        "Bên trong 工"
-      ]
+        "Trên là dáng 羊, nét phẩy dài kéo xuống trái.",
+        "Dưới phải là 工."
+      ],
+      "mnemonic": "Phần giống 羊 chồm phía trên 工 như dụng cụ bị kê lệch. Kê lệch một bên là sinh ra độ chênh."
     },
     "半": {
       "radical": "十",
       "radicalName": "thập",
       "structure": [
         "Trên hai nét chấm và phẩy. Bên dưới hai nét ngang có một nét sổ đi qua giữa."
-      ]
+      ],
+      "mnemonic": "Nét sổ chia hai vạch ngang, hai nét phía trên tách sang hai bên. Nhìn vật bị chia đôi để nhớ «một nửa» hoặc «rưỡi»."
     },
     "整": {
       "radical": "攴",
@@ -5687,7 +6043,8 @@
       "structure": [
         "Trên 敕",
         "Dưới 正"
-      ]
+      ],
+      "mnemonic": "Phía trên là 敕 như một bó đồ, phía dưới là 正 ngay ngắn. Dùng hai tay chỉnh lại bó cho thẳng."
     },
     "後": {
       "radical": "彳",
@@ -5695,7 +6052,8 @@
       "structure": [
         "Trái 彳",
         "Phải (Trên 幺 · Dưới 夊)"
-      ]
+      ],
+      "mnemonic": "Bên trái là bước chân 彳, bên phải chân vướng sợi 幺. Vấp sợi dây nên bị tụt lại phía sau."
     },
     "時": {
       "radical": "日",
@@ -5703,7 +6061,8 @@
       "structure": [
         "Trái 日",
         "Phải 寺"
-      ]
+      ],
+      "mnemonic": "Mặt trời 日 chiếu xuống sân chùa 寺. Nhìn bóng nắng dịch qua sân để biết giờ."
     },
     "候": {
       "radical": "人",
@@ -5711,7 +6070,8 @@
       "structure": [
         "Trái 亻, tiếp đến nét sổ 丨.",
         "Phải có nét ngang gập ở trên và 矢 ở dưới."
-      ]
+      ],
+      "mnemonic": "Người 亻 đứng bên một cột 丨 và ngó 矢 như nhìn kim chỉ giờ. Nhìn đồng hồ khi chờ tới lúc hẹn, 時候."
     },
     "星": {
       "radical": "日",
@@ -5719,7 +6079,8 @@
       "structure": [
         "Trên 日",
         "Dưới 生"
-      ]
+      ],
+      "mnemonic": "Dưới ô sáng 日 có chữ 生. Tưởng tượng trên trời tối từng đốm sáng mới sinh ra thành sao."
     },
     "期": {
       "radical": "月",
@@ -5727,7 +6088,8 @@
       "structure": [
         "Trái 其",
         "Phải 月"
-      ]
+      ],
+      "mnemonic": "Vầng trăng 月 cạnh hình cái nia 其. Đặt hẹn tuần sau chờ trăng lên mới gặp lại."
     },
     "拜": {
       "radical": "手",
@@ -5735,7 +6097,8 @@
       "structure": [
         "Trái 龵",
         "Phải (Trên 一 · Dưới 丰)"
-      ]
+      ],
+      "mnemonic": "Hai phần chữ giống hai bàn tay hướng vào nhau. Chắp tay trước ngực rồi cúi lạy."
     },
     "周": {
       "radical": "口",
@@ -5743,7 +6106,8 @@
       "structure": [
         "Ngoài 冂.",
         "Trong 土 ở trên 口."
-      ]
+      ],
+      "mnemonic": "Dưới khung 冂 có 土 ở trên 口. Tưởng tượng bước một vòng quanh sân rồi về đúng cổng."
     },
     "最": {
       "radical": "冂",
@@ -5751,7 +6115,8 @@
       "structure": [
         "Trên 日",
         "Dưới 取"
-      ]
+      ],
+      "mnemonic": "Trên là ô giống 日, dưới là 取 có tai 耳 và tay 又. Khum tay bên tai rồi nhắc lại điều quan trọng nhất."
     },
     "近": {
       "radical": "辵",
@@ -5759,7 +6124,8 @@
       "structure": [
         "Bao từ góc dưới trái 辶",
         "Bên trong 斤"
-      ]
+      ],
+      "mnemonic": "Bước 辶 chạy quanh rìu 斤 như một cái mốc. Bước vài bước đã chạm mốc, thế là gần."
     },
     "就": {
       "radical": "尢",
@@ -5767,7 +6133,8 @@
       "structure": [
         "Trái 京",
         "Phải 尤"
-      ]
+      ],
+      "mnemonic": "Bên 京 có 尤 với nét cong như người rẽ gấp. Vừa tới cổng là rẽ ngay, gợi «liền»."
     },
     "到": {
       "radical": "刀",
@@ -5775,7 +6142,8 @@
       "structure": [
         "Trái 至",
         "Phải 刂"
-      ]
+      ],
+      "mnemonic": "至 gợi điểm đến, lưỡi 刂 như vạch kẻ bên phải. Chạm được vạch đích là tới nơi."
     },
     "出": {
       "radical": "凵",
@@ -5783,7 +6151,8 @@
       "structure": [
         "Trên 屮",
         "Dưới 凵"
-      ]
+      ],
+      "mnemonic": "Nhìn mầm 屮 nhô ra khỏi khung 凵 như mầm cỏ lọt qua miệng chậu. Vượt qua miệng chậu là đã ra ngoài."
     },
     "題": {
       "radical": "頁",
@@ -5791,7 +6160,8 @@
       "structure": [
         "Bao từ góc dưới trái 是",
         "Bên trong 頁"
-      ]
+      ],
+      "mnemonic": "Bên 是 có 頁 như một trang giấy trong mẹo này. Ngay đầu trang là câu hỏi ghi trong đề."
     },
     "為": {
       "radical": "火",
@@ -5800,14 +6170,16 @@
         "Trên nét chấm và nét phẩy.",
         "Giữa các nét gập.",
         "Dưới 灬."
-      ]
+      ],
+      "mnemonic": "Bốn chấm 灬 dưới các nét gập giống bếp vừa nhóm. Bạn thấy ai đốt bếp lúc khuya thì hỏi «vì sao?»."
     },
     "果": {
       "radical": "木",
       "radicalName": "mộc",
       "structure": [
         "Phần trên giống 田. Nét sổ kéo xuống và hai nét tỏa ra tạo phần thân cây."
-      ]
+      ],
+      "mnemonic": "Trên các nét như thân cây có một quả vuông dáng 田. Vươn tay lên hái quả vừa chín."
     },
     "海": {
       "radical": "水",
@@ -5815,7 +6187,8 @@
       "structure": [
         "Trái 氵",
         "Phải 每"
-      ]
+      ],
+      "mnemonic": "Nước 氵 từ mỗi nơi 每 cùng đổ về. Nhiều dòng tụ lại thành biển."
     },
     "哎": {
       "radical": "口",
@@ -5823,7 +6196,8 @@
       "structure": [
         "Trái 口",
         "Phải 艾"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh nhánh 艾. Tưởng tượng lá cọ vào mũi, bạn giật mình thốt «ái!»."
     },
     "呀": {
       "radical": "口",
@@ -5831,7 +6205,8 @@
       "structure": [
         "Trái 口",
         "Phải 牙"
-      ]
+      ],
+      "mnemonic": "Miệng 口 cạnh một chiếc răng 牙. Vừa cắn trúng đồ cứng đã kêu «a!»."
     },
     "輕": {
       "radical": "車",
@@ -5839,7 +6214,8 @@
       "structure": [
         "Trái 車",
         "Phải 巠"
-      ]
+      ],
+      "mnemonic": "Bên xe 車 có 巠 trông như những đường mảnh. Xe nhẹ đi qua chỉ hằn một vệt mỏng."
     },
     "平": {
       "radical": "干",
@@ -5847,7 +6223,8 @@
       "structure": [
         "Thành phần thứ nhất chồng nét 丅",
         "Thành phần thứ hai 䒑"
-      ]
+      ],
+      "mnemonic": "Một nét ngang như thanh cân, hai nét nhỏ hai bên ngang sức. Thanh cân nằm phẳng thì mọi thứ yên ổn, gợi 平安."
     },
     "紀": {
       "radical": "糸",
@@ -5855,7 +6232,8 @@
       "structure": [
         "Trái 糸",
         "Phải 己"
-      ]
+      ],
+      "mnemonic": "Sợi tơ ở trái, 己 như một đầu chỉ cuộn. Thắt thêm nút sau mỗi năm rồi đếm để biết tuổi."
     },
     "元": {
       "radical": "儿",
@@ -5863,7 +6241,8 @@
       "structure": [
         "Trên 二",
         "Dưới 儿"
-      ]
+      ],
+      "mnemonic": "Hai vạch 二 nằm trên cặp chân 儿. Tưởng tượng một đồng tiền có chân chạy đi, nhắc 元 là đơn vị tiền."
     },
     "角": {
       "radical": "角",
@@ -5871,7 +6250,8 @@
       "structure": [
         "Trên ⺈ (dạng đầu của 刀).",
         "Dưới 用."
-      ]
+      ],
+      "mnemonic": "Hai nét nhọn ở trên, dưới là phần giống 用. Hình dung vạch chia trên một chiếc sừng cong để nhớ chữ 角 trong đơn vị tiền."
     },
     "塊": {
       "radical": "土",
@@ -5879,7 +6259,8 @@
       "structure": [
         "Trái 土",
         "Phải 鬼"
-      ]
+      ],
+      "mnemonic": "Ma 鬼 lúi húi nhặt từng cục đất 土. Đếm cục nó nhặt để nhớ «cục, miếng»."
     },
     "毛": {
       "radical": "毛",
@@ -5887,7 +6268,8 @@
       "structure": [
         "Thành phần thứ nhất chồng nét 乇",
         "Thành phần thứ hai 一"
-      ]
+      ],
+      "mnemonic": "Những nét ngang như sợi lông, nét cuối uốn thành móc. Hình dung gió thổi một sợi lông bay cong."
     },
     "蘋": {
       "radical": "艸",
@@ -5895,14 +6277,16 @@
       "structure": [
         "Trên 艹",
         "Dưới 頻"
-      ]
+      ],
+      "mnemonic": "Cỏ 艹 ở trên 頻, trong 頻 có 頁 gợi đầu. Hình dung một quả táo rơi xuống đầu giữa thảm cỏ."
     },
     "斤": {
       "radical": "斤",
       "radicalName": "cân",
       "structure": [
         "Trên hai nét phẩy, bên dưới nét ngang và nét sổ thẳng."
-      ]
+      ],
+      "mnemonic": "Nét phẩy, ngang và sổ tạo dáng rìu có cán. Đặt rìu lên cân để nhớ 斤 cũng dùng làm đơn vị cân nặng."
     },
     "共": {
       "radical": "八",
@@ -5910,7 +6294,8 @@
       "structure": [
         "Trên 龷 (hai nét ngang và hai nét sổ).",
         "Dưới hai nét tỏa giống 八."
-      ]
+      ],
+      "mnemonic": "Phần trên như một vật được cùng nâng, dưới có hai nét 八 xòe để đỡ. Ai cũng góp một tay, rồi cộng lại trong 一共."
     },
     "總": {
       "radical": "糸",
@@ -5918,14 +6303,16 @@
       "structure": [
         "Trái 糸",
         "Phải 悤"
-      ]
+      ],
+      "mnemonic": "Bên tơ có 悤 với 心 phía dưới. Gom chỉ vào một bó rồi nhẩm tính tổng trong đầu."
     },
     "瓜": {
       "radical": "瓜",
       "radicalName": "qua",
       "structure": [
         "Hai nét phẩy ở trên trái. Bên trong 厶. Cuối là nét mác bên phải."
-      ]
+      ],
+      "mnemonic": "Hai nét đầu như dây leo, ở giữa là nét cong như quả, nét cuối kéo xuống. Hình dung quả dưa đung đưa trên giàn."
     },
     "香": {
       "radical": "香",
@@ -5933,7 +6320,8 @@
       "structure": [
         "Trên 禾",
         "Dưới 日"
-      ]
+      ],
+      "mnemonic": "Cây lúa 禾 trên ô như mặt trời 日. Phơi thóc dưới nắng, đưa lên ngửi thấy mùi thơm."
     },
     "蕉": {
       "radical": "艸",
@@ -5941,7 +6329,8 @@
       "structure": [
         "Trên 艹",
         "Dưới 焦"
-      ]
+      ],
+      "mnemonic": "Cỏ 艹 trên 焦 có dáng chim và bốn chấm. Hình dung chim đậu trên một buồng chuối chín."
     },
     "肉": {
       "radical": "肉",
@@ -5949,7 +6338,8 @@
       "structure": [
         "Khung mở phía dưới 内",
         "Bên trong 人"
-      ]
+      ],
+      "mnemonic": "Hai dáng xếp trong một khung như hai lát trong khay. Tưởng tượng mở khay ra thấy hai miếng thịt."
     },
     "顆": {
       "radical": "頁",
@@ -5957,7 +6347,8 @@
       "structure": [
         "Trái 果",
         "Phải 頁"
-      ]
+      ],
+      "mnemonic": "Bên trái quả 果, bên phải 頁 gợi đầu tròn. Đếm từng quả tròn hoặc hạt nhỏ bằng 顆."
     },
     "便": {
       "radical": "人",
@@ -5965,7 +6356,8 @@
       "structure": [
         "Trái 亻",
         "Phải 更"
-      ]
+      ],
+      "mnemonic": "Người 亻 đổi sang lối đi khác 更 và tới nơi nhanh hơn. Đường mới tiện, gợi 方便."
     },
     "宜": {
       "radical": "宀",
@@ -5973,7 +6365,8 @@
       "structure": [
         "Trên 宀",
         "Dưới 且"
-      ]
+      ],
+      "mnemonic": "Đặt món đồ lên kệ 且 dưới mái 宀. Món đồ vừa khít và hợp túi tiền, gợi 便宜."
     },
     "算": {
       "radical": "竹",
@@ -5982,7 +6375,8 @@
         "Trên đầu tre ⺮.",
         "Giữa 目.",
         "Dưới 廾."
-      ]
+      ],
+      "mnemonic": "Mắt 目 ở giữa que tre ⺮ và hai tay 廾. Mắt nhìn, tay xếp que để tính."
     },
     "需": {
       "radical": "雨",
@@ -5990,14 +6384,16 @@
       "structure": [
         "Trên 雨",
         "Dưới 而"
-      ]
+      ],
+      "mnemonic": "Dưới mưa 雨 có 而 như rìa tóc bị xõa ướt. Vừa ra mưa đã thấy cần một chiếc ô."
     },
     "用": {
       "radical": "用",
       "radicalName": "dụng",
       "structure": [
         "Khung mở phía dưới, hai nét ngang và một nét sổ ở giữa."
-      ]
+      ],
+      "mnemonic": "Khung mở phía dưới chia thành nhiều ngăn. Lấy một dụng cụ khỏi hộp và đem ra dùng."
     },
     "吧": {
       "radical": "口",
@@ -6005,7 +6401,8 @@
       "structure": [
         "Trái 口",
         "Phải 巴"
-      ]
+      ],
+      "mnemonic": "Miệng 口 ở bên 巴. Hình dung cất giọng nhẹ ở cuối lời rủ «đi nhé», rồi ghép âm với 巴."
     },
     "方": {
       "radical": "方",
@@ -6013,7 +6410,8 @@
       "structure": [
         "Phía trên là 亠.",
         "Phía dưới là nét ngang gập móc và nét phẩy."
-      ]
+      ],
+      "mnemonic": "Chấm trên nét ngang như cái đầu 亠, hai nét dưới như cánh tay chỉ đường. Hỏi người đứng đầu ngã ba nên đi phương nào."
     }
   }
 }

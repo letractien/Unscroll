@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "en-US": "Officer, my daughter is missing.",
-      "vi": "Thưa anh cảnh sát, con gái tôi bị lạc rồi."
+      "vi": "Thưa anh cảnh sát, tôi không thấy con gái mình đâu cả."
     },
     "note": {
       "vi": "Hãy nói bạn cần tìm ai khi nhờ cảnh sát giúp."
@@ -34,7 +34,7 @@
     },
     "leadIn": {
       "en-US": "My daughter is missing.",
-      "vi": "Con gái tôi bị lạc rồi."
+      "vi": "Tôi không thấy con gái mình đâu cả."
     }
   },
   {
@@ -72,7 +72,7 @@
     },
     "leadIn": {
       "en-US": "My daughter is five, and she's missing.",
-      "vi": "Con gái tôi năm tuổi, bé bị lạc rồi."
+      "vi": "Con gái tôi năm tuổi. Tôi không thấy bé đâu cả."
     }
   },
   {

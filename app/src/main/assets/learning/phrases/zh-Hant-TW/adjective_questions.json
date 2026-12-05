@@ -12,7 +12,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fu piào liàng ma?"
+        "Zhè jiàn yī fú piào liang ma?",
+        "Zhè jiàn yī fu piào liàng ma?",
+        "Zhè jiàn yī fu piào liang ma?"
       ]
     },
     "note": {
@@ -120,9 +122,21 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
+        "Zhè jiàn yī fú piào liàng bú piào liang?",
+        "Zhè jiàn yī fú piào liang bú piào liàng?",
+        "Zhè jiàn yī fú piào liang bú piào liang?",
         "Zhè jiàn yī fu piào liàng bú piào liàng?",
+        "Zhè jiàn yī fu piào liàng bú piào liang?",
+        "Zhè jiàn yī fu piào liang bú piào liàng?",
+        "Zhè jiàn yī fu piào liang bú piào liang?",
         "Zhè jiàn yī fú piào liàng bù piào liàng?",
-        "Zhè jiàn yī fu piào liàng bù piào liàng?"
+        "Zhè jiàn yī fú piào liàng bù piào liang?",
+        "Zhè jiàn yī fú piào liang bù piào liàng?",
+        "Zhè jiàn yī fú piào liang bù piào liang?",
+        "Zhè jiàn yī fu piào liàng bù piào liàng?",
+        "Zhè jiàn yī fu piào liàng bù piào liang?",
+        "Zhè jiàn yī fu piào liang bù piào liàng?",
+        "Zhè jiàn yī fu piào liang bù piào liang?"
       ]
     },
     "note": {

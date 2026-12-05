@@ -64,6 +64,11 @@
     "reading": {
       "zh-Hant-TW": "Zhè jiàn shì qíng wǒ bù zhī dào."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhè jiàn shì qíng wǒ bù zhī dao."
+      ]
+    },
     "note": {
       "vi": "Hãy đổi việc rồi nói bạn không biết về nó."
     },

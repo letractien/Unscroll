@@ -326,7 +326,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Bù kè qì, zài jiàn!"
+        "Bú kè qi, zài jiàn!",
+        "Bù kè qì, zài jiàn!",
+        "Bù kè qi, zài jiàn!"
       ]
     },
     "note": {
@@ -377,6 +379,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Méi guān xì, wǒ men dōu shì tóng xué."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Méi guān xi, wǒ men dōu shì tóng xué."
+      ]
     },
     "note": {
       "vi": "Hãy đáp lại lời xin lỗi bằng câu này."
@@ -496,20 +503,20 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "王小明是中國人，也是醫生。",
+        "她是護士，也是我妹妹。",
         "小安是臺灣人，也是學生。",
         "大衛是美國人，也是工程師。"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Wáng Xiǎo míng shì Zhōng guó rén, yě shì yī shēng.",
+        "Tā shì hù shì, yě shì wǒ mèi mei.",
         "Xiǎo ān shì Tái wān rén, yě shì xué shēng.",
         "Dà wèi shì Měi guó rén, yě shì gōng chéng shī."
       ]
     },
     "meaningDistractors": [
-      "Vương Tiểu Minh là người Trung Quốc và cũng là bác sĩ.",
+      "Cô ấy là y tá, cũng là em gái tôi.",
       "Tiểu An là người Đài Loan và cũng là học sinh.",
       "David là người Mỹ và cũng là kỹ sư."
     ],

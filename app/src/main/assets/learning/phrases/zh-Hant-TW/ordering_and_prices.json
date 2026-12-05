@@ -341,7 +341,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "老闆，今天買香蕉有優惠嗎？",
-      "vi": "Ông chủ ơi, hôm nay mua chuối có ưu đãi không?"
+      "vi": "Chủ quầy ơi, hôm nay mua chuối có ưu đãi không?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Lǎo bǎn, jīn tiān mǎi xiāng jiāo yǒu yōu huì ma?"
@@ -395,7 +395,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "老闆，蘋果今天怎麼賣？",
-      "vi": "Ông chủ ơi, hôm nay táo bán thế nào?"
+      "vi": "Chủ quầy ơi, hôm nay táo bán thế nào?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Lǎo bǎn, píng guǒ jīn tiān zěn me mài?"
@@ -435,6 +435,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Zài zhè lǐ mǎi dōng xi hěn fāng biàn."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zài zhè lǐ mǎi dōng xī hěn fāng biàn."
+      ]
     },
     "note": {
       "vi": "Hãy nói một nơi mua sắm tiện hay không bằng 方便."

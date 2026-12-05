@@ -42,14 +42,14 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "It's that I'm busy, not that I don't want to eat.",
-      "vi": "Tôi bận chứ không phải không muốn ăn."
+      "en-US": "I have no time, though I do want to eat.",
+      "vi": "Tôi không có thời gian, chứ không phải không muốn ăn."
     },
     "note": {
       "vi": "Hãy giải thích lý do thật khi từ chối một lời mời."
     },
     "grammar": {
-      "en-US": "S + be + busy + not + that + S + don't + want + to + eat"
+      "en-US": "S + have + no + N + though + S + do + want + to + V"
     },
     "leadIn": {
       "en-US": "Don't you want to eat with us?",

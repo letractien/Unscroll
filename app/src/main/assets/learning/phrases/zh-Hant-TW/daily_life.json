@@ -89,7 +89,7 @@
     "meaningDistractors": [
       "Bình thường ông ấy đi bộ đi làm.",
       "Được đấy, tối nay tôi rảnh.",
-      "Alô, tôi tìm Mary."
+      "Alô, cho tôi gặp Mary."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -187,7 +187,7 @@
     "meaningDistractors": [
       "Tôi họ Nguyễn, tên là Nguyễn Minh Việt.",
       "Được đấy, tối nay tôi rảnh.",
-      "Alô, tôi tìm Mary."
+      "Alô, cho tôi gặp Mary."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -304,13 +304,13 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "喂，我找瑪麗。",
-      "vi": "Alô, tôi tìm Mary."
+      "vi": "Alô, cho tôi gặp Mary."
     },
     "reading": {
       "zh-Hant-TW": "Wèi, wǒ zhǎo Mǎ lì."
     },
     "note": {
-      "vi": "Hãy gọi điện và nói bạn tìm ai."
+      "vi": "Hãy gọi điện và nói bạn muốn gặp ai."
     },
     "grammar": {
       "zh-Hant-TW": "喂， + S + 找 + O。"

@@ -89,7 +89,7 @@
     "meaningDistractors": [
       "Món quần áo này là của anh trai.",
       "Tiểu Lệ có ba con vịt.",
-      "Số này là hai, không, ba, không phải hai, ba, không."
+      "Mã này là 203, không phải 230."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -297,7 +297,7 @@
     "meaningDistractors": [
       "Một năm không nhuận có 365 ngày.",
       "Nhà tôi có một con chó, không có mèo.",
-      "Số này là hai, không, ba, không phải hai, ba, không."
+      "Mã này là 203, không phải 230."
     ],
     "cloze": {
       "zh-Hant-TW": [
@@ -311,7 +311,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "這個號碼是二零三，不是二三零。",
-      "vi": "Số này là hai, không, ba, không phải hai, ba, không."
+      "vi": "Mã này là 203, không phải 230."
     },
     "reading": {
       "zh-Hant-TW": "Zhè gè hào mǎ shì èr líng sān, bú shì èr sān líng."
@@ -331,7 +331,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "這個號碼是二三零嗎？",
-      "vi": "Số này là hai, ba, không phải không?"
+      "vi": "Mã này là 230 phải không?"
     },
     "leadInReading": {
       "zh-Hant-TW": "Zhè gè hào mǎ shì èr sān líng ma?"

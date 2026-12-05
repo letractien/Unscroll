@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +59,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -83,7 +86,8 @@ import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.VocabularyWord
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
-import com.oryvii.unscroll.ui.learning.VocabularyDetailsDialog
+import com.oryvii.unscroll.ui.learning.VocabularyWordHeading
+import com.oryvii.unscroll.ui.learning.VocabularyWordNotes
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.ExercisePromptStyle
 import com.oryvii.unscroll.ui.theme.Motion
@@ -324,21 +328,13 @@ fun ExerciseCard(
     onType: (String) -> Unit = {}
 ) {
     val step = exercise.step
-    var showVocabulary by rememberSaveable(exercise.fullSentence, step is ExerciseStep.Result) { mutableStateOf(false) }
-    val word = exercise.vocabulary
-    if (word != null && showVocabulary && step is ExerciseStep.Result) {
-        VocabularyDetailsDialog(
-            word = word,
-            languageTag = exercise.studyLanguageTag,
-            playing = speakingKey == PhraseSpeaker.keyOf(word.text, exercise.studyLanguageTag),
-            onDismiss = { showVocabulary = false },
-            onListen = { onListenOption(word.text) }
-        )
+    val result = step as? ExerciseStep.Result
+    val word = if (result != null) exercise.vocabulary else null
+    var showQuestion by rememberSaveable(exercise.studyLanguageTag, exercise.fullSentence, exercise.mode, result != null) {
+        mutableStateOf(false)
     }
-    val translated = exercise.translationVisible
-    val meaningInChoice = step is ExerciseStep.Result && exercise.mode == ExerciseMode.CHOOSE &&
-        exercise.readingName != null && exercise.target in step.options
-    val meaningInArrangement = step is ExerciseStep.Result && exercise.mode.usesTiles && exercise.readingName != null
+    val reviewedWord = word?.takeUnless { showQuestion }
+    val scrollState = key(reviewedWord != null) { rememberScrollState() }
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -354,7 +350,7 @@ fun ExerciseCard(
             Column(
                 modifier = Modifier
                     .weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -364,7 +360,9 @@ fun ExerciseCard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    val prompt = when (exercise.mode) {
+                    val prompt = if (reviewedWord != null) {
+                        stringResource(if (result?.correct == true) R.string.exercise_correct else R.string.exercise_incorrect)
+                    } else when (exercise.mode) {
                         ExerciseMode.CLOZE -> stringResource(R.string.exercise_prompt_cloze)
                         ExerciseMode.MEANING -> stringResource(R.string.exercise_prompt_meaning)
                         ExerciseMode.ARRANGE -> stringResource(R.string.exercise_prompt_arrange)
@@ -382,13 +380,17 @@ fun ExerciseCard(
                     val counterAt = prompt.lastIndexOf(" · ")
                     Row(modifier = Modifier.weight(1f)) {
                         Text(
-                            modifier = Modifier.weight(1f, fill = false),
+                            modifier = Modifier.weight(1f, fill = false).semantics {
+                                if (reviewedWord != null) liveRegion = LiveRegionMode.Polite
+                            },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             text = if (counterAt > 0) prompt.substring(0, counterAt) else prompt,
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = if (reviewedWord != null && result?.correct == false) {
+                                MaterialTheme.colorScheme.error
+                            } else MaterialTheme.colorScheme.primary
                         )
                         if (counterAt > 0) {
                             Text(
@@ -418,250 +420,19 @@ fun ExerciseCard(
                                 if (tenths > 0) bonusTimeLabel(tenths) else stringResource(R.string.exercise_bonus_under_tenth)
                             )
                         }
-                        ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
+                        if (reviewedWord == null) ExerciseHintToggles(exercise, onMeaningToggle, onReadingToggle)
                     }
                 }
-                if (exercise.previousTurnText != null) {
-                    DialogueContextBox(
-                        exercise = exercise,
-                        speakingKey = speakingKey,
-                        onListenOption = onListenOption,
-                        translated = translated && !exercise.meaningLocked
+                if (reviewedWord != null) {
+                    VocabularyWordHeading(
+                        word = reviewedWord,
+                        languageTag = exercise.studyLanguageTag,
+                        playing = speakingKey == PhraseSpeaker.keyOf(reviewedWord.text, exercise.studyLanguageTag),
+                        onListen = { onListenOption(reviewedWord.text) }
                     )
-                }
-                val showsFormula = exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE
-                val showsPrompt = showsFormula || !meaningInChoice && !meaningInArrangement &&
-                    (translated || exercise.mode != ExerciseMode.CHOOSE)
-                if (showsPrompt) Surface(
-                    shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = BlockConstants.CARD_INNER_ALPHA),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 11.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(3.dp)
-                    ) {
-                        when (exercise.mode) {
-                            ExerciseMode.MEANING, ExerciseMode.PINYIN -> {
-                                Text(
-                                    text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-                                    style = MaterialTheme.typography.headlineSmall.copy(
-                                        localeList = LocaleList(exercise.studyLanguageTag)
-                                    ),
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                if (exercise.showsFullReadingHint || step is ExerciseStep.Result && exercise.readingVisible) {
-                                    exercise.fullSentenceReading?.let {
-                                        Text(
-                                            text = it,
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            color = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                }
-                                if (translated) Text(
-                                    text = localizedText(exercise.cue, exercise.cueTag),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            ExerciseMode.CHOOSE, ExerciseMode.ARRANGE, ExerciseMode.ARRANGE_FROM_MEANING,
-                            ExerciseMode.ARRANGE_FROM_PINYIN, ExerciseMode.HAN -> {
-                                if (exercise.mode == ExerciseMode.ARRANGE_FROM_PINYIN && step !is ExerciseStep.Result) {
-                                    exercise.fullSentenceReading?.let { reading ->
-                                        Text(reading, style = questionTextStyle("en"), color = MaterialTheme.colorScheme.onSurface)
-                                    }
-                                }
-                                if (exercise.mode == ExerciseMode.HAN && step is ExerciseStep.Result) {
-                                    Text(
-                                        text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-                                        style = MaterialTheme.typography.headlineSmall.copy(
-                                            localeList = LocaleList(exercise.studyLanguageTag)
-                                        ),
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                    exercise.fullSentenceReading?.let {
-                                        Text(it, style = MaterialTheme.typography.bodyLarge)
-                                    }
-                                }
-                                if (translated && !meaningInChoice) Text(
-                                    text = localizedText(exercise.cue, exercise.cueTag),
-                                    style = questionTextStyle(exercise.cueTag),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE -> {
-                                val isResult = step is ExerciseStep.Result
-                                val masked = exercise.clozeSentence ?: exercise.fullSentence
-                                val choice = (step as? ExerciseStep.Choosing)?.let { choosing ->
-                                    choosing.selected?.let { choosing.options.getOrNull(it) }
-                                }
-                                val displaySentence = when {
-                                    isResult -> exercise.fullSentence
-                                    choice != null -> masked.replaceFirst("____", choice)
-                                    else -> masked
-                                }
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = localizedText(displaySentence, exercise.studyLanguageTag),
-                                            style = questionTextStyle(exercise.studyLanguageTag),
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                        val reading = if (isResult) exercise.fullSentenceReading else exercise.clozeReading
-                                        if (exercise.readingVisible && reading != null) {
-                                            Text(
-                                                text = reading,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Medium,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                        }
-                                        if (translated) Text(
-                                            text = localizedText(exercise.cue, exercise.cueTag),
-                                            style = MaterialTheme.typography.bodyMedium.copy(localeList = LocaleList(exercise.cueTag)),
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    if (isResult) {
-                                        SentencePlaybackButton(exercise, speakingKey, onListenOption)
-                                    }
-                                }
-                            }
-                            ExerciseMode.LISTEN -> {
-                                val isResult = step is ExerciseStep.Result
-                                val playing = speakingKey == PhraseSpeaker.keyOf(exercise.fullSentence, exercise.studyLanguageTag)
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    FilledTonalIconButton(
-                                        onClick = { onListenOption(exercise.fullSentence) },
-                                        modifier = Modifier.size(34.dp),
-                                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                            containerColor = MaterialTheme.colorScheme.primary,
-                                            contentColor = MaterialTheme.colorScheme.onPrimary
-                                        )
-                                    ) {
-                                        Icon(
-                                            imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                            contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        if (isResult) {
-                                            Text(
-                                                text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
-                                                style = questionTextStyle(exercise.studyLanguageTag),
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-
-                                        } else {
-                                            Text(
-                                                text = stringResource(R.string.exercise_listen_synthesized),
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                        }
-                                        if (exercise.readingVisible) exercise.fullSentenceReading?.let { reading ->
-                                            Text(
-                                                text = reading,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Medium,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                        }
-                                        if (translated) Text(
-                                            text = localizedText(exercise.cue, exercise.cueTag),
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        // The formula spells out fixed words, which would answer the harder forms.
-                        if (showsFormula) {
-                            Text(
-                                text = localizedText(exercise.grammarHint, exercise.studyLanguageTag),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    localeList = LocaleList(exercise.studyLanguageTag)
-                                ),
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                }
-                if (exercise.mode.usesTiles) {
-                    ArrangeArea(exercise, onToggleTile, speakingKey, onListenOption, translated && meaningInArrangement)
-                }
-                if (exercise.mode.usesTextInput) AnswerInput(exercise, onType, onCheck)
-                val visibleOptions = when (step) {
-                    is ExerciseStep.Recall -> emptyList()
-                    is ExerciseStep.Choosing -> if (exercise.mode.usesTiles) emptyList() else step.options
-                    is ExerciseStep.Result -> if (exercise.mode.usesTiles) emptyList() else step.options
-                }
-                val showAudioPerOption = exercise.mode == ExerciseMode.CHOOSE
-                visibleOptions.forEachIndexed { index, option ->
-                    val isChoosing = step is ExerciseStep.Choosing
-                    val isResult = step is ExerciseStep.Result
-                    val isCorrectOption = isResult && option == exercise.target
-                    val isWrongPicked = isResult && step.selected == index && option != exercise.target
-                    val isDimmed = isResult && !isCorrectOption && !isWrongPicked
-                    val showOptionReading = (exercise.mode == ExerciseMode.CHOOSE || exercise.mode == ExerciseMode.CLOZE ||
-                        exercise.choosesSentence && isResult) && exercise.readingVisible
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        OptionButton(
-                            text = localizedText(option, exercise.optionTag),
-                            optionTag = exercise.optionTag,
-                            reading = if (showOptionReading) {
-                                exercise.optionReadings[option] ?: exercise.fullSentenceReading.takeIf { meaningInChoice && isCorrectOption }
-                            } else null,
-                            meaning = if (meaningInChoice && isCorrectOption && translated) {
-                                localizedText(exercise.cue, exercise.cueTag)
-                            } else null,
-                            selected = isChoosing && step.selected == index,
-                            revealState = when {
-                                isCorrectOption -> OptionRevealState.CORRECT
-                                isWrongPicked -> OptionRevealState.WRONG
-                                isDimmed -> OptionRevealState.DIMMED
-                                else -> OptionRevealState.NONE
-                            },
-                            enabled = isChoosing,
-                            onClick = { onSelect(index) },
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (showAudioPerOption) {
-                            // Every choice can be heard (English or Chinese), so the ear helps to tell near-identical sentences apart.
-                            val playing = speakingKey == PhraseSpeaker.keyOf(option, exercise.optionTag)
-                            FilledTonalIconButton(
-                                onClick = { onListenOption(option) },
-                                modifier = Modifier.size(34.dp),
-                                colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                                    contentColor = MaterialTheme.colorScheme.primary
-                                )
-                            ) {
-                                Icon(
-                                    imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                    contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    }
+                    VocabularyWordNotes(reviewedWord, exercise.studyLanguageTag)
+                } else {
+                    ExerciseQuestionBody(exercise, onSelect, onCheck, speakingKey, onListenOption, onToggleTile, onType)
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -737,14 +508,273 @@ fun ExerciseCard(
                         )
                     }
                     if (word != null) {
-                        TextButton(onClick = { showVocabulary = true }, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(R.string.vocabulary_details))
+                        TextButton(onClick = { showQuestion = !showQuestion }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(if (showQuestion) R.string.vocabulary_review_word else R.string.vocabulary_see_question))
                         }
                     }
                     if (step.balanceMs > 0L && blockedAppName != null) {
                         ExerciseUseBonusButton(appName = blockedAppName, balanceMs = step.balanceMs, onClick = onUseBonus)
                     }
                     ExerciseNextButton(onClick = onNextQuestion)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseQuestionBody(
+    exercise: ExerciseUi,
+    onSelect: (Int) -> Unit,
+    onCheck: () -> Unit,
+    speakingKey: String?,
+    onListenOption: (String) -> Unit,
+    onToggleTile: (Int) -> Unit,
+    onType: (String) -> Unit
+) {
+    val step = exercise.step
+    val translated = exercise.translationVisible
+    val meaningInChoice = step is ExerciseStep.Result && exercise.mode == ExerciseMode.CHOOSE &&
+        exercise.readingName != null && exercise.target in step.options
+    val meaningInArrangement = step is ExerciseStep.Result && exercise.mode.usesTiles && exercise.readingName != null
+    if (exercise.previousTurnText != null) {
+        DialogueContextBox(
+            exercise = exercise,
+            speakingKey = speakingKey,
+            onListenOption = onListenOption,
+            translated = translated && !exercise.meaningLocked
+        )
+    }
+    val showsFormula = exercise.grammarHint.isNotBlank() && exercise.mode == ExerciseMode.CHOOSE
+    val showsPrompt = showsFormula || !meaningInChoice && !meaningInArrangement &&
+        (translated || exercise.mode != ExerciseMode.CHOOSE)
+    if (showsPrompt) Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = BlockConstants.CARD_INNER_ALPHA),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 11.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            when (exercise.mode) {
+                ExerciseMode.MEANING, ExerciseMode.PINYIN -> {
+                    Text(
+                        text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            localeList = LocaleList(exercise.studyLanguageTag)
+                        ),
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (exercise.showsFullReadingHint || step is ExerciseStep.Result && exercise.readingVisible) {
+                        exercise.fullSentenceReading?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                    if (translated) Text(
+                        text = localizedText(exercise.cue, exercise.cueTag),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                ExerciseMode.CHOOSE, ExerciseMode.ARRANGE, ExerciseMode.ARRANGE_FROM_MEANING,
+                ExerciseMode.ARRANGE_FROM_PINYIN, ExerciseMode.HAN -> {
+                    if (exercise.mode == ExerciseMode.ARRANGE_FROM_PINYIN && step !is ExerciseStep.Result) {
+                        exercise.fullSentenceReading?.let { reading ->
+                            Text(reading, style = questionTextStyle("en"), color = MaterialTheme.colorScheme.onSurface)
+                        }
+                    }
+                    if (exercise.mode == ExerciseMode.HAN && step is ExerciseStep.Result) {
+                        Text(
+                            text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+                            style = MaterialTheme.typography.headlineSmall.copy(
+                                localeList = LocaleList(exercise.studyLanguageTag)
+                            ),
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        exercise.fullSentenceReading?.let {
+                            Text(it, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                    if (translated && !meaningInChoice) Text(
+                        text = localizedText(exercise.cue, exercise.cueTag),
+                        style = questionTextStyle(exercise.cueTag),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                ExerciseMode.CLOZE, ExerciseMode.HAN_CLOZE -> {
+                    val isResult = step is ExerciseStep.Result
+                    val masked = exercise.clozeSentence ?: exercise.fullSentence
+                    val choice = (step as? ExerciseStep.Choosing)?.let { choosing ->
+                        choosing.selected?.let { choosing.options.getOrNull(it) }
+                    }
+                    val displaySentence = when {
+                        isResult -> exercise.fullSentence
+                        choice != null -> masked.replaceFirst("____", choice)
+                        else -> masked
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = localizedText(displaySentence, exercise.studyLanguageTag),
+                                style = questionTextStyle(exercise.studyLanguageTag),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            val reading = if (isResult) exercise.fullSentenceReading else exercise.clozeReading
+                            if (exercise.readingVisible && reading != null) {
+                                Text(
+                                    text = reading,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            if (translated) Text(
+                                text = localizedText(exercise.cue, exercise.cueTag),
+                                style = MaterialTheme.typography.bodyMedium.copy(localeList = LocaleList(exercise.cueTag)),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (isResult) {
+                            SentencePlaybackButton(exercise, speakingKey, onListenOption)
+                        }
+                    }
+                }
+                ExerciseMode.LISTEN -> {
+                    val isResult = step is ExerciseStep.Result
+                    val playing = speakingKey == PhraseSpeaker.keyOf(exercise.fullSentence, exercise.studyLanguageTag)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilledTonalIconButton(
+                            onClick = { onListenOption(exercise.fullSentence) },
+                            modifier = Modifier.size(34.dp),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) {
+                            Icon(
+                                imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            if (isResult) {
+                                Text(
+                                    text = localizedText(exercise.fullSentence, exercise.studyLanguageTag),
+                                    style = questionTextStyle(exercise.studyLanguageTag),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                            } else {
+                                Text(
+                                    text = stringResource(R.string.exercise_listen_synthesized),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            if (exercise.readingVisible) exercise.fullSentenceReading?.let { reading ->
+                                Text(
+                                    text = reading,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            if (translated) Text(
+                                text = localizedText(exercise.cue, exercise.cueTag),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+            // The formula spells out fixed words, which would answer the harder forms.
+            if (showsFormula) {
+                Text(
+                    text = localizedText(exercise.grammarHint, exercise.studyLanguageTag),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        localeList = LocaleList(exercise.studyLanguageTag)
+                    ),
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+    }
+    if (exercise.mode.usesTiles) {
+        ArrangeArea(exercise, onToggleTile, speakingKey, onListenOption, translated && meaningInArrangement)
+    }
+    if (exercise.mode.usesTextInput) AnswerInput(exercise, onType, onCheck)
+    val visibleOptions = when (step) {
+        is ExerciseStep.Recall -> emptyList()
+        is ExerciseStep.Choosing -> if (exercise.mode.usesTiles) emptyList() else step.options
+        is ExerciseStep.Result -> if (exercise.mode.usesTiles) emptyList() else step.options
+    }
+    val showAudioPerOption = exercise.mode == ExerciseMode.CHOOSE
+    visibleOptions.forEachIndexed { index, option ->
+        val isChoosing = step is ExerciseStep.Choosing
+        val isResult = step is ExerciseStep.Result
+        val isCorrectOption = isResult && option == exercise.target
+        val isWrongPicked = isResult && step.selected == index && option != exercise.target
+        val isDimmed = isResult && !isCorrectOption && !isWrongPicked
+        val showOptionReading = (exercise.mode == ExerciseMode.CHOOSE || exercise.mode == ExerciseMode.CLOZE ||
+            exercise.choosesSentence && isResult) && exercise.readingVisible
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            OptionButton(
+                text = localizedText(option, exercise.optionTag),
+                optionTag = exercise.optionTag,
+                reading = if (showOptionReading) {
+                    exercise.optionReadings[option] ?: exercise.fullSentenceReading.takeIf { meaningInChoice && isCorrectOption }
+                } else null,
+                meaning = if (meaningInChoice && isCorrectOption && translated) {
+                    localizedText(exercise.cue, exercise.cueTag)
+                } else null,
+                selected = isChoosing && step.selected == index,
+                revealState = when {
+                    isCorrectOption -> OptionRevealState.CORRECT
+                    isWrongPicked -> OptionRevealState.WRONG
+                    isDimmed -> OptionRevealState.DIMMED
+                    else -> OptionRevealState.NONE
+                },
+                enabled = isChoosing,
+                onClick = { onSelect(index) },
+                modifier = Modifier.weight(1f)
+            )
+            if (showAudioPerOption) {
+                // Every choice can be heard (English or Chinese), so the ear helps to tell near-identical sentences apart.
+                val playing = speakingKey == PhraseSpeaker.keyOf(option, exercise.optionTag)
+                FilledTonalIconButton(
+                    onClick = { onListenOption(option) },
+                    modifier = Modifier.size(34.dp),
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                        contentColor = MaterialTheme.colorScheme.primary
+                    )
+                ) {
+                    Icon(
+                        imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
+                        modifier = Modifier.size(18.dp)
+                    )
                 }
             }
         }

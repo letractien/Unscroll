@@ -178,14 +178,14 @@
     "level": "A1",
     "frequency": 4,
     "text": {
-      "en-US": "Hello, I am looking for Mary.",
-      "vi": "Alô, tôi tìm Mary."
+      "en-US": "Hello, may I speak to Mary?",
+      "vi": "Alô, cho tôi gặp Mary."
     },
     "note": {
-      "vi": "Hãy gọi điện và nói bạn tìm ai."
+      "vi": "Hãy gọi điện và nói bạn muốn gặp ai."
     },
     "grammar": {
-      "en-US": "Hello, + I + be + looking + for + O."
+      "en-US": "Hello, + may + I + speak + to + O."
     },
     "leadIn": {
       "en-US": "Hello, hi there!",
@@ -193,17 +193,17 @@
     },
     "distractors": {
       "en-US": [
-        "Hello, I looking for Mary.",
-        "Hello, I am look for Mary.",
-        "Hello, I am looking Mary for."
+        "Hello, may I speaks to Mary?",
+        "Hello, may I speak Mary to?",
+        "Hello, may speak I to Mary?"
       ]
     },
     "cloze": {
       "en-US": [
-        "am looking for Mary",
-        "looking for Mary",
-        "am look for Mary",
-        "am looking Mary for"
+        "may I speak to Mary",
+        "may I speaks to Mary",
+        "may I speak Mary to",
+        "may speak I to Mary"
       ]
     }
   },

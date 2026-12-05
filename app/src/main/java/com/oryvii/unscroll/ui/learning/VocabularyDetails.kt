@@ -99,64 +99,18 @@ internal fun VocabularyDetailsDialog(
     playing: Boolean = false,
     onListen: (() -> Unit)? = null
 ) {
-    val chinese = LocaleList(languageTag)
     AlertDialog(
         onDismissRequest = onDismiss,
         shape = MaterialTheme.shapes.large,
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    localizedText(word.text, languageTag),
-                    style = MaterialTheme.typography.headlineMedium.copy(localeList = chinese),
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f)
-                )
-                onListen?.let {
-                    IconButton(onClick = it) {
-                        Icon(
-                            if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                            contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-            }
-        },
+        title = { VocabularyWordHeading(word, languageTag, playing, onListen) },
         text = {
-            Column(
+            VocabularyWordNotes(
+                word = word,
+                languageTag = languageTag,
                 modifier = Modifier
                     .heightIn(max = dimensionResource(R.dimen.dialog_content_max_height))
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (word.pinyin.isNotBlank()) Text(word.pinyin, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                    if (word.hanViet.isNotBlank()) Text(
-                        stringResource(R.string.vocabulary_han_viet, word.hanViet),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(word.meaning, style = MaterialTheme.typography.bodyMedium)
-                }
-                word.characters.forEach { entry ->
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (word.characters.size > 1) {
-                            Text(
-                                stringResource(R.string.vocabulary_character_reading, entry.text, entry.hanViet),
-                                style = MaterialTheme.typography.titleMedium.copy(localeList = chinese)
-                            )
-                        }
-                        Text(
-                            stringResource(R.string.vocabulary_radical, entry.radical, entry.radicalName),
-                            style = MaterialTheme.typography.bodyMedium.copy(localeList = chinese)
-                        )
-                        Text(stringResource(R.string.vocabulary_structure), style = MaterialTheme.typography.labelLarge)
-                        entry.structure.forEach { part ->
-                            Text(part, style = MaterialTheme.typography.bodyMedium.copy(localeList = chinese))
-                        }
-                    }
-                }
-            }
+                    .verticalScroll(rememberScrollState())
+            )
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
@@ -164,4 +118,70 @@ internal fun VocabularyDetailsDialog(
             }
         }
     )
+}
+
+@Composable
+internal fun VocabularyWordHeading(
+    word: VocabularyWord,
+    languageTag: String,
+    playing: Boolean,
+    onListen: (() -> Unit)?
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            localizedText(word.text, languageTag),
+            style = MaterialTheme.typography.headlineMedium.copy(localeList = LocaleList(languageTag)),
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(1f)
+        )
+        onListen?.let {
+            IconButton(onClick = it) {
+                Icon(
+                    if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(if (playing) R.string.learning_stop else R.string.exercise_listen_option),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun VocabularyWordNotes(word: VocabularyWord, languageTag: String, modifier: Modifier = Modifier) {
+    val studyLocale = LocaleList(languageTag)
+    val tightSpacing = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_tiny))
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))) {
+        Column(verticalArrangement = tightSpacing) {
+            if (word.pinyin.isNotBlank()) {
+                Text(word.pinyin, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            if (word.hanViet.isNotBlank()) {
+                Text(stringResource(R.string.vocabulary_han_viet, word.hanViet), style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(word.meaning, style = MaterialTheme.typography.bodyMedium)
+        }
+        word.characters.forEach { entry ->
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            Column(verticalArrangement = tightSpacing) {
+                if (word.characters.size > 1) {
+                    Text(
+                        stringResource(R.string.vocabulary_character_reading, entry.text, entry.hanViet),
+                        style = MaterialTheme.typography.titleMedium.copy(localeList = studyLocale)
+                    )
+                }
+                Text(
+                    stringResource(R.string.vocabulary_radical, entry.radical, entry.radicalName),
+                    style = MaterialTheme.typography.bodyMedium.copy(localeList = studyLocale)
+                )
+                Text(stringResource(R.string.vocabulary_structure), style = MaterialTheme.typography.labelLarge)
+                entry.structure.forEach { part ->
+                    Text(part, style = MaterialTheme.typography.bodyMedium.copy(localeList = studyLocale))
+                }
+                if (entry.mnemonic.isNotBlank()) {
+                    Text(stringResource(R.string.vocabulary_mnemonic), style = MaterialTheme.typography.labelLarge)
+                    Text(entry.mnemonic, style = MaterialTheme.typography.bodyMedium.copy(localeList = studyLocale))
+                }
+            }
+        }
+    }
 }

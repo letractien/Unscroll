@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Nà liǎng wèi xiǎo jiě fēi cháng piào liàng."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Nà liǎng wèi xiǎo jiě fēi cháng piào liang."
+      ]
+    },
     "note": {
       "vi": "Hãy dùng 非常 để khen hai người khác."
     },
@@ -110,7 +115,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fu tài piào liàng le!"
+        "Zhè jiàn yī fú tài piào liang le!",
+        "Zhè jiàn yī fu tài piào liàng le!",
+        "Zhè jiàn yī fu tài piào liang le!"
       ]
     },
     "note": {

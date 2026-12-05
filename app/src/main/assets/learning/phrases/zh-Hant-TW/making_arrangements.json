@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "我沒在上課，我在公車上。",
-      "vi": "Tôi không ở trong lớp. Tôi đang đi xe buýt."
+      "vi": "Tôi đâu có đang học trên lớp. Tôi đang ở trên xe buýt."
     },
     "reading": {
       "zh-Hant-TW": "Wǒ méi zài shàng kè, wǒ zài gōng chē shàng."
@@ -197,7 +197,7 @@
     "meaningDistractors": [
       "Hôm qua tôi đã không ngủ.",
       "Bố mua hoa tặng mẹ.",
-      "Bạn ấy ở nhà, để cô gọi bạn ấy."
+      "Mary có nhà, để cô gọi con bé."
     ],
     "cloze": {
       "zh-Hant-TW": [

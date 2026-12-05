@@ -208,7 +208,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Tóng xué, bù kè qì!"
+        "Tóng xué, bú kè qi!",
+        "Tóng xué, bù kè qì!",
+        "Tóng xué, bù kè qi!"
       ]
     },
     "note": {
@@ -260,6 +262,11 @@
     "reading": {
       "zh-Hant-TW": "Lǎo shī, duì bù qǐ!"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Lǎo shī, duì bu qǐ!"
+      ]
+    },
     "note": {
       "vi": "Hãy nghĩ ra một tình huống đi muộn và nói câu này."
     },
@@ -308,6 +315,11 @@
     },
     "reading": {
       "zh-Hant-TW": "Tóng xué, méi guān xì!"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Tóng xué, méi guān xi!"
+      ]
     },
     "note": {
       "vi": "Hãy đáp lại ngay khi tưởng tượng một bạn vừa xin lỗi."
@@ -366,7 +378,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "好，同學們，下課！",
-      "vi": "Được rồi, cả lớp nghỉ nhé!"
+      "vi": "Được rồi, cả lớp, hết tiết rồi!"
     },
     "leadInReading": {
       "zh-Hant-TW": "Hǎo, tóng xué men, xià kè!"

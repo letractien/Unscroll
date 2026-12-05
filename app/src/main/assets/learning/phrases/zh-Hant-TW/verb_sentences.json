@@ -59,6 +59,11 @@
     "reading": {
       "zh-Hant-TW": "Wǒ men xué xí zhōng wén."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Wǒ men xué xi zhōng wén."
+      ]
+    },
     "note": {
       "vi": "Hãy nói bạn và bạn bè đang học môn gì."
     },

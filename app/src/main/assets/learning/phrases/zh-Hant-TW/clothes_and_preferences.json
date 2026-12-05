@@ -169,7 +169,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fu zhēn de hěn piào liàng."
+        "Zhè jiàn yī fú zhēn de hěn piào liang.",
+        "Zhè jiàn yī fu zhēn de hěn piào liàng.",
+        "Zhè jiàn yī fu zhēn de hěn piào liang."
       ]
     },
     "note": {
@@ -344,22 +346,22 @@
     },
     "distractors": {
       "zh-Hant-TW": [
-        "這件衣服漂亮嗎？",
-        "這件衣服怎麼樣？",
-        "這件衣服漂亮不漂亮？"
+        "這條路長不長？",
+        "她的眼睛和鼻子是什麼樣子？",
+        "學中文難不難？"
       ]
     },
     "distractorReadings": {
       "zh-Hant-TW": [
-        "Zhè jiàn yī fú piào liàng ma?",
-        "Zhè jiàn yī fú zěn me yàng?",
-        "Zhè jiàn yī fú piào liàng bú piào liàng?"
+        "Zhè tiáo lù cháng bù cháng?",
+        "Tā de yǎn jīng hàn bí zi shì shén me yàng zi?",
+        "Xué zhōng wén nán bù nán?"
       ]
     },
     "meaningDistractors": [
-      "Chiếc áo này có đẹp không?",
-      "Chiếc áo này thế nào?",
-      "Cái áo này đẹp hay không đẹp?"
+      "Con đường này có dài không?",
+      "Mắt và mũi bé trông thế nào?",
+      "Học tiếng Trung có khó không?"
     ],
     "cloze": {
       "zh-Hant-TW": [

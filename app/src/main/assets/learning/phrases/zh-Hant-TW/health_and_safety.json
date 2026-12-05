@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "zh-Hant-TW": "警察先生，我女兒不見了。",
-      "vi": "Thưa anh cảnh sát, con gái tôi bị lạc rồi."
+      "vi": "Thưa anh cảnh sát, tôi không thấy con gái mình đâu cả."
     },
     "reading": {
       "zh-Hant-TW": "Jǐng chá xiān shēng, wǒ nǚ ér bú jiàn le."
@@ -72,7 +72,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "我女兒不見了。",
-      "vi": "Con gái tôi bị lạc rồi."
+      "vi": "Tôi không thấy con gái mình đâu cả."
     },
     "leadInReading": {
       "zh-Hant-TW": "Wǒ nǚ ér bú jiàn le."
@@ -170,7 +170,7 @@
     },
     "leadIn": {
       "zh-Hant-TW": "我女兒五歲，她不見了。",
-      "vi": "Con gái tôi năm tuổi, bé bị lạc rồi."
+      "vi": "Con gái tôi năm tuổi. Tôi không thấy bé đâu cả."
     },
     "leadInReading": {
       "zh-Hant-TW": "Wǒ nǚ ér wǔ suì, tā bú jiàn le."

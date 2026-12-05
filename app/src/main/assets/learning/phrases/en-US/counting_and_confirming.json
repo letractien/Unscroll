@@ -119,7 +119,7 @@
     "frequency": 4,
     "text": {
       "en-US": "This number is two zero three, not two three zero.",
-      "vi": "Số này là hai, không, ba, không phải hai, ba, không."
+      "vi": "Mã này là 203, không phải 230."
     },
     "note": {
       "vi": "Hãy đọc chậm từng chữ số để sửa thứ tự của một mã."
@@ -129,7 +129,7 @@
     },
     "leadIn": {
       "en-US": "Is this number two three zero?",
-      "vi": "Số này là hai, ba, không phải không?"
+      "vi": "Mã này là 230 phải không?"
     }
   }
 ]

@@ -5,7 +5,7 @@
     "frequency": 5,
     "text": {
       "en-US": "She's home. I'll go get her.",
-      "vi": "Bạn ấy ở nhà, để cô gọi bạn ấy."
+      "vi": "Mary có nhà, để cô gọi con bé."
     },
     "note": {
       "vi": "Hãy đáp lại khi có người gọi điện tìm người nhà."
@@ -15,7 +15,7 @@
     },
     "leadIn": {
       "en-US": "Hello, I'm calling for Mary. Is she home?",
-      "vi": "Alô, cháu tìm Mary, bạn ấy có ở nhà không ạ?"
+      "vi": "Alô, cho cháu gặp Mary ạ. Bạn ấy có ở nhà không ạ?"
     }
   },
   {
@@ -42,8 +42,8 @@
     "level": "A1",
     "frequency": 5,
     "text": {
-      "en-US": "I'll introduce you to my teacher.",
-      "vi": "Tôi sẽ giới thiệu bạn với giáo viên của tôi."
+      "en-US": "I'll introduce my teacher to you.",
+      "vi": "Tôi sẽ giới thiệu giáo viên của tôi với bạn."
     },
     "note": {
       "vi": "Hãy thay giáo viên bằng người bạn muốn giới thiệu."

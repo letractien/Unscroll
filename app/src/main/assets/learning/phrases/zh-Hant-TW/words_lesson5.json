@@ -570,6 +570,11 @@
     "reading": {
       "zh-Hant-TW": "pián yí"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "pián yi"
+      ]
+    },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
     },
@@ -2096,6 +2101,11 @@
     },
     "reading": {
       "zh-Hant-TW": "chā"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "chà"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."

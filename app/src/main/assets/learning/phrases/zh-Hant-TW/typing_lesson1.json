@@ -884,6 +884,11 @@
     "reading": {
       "zh-Hant-TW": "duì bù qǐ"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "duì bu qǐ"
+      ]
+    },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
     },
@@ -915,6 +920,11 @@
     },
     "reading": {
       "zh-Hant-TW": "méi guān xì"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "méi guān xi"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."
@@ -1327,7 +1337,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "護士",
-      "vi": "y tá"
+      "vi": "y tá (cách gọi cũ tại Đài Loan)"
     },
     "reading": {
       "zh-Hant-TW": "hù shì"
@@ -1519,7 +1529,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "好",
-      "vi": "tốt"
+      "vi": "tốt, hay, đẹp"
     },
     "reading": {
       "zh-Hant-TW": "hǎo"
@@ -1558,7 +1568,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "bú kè qì"
+        "bù kè qi",
+        "bú kè qì",
+        "bú kè qi"
       ]
     },
     "note": {
@@ -1720,6 +1732,11 @@
     },
     "reading": {
       "zh-Hant-TW": "zhī dào"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "zhī dao"
+      ]
     },
     "note": {
       "vi": "Hãy gõ pinyin có dấu hoặc số thanh (1–4, thanh nhẹ dùng 5 hoặc 0)."

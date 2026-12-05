@@ -265,6 +265,13 @@
     "reading": {
       "zh-Hant-TW": "Duì bù qǐ, wǒ bù zhī dào tā shì shéi."
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Duì bù qǐ, wǒ bù zhī dao tā shì shéi.",
+        "Duì bu qǐ, wǒ bù zhī dào tā shì shéi.",
+        "Duì bu qǐ, wǒ bù zhī dao tā shì shéi."
+      ]
+    },
     "note": {
       "vi": "Hãy dùng câu này khi bạn không biết một người là ai."
     },
@@ -313,6 +320,13 @@
     },
     "reading": {
       "zh-Hant-TW": "Zhī dào, dà jiā dōu zhī dào Wáng lǎo shī."
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "Zhī dào, dà jiā dōu zhī dao Wáng lǎo shī.",
+        "Zhī dao, dà jiā dōu zhī dào Wáng lǎo shī.",
+        "Zhī dao, dà jiā dōu zhī dao Wáng lǎo shī."
+      ]
     },
     "note": {
       "vi": "Hãy thay thầy Vương bằng một người nổi tiếng trong lớp."

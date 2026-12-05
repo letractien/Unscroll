@@ -223,7 +223,7 @@
     "meaningDistractors": [
       "A… (tiền tố thân mật)",
       "và (liên từ)",
-      "tốt"
+      "tốt, hay, đẹp"
     ]
   },
   {
@@ -778,7 +778,7 @@
     "meaningDistractors": [
       "anh trai",
       "em trai",
-      "y tá"
+      "y tá (cách gọi cũ tại Đài Loan)"
     ]
   },
   {
@@ -967,7 +967,7 @@
     },
     "meaningDistractors": [
       "A… (tiền tố thân mật)",
-      "tốt",
+      "tốt, hay, đẹp",
       "đều"
     ]
   },
@@ -1019,6 +1019,11 @@
     "reading": {
       "zh-Hant-TW": "duì bù qǐ"
     },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "duì bu qǐ"
+      ]
+    },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
     },
@@ -1055,6 +1060,11 @@
     },
     "reading": {
       "zh-Hant-TW": "méi guān xì"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "méi guān xi"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."
@@ -1521,7 +1531,7 @@
       ]
     },
     "meaningDistractors": [
-      "y tá",
+      "y tá (cách gọi cũ tại Đài Loan)",
       "bạn học",
       "anh trai"
     ]
@@ -1532,7 +1542,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "護士",
-      "vi": "y tá"
+      "vi": "y tá (cách gọi cũ tại Đài Loan)"
     },
     "reading": {
       "zh-Hant-TW": "hù shì"
@@ -1754,7 +1764,7 @@
     "frequency": 4,
     "text": {
       "zh-Hant-TW": "好",
-      "vi": "tốt"
+      "vi": "tốt, hay, đẹp"
     },
     "reading": {
       "zh-Hant-TW": "hǎo"
@@ -1798,7 +1808,9 @@
     },
     "readingAlternatives": {
       "zh-Hant-TW": [
-        "bú kè qì"
+        "bù kè qi",
+        "bú kè qì",
+        "bú kè qi"
       ]
     },
     "note": {
@@ -1971,7 +1983,7 @@
     },
     "meaningDistractors": [
       "và (liên từ)",
-      "tốt",
+      "tốt, hay, đẹp",
       "đều"
     ]
   },
@@ -1985,6 +1997,11 @@
     },
     "reading": {
       "zh-Hant-TW": "zhī dào"
+    },
+    "readingAlternatives": {
+      "zh-Hant-TW": [
+        "zhī dao"
+      ]
     },
     "note": {
       "vi": "Hãy nhìn mặt chữ, đọc to rồi nhớ nghĩa của từ."

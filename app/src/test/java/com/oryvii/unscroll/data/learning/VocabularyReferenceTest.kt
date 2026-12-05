@@ -29,6 +29,7 @@ class VocabularyReferenceTest {
                 word.characters.forEach { part ->
                     assertTrue(part.text, part.radical.isNotBlank() && part.radicalName.isNotBlank())
                     assertTrue(part.text, part.structure.isNotEmpty() && part.structure.none { it.isBlank() })
+                    assertTrue(part.text, part.mnemonic.isNotBlank())
                 }
             }
         }
@@ -79,5 +80,8 @@ class VocabularyReferenceTest {
         val sleep = reference.lessons.flatMap { it.words }.first { it.pinyin == "shuì jiào" }
         assertEquals("thụy giáo", sleep.hanViet)
         assertEquals("giáo", sleep.characters.last().hanViet)
+        val question = reference.lessons.flatMap { it.words }.first { it.pinyin == "wèi shén me" }
+        assertEquals("vị thậm ma", question.hanViet)
+        assertEquals("thậm", question.characters[1].hanViet)
     }
 }

@@ -48,7 +48,7 @@ export const questions = {
     ec: ["that is quite alright", "that are quite alright", "that quite is alright", "that is alright quite"],
   },
   react_008: {
-    lead: ["好，同學們，下課！", "Được rồi, cả lớp nghỉ nhé!", "All right, class dismissed!"],
+    lead: ["好，同學們，下課！", "Được rồi, cả lớp, hết tiết rồi!", "All right, class dismissed!"],
     c: ["再見"],
     e: ["Goodbye you to, teacher!", "Goodbye to your, teacher!", "Goodbye at you, teacher!"],
     ec: ["Goodbye to you", "Goodbye you to", "Goodbye to your", "Goodbye at you"],
@@ -1060,8 +1060,8 @@ export const questions = {
   life_007: {
     lead: ["喂，你好！", "Alô, chào bạn!", "Hello, hi there!"],
     c: ["我找瑪麗"],
-    e: ["Hello, I looking for Mary.", "Hello, I am look for Mary.", "Hello, I am looking Mary for."],
-    ec: ["am looking for Mary", "looking for Mary", "am look for Mary", "am looking Mary for"],
+    e: ["Hello, may I speaks to Mary?", "Hello, may I speak Mary to?", "Hello, may speak I to Mary?"],
+    ec: ["may I speak to Mary", "may I speaks to Mary", "may I speak Mary to", "may speak I to Mary"],
   },
   life_008: {
     lead: ["明天我有空。我們一起做什麼？", "Ngày mai tôi rảnh. Chúng ta cùng làm gì?", "I am free tomorrow. What shall we do together?"],
@@ -1425,7 +1425,7 @@ export const questions = {
     c: ["我女兒不見了"],
   },
   b03g_002: {
-    lead: ["我女兒不見了。", "Con gái tôi bị lạc rồi.", "My daughter is missing."],
+    lead: ["我女兒不見了。", "Tôi không thấy con gái mình đâu cả.", "My daughter is missing."],
     c: ["你女兒幾歲"],
   },
   b03g_003: {
@@ -1433,7 +1433,7 @@ export const questions = {
     c: ["今年五歲"],
   },
   b03g_004: {
-    lead: ["我女兒五歲，她不見了。", "Con gái tôi năm tuổi, bé bị lạc rồi.", "My daughter is five, and she's missing."],
+    lead: ["我女兒五歲，她不見了。", "Con gái tôi năm tuổi. Tôi không thấy bé đâu cả.", "My daughter is five, and she's missing."],
     c: ["長什麼樣子"],
   },
   b03g_005: {
@@ -1458,7 +1458,7 @@ export const questions = {
   },
   verbq_010: {
     lead: ["我也想去中國，可是明天有課。", "Tôi cũng muốn đi Trung Quốc, nhưng ngày mai có lớp.", "I want to go to China too, but I have class tomorrow."],
-    c: ["中國不去"],
+    c: ["去不去中國"],
   },
   verbp_010: {
     lead: ["誰教大衛漢語？", "Ai dạy David tiếng Trung?", "Who teaches David Mandarin?"],
@@ -1473,7 +1473,7 @@ export const questions = {
     c: ["在家做飯"],
   },
   b04f_001: {
-    lead: ["喂，我找瑪麗，請問她在家嗎？", "Alô, cháu tìm Mary, bạn ấy có ở nhà không ạ?", "Hello, I'm calling for Mary. Is she home?"],
+    lead: ["喂，我找瑪麗，請問她在家嗎？", "Alô, cho cháu gặp Mary ạ. Bạn ấy có ở nhà không ạ?", "Hello, I'm calling for Mary. Is she home?"],
     c: ["我去叫她"],
   },
   b04f_002: {
@@ -1581,11 +1581,11 @@ export const questions = {
     c: ["西瓜怎麼賣"],
   },
   b05f_007: {
-    lead: ["老闆，今天買香蕉有優惠嗎？", "Ông chủ ơi, hôm nay mua chuối có ưu đãi không?", "Is there a deal on bananas today?"],
+    lead: ["老闆，今天買香蕉有優惠嗎？", "Chủ quầy ơi, hôm nay mua chuối có ưu đãi không?", "Is there a deal on bananas today?"],
     c: ["三斤送一斤"],
   },
   b05f_008: {
-    lead: ["老闆，蘋果今天怎麼賣？", "Ông chủ ơi, hôm nay táo bán thế nào?", "How much are apples today?"],
+    lead: ["老闆，蘋果今天怎麼賣？", "Chủ quầy ơi, hôm nay táo bán thế nào?", "How much are apples today?"],
     c: ["一斤十二元"],
   },
   b05f_009: {
@@ -1687,7 +1687,7 @@ export const questions = {
     c: ["二月十二日"],
   },
   a02_007: {
-    lead: ["這個號碼是二三零嗎？", "Số này là hai, ba, không phải không?", "Is this number two three zero?"],
+    lead: ["這個號碼是二三零嗎？", "Mã này là 230 phải không?", "Is this number two three zero?"],
     c: ["二零三"],
   },
   a03_001: {
