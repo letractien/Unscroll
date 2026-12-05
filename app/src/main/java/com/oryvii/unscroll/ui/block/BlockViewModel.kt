@@ -81,19 +81,18 @@ class BlockViewModel internal constructor(
     private var choicesShownAtMs = 0L
     private var answered = false
 
-    // Optional hints used at any point before checking remove the hint-free boost.
-    private var usedReading = false
-    private var usedMeaning = false
+    // Once an optional hint has been shown, hiding it does not restore the reward.
+    private var usedAnswerHint = false
 
     // The learner's own pinyin tap on this card before the answer: it carries from the recall step to the choosing step, not to the next card.
     private var readingTap: Boolean? = null
+    private var meaningTap = false
 
-    // An immediate retry can earn time, but does not change the spaced review rating.
+    // An immediate or spaced retry is practice after receiving the answer.
     private var retryMissed = false
     private var isRetry = false
 
     // A missed sentence also comes back once more after a few other questions (spacing helps memory more than asking twice in a row).
-    // Like the immediate retry, this does not change the spaced review rating.
     private val pendingReasks = ReaskQueue<PhraseCardState>()
 
     private fun reaskKey(card: PhraseCardState) = "${card.language.tag}|${card.phrase.id}"
@@ -107,33 +106,41 @@ class BlockViewModel internal constructor(
         blockReason = reason
         val current = _exercise.value ?: return
         if (current.step is ExerciseStep.Choosing) {
-            val (maxSeconds, capLeftMs) = currentBonusPreviewConfig(hintFree(current))
-            _exercise.value = current.copy(bonusMaxSeconds = maxSeconds, bonusCapLeftMs = capLeftMs)
+            _exercise.value = refreshBonusPreview(current)
         }
     }
 
-    /** No optional meaning or reading was shown before checking; a question with no hint to give up never qualifies. */
-    private fun hintFree(ui: ExerciseUi) = ui.offersHints && !usedReading && !usedMeaning
-
-    /** The live ticker follows the hints: turning one on drops the bonus back to the normal amount at once. */
+    /** The live ticker shows the remaining reward for an unassisted attempt. */
     private fun refreshBonusPreview(current: ExerciseUi): ExerciseUi {
-        if (current.step !is ExerciseStep.Choosing || current.bonusMaxSeconds == null) return current
-        val (maxSeconds, capLeftMs) = currentBonusPreviewConfig(hintFree(current))
+        if (current.step !is ExerciseStep.Choosing) return current
+        val (maxSeconds, capLeftMs) = currentBonusPreviewConfig(current)
         return current.copy(bonusMaxSeconds = maxSeconds, bonusCapLeftMs = capLeftMs)
     }
 
-    private fun currentBonusPreviewConfig(hintFree: Boolean): Pair<Int?, Long> {
-        val settings = eligibleBonusSettings() ?: return null to 0L
+    private fun currentBonusPreviewConfig(current: ExerciseUi): Pair<Int?, Long> {
+        if (isRetry || usedAnswerHint) return null to 0L
+        val settings = eligibleBonusSettings(current.studyLanguageTag) ?: return null to 0L
         val capLeftMs = (settings.capMinutes * 60_000L - bonusBank.read().earnedTodayMs).coerceAtLeast(0L)
-        return (if (capLeftMs > 0L) ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree) else null) to capLeftMs
+        return (if (capLeftMs > 0L) ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, current.offersHints) else null) to capLeftMs
     }
 
-    private fun eligibleBonusSettings(): BonusSettings? {
-        val tag = _card.value?.language?.tag ?: return null
+    private fun eligibleBonusSettings(tag: String): BonusSettings? {
         if (blockReason != LimitConfigConstants.REASON_DAILY_LIMIT_REACHED &&
             blockReason != LimitConfigConstants.REASON_PERIOD_LIMIT_REACHED
         ) return null
         return bonusSettings.read(tag).takeIf { it.enabled }
+    }
+
+    private fun startsWithoutHints(current: ExerciseUi): Boolean =
+        !isRetry && eligibleBonusSettings(current.studyLanguageTag) != null
+
+    private fun withQuestionHints(current: ExerciseUi): ExerciseUi {
+        val configured = current.withSavedHints(settingsStore)
+        val unassisted = startsWithoutHints(current)
+        return configured.copy(
+            readingShown = configured.canToggleReading && (readingTap ?: (!unassisted && configured.readingShown)),
+            meaningShown = if (unassisted) configured.canToggleMeaning && meaningTap else configured.meaningShown
+        )
     }
 
     /** The activity is still alive and got another block: a sentence is picked again. */
@@ -147,16 +154,14 @@ class BlockViewModel internal constructor(
         val missed = _card.value
         if (retryMissed && missed != null) {
             retryMissed = false
-            isRetry = true
-            viewModelScope.launch { guarded { startExercise(missed) } }
+            viewModelScope.launch { guarded { startExercise(missed, retry = true) } }
             return
         }
         val due = pendingReasks.questionFinished(missed?.let(::reaskKey))
         if (due != null) {
             loadJob?.cancel()
-            isRetry = true
             _card.value = due.withReadingSetting()
-            viewModelScope.launch { guarded { startExercise(due) } }
+            viewModelScope.launch { guarded { startExercise(due, retry = true) } }
             return
         }
         load(restart = true)
@@ -192,8 +197,6 @@ class BlockViewModel internal constructor(
      */
     private fun load(restart: Boolean = false) {
         loadJob?.cancel()
-        retryMissed = false
-        isRetry = false
         if (_card.value == null || _exercise.value == null) {
             _isLoading.value = settingsStore.isEnabled()
         }
@@ -201,8 +204,6 @@ class BlockViewModel internal constructor(
             try {
                 guarded {
                     val shown = repository.next()
-                    // Asked again as a normal question now: its waiting re-ask would only be a duplicate.
-                    shown?.let { pendingReasks.remove("${it.language.tag}|${it.phrase.id}") }
                     _dailyLimitReached.value = shown == null && settingsStore.isEnabled()
                     val current = _card.value
                     val same = shown != null && current != null &&
@@ -213,9 +214,15 @@ class BlockViewModel internal constructor(
                         shown?.toCardState()?.withReadingSetting()
                     }
                     val card = _card.value
-                    when {
-                        card == null -> _exercise.value = null
-                        !same || restart || _exercise.value == null -> startExercise(card)
+                    if (card == null || !same || restart || _exercise.value == null) {
+                        retryMissed = false
+                        if (card == null) {
+                            _exercise.value = null
+                        } else {
+                            // This is now a normal question, so its waiting re-ask would be a duplicate.
+                            pendingReasks.remove(reaskKey(card))
+                            startExercise(card)
+                        }
                     }
                 }
             } finally {
@@ -225,7 +232,7 @@ class BlockViewModel internal constructor(
     }
 
     /** Builds the shown card's exercise from its progress and supporting lesson content. */
-    private suspend fun startExercise(card: PhraseCardState) {
+    private suspend fun startExercise(card: PhraseCardState, retry: Boolean = false) {
         val catalog = PhraseCatalog.load(getApplication())
         val sentenceText = card.phrase.text(card.language)
         val chinese = card.language.readingSystem == "pinyin"
@@ -410,17 +417,19 @@ class BlockViewModel internal constructor(
                 wordCard = !card.phrase.isSentence,
                 listenAnswer = listenKind
             )
-        }.withSavedHints(settingsStore)
+        }
 
         choicesShownAtMs = 0L
         answered = false
+        isRetry = retry
+        readingTap = null
+        meaningTap = false
+        val initial = withQuestionHints(builtExercise)
         val mode = builtExercise.mode
         // Guided blanks, reading, tiles and typing start at once.
         val revealImmediately = mode == ExerciseMode.MEANING || mode == ExerciseMode.CLOZE || mode.usesTiles || mode.usesTextInput
-        usedReading = !revealImmediately && builtExercise.showsReadingBeforeAnswer
-        usedMeaning = !revealImmediately && builtExercise.optionalMeaningShown
-        readingTap = null
-        _exercise.value = builtExercise
+        usedAnswerHint = !revealImmediately && (initial.showsReadingBeforeAnswer || initial.optionalMeaningShown)
+        _exercise.value = initial
         if (revealImmediately) revealChoices()
     }
 
@@ -430,17 +439,12 @@ class BlockViewModel internal constructor(
         if (current.mode == ExerciseMode.LISTEN && !current.audioPlayed) return
         val recall = current.step as? ExerciseStep.Recall ?: return
         choicesShownAtMs = SystemClock.elapsedRealtime()
-        val choosing = current.copy(step = ExerciseStep.Choosing(recall.options, selected = null))
-            .withSavedHints(settingsStore)
-            .let { ui -> readingTap?.let { tap -> ui.copy(readingShown = ui.canToggleReading && tap) } ?: ui }
-        usedReading = usedReading || choosing.showsReadingBeforeAnswer
-        usedMeaning = usedMeaning || choosing.optionalMeaningShown
-        val (bonusMaxSeconds, bonusCapLeftMs) = currentBonusPreviewConfig(hintFree(choosing))
-        _exercise.value = choosing.copy(
-            choicesShownAtMs = choicesShownAtMs,
-            bonusMaxSeconds = bonusMaxSeconds,
-            bonusCapLeftMs = bonusCapLeftMs
-        )
+        val choosing = withQuestionHints(current.copy(
+            step = ExerciseStep.Choosing(recall.options, selected = null),
+            choicesShownAtMs = choicesShownAtMs
+        ))
+        usedAnswerHint = usedAnswerHint || choosing.showsReadingBeforeAnswer || choosing.optionalMeaningShown
+        _exercise.value = refreshBonusPreview(choosing)
     }
 
     fun listenPlayed(recall: ExerciseStep.Recall) {
@@ -463,7 +467,7 @@ class BlockViewModel internal constructor(
             return
         }
         readingTap = shown
-        usedReading = usedReading || updated.showsReadingBeforeAnswer
+        usedAnswerHint = usedAnswerHint || updated.showsReadingBeforeAnswer
         _exercise.value = refreshBonusPreview(updated)
         _card.value = _card.value?.copy(showReading = shown)
     }
@@ -472,11 +476,13 @@ class BlockViewModel internal constructor(
     fun setMeaningShown(shown: Boolean) {
         val current = _exercise.value ?: return
         if (!current.canToggleMeaning || current.meaningShown == shown) return
-        if (current.mode != ExerciseMode.LISTEN) {
+        if (current.step !is ExerciseStep.Result && startsWithoutHints(current)) {
+            meaningTap = shown
+        } else if (current.mode != ExerciseMode.LISTEN) {
             settingsStore.setExerciseMeaning(current.studyLanguageTag, current.hintPhase, shown)
         }
         val updated = current.copy(meaningShown = shown)
-        usedMeaning = usedMeaning || updated.optionalMeaningShown
+        usedAnswerHint = usedAnswerHint || updated.optionalMeaningShown
         _exercise.value = refreshBonusPreview(updated)
     }
 
@@ -545,11 +551,19 @@ class BlockViewModel internal constructor(
         if (answered) return
         answered = true
         val thinkingMs = (SystemClock.elapsedRealtime() - choicesShownAtMs).coerceAtLeast(0L)
-        val hintFree = hintFree(current)
+        val settings = eligibleBonusSettings(current.studyLanguageTag)
         val retry = isRetry
+        val noBonus = when {
+            !correct || settings == null -> null
+            retry -> ExerciseBonusExclusion.RETRY
+            usedAnswerHint -> ExerciseBonusExclusion.HINT
+            else -> null
+        }
         viewModelScope.launch {
             var result = ExerciseStep.Result(correct = correct)
-            guarded { result = creditBonus(correct, thinkingMs, hintFree) }
+            guarded {
+                result = creditBonus(correct, settings, noBonus, thinkingMs, current.offersHints)
+            }
             if (!retry && rateAnswer) {
                 retryMissed = !correct
                 guarded {
@@ -568,11 +582,18 @@ class BlockViewModel internal constructor(
     }
 
     /** Puts the bonus a right answer earns into the shared bank, under the daily cap; any limited app can spend it. */
-    private fun creditBonus(correct: Boolean, thinkingMs: Long, hintFree: Boolean): ExerciseStep.Result {
-        val settings = eligibleBonusSettings()
-        if (!correct || settings == null) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
+    private fun creditBonus(
+        correct: Boolean,
+        settings: BonusSettings?,
+        exclusion: ExerciseBonusExclusion?,
+        thinkingMs: Long,
+        offeredHints: Boolean
+    ): ExerciseStep.Result {
+        if (!correct || settings == null || exclusion != null) {
+            return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs(), bonusExclusion = exclusion)
+        }
         val earnedMs = ExerciseEngine.choiceBonusMsForSeconds(
-            correct, thinkingMs, ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, hintFree)
+            correct, thinkingMs, ExerciseEngine.bonusSecondsFor(settings.bonusSeconds, offeredHints)
         )
         if (earnedMs <= 0L) return ExerciseStep.Result(correct, balanceMs = bonusBank.balanceMs())
         val added = bonusBank.credit(earnedMs, settings.capMinutes * 60_000L)

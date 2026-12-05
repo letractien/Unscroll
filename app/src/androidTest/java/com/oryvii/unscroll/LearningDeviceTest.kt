@@ -14,12 +14,14 @@ import com.oryvii.unscroll.data.AppDatabase
 import com.oryvii.unscroll.data.learning.BonusBankStore
 import com.oryvii.unscroll.data.learning.BonusSettings
 import com.oryvii.unscroll.data.learning.BonusSettingsStore
+import com.oryvii.unscroll.data.learning.ExerciseEngine
 import com.oryvii.unscroll.data.learning.LearningSettings
 import com.oryvii.unscroll.data.learning.LearningSettingsStore
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.PhraseRepository
 import com.oryvii.unscroll.ui.block.BlockActivity
 import com.oryvii.unscroll.ui.block.BlockViewModel
+import com.oryvii.unscroll.ui.block.ExerciseBonusExclusion
 import com.oryvii.unscroll.ui.block.ExerciseStep
 import com.oryvii.unscroll.ui.learning.PhraseSpeaker
 import com.oryvii.unscroll.ui.learning.SpeakResult
@@ -35,6 +37,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -120,7 +124,7 @@ class LearningDeviceTest {
     }
 
     @Test
-    fun correctAnswersCreditTheBankAfterUsingPinyinAndAfterRetrying() = runBlocking {
+    fun onlyUnassistedCorrectAnswersOutsideRetriesCreditTheBank() = runBlocking {
         val app = context.applicationContext as Application
         val suffix = UUID.randomUUID()
         val isolated = object : ContextWrapper(app) {
@@ -132,7 +136,8 @@ class LearningDeviceTest {
         val catalog = PhraseCatalog.loadBuiltIn(context).sentencesOnly()
         val language = catalog.languages.first { it.readingSystem == "pinyin" }
         val bonus = BonusSettings(enabled = true)
-        settingsStore.write(LearningSettings(true, setOf(language.tag), showReading = false))
+        settingsStore.write(LearningSettings(true, setOf(language.tag), showReading = true)
+            .withSettings(language.tag) { it.copy(dailyNew = 10) })
         BonusSettingsStore(isolated).write(language.tag, bonus, listOf(language.tag))
         val database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
         val repository = PhraseRepository(database.phraseProgressDao(), { catalog }, { settingsStore.read(it.languages) }, Random(5))
@@ -145,6 +150,10 @@ class LearningDeviceTest {
         suspend fun presentQuestion() {
             withTimeout(10_000) { model.exercise.filterNotNull().first { it.step !is ExerciseStep.Result } }
             withContext(Dispatchers.Main) { model.revealChoices() }
+        }
+        suspend fun nextQuestion() {
+            withContext(Dispatchers.Main) { model.nextQuestion() }
+            presentQuestion()
         }
         suspend fun answer(correct: Boolean): ExerciseStep.Result {
             withContext(Dispatchers.Main) {
@@ -163,28 +172,66 @@ class LearningDeviceTest {
 
         try {
             presentQuestion()
+            assertFalse(checkNotNull(model.exercise.value).readingVisible)
+            assertFalse(checkNotNull(model.exercise.value).translationVisible)
+            assertTrue(model.exercise.value?.bonusMaxSeconds != null)
+            val first = answer(correct = true)
+            assertTrue(first.bonusMs > 0L)
+            assertEquals(first.bonusMs, bank.read().earnedTodayMs)
+
+            nextQuestion()
             withContext(Dispatchers.Main) {
                 assertTrue(checkNotNull(model.exercise.value).canToggleReading)
                 model.setReadingShown(true)
                 assertTrue(checkNotNull(model.exercise.value).readingVisible)
-                assertEquals(bonus.bonusSeconds, model.exercise.value?.bonusMaxSeconds)
+                model.setReadingShown(false)
+                assertNull(model.exercise.value?.bonusMaxSeconds)
             }
-            val hinted = answer(correct = true)
-            assertTrue(hinted.bonusMs in 1..bonus.bonusSeconds * 1000L)
-            assertEquals(hinted.bonusMs, bank.read().earnedTodayMs)
+            val pinyin = answer(correct = true)
+            assertTrue(pinyin.correct)
+            assertEquals(0L, pinyin.bonusMs)
+            assertEquals(ExerciseBonusExclusion.HINT, pinyin.bonusExclusion)
 
-            withContext(Dispatchers.Main) { model.nextQuestion() }
-            presentQuestion()
+            nextQuestion()
+            withContext(Dispatchers.Main) {
+                assertTrue(checkNotNull(model.exercise.value).canToggleMeaning)
+                model.setMeaningShown(true)
+                assertTrue(checkNotNull(model.exercise.value).translationVisible)
+                model.setMeaningShown(false)
+                assertNull(model.exercise.value?.bonusMaxSeconds)
+            }
+            val meaning = answer(correct = true)
+            assertTrue(meaning.correct)
+            assertEquals(0L, meaning.bonusMs)
+            assertEquals(ExerciseBonusExclusion.HINT, meaning.bonusExclusion)
+
+            nextQuestion()
             val missed = checkNotNull(model.exercise.value).fullSentence
             assertEquals(0L, answer(correct = false).bonusMs)
 
-            withContext(Dispatchers.Main) { model.nextQuestion() }
-            presentQuestion()
+            nextQuestion()
             assertEquals(missed, model.exercise.value?.fullSentence)
-            assertTrue(model.exercise.value?.bonusMaxSeconds != null)
+            assertNull(model.exercise.value?.bonusMaxSeconds)
             val retry = answer(correct = true)
-            assertTrue(retry.bonusMs > 0L)
-            assertEquals(hinted.bonusMs + retry.bonusMs, bank.balanceMs())
+            assertTrue(retry.correct)
+            assertEquals(0L, retry.bonusMs)
+            assertEquals(ExerciseBonusExclusion.RETRY, retry.bonusExclusion)
+            assertEquals(first.bonusMs, bank.balanceMs())
+
+            var awarded = first.bonusMs
+            repeat(ExerciseEngine.REASK_AFTER_QUESTIONS) {
+                nextQuestion()
+                val later = answer(correct = true)
+                assertTrue(later.bonusMs > 0L)
+                awarded += later.bonusMs
+                assertEquals(awarded, bank.balanceMs())
+            }
+            nextQuestion()
+            assertEquals(missed, model.exercise.value?.fullSentence)
+            val spacedRetry = answer(correct = true)
+            assertEquals(ExerciseBonusExclusion.RETRY, spacedRetry.bonusExclusion)
+            assertEquals(0L, spacedRetry.bonusMs)
+            assertEquals(awarded, bank.balanceMs())
         } finally {
             withContext(Dispatchers.Main) { model.viewModelScope.cancel() }
             database.close()

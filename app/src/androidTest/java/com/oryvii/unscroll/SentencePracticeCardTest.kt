@@ -23,12 +23,14 @@ import com.oryvii.unscroll.data.learning.ExerciseEngine
 import com.oryvii.unscroll.data.learning.ExerciseMode
 import com.oryvii.unscroll.data.learning.PhraseCatalog
 import com.oryvii.unscroll.data.learning.VocabularyReference
+import com.oryvii.unscroll.ui.block.ExerciseBonusExclusion
 import com.oryvii.unscroll.ui.block.ExerciseCard
 import com.oryvii.unscroll.ui.block.ExerciseStep
 import com.oryvii.unscroll.ui.block.ExerciseUi
 import com.oryvii.unscroll.ui.theme.UnscrollTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -42,6 +44,7 @@ class SentencePracticeCardTest {
     @Test
     fun selectingAWordFillsTheBlankAndCheckingRevealsTheSentence() {
         val sample = question(ExerciseMode.CLOZE).copy(meaningShown = false, lockMeaningUntilAnswered = true)
+        assertFalse(sample.optionalMeaningShown)
         val masked = checkNotNull(sample.clozeSentence)
         val maskedReading = compose.onNodeWithText(checkNotNull(sample.clozeReading))
         val pin = compose.onNodeWithText(compose.activity.getString(R.string.exercise_toggle_reading))
@@ -143,6 +146,17 @@ class SentencePracticeCardTest {
         }
         award.assertDoesNotExist()
         cap.assertExists()
+        for ((reason, message) in listOf(
+            ExerciseBonusExclusion.HINT to R.string.exercise_bonus_hint_used,
+            ExerciseBonusExclusion.RETRY to R.string.exercise_bonus_retry
+        )) {
+            compose.runOnIdle {
+                exercise.value = sample.copy(step = ExerciseStep.Result(correct = true, bonusExclusion = reason))
+            }
+            award.assertDoesNotExist()
+            cap.assertDoesNotExist()
+            compose.onNodeWithText(compose.activity.getString(message)).assertExists()
+        }
     }
 
     private fun verifyArrangement(mode: ExerciseMode) {
@@ -183,6 +197,7 @@ class SentencePracticeCardTest {
             if (pinyinPrompt) {
                 pinyin.assertExists()
                 meaning.assertDoesNotExist()
+                assertFalse(sample.copy(readingShown = true).showsReadingBeforeAnswer)
             } else {
                 meaning.assertExists()
                 pinyin.assertDoesNotExist()

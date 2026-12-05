@@ -89,6 +89,8 @@ import com.oryvii.unscroll.ui.theme.ExercisePromptStyle
 import com.oryvii.unscroll.ui.theme.Motion
 import kotlinx.coroutines.delay
 
+enum class ExerciseBonusExclusion { HINT, RETRY }
+
 /** What the exercise card shows now; the ViewModel decides, this file only draws. */
 @Immutable
 sealed interface ExerciseStep {
@@ -124,7 +126,8 @@ sealed interface ExerciseStep {
         /** Index the learner picked, or null when they tapped "I don't know". */
         val selected: Int? = null,
         val picked: List<Int> = emptyList(),
-        val typed: String = ""
+        val typed: String = "",
+        val bonusExclusion: ExerciseBonusExclusion? = null
     ) : ExerciseStep
 }
 
@@ -720,9 +723,15 @@ fun ExerciseCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    if (step.capReached) {
+                    val bonusMessage = when {
+                        step.capReached -> R.string.exercise_bonus_cap_reached
+                        step.bonusExclusion == ExerciseBonusExclusion.HINT -> R.string.exercise_bonus_hint_used
+                        step.bonusExclusion == ExerciseBonusExclusion.RETRY -> R.string.exercise_bonus_retry
+                        else -> null
+                    }
+                    if (bonusMessage != null) {
                         Text(
-                            text = stringResource(R.string.exercise_bonus_cap_reached),
+                            text = stringResource(bonusMessage),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
