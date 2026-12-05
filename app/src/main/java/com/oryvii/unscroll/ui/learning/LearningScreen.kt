@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.data.learning.BonusBankStore
 import com.oryvii.unscroll.data.learning.BonusSettings
 import com.oryvii.unscroll.data.learning.Category
 import com.oryvii.unscroll.data.learning.CategoryKind
@@ -48,6 +49,7 @@ import com.oryvii.unscroll.data.learning.SentenceUnlock
 import com.oryvii.unscroll.data.learning.studyTrack
 import com.oryvii.unscroll.ui.block.BlockConstants
 import com.oryvii.unscroll.ui.components.AnimatedExpandChevron
+import com.oryvii.unscroll.ui.components.AvailableTimeRow
 import com.oryvii.unscroll.ui.components.localizedText
 import com.oryvii.unscroll.ui.limitconfig.LimitConfigConstants
 import com.oryvii.unscroll.ui.theme.Motion
@@ -65,6 +67,10 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
     val loadFailed by model.loadFailed.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val resources = LocalResources.current
+
+    val bonusBank = remember(context) { BonusBankStore(context) }
+    var bonusBalanceMs by remember(bonusBank) { mutableLongStateOf(bonusBank.balanceMs()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { bonusBalanceMs = bonusBank.balanceMs() }
 
     // The speech engine starts on the first Listen tap and is released when the screen is stopped or left.
     val speaker = remember { PhraseSpeaker(context) }
@@ -251,6 +257,14 @@ fun LearningScreen(onBack: () -> Unit, model: LearningViewModel = viewModel()) {
             ),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_normal))
         ) {
+            item(key = "available_bonus_time", contentType = "section_card") {
+                SectionCard(highlighted = true) {
+                    AvailableTimeRow(
+                        title = stringResource(R.string.bonus_available_time),
+                        remainingMs = bonusBalanceMs
+                    )
+                }
+            }
             item(key = "enable_card", contentType = "section_card") {
                 SectionCard(highlighted = true) {
                     Row(

@@ -194,6 +194,7 @@ Data stays on your device and is never shared.</string>
     <string name="exercise_bonus_hint_used">Hint used · No bonus</string>
     <string name="exercise_bonus_retry">Retry · No bonus</string>
     <string name="exercise_next">Next</string>
+    <string name="bonus_available_time">Available bonus time</string>
     <string name="bonus_title">Bonus time</string>
     <string name="bonus_description">Max %1$d min/day</string>
     <string name="bonus_no_daily_cap">No daily bonus cap</string>

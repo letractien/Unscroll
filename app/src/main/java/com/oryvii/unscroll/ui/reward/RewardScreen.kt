@@ -11,7 +11,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.FilterCenterFocus
-import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material3.*
@@ -31,6 +30,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.oryvii.unscroll.R
+import com.oryvii.unscroll.ui.components.AvailableTimeRow
 import com.oryvii.unscroll.ui.components.ValueSlider
 import com.oryvii.unscroll.data.*
 import com.oryvii.unscroll.ui.components.AppIcon
@@ -348,38 +348,10 @@ fun RewardScreen(onBack: () -> Unit, model: RewardViewModel = viewModel()) {
                             .fillMaxWidth()
                             .padding(LimitConfigConstants.PADDING_MEDIUM.dp)
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Surface(
-                                shape = MaterialTheme.shapes.medium,
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                                modifier = Modifier.size(56.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Default.HourglassTop,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(28.dp)
-                                    )
-                                }
-                            }
-                            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacing_normal)))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.reward_available_time),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
-                                )
-                                val availableMinutes = snapshot.remainingMs / 60000
-                                val availableSeconds = (snapshot.remainingMs / 1000) % 60
-                                Text(
-                                    text = "${availableMinutes}m ${availableSeconds}s",
-                                    style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"),
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                        }
+                        AvailableTimeRow(
+                            title = stringResource(R.string.reward_available_time),
+                            remainingMs = snapshot.remainingMs
+                        )
                         if (snapshot.config.mode == RewardMode.MILESTONE && snapshot.config.milestoneMinutes > 0) {
                             val milestoneMs = snapshot.config.milestoneMinutes * 60_000L
                             val progress = (snapshot.milestoneProgressMs.toFloat() / milestoneMs).coerceIn(0f, 1f)
