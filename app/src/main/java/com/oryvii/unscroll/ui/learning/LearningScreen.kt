@@ -932,6 +932,7 @@ private fun FocusPlanCard(
         FocusPlan.groupOfTheWeek(categories, nowMs)
     }
     val weekNum = remember(nowMs) { FocusPlan.weekInMonth(nowMs) }
+    var monthExpanded by rememberSaveable(language.tag) { mutableStateOf(false) }
     val monthGroups = remember(categories, nowMs) {
         FocusPlan.currentMonthGroups(categories, nowMs)
     }
@@ -963,7 +964,7 @@ private fun FocusPlanCard(
             Text(
                 text = stringResource(
                     if (language.simplestFirst) R.string.learning_track_beginner_subtitle
-                    else R.string.learning_track_complex_subtitle,
+                    else R.string.learning_track_sentences_subtitle,
                     levelRange
                 ),
                 style = MaterialTheme.typography.titleMedium,
@@ -1074,54 +1075,56 @@ private fun FocusPlanCard(
         // 1 Month: compact 2x2 grid
         if (activeLesson == null && monthRows.isNotEmpty()) {
             Spacer(Modifier.height(10.dp))
-            Text(
-                text = stringResource(R.string.learning_focus_month_title),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            CollapsibleSectionHeader(
+                title = stringResource(R.string.learning_focus_month_title),
+                count = null,
+                expanded = monthExpanded,
+                onToggle = { monthExpanded = !monthExpanded }
             )
-            Spacer(Modifier.height(6.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                monthRows.forEach { rowItems ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        rowItems.forEach { (idx, cat) ->
-                            val isCurrentWeek = (idx + 1) == weekNum
-                            Surface(
-                                shape = MaterialTheme.shapes.small,
-                                color = if (isCurrentWeek) {
-                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
-                                } else {
-                                    MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
-                                },
-                                border = if (isCurrentWeek) {
-                                    BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
-                                } else null,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(
-                                    text = stringResource(
-                                        R.string.learning_focus_month_week_item,
-                                        idx + 1,
-                                        cat.title(uiLanguage)
-                                    ),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = if (isCurrentWeek) FontWeight.Bold else FontWeight.Medium,
+            if (monthExpanded) {
+                Spacer(Modifier.height(6.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    monthRows.forEach { rowItems ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            rowItems.forEach { (idx, cat) ->
+                                val isCurrentWeek = (idx + 1) == weekNum
+                                Surface(
+                                    shape = MaterialTheme.shapes.small,
                                     color = if (isCurrentWeek) {
-                                        MaterialTheme.colorScheme.primary
+                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
                                     } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                        MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
                                     },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
-                                )
+                                    border = if (isCurrentWeek) {
+                                        BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+                                    } else null,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.learning_focus_month_week_item,
+                                            idx + 1,
+                                            cat.title(uiLanguage)
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = if (isCurrentWeek) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isCurrentWeek) {
+                                            MaterialTheme.colorScheme.primary
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                                    )
+                                }
                             }
-                        }
-                        if (rowItems.size == 1) {
-                            Spacer(modifier = Modifier.weight(1f))
+                            if (rowItems.size == 1) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }

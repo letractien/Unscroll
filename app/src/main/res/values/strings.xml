@@ -140,10 +140,10 @@ Data stays on your device and is never shared.</string>
     <string name="learning_enable_title">Practice on break</string>
     <string name="learning_enable_turns">Alternating: %1$s</string>
     <string name="learning_enable_only">%1$s only</string>
-    <string name="learning_track_complex_subtitle">%1$s · Complex</string>
+    <string name="learning_track_sentences_subtitle">%1$s · Sentences</string>
     <string name="learning_track_beginner_subtitle">%1$s · Basics</string>
     <string name="learning_focus_daily_title">Today</string>
-    <string name="learning_focus_daily_desc">New %1$d · Limit %2$d</string>
+    <string name="learning_focus_daily_desc">Sentences %1$d · Limit %2$d</string>
     <string name="learning_focus_daily_words_desc">Words %1$d · Sentences %2$d · Limit %3$d</string>
     <string name="learning_focus_daily_reviews">Review %1$d</string>
     <string name="learning_focus_daily_full">New cards resume tomorrow.</string>
@@ -214,7 +214,7 @@ Data stays on your device and is never shared.</string>
     <string name="learning_today_new">New</string>
     <string name="learning_today_review">Review</string>
     <string name="learning_library_header">Library</string>
-    <string name="learning_daily_amount_title">New per day</string>
+    <string name="learning_daily_amount_title">New sentences per day</string>
     <string name="learning_daily_amount_words_title">New words per day</string>
     <string name="learning_daily_amount_words_note">New sentences: same number.</string>
     <string name="learning_daily_limit_reached">Daily limit for new items reached.</string>
